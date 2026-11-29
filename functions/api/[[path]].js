@@ -15,7 +15,8 @@
  *   email_hash = HMAC-SHA256(EMAIL_PEPPER, email in minuscolo) → per cercare l'utente, mai l'email in chiaro
  *   email_enc  = AES-256-GCM(EMAIL_KEY, email)                 → decifrata solo per mandare un codice o mostrarla all'utente
  *   la vecchia colonna «email» contiene solo «h:<impronta>». Gli account esistenti si convertono da soli.
- * Invio dei codici: Brevo (BREVO_API_KEY + MAIL_FROM). Senza, la registrazione funziona come prima.
+ * Invio dei codici, uno dei due: Gmail via SMTP (GMAIL_USER + GMAIL_APP_PASSWORD) oppure Brevo (BREVO_API_KEY + MAIL_FROM).
+ * Se ci sono entrambi vince Gmail. Senza nessuno dei due, la registrazione funziona come prima.
  *   GET    /api/me                            → { user }
  *   GET    /api/sync?since=ms                 → { now, docs }     cosa è cambiato dopo «since»
  *   POST   /api/sync          { docs }        → { now, saved }    salva i documenti cambiati
@@ -118,7 +119,8 @@ async function publicUser(env, u) {
 /* EMAIL_PEPPER: segreto lungo e casuale per l'impronta (HMAC-SHA256). EMAIL_KEY: 32 byte in base64 per AES-256-GCM.
    Sono segreti dell'ambiente Cloudflare, mai nel codice né nel database. */
 const secure = env => !!(env.EMAIL_PEPPER && env.EMAIL_KEY);
-const mailOn = env => !!((env.BREVO_API_KEY && env.MAIL_FROM) || env.MAIL_LOG === '1');
+const gmailOn = env => !!(env.GMAIL_USER && env.GMAIL_APP_PASSWORD);
+const mailOn = env => !!(gmailOn(env) || (env.BREVO_API_KEY && env.MAIL_FROM) || env.MAIL_LOG === '1');
 const CODE_MIN = 15, CODE_TRIES = 5, RESEND_MS = 60e3;
 let keyCache = null;
 async function keys(env) {
@@ -169,9 +171,14 @@ async function sendCode(env, eh, purpose, email) {
      ON CONFLICT(email_hash, purpose) DO UPDATE SET code_hash = excluded.code_hash, expires_at = excluded.expires_at, tries = 0, sent_at = excluded.sent_at`
   ).bind(eh, purpose, await codeHash(env, eh, purpose, code), now + CODE_MIN * 60e3, now).run();
   const what = purpose === 'verify' ? 'confermare il tuo account FitSup' : 'impostare una nuova password su FitSup';
-  await sendMail(env, email, 'FitSup: il tuo codice ' + code,
-    `Il tuo codice per ${what} è ${code}.\n\nScade tra ${CODE_MIN} minuti. Se non sei stato tu, ignora questa email.`,
-    `<p>Il tuo codice per ${what} è:</p><p style="font-size:28px;font-weight:700;letter-spacing:4px">${code}</p><p>Scade tra ${CODE_MIN} minuti. Se non sei stato tu, ignora questa email.</p>`);
+  try {
+    await sendMail(env, email, 'FitSup: il tuo codice ' + code,
+      `Il tuo codice per ${what} è ${code}.\n\nScade tra ${CODE_MIN} minuti. Se non sei stato tu, ignora questa email.`,
+      `<p>Il tuo codice per ${what} è:</p><p style="font-size:28px;font-weight:700;letter-spacing:4px">${code}</p><p>Scade tra ${CODE_MIN} minuti. Se non sei stato tu, ignora questa email.</p>`);
+  } catch (e) {   // non partita: il codice si toglie, così si può riprovare subito
+    await env.DB.prepare('DELETE FROM codes WHERE email_hash = ? AND purpose = ?').bind(eh, purpose).run();
+    throw e;
+  }
   return true;
 }
 async function checkCode(env, eh, purpose, code) {
@@ -185,15 +192,71 @@ async function checkCode(env, eh, purpose, code) {
   }
   await env.DB.prepare('DELETE FROM codes WHERE email_hash = ? AND purpose = ?').bind(eh, purpose).run();
 }
-/* Invio con Brevo (API transazionale). L'email in chiaro esiste solo qui, per la durata della richiesta. */
+/* Invio con Gmail (SMTP) o Brevo (API). L'email in chiaro esiste solo qui, per la durata della richiesta. */
+const MAIL_FAIL = 'Non riesco a mandare l’email adesso: riprova tra poco';
 async function sendMail(env, to, subject, text, html) {
   if (env.MAIL_LOG === '1') { console.log('[MAIL_LOG] a ' + to + ': ' + subject); return; }   // solo in locale, per le prove
+  if (gmailOn(env)) {
+    try {
+      const { connect } = await import('cloudflare:sockets');
+      await smtpSend(connect, env, to, subject, text, html);
+    } catch (e) { console.error('invio email (Gmail)', String(e && e.message || e).slice(0, 300)); throw new HttpError(502, MAIL_FAIL); }
+    return;
+  }
   const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({ sender: { name: env.MAIL_NAME || 'FitSup', email: env.MAIL_FROM }, to: [{ email: to }], subject, textContent: text, htmlContent: html }),
   });
-  if (!r.ok) { console.error('invio email', r.status, (await r.text()).slice(0, 300)); throw new HttpError(502, 'Non riesco a mandare l’email adesso: riprova tra poco'); }
+  if (!r.ok) { console.error('invio email', r.status, (await r.text()).slice(0, 300)); throw new HttpError(502, MAIL_FAIL); }
+}
+
+/* SMTP di Gmail su TLS (porta 465), con la «password per le app» (non quella dell'account). */
+const b64 = s => { let bin = ''; for (const c of new TextEncoder().encode(s)) bin += String.fromCharCode(c); return btoa(bin); };
+const b64Lines = s => b64(s).replace(/.{76}/g, '$&\r\n');
+async function smtpSend(connect, env, to, subject, text, html) {
+  const user = String(env.GMAIL_USER).trim(), pass = String(env.GMAIL_APP_PASSWORD).replace(/\s/g, '');   // Google la mostra a gruppi di 4
+  const name = String(env.MAIL_NAME || 'FitSup').replace(/["\r\n\\]/g, '');
+  if (/[\r\n<>]/.test(user + to)) throw new Error('indirizzo non valido');
+  const sock = connect({ hostname: 'smtp.gmail.com', port: 465 }, { secureTransport: 'on', allowHalfOpen: false });
+  const reader = sock.readable.getReader(), writer = sock.writable.getWriter();
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  let buf = '', timer;
+  /* legge una risposta intera (anche su più righe «250-…») e controlla il codice */
+  const expect = async (code, step) => {
+    for (;;) {
+      const m = buf.match(/^(?:\d{3}-[^\n]*\n)*(\d{3})(?: [^\n]*)?\n/);
+      if (m) { buf = buf.slice(m[0].length); if (+m[1] !== code) throw new Error(step + ': ' + m[0].trim()); return; }
+      const { value, done } = await reader.read();
+      if (done) throw new Error(step + ': connessione chiusa');
+      buf += dec.decode(value, { stream: true });
+    }
+  };
+  const say = async (line, code, step) => { await writer.write(enc.encode(line + '\r\n')); await expect(code, step); };
+  const bound = 'fitsup-' + crypto.randomUUID();
+  const part = (type, body) => ['--' + bound, 'Content-Type: ' + type + '; charset=utf-8', 'Content-Transfer-Encoding: base64', '', b64Lines(body)].join('\r\n');
+  const msg = [
+    'From: "' + name + '" <' + user + '>', 'To: <' + to + '>', 'Subject: =?UTF-8?B?' + b64(subject) + '?=',
+    'Date: ' + new Date().toUTCString().replace('GMT', '+0000'), 'Message-ID: <' + crypto.randomUUID() + '@fitsup>',
+    'MIME-Version: 1.0', 'Content-Type: multipart/alternative; boundary="' + bound + '"', '',
+    part('text/plain', text), part('text/html', html), '--' + bound + '--',
+  ].join('\r\n');
+  const talk = async () => {
+    await expect(220, 'saluto');
+    await say('EHLO fitsup', 250, 'EHLO');
+    await say('AUTH PLAIN ' + b64('\0' + user + '\0' + pass), 235, 'accesso');
+    await say('MAIL FROM:<' + user + '>', 250, 'mittente');
+    await say('RCPT TO:<' + to + '>', 250, 'destinatario');
+    await say('DATA', 354, 'DATA');
+    await say(msg + '\r\n.', 250, 'messaggio');
+    await writer.write(enc.encode('QUIT\r\n')).catch(() => {});
+  };
+  try {
+    await Promise.race([talk(), new Promise((_, no) => { timer = setTimeout(() => no(new Error('tempo scaduto')), 15000); })]);
+  } finally {
+    clearTimeout(timer);
+    try { await sock.close(); } catch (e) { /* già chiusa */ }
+  }
 }
 const cleanCode = v => String(v || '').replace(/\D/g, '');
 
