@@ -1,0 +1,2585 @@
+{
+ "versione": 1,
+ "nota": "Database di FitSup. rec = recupero consigliato in secondi; uni = 1 se si esegue un lato alla volta. Generato da tools/db_build.py.",
+ "esercizi": [
+  {
+   "nome": "Chest manubri",
+   "muscolo": "Petto",
+   "attrezzo": "Manubri",
+   "serie": "4x8",
+   "descrizione": "Spinta su panca piana, scapole addotte e gomiti a 45°.",
+   "rec": 120
+  },
+  {
+   "nome": "Panca piana bilanciere",
+   "muscolo": "Petto",
+   "attrezzo": "Bilanciere",
+   "serie": "4x6",
+   "descrizione": "Esercizio base di forza per il petto.",
+   "rec": 180
+  },
+  {
+   "nome": "Chest press macchina",
+   "muscolo": "Petto",
+   "attrezzo": "Macchina",
+   "serie": "3x10",
+   "descrizione": "Comoda per spingere vicino al cedimento in sicurezza.",
+   "rec": 120
+  },
+  {
+   "nome": "Chest manubri 45°",
+   "muscolo": "Petto alto",
+   "attrezzo": "Manubri",
+   "serie": "3x8-10",
+   "descrizione": "Panca inclinata a 30-45° per la parte alta.",
+   "rec": 120
+  },
+  {
+   "nome": "Croci cavo alto",
+   "muscolo": "Petto basso",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Dall’alto verso il basso: parte bassa del petto.",
+   "rec": 90
+  },
+  {
+   "nome": "Croci cavi bassi",
+   "muscolo": "Petto alto",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Dal basso verso l’alto: parte alta del petto.",
+   "rec": 90
+  },
+  {
+   "nome": "Croci pec deck",
+   "muscolo": "Petto",
+   "attrezzo": "Macchina",
+   "serie": "3x12",
+   "descrizione": "Isolamento con tensione costante.",
+   "rec": 90
+  },
+  {
+   "nome": "Dip alle parallele",
+   "muscolo": "Petto basso",
+   "attrezzo": "Corpo libero",
+   "serie": "3x8",
+   "descrizione": "Busto inclinato in avanti per coinvolgere il petto.",
+   "rec": 120
+  },
+  {
+   "nome": "Push-up",
+   "muscolo": "Petto",
+   "attrezzo": "Corpo libero",
+   "serie": "3xMAX",
+   "descrizione": "Corpo in linea, petto fino a terra.",
+   "rec": 90
+  },
+  {
+   "nome": "Lat machine",
+   "muscolo": "Schiena",
+   "attrezzo": "Cavi",
+   "serie": "4x8",
+   "descrizione": "Porta i gomiti verso le tasche, non tirare con le braccia.",
+   "rec": 120
+  },
+  {
+   "nome": "Pulldown cavo singolo",
+   "muscolo": "Schiena",
+   "attrezzo": "Cavi",
+   "serie": "3x10",
+   "descrizione": "Un braccio alla volta, più allungamento del dorsale.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Trazioni alla sbarra",
+   "muscolo": "Schiena",
+   "attrezzo": "Sbarra",
+   "serie": "3xMAX",
+   "descrizione": "Presa prona, scapole verso il basso prima di tirare.",
+   "rec": 120
+  },
+  {
+   "nome": "Rematore con bilanciere",
+   "muscolo": "Schiena",
+   "attrezzo": "Bilanciere",
+   "serie": "3x8",
+   "descrizione": "Busto a 45°, schiena neutra.",
+   "rec": 120
+  },
+  {
+   "nome": "Rematore manubrio a un braccio",
+   "muscolo": "Schiena",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Appoggio su panca, tira il gomito verso l’anca.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Low row 45°",
+   "muscolo": "Schiena",
+   "attrezzo": "Cavi",
+   "serie": "3x10",
+   "descrizione": "Spessore della schiena, gomiti vicini al busto.",
+   "rec": 120
+  },
+  {
+   "nome": "Pulley basso",
+   "muscolo": "Schiena",
+   "attrezzo": "Cavi",
+   "serie": "3x10",
+   "descrizione": "Presa neutra, pausa di un secondo in contrazione.",
+   "rec": 120
+  },
+  {
+   "nome": "T-bar row",
+   "muscolo": "Schiena",
+   "attrezzo": "Bilanciere",
+   "serie": "3x8",
+   "descrizione": "Carico alto, busto stabile.",
+   "rec": 120
+  },
+  {
+   "nome": "Pullover ai cavi",
+   "muscolo": "Schiena",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Braccia quasi tese, isola il dorsale.",
+   "rec": 90
+  },
+  {
+   "nome": "Shrugs con manubri",
+   "muscolo": "Trapezio",
+   "attrezzo": "Manubri",
+   "serie": "3x12",
+   "descrizione": "Spalle verso le orecchie, senza ruotarle.",
+   "rec": 60
+  },
+  {
+   "nome": "Lento avanti manubri",
+   "muscolo": "Spalle anteriori",
+   "attrezzo": "Manubri",
+   "serie": "3x8",
+   "descrizione": "Seduto con schienale, gomiti leggermente avanti.",
+   "rec": 120
+  },
+  {
+   "nome": "Military press",
+   "muscolo": "Spalle anteriori",
+   "attrezzo": "Bilanciere",
+   "serie": "4x6",
+   "descrizione": "In piedi, addome contratto.",
+   "rec": 180
+  },
+  {
+   "nome": "Alzate frontali",
+   "muscolo": "Spalle anteriori",
+   "attrezzo": "Manubri",
+   "serie": "3x12",
+   "descrizione": "Fino all’altezza degli occhi.",
+   "rec": 90
+  },
+  {
+   "nome": "Lateral raises",
+   "muscolo": "Spalle laterali",
+   "attrezzo": "Manubri",
+   "serie": "3x12",
+   "descrizione": "Gomiti leggermente piegati, senza slancio.",
+   "rec": 90
+  },
+  {
+   "nome": "Alzate laterali ai cavi",
+   "muscolo": "Spalle laterali",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Tensione costante anche in basso.",
+   "rec": 90,
+   "uni": 1
+  },
+  {
+   "nome": "Lateral machine",
+   "muscolo": "Spalle laterali",
+   "attrezzo": "Macchina",
+   "serie": "3x12",
+   "descrizione": "Isolamento stabile dei deltoidi laterali.",
+   "rec": 90
+  },
+  {
+   "nome": "Reverse fly",
+   "muscolo": "Spalle posteriori",
+   "attrezzo": "Manubri",
+   "serie": "3x12",
+   "descrizione": "Busto inclinato, apri le braccia senza slanciare.",
+   "rec": 90
+  },
+  {
+   "nome": "Face pull",
+   "muscolo": "Spalle posteriori",
+   "attrezzo": "Cavi",
+   "serie": "3x15",
+   "descrizione": "Corda all’altezza del viso, gomiti alti.",
+   "rec": 90
+  },
+  {
+   "nome": "Reverse pec deck",
+   "muscolo": "Spalle posteriori",
+   "attrezzo": "Macchina",
+   "serie": "3x12",
+   "descrizione": "Isola i deltoidi posteriori.",
+   "rec": 90
+  },
+  {
+   "nome": "Curl bilanciere EZ",
+   "muscolo": "Bicipiti",
+   "attrezzo": "Bilanciere",
+   "serie": "3x8",
+   "descrizione": "Gomiti fermi lungo i fianchi.",
+   "rec": 90
+  },
+  {
+   "nome": "Curl manubri alternato",
+   "muscolo": "Bicipiti",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Supina il polso durante la salita.",
+   "rec": 90
+  },
+  {
+   "nome": "Curl su panca inclinata",
+   "muscolo": "Bicipiti (capo lungo)",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Braccia dietro il busto: massimo allungamento.",
+   "rec": 90
+  },
+  {
+   "nome": "Bayesian curl ai cavi",
+   "muscolo": "Bicipiti (capo lungo)",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Di spalle al cavo, braccio dietro il corpo.",
+   "rec": 90,
+   "uni": 1
+  },
+  {
+   "nome": "Spider curl",
+   "muscolo": "Bicipiti (capo breve)",
+   "attrezzo": "Manubri",
+   "serie": "3x8",
+   "descrizione": "Petto sulla panca inclinata, braccia davanti al busto.",
+   "rec": 90
+  },
+  {
+   "nome": "Curl alla Scott",
+   "muscolo": "Bicipiti (capo breve)",
+   "attrezzo": "Bilanciere",
+   "serie": "3x8",
+   "descrizione": "Gomiti poggiati, non estendere del tutto in basso.",
+   "rec": 90
+  },
+  {
+   "nome": "Hammer curl",
+   "muscolo": "Brachiale",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Presa neutra: brachiale e avambraccio.",
+   "rec": 90
+  },
+  {
+   "nome": "Curl concentrato",
+   "muscolo": "Bicipiti",
+   "attrezzo": "Manubri",
+   "serie": "3x12",
+   "descrizione": "Gomito sulla coscia, picco di contrazione.",
+   "rec": 90,
+   "uni": 1
+  },
+  {
+   "nome": "Chin-up",
+   "muscolo": "Bicipiti",
+   "attrezzo": "Sbarra",
+   "serie": "3xMAX",
+   "descrizione": "Presa supina, lavorano anche i dorsali.",
+   "rec": 120
+  },
+  {
+   "nome": "Skull breaker",
+   "muscolo": "Tricipiti",
+   "attrezzo": "Bilanciere",
+   "serie": "3x8",
+   "descrizione": "Bilanciere verso la fronte o oltre la testa.",
+   "rec": 90
+  },
+  {
+   "nome": "Pushdown alla corda",
+   "muscolo": "Tricipiti",
+   "attrezzo": "Cavi",
+   "serie": "3x10",
+   "descrizione": "Gomiti fermi, apri la corda in basso.",
+   "rec": 90
+  },
+  {
+   "nome": "Single pushdown",
+   "muscolo": "Tricipiti",
+   "attrezzo": "Cavi",
+   "serie": "3x10",
+   "descrizione": "Un braccio alla volta, più controllo.",
+   "rec": 90,
+   "uni": 1
+  },
+  {
+   "nome": "Overhead extension",
+   "muscolo": "Tricipiti (capo lungo)",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Braccia sopra la testa: allunga il capo lungo.",
+   "rec": 90
+  },
+  {
+   "nome": "French press manubrio",
+   "muscolo": "Tricipiti",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Da seduto, gomiti stretti.",
+   "rec": 90
+  },
+  {
+   "nome": "Dip alle parallele (tricipiti)",
+   "muscolo": "Tricipiti",
+   "attrezzo": "Corpo libero",
+   "serie": "3x8",
+   "descrizione": "Busto dritto, gomiti indietro.",
+   "rec": 120
+  },
+  {
+   "nome": "Kickback ai cavi",
+   "muscolo": "Tricipiti",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Estensione completa del gomito.",
+   "rec": 90,
+   "uni": 1
+  },
+  {
+   "nome": "Panca presa stretta",
+   "muscolo": "Tricipiti",
+   "attrezzo": "Bilanciere",
+   "serie": "3x8",
+   "descrizione": "Mani a larghezza spalle.",
+   "rec": 120
+  },
+  {
+   "nome": "Wrist curl",
+   "muscolo": "Avambracci",
+   "attrezzo": "Manubri",
+   "serie": "3x15",
+   "descrizione": "Avambracci poggiati, escursione completa.",
+   "rec": 60
+  },
+  {
+   "nome": "Reverse wrist curl",
+   "muscolo": "Avambracci",
+   "attrezzo": "Manubri",
+   "serie": "3x15",
+   "descrizione": "Palmi in basso, carico leggero.",
+   "rec": 60
+  },
+  {
+   "nome": "Reverse curl",
+   "muscolo": "Avambracci",
+   "attrezzo": "Bilanciere",
+   "serie": "3x10",
+   "descrizione": "Presa prona: brachioradiale.",
+   "rec": 60
+  },
+  {
+   "nome": "Farmer walk",
+   "muscolo": "Avambracci",
+   "attrezzo": "Manubri",
+   "serie": "3x30s",
+   "descrizione": "Cammina con carico pesante e presa salda.",
+   "rec": 60
+  },
+  {
+   "nome": "Serratus punch",
+   "muscolo": "Dentato",
+   "attrezzo": "Manubri",
+   "serie": "3x12",
+   "descrizione": "Da sdraiato, spingi il manubrio verso il soffitto.",
+   "rec": 60
+  },
+  {
+   "nome": "Push-up plus",
+   "muscolo": "Dentato",
+   "attrezzo": "Corpo libero",
+   "serie": "3x12",
+   "descrizione": "Allarga le scapole in alto.",
+   "rec": 60
+  },
+  {
+   "nome": "Cable crunch",
+   "muscolo": "Addome",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Fletti la colonna, non solo le anche.",
+   "rec": 60
+  },
+  {
+   "nome": "Leg raises",
+   "muscolo": "Addome",
+   "attrezzo": "Corpo libero",
+   "serie": "3x12",
+   "descrizione": "Bacino inclinato a fine movimento.",
+   "rec": 60
+  },
+  {
+   "nome": "Dragon flag",
+   "muscolo": "Addome",
+   "attrezzo": "Corpo libero",
+   "serie": "3xMAX",
+   "descrizione": "Molto intenso: parti dalla sola fase eccentrica.",
+   "rec": 60
+  },
+  {
+   "nome": "Plank",
+   "muscolo": "Addome",
+   "attrezzo": "Corpo libero",
+   "serie": "3x45s",
+   "descrizione": "Corpo in linea, glutei contratti.",
+   "rec": 60
+  },
+  {
+   "nome": "Ab wheel",
+   "muscolo": "Addome",
+   "attrezzo": "Corpo libero",
+   "serie": "3x10",
+   "descrizione": "Schiena neutra, non cedere in lombare.",
+   "rec": 60
+  },
+  {
+   "nome": "Pallof press",
+   "muscolo": "Addome",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Anti-rotazione: resisti alla trazione del cavo.",
+   "rec": 60,
+   "uni": 1
+  },
+  {
+   "nome": "Hyperext",
+   "muscolo": "Lombari",
+   "attrezzo": "Corpo libero",
+   "serie": "3x12",
+   "descrizione": "Sali fino alla linea, senza iperestendere.",
+   "rec": 90
+  },
+  {
+   "nome": "Good morning",
+   "muscolo": "Lombari",
+   "attrezzo": "Bilanciere",
+   "serie": "3x10",
+   "descrizione": "Cerniera dell’anca con schiena neutra.",
+   "rec": 120
+  },
+  {
+   "nome": "Superman",
+   "muscolo": "Lombari",
+   "attrezzo": "Corpo libero",
+   "serie": "3x12",
+   "descrizione": "Pausa di un secondo in alto.",
+   "rec": 60
+  },
+  {
+   "nome": "Hack squat",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Macchina",
+   "serie": "4x8",
+   "descrizione": "La posizione dei piedi cambia il muscolo colpito.",
+   "rec": 180
+  },
+  {
+   "nome": "Squat bilanciere",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Bilanciere",
+   "serie": "4x6",
+   "descrizione": "Esercizio base per le gambe.",
+   "rec": 180
+  },
+  {
+   "nome": "Front squat",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Bilanciere",
+   "serie": "4x6",
+   "descrizione": "Busto più verticale, più quadricipiti.",
+   "rec": 180
+  },
+  {
+   "nome": "Leg press",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Macchina",
+   "serie": "4x10",
+   "descrizione": "Piedi bassi: quadricipiti; alti: glutei.",
+   "rec": 180
+  },
+  {
+   "nome": "Leg extension",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Macchina",
+   "serie": "3x12",
+   "descrizione": "Isolamento del quadricipite.",
+   "rec": 90
+  },
+  {
+   "nome": "Affondi camminati",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Passo lungo per coinvolgere di più i glutei.",
+   "rec": 120
+  },
+  {
+   "nome": "Bulgarian split squat",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Manubri",
+   "serie": "3x8",
+   "descrizione": "Piede dietro appoggiato su una panca.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Sissy squat",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Corpo libero",
+   "serie": "3x10",
+   "descrizione": "Allunga il retto femorale.",
+   "rec": 90
+  },
+  {
+   "nome": "Seated leg curl",
+   "muscolo": "Femorali",
+   "attrezzo": "Macchina",
+   "serie": "3x10",
+   "descrizione": "Da seduti i femorali sono più allungati.",
+   "rec": 90
+  },
+  {
+   "nome": "Lying leg curl",
+   "muscolo": "Femorali",
+   "attrezzo": "Macchina",
+   "serie": "3x10",
+   "descrizione": "Bacino ben aderente alla panca.",
+   "rec": 90
+  },
+  {
+   "nome": "Romanian deadlift",
+   "muscolo": "Femorali",
+   "attrezzo": "Bilanciere",
+   "serie": "4x6",
+   "descrizione": "Cerniera dell’anca, bilanciere vicino alle gambe.",
+   "rec": 180
+  },
+  {
+   "nome": "Stacco a gambe tese",
+   "muscolo": "Femorali",
+   "attrezzo": "Manubri",
+   "serie": "3x8",
+   "descrizione": "Gambe quasi tese, più femorali.",
+   "rec": 120
+  },
+  {
+   "nome": "Nordic curl",
+   "muscolo": "Femorali",
+   "attrezzo": "Corpo libero",
+   "serie": "3xMAX",
+   "descrizione": "Scendi lentamente, aiutati con le mani.",
+   "rec": 90
+  },
+  {
+   "nome": "Hip thrust",
+   "muscolo": "Glutei",
+   "attrezzo": "Bilanciere",
+   "serie": "4x8",
+   "descrizione": "Pausa in alto, mento verso il petto.",
+   "rec": 120
+  },
+  {
+   "nome": "Abductor machine",
+   "muscolo": "Glutei",
+   "attrezzo": "Macchina",
+   "serie": "3x15",
+   "descrizione": "Lavora il medio gluteo.",
+   "rec": 90
+  },
+  {
+   "nome": "Affondi indietro",
+   "muscolo": "Glutei",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Busto leggermente in avanti.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Glute bridge",
+   "muscolo": "Glutei",
+   "attrezzo": "Corpo libero",
+   "serie": "3x12",
+   "descrizione": "Spingi sui talloni, contrai in alto.",
+   "rec": 90
+  },
+  {
+   "nome": "Cable kickback glutei",
+   "muscolo": "Glutei",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Non inarcare la schiena.",
+   "rec": 90,
+   "uni": 1
+  },
+  {
+   "nome": "Step-up",
+   "muscolo": "Glutei",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Panca alta, spingi con il tallone.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Adductor machine",
+   "muscolo": "Adduttori",
+   "attrezzo": "Macchina",
+   "serie": "3x12",
+   "descrizione": "Chiudi lentamente e controlla l’apertura.",
+   "rec": 90
+  },
+  {
+   "nome": "Copenhagen plank",
+   "muscolo": "Adduttori",
+   "attrezzo": "Corpo libero",
+   "serie": "3x20s",
+   "descrizione": "Gamba superiore appoggiata su una panca.",
+   "rec": 60,
+   "uni": 1
+  },
+  {
+   "nome": "Squat sumo",
+   "muscolo": "Adduttori",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Piedi larghi, punte in fuori.",
+   "rec": 120
+  },
+  {
+   "nome": "Calf in piedi",
+   "muscolo": "Polpacci",
+   "attrezzo": "Macchina",
+   "serie": "3x12",
+   "descrizione": "Gastrocnemio: ginocchia tese, pausa in basso.",
+   "rec": 60
+  },
+  {
+   "nome": "Sitting calf",
+   "muscolo": "Polpacci",
+   "attrezzo": "Macchina",
+   "serie": "3x15",
+   "descrizione": "Soleo: ginocchia piegate.",
+   "rec": 60
+  },
+  {
+   "nome": "Calf alla leg press",
+   "muscolo": "Polpacci",
+   "attrezzo": "Macchina",
+   "serie": "3x15",
+   "descrizione": "Spingi sulle punte con escursione completa.",
+   "rec": 60
+  },
+  {
+   "nome": "Tibialis raise",
+   "muscolo": "Altro",
+   "attrezzo": "Corpo libero",
+   "serie": "3x15",
+   "descrizione": "Per i tibiali, utile anche per le caviglie.",
+   "rec": 60
+  },
+  {
+   "nome": "Panca inclinata bilanciere",
+   "muscolo": "Petto alto",
+   "attrezzo": "Bilanciere",
+   "serie": "4x6-8",
+   "descrizione": "Panca a 30°, bilanciere verso la parte alta del petto.",
+   "rec": 180
+  },
+  {
+   "nome": "Panca declinata bilanciere",
+   "muscolo": "Petto basso",
+   "attrezzo": "Bilanciere",
+   "serie": "3x8",
+   "descrizione": "Panca declinata, scendi sulla parte bassa dello sterno.",
+   "rec": 120
+  },
+  {
+   "nome": "Panca piana Smith",
+   "muscolo": "Petto",
+   "attrezzo": "Smith machine",
+   "serie": "3x8",
+   "descrizione": "Guida fissa: utile per spingere forte senza assistente.",
+   "rec": 120
+  },
+  {
+   "nome": "Panca inclinata Smith",
+   "muscolo": "Petto alto",
+   "attrezzo": "Smith machine",
+   "serie": "3x8",
+   "descrizione": "Panca a 30° sotto il bilanciere guidato.",
+   "rec": 120
+  },
+  {
+   "nome": "Chest press inclinata macchina",
+   "muscolo": "Petto alto",
+   "attrezzo": "Macchina",
+   "serie": "3x10",
+   "descrizione": "Spingi in alto e in avanti, scapole ferme.",
+   "rec": 120
+  },
+  {
+   "nome": "Chest press a un braccio",
+   "muscolo": "Petto",
+   "attrezzo": "Macchina",
+   "serie": "3x10",
+   "descrizione": "Un braccio alla volta, busto fermo sul sedile.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Croci manubri panca piana",
+   "muscolo": "Petto",
+   "attrezzo": "Manubri",
+   "serie": "3x12",
+   "descrizione": "Gomiti morbidi, apri finché senti l’allungamento.",
+   "rec": 90
+  },
+  {
+   "nome": "Croci manubri panca inclinata",
+   "muscolo": "Petto alto",
+   "attrezzo": "Manubri",
+   "serie": "3x12",
+   "descrizione": "Panca a 30°, apri e chiudi ad arco.",
+   "rec": 90
+  },
+  {
+   "nome": "Croci ai cavi a metà altezza",
+   "muscolo": "Petto",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Cavi all’altezza delle spalle, mani che si incontrano davanti.",
+   "rec": 90
+  },
+  {
+   "nome": "Croce al cavo singolo",
+   "muscolo": "Petto",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Un braccio alla volta, porta la mano oltre la linea del corpo.",
+   "rec": 90,
+   "uni": 1
+  },
+  {
+   "nome": "Svend press",
+   "muscolo": "Petto",
+   "attrezzo": "Manubri",
+   "serie": "3x12",
+   "descrizione": "Disco o manubrio stretto tra i palmi, spingi avanti.",
+   "rec": 90
+  },
+  {
+   "nome": "Push-up declinati",
+   "muscolo": "Petto alto",
+   "attrezzo": "Corpo libero",
+   "serie": "3xMAX",
+   "descrizione": "Piedi rialzati: più lavoro per la parte alta.",
+   "rec": 90
+  },
+  {
+   "nome": "Push-up inclinati",
+   "muscolo": "Petto basso",
+   "attrezzo": "Corpo libero",
+   "serie": "3xMAX",
+   "descrizione": "Mani su una panca: più facile, utile per iniziare.",
+   "rec": 90
+  },
+  {
+   "nome": "Push-up presa larga",
+   "muscolo": "Petto",
+   "attrezzo": "Corpo libero",
+   "serie": "3xMAX",
+   "descrizione": "Mani più larghe delle spalle, petto fino a terra.",
+   "rec": 90
+  },
+  {
+   "nome": "Floor press manubri",
+   "muscolo": "Petto",
+   "attrezzo": "Manubri",
+   "serie": "3x8",
+   "descrizione": "Da terra: i gomiti si fermano sul pavimento.",
+   "rec": 120
+  },
+  {
+   "nome": "Pullover manubrio",
+   "muscolo": "Petto",
+   "attrezzo": "Manubri",
+   "serie": "3x12",
+   "descrizione": "Sdraiato sulla panca, porta il manubrio dietro la testa e torna.",
+   "rec": 90
+  },
+  {
+   "nome": "Chest press con elastico",
+   "muscolo": "Petto",
+   "attrezzo": "Elastico",
+   "serie": "3x15",
+   "descrizione": "Elastico dietro la schiena, spingi in avanti.",
+   "rec": 90
+  },
+  {
+   "nome": "Lat machine presa stretta",
+   "muscolo": "Schiena",
+   "attrezzo": "Cavi",
+   "serie": "3x10",
+   "descrizione": "Triangolo o presa neutra, tira verso lo sterno.",
+   "rec": 120
+  },
+  {
+   "nome": "Lat machine presa inversa",
+   "muscolo": "Schiena",
+   "attrezzo": "Cavi",
+   "serie": "3x10",
+   "descrizione": "Presa supina, gomiti vicini al corpo.",
+   "rec": 120
+  },
+  {
+   "nome": "Pulldown a braccia tese",
+   "muscolo": "Schiena",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Braccia quasi tese, spingi la barra verso le cosce.",
+   "rec": 90
+  },
+  {
+   "nome": "Trazioni presa neutra",
+   "muscolo": "Schiena",
+   "attrezzo": "Sbarra",
+   "serie": "3xMAX",
+   "descrizione": "Palmi uno verso l’altro, petto verso la sbarra.",
+   "rec": 120
+  },
+  {
+   "nome": "Trazioni assistite",
+   "muscolo": "Schiena",
+   "attrezzo": "Macchina",
+   "serie": "3x8",
+   "descrizione": "Con la macchina o un elastico che aiuta a salire.",
+   "rec": 120
+  },
+  {
+   "nome": "Trazioni negative",
+   "muscolo": "Schiena",
+   "attrezzo": "Sbarra",
+   "serie": "3x5",
+   "descrizione": "Parti in alto e scendi in 4-5 secondi.",
+   "rec": 120
+  },
+  {
+   "nome": "Rematore Pendlay",
+   "muscolo": "Schiena",
+   "attrezzo": "Bilanciere",
+   "serie": "4x6",
+   "descrizione": "Bilanciere che riparte da terra a ogni ripetizione.",
+   "rec": 180
+  },
+  {
+   "nome": "Rematore Yates",
+   "muscolo": "Schiena",
+   "attrezzo": "Bilanciere",
+   "serie": "3x8",
+   "descrizione": "Busto più alto, presa supina, tira verso l’ombelico.",
+   "rec": 120
+  },
+  {
+   "nome": "Rematore manubri su panca inclinata",
+   "muscolo": "Schiena",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Petto sulla panca: niente slancio, schiena protetta.",
+   "rec": 120
+  },
+  {
+   "nome": "Rematore al cavo a un braccio",
+   "muscolo": "Schiena",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Cavo basso, tira il gomito verso l’anca.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Rematore macchina",
+   "muscolo": "Schiena",
+   "attrezzo": "Macchina",
+   "serie": "3x10",
+   "descrizione": "Petto sul cuscino, tira i gomiti indietro.",
+   "rec": 120
+  },
+  {
+   "nome": "Rematore macchina a un braccio",
+   "muscolo": "Schiena",
+   "attrezzo": "Macchina",
+   "serie": "3x10",
+   "descrizione": "Un lato alla volta, ruota leggermente il busto.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Seal row",
+   "muscolo": "Schiena",
+   "attrezzo": "Bilanciere",
+   "serie": "3x8",
+   "descrizione": "Sdraiato prono su panca alta, tira senza aiutarti con le gambe.",
+   "rec": 120
+  },
+  {
+   "nome": "Rematore inverso",
+   "muscolo": "Schiena",
+   "attrezzo": "Corpo libero",
+   "serie": "3xMAX",
+   "descrizione": "Sotto una sbarra bassa, corpo rigido, tira il petto alla sbarra.",
+   "rec": 120
+  },
+  {
+   "nome": "Meadows row",
+   "muscolo": "Schiena",
+   "attrezzo": "Bilanciere",
+   "serie": "3x10",
+   "descrizione": "Bilanciere in un angolo, un braccio alla volta.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Rematore con elastico",
+   "muscolo": "Schiena",
+   "attrezzo": "Elastico",
+   "serie": "3x15",
+   "descrizione": "Elastico ai piedi o a un appoggio, tira i gomiti indietro.",
+   "rec": 90
+  },
+  {
+   "nome": "Stacco da terra",
+   "muscolo": "Schiena",
+   "attrezzo": "Bilanciere",
+   "serie": "3x5",
+   "descrizione": "Bilanciere vicino alle tibie, spingi il pavimento con le gambe.",
+   "rec": 180
+  },
+  {
+   "nome": "Rack pull",
+   "muscolo": "Schiena",
+   "attrezzo": "Bilanciere",
+   "serie": "3x5",
+   "descrizione": "Stacco parziale dai fermi all’altezza delle ginocchia.",
+   "rec": 180
+  },
+  {
+   "nome": "Pullover macchina",
+   "muscolo": "Schiena",
+   "attrezzo": "Macchina",
+   "serie": "3x12",
+   "descrizione": "Gomiti sui cuscinetti, porta le braccia verso il basso.",
+   "rec": 90
+  },
+  {
+   "nome": "Shrugs con bilanciere",
+   "muscolo": "Trapezio",
+   "attrezzo": "Bilanciere",
+   "serie": "3x10",
+   "descrizione": "Solleva le spalle, pausa in alto.",
+   "rec": 60
+  },
+  {
+   "nome": "Shrugs alla macchina",
+   "muscolo": "Trapezio",
+   "attrezzo": "Macchina",
+   "serie": "3x12",
+   "descrizione": "Alla Smith o alla macchina, spalle verso le orecchie.",
+   "rec": 60
+  },
+  {
+   "nome": "Kelso shrug",
+   "muscolo": "Trapezio",
+   "attrezzo": "Manubri",
+   "serie": "3x12",
+   "descrizione": "Petto sulla panca inclinata, stringi le scapole indietro.",
+   "rec": 60
+  },
+  {
+   "nome": "Tirata al mento con cavo",
+   "muscolo": "Trapezio",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Barra larga, porta i gomiti in alto e in fuori.",
+   "rec": 90
+  },
+  {
+   "nome": "Arnold press",
+   "muscolo": "Spalle anteriori",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Parti con i palmi verso di te e ruota salendo.",
+   "rec": 120
+  },
+  {
+   "nome": "Shoulder press macchina",
+   "muscolo": "Spalle anteriori",
+   "attrezzo": "Macchina",
+   "serie": "3x10",
+   "descrizione": "Spingi sopra la testa senza staccare la schiena.",
+   "rec": 120
+  },
+  {
+   "nome": "Lento avanti Smith",
+   "muscolo": "Spalle anteriori",
+   "attrezzo": "Smith machine",
+   "serie": "3x8",
+   "descrizione": "Da seduto, bilanciere guidato davanti al viso.",
+   "rec": 120
+  },
+  {
+   "nome": "Landmine press",
+   "muscolo": "Spalle anteriori",
+   "attrezzo": "Bilanciere",
+   "serie": "3x10",
+   "descrizione": "Bilanciere in un angolo, spingi in alto e in avanti.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Push press",
+   "muscolo": "Spalle anteriori",
+   "attrezzo": "Bilanciere",
+   "serie": "4x5",
+   "descrizione": "Piccola spinta delle gambe per sollevare più peso.",
+   "rec": 180
+  },
+  {
+   "nome": "Alzate frontali ai cavi",
+   "muscolo": "Spalle anteriori",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Cavo basso tra le gambe, sali fino alle spalle.",
+   "rec": 90
+  },
+  {
+   "nome": "Pike push-up",
+   "muscolo": "Spalle anteriori",
+   "attrezzo": "Corpo libero",
+   "serie": "3xMAX",
+   "descrizione": "Bacino in alto, testa verso terra tra le mani.",
+   "rec": 120
+  },
+  {
+   "nome": "Alzate laterali sedute",
+   "muscolo": "Spalle laterali",
+   "attrezzo": "Manubri",
+   "serie": "3x12",
+   "descrizione": "Da seduto per togliere lo slancio.",
+   "rec": 90
+  },
+  {
+   "nome": "Alzate laterali su panca inclinata",
+   "muscolo": "Spalle laterali",
+   "attrezzo": "Manubri",
+   "serie": "3x12",
+   "descrizione": "Sdraiato su un fianco sulla panca inclinata, un braccio alla volta.",
+   "rec": 90,
+   "uni": 1
+  },
+  {
+   "nome": "Alzate laterali con elastico",
+   "muscolo": "Spalle laterali",
+   "attrezzo": "Elastico",
+   "serie": "3x15",
+   "descrizione": "Elastico sotto i piedi, sali fino alle spalle.",
+   "rec": 90
+  },
+  {
+   "nome": "Tirata al mento manubri",
+   "muscolo": "Spalle laterali",
+   "attrezzo": "Manubri",
+   "serie": "3x12",
+   "descrizione": "Presa larga, gomiti più alti delle mani.",
+   "rec": 90
+  },
+  {
+   "nome": "Y raise ai cavi",
+   "muscolo": "Spalle laterali",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Cavi incrociati dal basso, braccia a Y sopra la testa.",
+   "rec": 90
+  },
+  {
+   "nome": "Reverse fly ai cavi",
+   "muscolo": "Spalle posteriori",
+   "attrezzo": "Cavi",
+   "serie": "3x15",
+   "descrizione": "Cavi incrociati all’altezza delle spalle, apri le braccia.",
+   "rec": 90
+  },
+  {
+   "nome": "Reverse fly su panca inclinata",
+   "muscolo": "Spalle posteriori",
+   "attrezzo": "Manubri",
+   "serie": "3x12",
+   "descrizione": "Petto sulla panca, apri le braccia verso l’esterno.",
+   "rec": 90
+  },
+  {
+   "nome": "Rematore alto al cavo",
+   "muscolo": "Spalle posteriori",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Corda al viso, gomiti alti e larghi.",
+   "rec": 90
+  },
+  {
+   "nome": "Face pull con elastico",
+   "muscolo": "Spalle posteriori",
+   "attrezzo": "Elastico",
+   "serie": "3x15",
+   "descrizione": "Elastico all’altezza del viso, tira verso la fronte.",
+   "rec": 90
+  },
+  {
+   "nome": "Extrarotazione ai cavi",
+   "muscolo": "Spalle posteriori",
+   "attrezzo": "Cavi",
+   "serie": "3x15",
+   "descrizione": "Gomito al fianco a 90°, ruota l’avambraccio all’esterno.",
+   "rec": 60,
+   "uni": 1
+  },
+  {
+   "nome": "Curl bilanciere dritto",
+   "muscolo": "Bicipiti",
+   "attrezzo": "Bilanciere",
+   "serie": "3x8",
+   "descrizione": "Gomiti fermi, scendi del tutto.",
+   "rec": 90
+  },
+  {
+   "nome": "Curl manubri simultaneo",
+   "muscolo": "Bicipiti",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Due braccia insieme, palmi in alto.",
+   "rec": 90
+  },
+  {
+   "nome": "Curl ai cavi",
+   "muscolo": "Bicipiti",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Barra al cavo basso, gomiti fermi.",
+   "rec": 90
+  },
+  {
+   "nome": "Curl al cavo singolo",
+   "muscolo": "Bicipiti",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Un braccio alla volta con la maniglia.",
+   "rec": 90,
+   "uni": 1
+  },
+  {
+   "nome": "Curl alla macchina",
+   "muscolo": "Bicipiti",
+   "attrezzo": "Macchina",
+   "serie": "3x12",
+   "descrizione": "Braccia sul cuscino, sali e scendi lento.",
+   "rec": 90
+  },
+  {
+   "nome": "Curl con elastico",
+   "muscolo": "Bicipiti",
+   "attrezzo": "Elastico",
+   "serie": "3x15",
+   "descrizione": "Elastico sotto i piedi, gomiti fermi.",
+   "rec": 90
+  },
+  {
+   "nome": "Drag curl",
+   "muscolo": "Bicipiti (capo lungo)",
+   "attrezzo": "Bilanciere",
+   "serie": "3x10",
+   "descrizione": "Il bilanciere sale strisciando sul busto, gomiti indietro.",
+   "rec": 90
+  },
+  {
+   "nome": "Curl concentrato al cavo",
+   "muscolo": "Bicipiti (capo breve)",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Seduto, gomito sulla coscia, maniglia al cavo basso.",
+   "rec": 90,
+   "uni": 1
+  },
+  {
+   "nome": "Curl Zottman",
+   "muscolo": "Brachiale",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Sali con i palmi in alto, scendi con i palmi in basso.",
+   "rec": 90
+  },
+  {
+   "nome": "Hammer curl alla corda",
+   "muscolo": "Brachiale",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Corda al cavo basso, presa neutra.",
+   "rec": 90
+  },
+  {
+   "nome": "Cross body hammer curl",
+   "muscolo": "Brachiale",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Porta il manubrio verso la spalla opposta.",
+   "rec": 90
+  },
+  {
+   "nome": "Pushdown barra dritta",
+   "muscolo": "Tricipiti",
+   "attrezzo": "Cavi",
+   "serie": "3x10",
+   "descrizione": "Barra al cavo alto, gomiti fermi ai fianchi.",
+   "rec": 90
+  },
+  {
+   "nome": "Pushdown presa inversa",
+   "muscolo": "Tricipiti",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Presa supina, distendi fino in fondo.",
+   "rec": 90
+  },
+  {
+   "nome": "Overhead extension manubrio a un braccio",
+   "muscolo": "Tricipiti (capo lungo)",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Gomito verso il soffitto, scendi dietro la testa.",
+   "rec": 90,
+   "uni": 1
+  },
+  {
+   "nome": "Overhead extension con elastico",
+   "muscolo": "Tricipiti (capo lungo)",
+   "attrezzo": "Elastico",
+   "serie": "3x15",
+   "descrizione": "Elastico dietro la schiena, distendi sopra la testa.",
+   "rec": 90
+  },
+  {
+   "nome": "Skull breaker manubri",
+   "muscolo": "Tricipiti",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Presa neutra, scendi ai lati della testa.",
+   "rec": 90
+  },
+  {
+   "nome": "JM press",
+   "muscolo": "Tricipiti",
+   "attrezzo": "Bilanciere",
+   "serie": "3x8",
+   "descrizione": "A metà tra panca stretta e skull breaker.",
+   "rec": 120
+  },
+  {
+   "nome": "Kickback manubrio",
+   "muscolo": "Tricipiti",
+   "attrezzo": "Manubri",
+   "serie": "3x12",
+   "descrizione": "Busto inclinato, braccio parallelo al busto, distendi.",
+   "rec": 90,
+   "uni": 1
+  },
+  {
+   "nome": "Dip alla panca",
+   "muscolo": "Tricipiti",
+   "attrezzo": "Corpo libero",
+   "serie": "3xMAX",
+   "descrizione": "Mani sulla panca dietro di te, scendi piegando i gomiti.",
+   "rec": 90
+  },
+  {
+   "nome": "Dip alla macchina",
+   "muscolo": "Tricipiti",
+   "attrezzo": "Macchina",
+   "serie": "3x10",
+   "descrizione": "Busto dritto, spingi fino a distendere le braccia.",
+   "rec": 120
+  },
+  {
+   "nome": "Push-up presa stretta",
+   "muscolo": "Tricipiti",
+   "attrezzo": "Corpo libero",
+   "serie": "3xMAX",
+   "descrizione": "Mani sotto il petto, gomiti stretti al corpo.",
+   "rec": 90
+  },
+  {
+   "nome": "Tricipiti alla macchina",
+   "muscolo": "Tricipiti",
+   "attrezzo": "Macchina",
+   "serie": "3x12",
+   "descrizione": "Gomiti sul cuscino, distendi fino in fondo.",
+   "rec": 90
+  },
+  {
+   "nome": "Wrist curl dietro la schiena",
+   "muscolo": "Avambracci",
+   "attrezzo": "Bilanciere",
+   "serie": "3x15",
+   "descrizione": "Bilanciere dietro di te, chiudi i polsi verso l’alto.",
+   "rec": 60
+  },
+  {
+   "nome": "Wrist roller",
+   "muscolo": "Avambracci",
+   "attrezzo": "Altro",
+   "serie": "3x2",
+   "descrizione": "Arrotola e srotola la corda con il peso.",
+   "rec": 60
+  },
+  {
+   "nome": "Appeso alla sbarra",
+   "muscolo": "Avambracci",
+   "attrezzo": "Sbarra",
+   "serie": "3x30s",
+   "descrizione": "Appeso a braccia tese, presa salda.",
+   "rec": 60
+  },
+  {
+   "nome": "Pinch grip con dischi",
+   "muscolo": "Avambracci",
+   "attrezzo": "Altro",
+   "serie": "3x30s",
+   "descrizione": "Stringi due dischi lisci tra pollice e dita.",
+   "rec": 60
+  },
+  {
+   "nome": "Suitcase carry",
+   "muscolo": "Avambracci",
+   "attrezzo": "Manubri",
+   "serie": "3x30s per lato",
+   "descrizione": "Un manubrio solo, cammina senza piegarti di lato.",
+   "rec": 60,
+   "uni": 1
+  },
+  {
+   "nome": "Serratus al cavo",
+   "muscolo": "Dentato",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Spingi il cavo in avanti allontanando la scapola.",
+   "rec": 60,
+   "uni": 1
+  },
+  {
+   "nome": "Wall slide con foam roller",
+   "muscolo": "Dentato",
+   "attrezzo": "Corpo libero",
+   "serie": "3x10",
+   "descrizione": "Avambracci sul rullo contro il muro, sali allontanando le scapole.",
+   "rec": 60
+  },
+  {
+   "nome": "Crunch",
+   "muscolo": "Addome",
+   "attrezzo": "Corpo libero",
+   "serie": "3x15",
+   "descrizione": "Solleva le spalle arrotolando la schiena.",
+   "rec": 60
+  },
+  {
+   "nome": "Crunch inverso",
+   "muscolo": "Addome",
+   "attrezzo": "Corpo libero",
+   "serie": "3x12",
+   "descrizione": "Porta le ginocchia al petto staccando il bacino.",
+   "rec": 60
+  },
+  {
+   "nome": "Crunch alla macchina",
+   "muscolo": "Addome",
+   "attrezzo": "Macchina",
+   "serie": "3x12",
+   "descrizione": "Arrotola la schiena contro la resistenza.",
+   "rec": 60
+  },
+  {
+   "nome": "Hanging knee raise",
+   "muscolo": "Addome",
+   "attrezzo": "Sbarra",
+   "serie": "3x12",
+   "descrizione": "Appeso alla sbarra, porta le ginocchia al petto.",
+   "rec": 60
+  },
+  {
+   "nome": "Toes to bar",
+   "muscolo": "Addome",
+   "attrezzo": "Sbarra",
+   "serie": "3xMAX",
+   "descrizione": "Appeso, porta le punte dei piedi alla sbarra.",
+   "rec": 60
+  },
+  {
+   "nome": "Leg raises alla sedia romana",
+   "muscolo": "Addome",
+   "attrezzo": "Corpo libero",
+   "serie": "3x12",
+   "descrizione": "Avambracci sui cuscini, sali con le gambe.",
+   "rec": 60
+  },
+  {
+   "nome": "Russian twist",
+   "muscolo": "Addome",
+   "attrezzo": "Corpo libero",
+   "serie": "3x20",
+   "descrizione": "Seduto, busto inclinato, ruota da un lato all’altro.",
+   "rec": 60
+  },
+  {
+   "nome": "Woodchopper ai cavi",
+   "muscolo": "Addome",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Dall’alto verso il basso in diagonale, ruota il busto.",
+   "rec": 60,
+   "uni": 1
+  },
+  {
+   "nome": "Plank laterale",
+   "muscolo": "Addome",
+   "attrezzo": "Corpo libero",
+   "serie": "3x30s per lato",
+   "descrizione": "Gomito sotto la spalla, bacino alto.",
+   "rec": 60,
+   "uni": 1
+  },
+  {
+   "nome": "Hollow hold",
+   "muscolo": "Addome",
+   "attrezzo": "Corpo libero",
+   "serie": "3x30s",
+   "descrizione": "Schiena a terra, gambe e spalle sollevate.",
+   "rec": 60
+  },
+  {
+   "nome": "Dead bug con peso",
+   "muscolo": "Addome",
+   "attrezzo": "Manubri",
+   "serie": "3x8 per lato",
+   "descrizione": "Schiena a terra, allunga braccio e gamba opposti.",
+   "rec": 60
+  },
+  {
+   "nome": "Mountain climber",
+   "muscolo": "Addome",
+   "attrezzo": "Corpo libero",
+   "serie": "3x30s",
+   "descrizione": "In plank, porta le ginocchia al petto alternando.",
+   "rec": 60
+  },
+  {
+   "nome": "Ab wheel in ginocchio",
+   "muscolo": "Addome",
+   "attrezzo": "Altro",
+   "serie": "3x10",
+   "descrizione": "Rotola in avanti senza inarcare la schiena.",
+   "rec": 60
+  },
+  {
+   "nome": "Bicicletta",
+   "muscolo": "Addome",
+   "attrezzo": "Corpo libero",
+   "serie": "3x20",
+   "descrizione": "Gomito verso il ginocchio opposto, alternando.",
+   "rec": 60
+  },
+  {
+   "nome": "Plank con tocco della spalla",
+   "muscolo": "Addome",
+   "attrezzo": "Corpo libero",
+   "serie": "3x20",
+   "descrizione": "In plank alto, tocca la spalla opposta senza ruotare il bacino.",
+   "rec": 60
+  },
+  {
+   "nome": "Iperestensioni inverse",
+   "muscolo": "Lombari",
+   "attrezzo": "Macchina",
+   "serie": "3x12",
+   "descrizione": "Busto fermo sulla panca, sollevi le gambe.",
+   "rec": 90
+  },
+  {
+   "nome": "Bird dog con peso",
+   "muscolo": "Lombari",
+   "attrezzo": "Corpo libero",
+   "serie": "3x8 per lato",
+   "descrizione": "In quadrupedia, allunga braccio e gamba opposti.",
+   "rec": 60
+  },
+  {
+   "nome": "Back extension 45° con peso",
+   "muscolo": "Lombari",
+   "attrezzo": "Corpo libero",
+   "serie": "3x12",
+   "descrizione": "Disco al petto, sali fino all’allineamento.",
+   "rec": 90
+  },
+  {
+   "nome": "Squat Smith",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Smith machine",
+   "serie": "4x8",
+   "descrizione": "Piedi leggermente avanti, scendi controllato.",
+   "rec": 180
+  },
+  {
+   "nome": "Goblet squat",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Manubrio al petto, gomiti tra le ginocchia.",
+   "rec": 120
+  },
+  {
+   "nome": "Squat con kettlebell",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Kettlebell",
+   "serie": "3x12",
+   "descrizione": "Kettlebell al petto, busto dritto.",
+   "rec": 120
+  },
+  {
+   "nome": "Pendulum squat",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Macchina",
+   "serie": "3x10",
+   "descrizione": "Scendi profondo, spingi con tutto il piede.",
+   "rec": 180
+  },
+  {
+   "nome": "Belt squat",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Macchina",
+   "serie": "3x10",
+   "descrizione": "Carico alla cintura: gambe senza peso sulla schiena.",
+   "rec": 180
+  },
+  {
+   "nome": "Leg press a un piede",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Macchina",
+   "serie": "3x10",
+   "descrizione": "Un piede al centro della pedana.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Leg extension a una gamba",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Macchina",
+   "serie": "3x12",
+   "descrizione": "Una gamba alla volta, pausa in alto.",
+   "rec": 90,
+   "uni": 1
+  },
+  {
+   "nome": "Affondi in avanti",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Passo avanti, torna spingendo con il tallone.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Affondi statici",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Piedi fermi, scendi e sali sul posto.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Affondi al Smith",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Smith machine",
+   "serie": "3x10",
+   "descrizione": "Bilanciere guidato, passo lungo.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Squat a corpo libero",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Corpo libero",
+   "serie": "3x15",
+   "descrizione": "Scendi profondo, talloni a terra.",
+   "rec": 90
+  },
+  {
+   "nome": "Pistol squat",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Corpo libero",
+   "serie": "3xMAX",
+   "descrizione": "Squat su una gamba, l’altra tesa in avanti.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Wall sit",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Corpo libero",
+   "serie": "3x45s",
+   "descrizione": "Schiena al muro, cosce parallele a terra.",
+   "rec": 60
+  },
+  {
+   "nome": "Step-up frontale alto",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Gradino alto, spingi con la gamba davanti.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Spanish squat con elastico",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Elastico",
+   "serie": "3x15",
+   "descrizione": "Elastico dietro le ginocchia, busto dritto, scendi.",
+   "rec": 90
+  },
+  {
+   "nome": "Stacco rumeno manubri",
+   "muscolo": "Femorali",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Anche indietro, manubri vicini alle gambe.",
+   "rec": 120
+  },
+  {
+   "nome": "Stacco rumeno a una gamba",
+   "muscolo": "Femorali",
+   "attrezzo": "Manubri",
+   "serie": "3x8",
+   "descrizione": "Una gamba a terra, l’altra va indietro in linea con il busto.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Leg curl in piedi",
+   "muscolo": "Femorali",
+   "attrezzo": "Macchina",
+   "serie": "3x12",
+   "descrizione": "Una gamba alla volta, bacino fermo.",
+   "rec": 90,
+   "uni": 1
+  },
+  {
+   "nome": "Leg curl con fitball",
+   "muscolo": "Femorali",
+   "attrezzo": "Altro",
+   "serie": "3x12",
+   "descrizione": "Talloni sulla palla, bacino alto, porta la palla verso di te.",
+   "rec": 90
+  },
+  {
+   "nome": "Glute ham raise",
+   "muscolo": "Femorali",
+   "attrezzo": "Macchina",
+   "serie": "3x8",
+   "descrizione": "Alla panca GHR, scendi e risali con i femorali.",
+   "rec": 120
+  },
+  {
+   "nome": "Kettlebell swing",
+   "muscolo": "Femorali",
+   "attrezzo": "Kettlebell",
+   "serie": "3x15",
+   "descrizione": "Spinta delle anche, braccia rilassate.",
+   "rec": 120
+  },
+  {
+   "nome": "Stacco con trap bar",
+   "muscolo": "Femorali",
+   "attrezzo": "Bilanciere",
+   "serie": "3x6",
+   "descrizione": "Bilanciere esagonale, maniglie ai fianchi.",
+   "rec": 180
+  },
+  {
+   "nome": "Leg curl con elastico",
+   "muscolo": "Femorali",
+   "attrezzo": "Elastico",
+   "serie": "3x15",
+   "descrizione": "Da prono, elastico alle caviglie, porta i talloni ai glutei.",
+   "rec": 90
+  },
+  {
+   "nome": "Hip thrust macchina",
+   "muscolo": "Glutei",
+   "attrezzo": "Macchina",
+   "serie": "3x10",
+   "descrizione": "Spingi con i talloni, pausa in alto.",
+   "rec": 120
+  },
+  {
+   "nome": "Hip thrust Smith",
+   "muscolo": "Glutei",
+   "attrezzo": "Smith machine",
+   "serie": "3x10",
+   "descrizione": "Bilanciere guidato sul bacino.",
+   "rec": 120
+  },
+  {
+   "nome": "Hip thrust a una gamba",
+   "muscolo": "Glutei",
+   "attrezzo": "Corpo libero",
+   "serie": "3x12",
+   "descrizione": "Schiena sulla panca, spingi con una gamba sola.",
+   "rec": 90,
+   "uni": 1
+  },
+  {
+   "nome": "Glute bridge con bilanciere",
+   "muscolo": "Glutei",
+   "attrezzo": "Bilanciere",
+   "serie": "3x10",
+   "descrizione": "Da terra, bilanciere sul bacino.",
+   "rec": 120
+  },
+  {
+   "nome": "Pull-through al cavo",
+   "muscolo": "Glutei",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Di spalle al cavo basso, porta le anche avanti.",
+   "rec": 90
+  },
+  {
+   "nome": "Kickback alla macchina",
+   "muscolo": "Glutei",
+   "attrezzo": "Macchina",
+   "serie": "3x12",
+   "descrizione": "Spingi la gamba indietro senza inarcare la schiena.",
+   "rec": 90,
+   "uni": 1
+  },
+  {
+   "nome": "Abduzioni ai cavi",
+   "muscolo": "Glutei",
+   "attrezzo": "Cavi",
+   "serie": "3x15",
+   "descrizione": "Cavigliera al cavo basso, porta la gamba di lato.",
+   "rec": 90,
+   "uni": 1
+  },
+  {
+   "nome": "Abduzioni con elastico",
+   "muscolo": "Glutei",
+   "attrezzo": "Elastico",
+   "serie": "3x20",
+   "descrizione": "Elastico sopra le ginocchia, apri da seduto.",
+   "rec": 90
+  },
+  {
+   "nome": "Frog pump",
+   "muscolo": "Glutei",
+   "attrezzo": "Corpo libero",
+   "serie": "3x20",
+   "descrizione": "Piante dei piedi unite, ginocchia aperte, solleva il bacino.",
+   "rec": 90
+  },
+  {
+   "nome": "Affondi laterali",
+   "muscolo": "Glutei",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Passo di lato, siediti sull’anca della gamba piegata.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Curtsy lunge",
+   "muscolo": "Glutei",
+   "attrezzo": "Manubri",
+   "serie": "3x10",
+   "descrizione": "Passo indietro e incrociato, come un inchino.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Monster walk",
+   "muscolo": "Glutei",
+   "attrezzo": "Elastico",
+   "serie": "3x12 passi",
+   "descrizione": "Elastico alle caviglie, passi larghi in avanti.",
+   "rec": 60
+  },
+  {
+   "nome": "Reverse hyper ai cavi",
+   "muscolo": "Glutei",
+   "attrezzo": "Cavi",
+   "serie": "3x12",
+   "descrizione": "Busto inclinato, porta la gamba tesa indietro.",
+   "rec": 90,
+   "uni": 1
+  },
+  {
+   "nome": "Adduzioni ai cavi",
+   "muscolo": "Adduttori",
+   "attrezzo": "Cavi",
+   "serie": "3x15",
+   "descrizione": "Cavigliera al cavo basso, porta la gamba verso l’interno.",
+   "rec": 90,
+   "uni": 1
+  },
+  {
+   "nome": "Adduzioni con elastico",
+   "muscolo": "Adduttori",
+   "attrezzo": "Elastico",
+   "serie": "3x20",
+   "descrizione": "Elastico alla caviglia, gamba verso l’interno.",
+   "rec": 90,
+   "uni": 1
+  },
+  {
+   "nome": "Cossack squat con peso",
+   "muscolo": "Adduttori",
+   "attrezzo": "Kettlebell",
+   "serie": "3x8 per lato",
+   "descrizione": "Peso al petto, scendi su un lato tenendo l’altra gamba tesa.",
+   "rec": 120
+  },
+  {
+   "nome": "Adduzioni a terra",
+   "muscolo": "Adduttori",
+   "attrezzo": "Corpo libero",
+   "serie": "3x15",
+   "descrizione": "Sdraiato su un fianco, solleva la gamba sotto.",
+   "rec": 60,
+   "uni": 1
+  },
+  {
+   "nome": "Squeeze con pallone",
+   "muscolo": "Adduttori",
+   "attrezzo": "Altro",
+   "serie": "3x20s",
+   "descrizione": "Sdraiato, ginocchia piegate, stringi un pallone tra le ginocchia.",
+   "rec": 60
+  },
+  {
+   "nome": "Calf al Smith",
+   "muscolo": "Polpacci",
+   "attrezzo": "Smith machine",
+   "serie": "3x12",
+   "descrizione": "Punte su un rialzo, sali del tutto.",
+   "rec": 60
+  },
+  {
+   "nome": "Calf su gradino a una gamba",
+   "muscolo": "Polpacci",
+   "attrezzo": "Corpo libero",
+   "serie": "3x15",
+   "descrizione": "Un piede sul gradino, scendi e sali del tutto.",
+   "rec": 60,
+   "uni": 1
+  },
+  {
+   "nome": "Calf con manubri",
+   "muscolo": "Polpacci",
+   "attrezzo": "Manubri",
+   "serie": "3x15",
+   "descrizione": "Manubri in mano, punte su un rialzo.",
+   "rec": 60
+  },
+  {
+   "nome": "Donkey calf",
+   "muscolo": "Polpacci",
+   "attrezzo": "Macchina",
+   "serie": "3x15",
+   "descrizione": "Busto in avanti, ginocchia tese.",
+   "rec": 60
+  },
+  {
+   "nome": "Calf seduto con manubri",
+   "muscolo": "Polpacci",
+   "attrezzo": "Manubri",
+   "serie": "3x20",
+   "descrizione": "Manubri sulle ginocchia, punte su un rialzo.",
+   "rec": 60
+  },
+  {
+   "nome": "Saltelli sul posto",
+   "muscolo": "Polpacci",
+   "attrezzo": "Corpo libero",
+   "serie": "3x30s",
+   "descrizione": "Salti piccoli e veloci sulle punte.",
+   "rec": 60
+  },
+  {
+   "nome": "Turkish get-up",
+   "muscolo": "Altro",
+   "attrezzo": "Kettlebell",
+   "serie": "3x2 per lato",
+   "descrizione": "Da sdraiato ad in piedi tenendo la kettlebell sopra la testa.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Kettlebell clean",
+   "muscolo": "Altro",
+   "attrezzo": "Kettlebell",
+   "serie": "3x8",
+   "descrizione": "Porta la kettlebell alla spalla con la spinta delle anche.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Kettlebell snatch",
+   "muscolo": "Altro",
+   "attrezzo": "Kettlebell",
+   "serie": "3x8",
+   "descrizione": "Dalla spinta delle anche fino sopra la testa in un solo movimento.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Thruster",
+   "muscolo": "Altro",
+   "attrezzo": "Bilanciere",
+   "serie": "3x10",
+   "descrizione": "Front squat che termina con la spinta sopra la testa.",
+   "rec": 180
+  },
+  {
+   "nome": "Burpee",
+   "muscolo": "Altro",
+   "attrezzo": "Corpo libero",
+   "serie": "3x12",
+   "descrizione": "Piegamento, salto con i piedi alle mani e salto in alto.",
+   "rec": 90
+  },
+  {
+   "nome": "Sled push",
+   "muscolo": "Altro",
+   "attrezzo": "Altro",
+   "serie": "4x20m",
+   "descrizione": "Spingi la slitta con passi corti e busto inclinato.",
+   "rec": 120
+  },
+  {
+   "nome": "Battle rope",
+   "muscolo": "Altro",
+   "attrezzo": "Altro",
+   "serie": "4x30s",
+   "descrizione": "Onde alternate con le corde, ginocchia morbide.",
+   "rec": 90
+  },
+  {
+   "nome": "Box jump",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Corpo libero",
+   "serie": "4x5",
+   "descrizione": "Salta sul box e atterra morbido, scendi camminando.",
+   "rec": 120
+  },
+  {
+   "nome": "Clean con bilanciere",
+   "muscolo": "Altro",
+   "attrezzo": "Bilanciere",
+   "serie": "5x3",
+   "descrizione": "Dal pavimento alle spalle con un’esplosione delle anche.",
+   "rec": 180
+  },
+  {
+   "nome": "Kettlebell goblet lunge",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Kettlebell",
+   "serie": "3x10",
+   "descrizione": "Kettlebell al petto, passo indietro alternato.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Kettlebell rematore",
+   "muscolo": "Schiena",
+   "attrezzo": "Kettlebell",
+   "serie": "3x10",
+   "descrizione": "Busto inclinato, tira la kettlebell verso l’anca.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Kettlebell press",
+   "muscolo": "Spalle anteriori",
+   "attrezzo": "Kettlebell",
+   "serie": "3x8",
+   "descrizione": "Dalla spalla sopra la testa, polso dritto.",
+   "rec": 120,
+   "uni": 1
+  },
+  {
+   "nome": "Windmill con kettlebell",
+   "muscolo": "Addome",
+   "attrezzo": "Kettlebell",
+   "serie": "3x6 per lato",
+   "descrizione": "Kettlebell sopra la testa, piegati di lato verso il piede opposto.",
+   "rec": 60,
+   "uni": 1
+  }
+ ],
+ "mobilita": [
+  {
+   "nome": "Open book",
+   "zona": "Colonna toracica",
+   "gruppo": "U",
+   "dose": "1x8 per lato",
+   "descrizione": "Sdraiato su un fianco, ruota il torace seguendo la mano."
+  },
+  {
+   "nome": "Cat-camel",
+   "zona": "Colonna toracica",
+   "gruppo": "UL",
+   "dose": "1x8",
+   "descrizione": "In quadrupedia alterna schiena arrotondata ed estesa."
+  },
+  {
+   "nome": "Thread the needle",
+   "zona": "Colonna toracica",
+   "gruppo": "U",
+   "dose": "1x8 per lato",
+   "descrizione": "In quadrupedia infila un braccio sotto l’altro e ruota."
+  },
+  {
+   "nome": "Estensioni toraciche su foam roller",
+   "zona": "Colonna toracica",
+   "gruppo": "U",
+   "dose": "1x10",
+   "descrizione": "Rullo sotto le scapole, estendi la parte alta della schiena."
+  },
+  {
+   "nome": "Wall slides",
+   "zona": "Spalle e scapole",
+   "gruppo": "U",
+   "dose": "1x10",
+   "descrizione": "Schiena e braccia al muro, fai scivolare le braccia in alto."
+  },
+  {
+   "nome": "Band pull-apart",
+   "zona": "Spalle e scapole",
+   "gruppo": "U",
+   "dose": "1x15",
+   "descrizione": "Elastico leggero, apri le braccia portando le scapole indietro."
+  },
+  {
+   "nome": "Extrarotazione con elastico",
+   "zona": "Spalle e scapole",
+   "gruppo": "U",
+   "dose": "1x12 per lato",
+   "descrizione": "Gomito al fianco a 90°, ruota l’avambraccio all’esterno."
+  },
+  {
+   "nome": "Scap push-up",
+   "zona": "Spalle e scapole",
+   "gruppo": "U",
+   "dose": "1x10",
+   "descrizione": "In plank, muovi solo le scapole."
+  },
+  {
+   "nome": "Shoulder dislocates con elastico",
+   "zona": "Spalle e scapole",
+   "gruppo": "U",
+   "dose": "1x10",
+   "descrizione": "Passa l’elastico da davanti a dietro con le braccia tese."
+  },
+  {
+   "nome": "Y-T-W raise prono",
+   "zona": "Spalle e scapole",
+   "gruppo": "U",
+   "dose": "1x6 per lettera",
+   "descrizione": "A pancia in giù, solleva le braccia a Y, T e W."
+  },
+  {
+   "nome": "Mobilità dei polsi",
+   "zona": "Polsi e gomiti",
+   "gruppo": "U",
+   "dose": "1x10 per direzione",
+   "descrizione": "Cerchi, flessione ed estensione del polso."
+  },
+  {
+   "nome": "Prayer stretch",
+   "zona": "Polsi e gomiti",
+   "gruppo": "U",
+   "dose": "2x20s",
+   "descrizione": "Palmi uniti davanti al petto, abbassa le mani."
+  },
+  {
+   "nome": "90/90 hip rotations",
+   "zona": "Anche",
+   "gruppo": "L",
+   "dose": "1x8 per lato",
+   "descrizione": "Da seduto, ginocchia a 90°, passa da un lato all’altro."
+  },
+  {
+   "nome": "World’s greatest stretch",
+   "zona": "Anche",
+   "gruppo": "L",
+   "dose": "1x5 per lato",
+   "descrizione": "Affondo profondo, ruota il busto e porta il braccio in alto."
+  },
+  {
+   "nome": "Couch stretch",
+   "zona": "Anche",
+   "gruppo": "L",
+   "dose": "2x30s per lato",
+   "descrizione": "Ginocchio a terra, piede dietro su un rialzo, anca in avanti."
+  },
+  {
+   "nome": "Cossack squat",
+   "zona": "Anche",
+   "gruppo": "L",
+   "dose": "1x6 per lato",
+   "descrizione": "Squat laterale profondo con l’altra gamba tesa."
+  },
+  {
+   "nome": "Hip airplane",
+   "zona": "Anche",
+   "gruppo": "L",
+   "dose": "1x5 per lato",
+   "descrizione": "Su una gamba, ruota il bacino aprendo l’anca."
+  },
+  {
+   "nome": "Deep squat hold",
+   "zona": "Anche",
+   "gruppo": "L",
+   "dose": "2x30s",
+   "descrizione": "Accosciata profonda, i gomiti spingono le ginocchia in fuori."
+  },
+  {
+   "nome": "Frog stretch",
+   "zona": "Anche",
+   "gruppo": "L",
+   "dose": "2x30s",
+   "descrizione": "In quadrupedia, ginocchia larghe, siediti indietro."
+  },
+  {
+   "nome": "Squat a corpo libero con pausa",
+   "zona": "Anche",
+   "gruppo": "L",
+   "dose": "1x8",
+   "descrizione": "Scendi in profondità, pausa di 2 secondi in basso."
+  },
+  {
+   "nome": "Knee-to-wall",
+   "zona": "Caviglie",
+   "gruppo": "L",
+   "dose": "1x10 per lato",
+   "descrizione": "Tallone a terra, porta il ginocchio al muro."
+  },
+  {
+   "nome": "Ankle circles",
+   "zona": "Caviglie",
+   "gruppo": "L",
+   "dose": "1x10 per direzione",
+   "descrizione": "Cerchi lenti della caviglia."
+  },
+  {
+   "nome": "Glute bridge",
+   "zona": "Core e bacino",
+   "gruppo": "L",
+   "dose": "1x12",
+   "descrizione": "Spingi i talloni, bacino in alto."
+  },
+  {
+   "nome": "Clamshell con elastico",
+   "zona": "Core e bacino",
+   "gruppo": "L",
+   "dose": "1x15 per lato",
+   "descrizione": "Sul fianco, apri il ginocchio contro l’elastico."
+  },
+  {
+   "nome": "Dead bug",
+   "zona": "Core e bacino",
+   "gruppo": "UL",
+   "dose": "1x8 per lato",
+   "descrizione": "Sulla schiena, muovi braccio e gamba opposti con la lombare aderente."
+  },
+  {
+   "nome": "Bird dog",
+   "zona": "Core e bacino",
+   "gruppo": "UL",
+   "dose": "1x8 per lato",
+   "descrizione": "In quadrupedia, estendi braccio e gamba opposti."
+  },
+  {
+   "nome": "Leg swings",
+   "zona": "Core e bacino",
+   "gruppo": "L",
+   "dose": "1x10 per lato",
+   "descrizione": "Oscilla la gamba avanti-indietro e di lato."
+  },
+  {
+   "nome": "Chin tucks",
+   "zona": "Collo",
+   "gruppo": "U",
+   "dose": "1x10",
+   "descrizione": "Ritrai il mento senza inclinare la testa."
+  },
+  {
+   "nome": "Rotazioni del collo controllate",
+   "zona": "Collo",
+   "gruppo": "U",
+   "dose": "1x5 per lato",
+   "descrizione": "Ruota lentamente la testa tenendo le spalle rilassate."
+  },
+  {
+   "nome": "Sleeper stretch",
+   "zona": "Spalle e scapole",
+   "gruppo": "U",
+   "dose": "2x30s per lato",
+   "descrizione": "Su un fianco, braccio a 90°, spingi delicatamente la mano verso terra."
+  },
+  {
+   "nome": "Cross body stretch",
+   "zona": "Spalle e scapole",
+   "gruppo": "U",
+   "dose": "2x30s per lato",
+   "descrizione": "Porta il braccio teso davanti al petto e tiralo con l’altro."
+  },
+  {
+   "nome": "Pec stretch al muro",
+   "zona": "Spalle e scapole",
+   "gruppo": "U",
+   "dose": "2x30s per lato",
+   "descrizione": "Avambraccio al muro, ruota il busto dalla parte opposta."
+  },
+  {
+   "nome": "Lat stretch alla panca",
+   "zona": "Spalle e scapole",
+   "gruppo": "U",
+   "dose": "2x30s",
+   "descrizione": "In ginocchio, gomiti sulla panca, porta il petto verso terra."
+  },
+  {
+   "nome": "Scapular CARs",
+   "zona": "Spalle e scapole",
+   "gruppo": "U",
+   "dose": "1x5 per direzione",
+   "descrizione": "Cerchi lenti e ampi con le scapole."
+  },
+  {
+   "nome": "Shoulder CARs",
+   "zona": "Spalle e scapole",
+   "gruppo": "U",
+   "dose": "1x5 per lato",
+   "descrizione": "Cerchi lenti con il braccio teso, busto fermo."
+  },
+  {
+   "nome": "Dead hang",
+   "zona": "Spalle e scapole",
+   "gruppo": "U",
+   "dose": "2x30s",
+   "descrizione": "Appeso alla sbarra, lascia allungare spalle e dorsali."
+  },
+  {
+   "nome": "Rotazioni toraciche in quadrupedia",
+   "zona": "Colonna toracica",
+   "gruppo": "U",
+   "dose": "1x8 per lato",
+   "descrizione": "Mano dietro la testa, ruota il gomito verso il soffitto."
+  },
+  {
+   "nome": "Child’s pose",
+   "zona": "Colonna toracica",
+   "gruppo": "UL",
+   "dose": "2x30s",
+   "descrizione": "Seduto sui talloni, braccia avanti, petto verso terra."
+  },
+  {
+   "nome": "Rotazioni del busto seduto",
+   "zona": "Colonna toracica",
+   "gruppo": "U",
+   "dose": "1x10 per lato",
+   "descrizione": "Seduto, bastone sulle spalle, ruota il busto."
+  },
+  {
+   "nome": "Cobra",
+   "zona": "Colonna toracica",
+   "gruppo": "UL",
+   "dose": "1x10",
+   "descrizione": "Da prono, solleva il petto spingendo con le mani."
+  },
+  {
+   "nome": "Stretching flessori del polso",
+   "zona": "Polsi e gomiti",
+   "gruppo": "U",
+   "dose": "2x20s per lato",
+   "descrizione": "Braccio teso, palmo in alto, tira le dita verso di te."
+  },
+  {
+   "nome": "Stretching estensori del polso",
+   "zona": "Polsi e gomiti",
+   "gruppo": "U",
+   "dose": "2x20s per lato",
+   "descrizione": "Braccio teso, palmo in basso, piega il polso."
+  },
+  {
+   "nome": "Pronazione e supinazione con peso",
+   "zona": "Polsi e gomiti",
+   "gruppo": "U",
+   "dose": "1x10 per lato",
+   "descrizione": "Avambraccio appoggiato, ruota un manubrio leggero."
+  },
+  {
+   "nome": "Pigeon stretch",
+   "zona": "Anche",
+   "gruppo": "L",
+   "dose": "2x30s per lato",
+   "descrizione": "Gamba davanti piegata, gamba dietro tesa, busto in avanti."
+  },
+  {
+   "nome": "Stretching flessori dell’anca",
+   "zona": "Anche",
+   "gruppo": "L",
+   "dose": "2x30s per lato",
+   "descrizione": "Affondo con il ginocchio a terra, bacino avanti."
+  },
+  {
+   "nome": "Hip CARs",
+   "zona": "Anche",
+   "gruppo": "L",
+   "dose": "1x5 per lato",
+   "descrizione": "In quadrupedia, cerchi lenti e ampi con il ginocchio."
+  },
+  {
+   "nome": "Butterfly stretch",
+   "zona": "Anche",
+   "gruppo": "L",
+   "dose": "2x30s",
+   "descrizione": "Seduto, piante dei piedi unite, ginocchia verso terra."
+  },
+  {
+   "nome": "Stretching femorali in piedi",
+   "zona": "Anche",
+   "gruppo": "L",
+   "dose": "2x30s per lato",
+   "descrizione": "Tallone su un rialzo, busto in avanti a schiena dritta."
+  },
+  {
+   "nome": "Stretching adduttori laterale",
+   "zona": "Anche",
+   "gruppo": "L",
+   "dose": "2x30s per lato",
+   "descrizione": "Gambe larghe, piega un ginocchio e scendi di lato."
+  },
+  {
+   "nome": "Squat to stand",
+   "zona": "Anche",
+   "gruppo": "L",
+   "dose": "1x8",
+   "descrizione": "Prendi le punte dei piedi, scendi in squat e risali allungando."
+  },
+  {
+   "nome": "Spiderman lunge",
+   "zona": "Anche",
+   "gruppo": "L",
+   "dose": "1x5 per lato",
+   "descrizione": "Affondo profondo con la mano dentro il piede davanti."
+  },
+  {
+   "nome": "Stretching polpacci al muro",
+   "zona": "Caviglie",
+   "gruppo": "L",
+   "dose": "2x30s per lato",
+   "descrizione": "Mani al muro, gamba dietro tesa, tallone a terra."
+  },
+  {
+   "nome": "Stretching soleo",
+   "zona": "Caviglie",
+   "gruppo": "L",
+   "dose": "2x30s per lato",
+   "descrizione": "Come lo stretching al muro ma con il ginocchio piegato."
+  },
+  {
+   "nome": "Ankle CARs",
+   "zona": "Caviglie",
+   "gruppo": "L",
+   "dose": "1x5 per direzione",
+   "descrizione": "Cerchi lenti con la caviglia sollevata."
+  },
+  {
+   "nome": "Tibialis stretch in ginocchio",
+   "zona": "Caviglie",
+   "gruppo": "L",
+   "dose": "2x30s",
+   "descrizione": "Seduto sui talloni con i dorsi dei piedi a terra."
+  },
+  {
+   "nome": "Pelvic tilt",
+   "zona": "Core e bacino",
+   "gruppo": "L",
+   "dose": "1x10",
+   "descrizione": "Schiena a terra, alterna bacino in avanti e indietro."
+  },
+  {
+   "nome": "Rotazioni del bacino in piedi",
+   "zona": "Core e bacino",
+   "gruppo": "L",
+   "dose": "1x10 per direzione",
+   "descrizione": "Mani sui fianchi, cerchi ampi con il bacino."
+  },
+  {
+   "nome": "Fire hydrant",
+   "zona": "Core e bacino",
+   "gruppo": "L",
+   "dose": "1x10 per lato",
+   "descrizione": "In quadrupedia, solleva il ginocchio di lato."
+  },
+  {
+   "nome": "Stretching lombare a ginocchia al petto",
+   "zona": "Core e bacino",
+   "gruppo": "L",
+   "dose": "2x30s",
+   "descrizione": "Sdraiato, abbraccia le ginocchia al petto."
+  },
+  {
+   "nome": "Stretching dei trapezi",
+   "zona": "Collo",
+   "gruppo": "U",
+   "dose": "2x20s per lato",
+   "descrizione": "Inclina la testa di lato e aiutati con la mano."
+  },
+  {
+   "nome": "Stretching elevatore della scapola",
+   "zona": "Collo",
+   "gruppo": "U",
+   "dose": "2x20s per lato",
+   "descrizione": "Porta il naso verso l’ascella e tira dolcemente."
+  }
+ ],
+ "routine": [
+  {
+   "nome": "Riscaldamento parte alta",
+   "descrizione": "Prima di petto, schiena, spalle e braccia. Circa 8 minuti.",
+   "gruppo": "U",
+   "esercizi": [
+    "Cat-camel",
+    "Open book",
+    "Band pull-apart",
+    "Wall slides",
+    "Extrarotazione con elastico",
+    "Scap push-up",
+    "Mobilità dei polsi"
+   ]
+  },
+  {
+   "nome": "Riscaldamento parte bassa",
+   "descrizione": "Prima di gambe e glutei. Circa 8 minuti.",
+   "gruppo": "L",
+   "esercizi": [
+    "Leg swings",
+    "90/90 hip rotations",
+    "World’s greatest stretch",
+    "Knee-to-wall",
+    "Glute bridge",
+    "Squat a corpo libero con pausa"
+   ]
+  },
+  {
+   "nome": "Riscaldamento total body",
+   "descrizione": "Prima di un full body. Circa 10 minuti.",
+   "gruppo": "UL",
+   "esercizi": [
+    "Cat-camel",
+    "World’s greatest stretch",
+    "Band pull-apart",
+    "Leg swings",
+    "Scap push-up",
+    "Squat to stand",
+    "Dead bug"
+   ]
+  },
+  {
+   "nome": "Defaticamento parte alta",
+   "descrizione": "Dopo l’allenamento della parte alta. Allunghi lenti, circa 6 minuti.",
+   "gruppo": "U",
+   "esercizi": [
+    "Child’s pose",
+    "Pec stretch al muro",
+    "Lat stretch alla panca",
+    "Cross body stretch",
+    "Stretching dei trapezi"
+   ]
+  },
+  {
+   "nome": "Defaticamento parte bassa",
+   "descrizione": "Dopo l’allenamento delle gambe. Allunghi lenti, circa 8 minuti.",
+   "gruppo": "L",
+   "esercizi": [
+    "Couch stretch",
+    "Pigeon stretch",
+    "Stretching femorali in piedi",
+    "Butterfly stretch",
+    "Stretching polpacci al muro",
+    "Stretching lombare a ginocchia al petto"
+   ]
+  },
+  {
+   "nome": "10 minuti al mattino",
+   "descrizione": "Per sciogliersi appena svegli, senza attrezzi.",
+   "gruppo": "UL",
+   "esercizi": [
+    "Cat-camel",
+    "Child’s pose",
+    "Open book",
+    "Hip CARs",
+    "Deep squat hold",
+    "Shoulder CARs",
+    "Chin tucks"
+   ]
+  },
+  {
+   "nome": "Scrivania e postura",
+   "descrizione": "Pausa da seduti: collo, spalle e anche dopo ore al computer.",
+   "gruppo": "UL",
+   "esercizi": [
+    "Chin tucks",
+    "Stretching elevatore della scapola",
+    "Rotazioni del busto seduto",
+    "Pec stretch al muro",
+    "Stretching flessori dell’anca",
+    "Wall slides"
+   ]
+  }
+ ]
+}

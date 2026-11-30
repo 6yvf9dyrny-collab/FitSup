@@ -6,6 +6,8 @@ ogni push sul ramo main pubblica il sito.
 
 Struttura
 - public/          il sito: index.html, sw.js (copia offline), manifest e icone
+- public/esercizi.json  database di esercizi (con unilaterale e recupero consigliato), mobilità e routine pronte.
+                   Non si modifica a mano: si cambia tools/db_build.py e si lancia  python3 tools/db_build.py
 - functions/api/   l'API sullo stesso indirizzo del sito (/api/...): accesso e sincronizzazione
 - db/schema.sql    le tabelle del database Cloudflare D1 «fitsup»
 - wrangler.toml    configurazione di Cloudflare: cartella del sito e collegamento al database
