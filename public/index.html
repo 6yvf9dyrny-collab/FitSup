@@ -134,7 +134,11 @@ textarea.nt,#impT{width:100%;min-height:110px;padding:var(--s2)}
 .sspk .ssck{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:12px;min-height:48px;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);font-weight:600;text-align:left;cursor:pointer}.sspk .ssck:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}.sspk .ssck input{flex:none;width:22px!important;height:22px!important;min-height:0!important;margin:0;padding:0;accent-color:var(--acc)}.sspk .ssck .tg{font-weight:400}
 .exl li.ssg{border-left:4px solid var(--acc);padding-left:8px}
 
-body.kb .rest.show{position:fixed;left:8px;right:8px;top:calc(var(--kbtop,0px) + 8px);z-index:80}
+/* tastiera aperta: il recupero va in cima alla parte visibile, sotto la barra di stato (notch) del telefono.
+   body.kb = la pagina si è rimpicciolita (iPhone, browser); html.kb = un campo di testo ha il fuoco su telefono (vale anche quando
+   Android ridimensiona tutta l'app e la pagina non se ne accorge) */
+body.kb .rest.show{position:fixed;left:8px;right:8px;top:calc(var(--kbtop,0px) + env(safe-area-inset-top,0px) + 8px);z-index:80}
+@media (pointer:coarse){html.kb .rest.show{position:fixed;left:8px;right:8px;top:calc(var(--kbtop,0px) + env(safe-area-inset-top,0px) + 8px);z-index:80}}
 .exb{padding:0 var(--s3) var(--s3)}
 .vrow{margin:0 0 var(--s2);display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap}
 .vrow label{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-s);color:var(--mute)}
@@ -2154,8 +2158,8 @@ function onAcc(ev){var b;
    .catch(function(e){SYMSG='Cancellazione non riuscita: '+e.message;renderAcc()})});return}}
 window.addEventListener('online',function(){syAll()});
 /* con la tastiera aperta la barra in basso si nasconde (nell'app iPhone resterebbe sopra la tastiera) */
-document.addEventListener('focusin',function(e){if(e.target.matches&&e.target.matches('input:not([type=checkbox]):not([type=range]):not([type=file]),textarea,select'))document.documentElement.classList.add('kb')});
-document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(!a||!a.matches||!a.matches('input,textarea,select'))document.documentElement.classList.remove('kb')},50)});
+document.addEventListener('focusin',function(e){if(e.target.matches&&e.target.matches('input:not([type=checkbox]):not([type=range]):not([type=file]):not([type=date]):not([type=time]),textarea'))document.documentElement.classList.add('kb')});
+document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(!a||!a.matches||!a.matches('input:not([type=checkbox]):not([type=range]):not([type=file]):not([type=date]):not([type=time]),textarea'))document.documentElement.classList.remove('kb')},50)});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&AUTH&&Date.now()-(SYNC.last||0)>30000)syAll()});
 
 /* ---------- richiesta di un esercizio che non c'è: messaggio WhatsApp già scritto ---------- */
@@ -2461,7 +2465,7 @@ function renderPres(){
  host.innerHTML=h;renderPresB();renderStart();
 }
 /* se l'app resta aperta, la domanda compare appena arriva l'orario */
-(function(){var vv=window.visualViewport;if(!vv)return;function f(){var kb=window.innerHeight-vv.height>150;document.body.classList.toggle('kb',kb);document.body.style.setProperty('--kbtop',vv.offsetTop+'px')}vv.addEventListener('resize',f);vv.addEventListener('scroll',f)})();
+(function(){var vv=window.visualViewport;if(!vv)return;function f(){var kb=window.innerHeight-vv.height>150;document.body.classList.toggle('kb',kb);document.body.style.setProperty('--kbtop',Math.max(0,vv.offsetTop)+'px')}vv.addEventListener('resize',f);vv.addEventListener('scroll',f);document.addEventListener('focusin',function(){setTimeout(f,300)});document.addEventListener('focusout',function(){setTimeout(f,300)})})();
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&REST.t)restTick()});
 setInterval(function(){if(!document.hidden&&!PQ.step&&$('presQ'))renderPres()},60000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&$('presQ'))renderPres()});
