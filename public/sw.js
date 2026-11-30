@@ -1,4 +1,4 @@
-const CACHE = "fitsup-v68";
+const CACHE = "fitsup-v69";
 const PREFIX = "fitsup-";
 const FILES = ["./", "./index.html", "./esercizi.json", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 self.addEventListener("install", e => {

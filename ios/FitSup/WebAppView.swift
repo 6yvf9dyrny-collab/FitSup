@@ -17,7 +17,7 @@ struct WebAppView: UIViewRepresentable {
 
         let web = WKWebView(frame: .zero, configuration: config)
         web.isOpaque = false
-        web.backgroundColor = UIColor(red: 0.06, green: 0.08, blue: 0.09, alpha: 1)
+        web.backgroundColor = .black
         web.scrollView.contentInsetAdjustmentBehavior = .never
         web.allowsBackForwardNavigationGestures = false
         web.navigationDelegate = context.coordinator
