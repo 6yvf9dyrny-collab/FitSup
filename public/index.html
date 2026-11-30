@@ -133,7 +133,7 @@ textarea.nt,#impT{width:100%;min-height:110px;padding:var(--s2)}
 .sspk{display:flex;flex-direction:column;gap:6px;padding:var(--s2) var(--s3);border:1px dashed var(--acc);border-radius:var(--r);margin:var(--s2) 0}.ssw{margin-top:6px;padding:8px;border-radius:var(--r);background:var(--acc-soft);font-size:var(--t-s)}.ssb2{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .sspk .ssck{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:12px;min-height:48px;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);font-weight:600;text-align:left;cursor:pointer}.sspk .ssck:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}.sspk .ssck input{flex:none;width:22px!important;height:22px!important;min-height:0!important;margin:0;padding:0;accent-color:var(--acc)}.sspk .ssck .tg{font-weight:400}
 .exl li.ssg{border-left:4px solid var(--acc);padding-left:8px}
-.slot.add .del,.slot.add .del:hover{position:static;width:36px;height:36px;opacity:1;pointer-events:auto;background:var(--bad);color:#fff;border:0}.slot.add{grid-template-columns:28px 1fr 1fr var(--hit) 36px}
+
 body.kb .rest.show{position:fixed;left:8px;right:8px;top:calc(var(--kbtop,0px) + 8px);z-index:80}
 .exb{padding:0 var(--s3) var(--s3)}
 .vrow{margin:0 0 var(--s2);display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap}
@@ -154,8 +154,6 @@ body.kb .rest.show{position:fixed;left:8px;right:8px;top:calc(var(--kbtop,0px) +
 .slot{position:relative;transition:padding .2s}
 .slot .del{position:absolute;left:0;top:0;bottom:0;width:48px;border:0;border-radius:var(--r);background:var(--bad);color:#fff;opacity:0;pointer-events:none;display:flex;align-items:center;justify-content:center;transition:opacity .2s;cursor:pointer}
 .slot .del svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.slot.sw{padding-left:56px;grid-template-columns:1fr 1fr var(--hit)}.slot.sw .sn{display:none}.slot.sw .del{opacity:1;pointer-events:auto}
-@media (hover:hover) and (pointer:fine){.slot{grid-template-columns:28px 1fr 1fr var(--hit) 36px}.slot .del{position:static;width:36px;height:36px;opacity:1;pointer-events:auto;background:transparent;color:var(--mute);border:1px solid var(--line)}.slot .del:hover{color:var(--bad);border-color:var(--bad)}}
 .addrow{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
 .addrow .btns{flex:1 1 0;padding:0 var(--s2);font-size:var(--t-s);white-space:nowrap}
 .addrow .mvb{flex:0 0 var(--hit);padding:0}
@@ -358,6 +356,75 @@ html.locked main,html.locked .tabs,html.locked header.hd{display:none!important}
 
 .nw{white-space:nowrap}
 .trend{display:flex;align-items:center;gap:6px;color:var(--acc)}.trend small{color:var(--mute);font-size:var(--t-s)}
+
+/* ---------- telefono: barra flottante con Oggi al centro ---------- */
+@media (max-width:767px){
+ .tabs{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:0 4px;background:var(--head);border:1px solid var(--line);border-radius:24px}
+ .tabs a{min-height:60px}
+ .tabs a[data-p=ps]{order:1}.tabs a[data-p=pr]{order:2}.tabs a[data-p=pg]{order:3}.tabs a[data-p=pm]{order:4}.tabs a[data-p=pi]{order:5}
+ .tabs a[data-p=pg]{font-size:0;gap:0;justify-content:flex-start}
+ /* Oggi al centro: pieno verde solo quando sei in Oggi, altrimenti contorno verde (non sembra «premuto») */
+ .tabs a[data-p=pg] svg{width:28px;height:28px;padding:13px;box-sizing:content-box;margin-top:-26px;background:var(--head);stroke:var(--acc);border-radius:50%;border:5px solid var(--bg);box-shadow:inset 0 0 0 2px var(--acc);stroke-width:2.3;transition:background .25s,stroke .25s,box-shadow .25s}
+ .tabs a[data-p=pg].on svg{background:var(--acc);stroke:var(--acc-ink);box-shadow:0 0 0 2px var(--acc)}
+ .tabs a{position:relative;z-index:1}
+ /* pillola che scivola sotto la sezione attiva */
+ .tabs .ind{position:absolute;z-index:0;top:6px;height:48px;width:64px;left:0;border-radius:16px;background:var(--acc-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 35%,transparent);transform:translateX(var(--ix,0px)) scale(var(--is,1));opacity:var(--io,1);pointer-events:none}
+ .tabs.hid{transform:translateY(160%) scale(.9);opacity:0;pointer-events:none}
+ main{padding-bottom:calc(var(--nav-h) + 40px + env(safe-area-inset-bottom,0px))}
+ .dock{bottom:calc(var(--nav-h) + 24px + env(safe-area-inset-bottom,0px));transition:bottom .35s}
+ body:has(.tabs.hid) .dock{bottom:calc(var(--s2) + env(safe-area-inset-bottom,0px))}
+ main{-webkit-user-select:none;user-select:none}
+ main input,main textarea,main [contenteditable]{-webkit-user-select:text;user-select:text}
+}
+@media (max-width:767px) and (prefers-reduced-motion:no-preference){
+ @keyframes tbIn{from{transform:translateY(140%);opacity:0}to{transform:none;opacity:1}}
+ @keyframes tbPop{0%{transform:scale(1)}40%{transform:scale(1.28) translateY(-3px)}70%{transform:scale(.92)}100%{transform:scale(1)}}
+ @keyframes tbRing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+ .tabs{animation:tbIn .5s cubic-bezier(.2,.9,.3,1.2) backwards;transition:transform .45s cubic-bezier(.5,-.3,.3,1.3),opacity .35s}
+ .tabs a{transition:color .25s}
+ .tabs a svg{transition:transform .2s}
+ .tabs a:active svg{transform:scale(.85)}
+ .tabs a.on svg{animation:tbPop .45s ease-out}
+ .tabs a[data-p=pg].on svg{animation:tbPop .45s ease-out,tbRing 1.1s ease-out .1s}
+ .tabs .ind{transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .25s}
+ .tabs .ind.go{animation:indSq .45s ease-out}
+ @keyframes indSq{0%{border-radius:16px}35%{border-radius:24px;height:40px;top:10px}100%{border-radius:16px}}
+ .tabs a{transition:color .25s .05s}
+}
+
+/* ---------- Oggi compatta: istruzioni dietro il «?» ---------- */
+.hlp{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-left:var(--s2);vertical-align:3px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);font:700 var(--t-m)/1 inherit;cursor:pointer;padding:0}
+.hlp[aria-expanded=true]{background:var(--acc-soft);border-color:var(--acc);color:var(--acc)}
+.hlpt{margin:0 0 var(--s3);padding:var(--s2) var(--s3);background:var(--head);border-left:3px solid var(--acc);border-radius:0 var(--r) var(--r) 0;font-size:var(--t-s);color:var(--ink)}
+.hlpt p{margin:var(--s1) 0}
+#pg h1{margin:0 0 var(--s2)}
+#pg #presQ .pinfo{margin:0 0 var(--s2);padding:6px 10px}
+#pg #startB .stg,#pg #presB .tg{display:none}
+#pg #startB{margin-bottom:var(--s2)}
+#pg .wtop{margin:0}
+#pg .wtop label{font-size:0;gap:0}
+#pg .wtop label>*{font-size:var(--t-in)}
+#pg #gNote:empty{min-height:0;margin:var(--s1) 0}
+#pg .exc{margin-bottom:var(--s2)}
+#pg .exc>summary{min-height:48px;padding:10px var(--s3)}
+#pg .exb .vrow{margin-bottom:6px}
+#pg .exb .last{margin:2px 0 6px}
+#pg .slots{gap:6px}
+#pg #gSave{margin:var(--s2) 0 var(--s3)}
+
+/* ---------- serie: scorri verso sinistra per eliminarla ---------- */
+.slots{overflow:hidden;border-radius:var(--r)}
+.slot{touch-action:pan-y;--dx:0px}
+.slot>*:not(.del){transform:translateX(var(--dx))}
+.slot.drag>*:not(.del){transition:none}
+.slot:not(.drag)>*:not(.del){transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.slot .del,.slot.add .del,.slot.add .del:hover{position:absolute;left:auto;right:0;top:0;bottom:0;width:max(88px,calc(var(--dx) * -1));height:auto;border:0;border-radius:var(--r);background:var(--bad);color:#fff;opacity:0;pointer-events:none;display:flex;align-items:center;justify-content:center;gap:6px;font-size:var(--t-s);font-weight:600;transition:opacity .15s}
+.slot .del::after{content:'Elimina'}
+.slot.sw .del,.slot.drag .del{opacity:1;pointer-events:auto}
+.slot.add{grid-template-columns:28px 1fr 1fr var(--hit)}
+#pg .wtop .wpl{grid-column:1/-1}
+.fol{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:1px}
+.slot.gone{transition:opacity .2s,max-height .25s .1s,margin .25s .1s;opacity:0;max-height:0!important;margin-top:-6px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -377,7 +444,7 @@ html.locked main,html.locked .tabs,html.locked header.hd{display:none!important}
 <section class="panel on" id="ps"><h1>Scheda</h1><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="progBody"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
 <section class="panel" id="pt"><h2>Durata stimata delle sedute</h2><div id="tempiBody"></div></section>
 <section class="panel" id="pm"><h1>Mobilità</h1><p class="lead">La routine da fare prima dell’allenamento. Puoi aggiungere, modificare, togliere e riordinare gli esercizi: le modifiche si salvano da sole.</p><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="mobBody"></div><div id="mobSug"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
-<section class="panel" id="pg"><h1>Allenamento</h1><p class="lead">Tocca ✓ alla fine di ogni serie: parte il recupero. Le caselle grigie sono i valori della volta scorsa.</p><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="pgBody"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
+<section class="panel" id="pg"><h1>Allenamento<button class="hlp" type="button" aria-expanded="false" aria-controls="pgHelp" aria-label="Come funziona">?</button></h1><div class="hlpt" id="pgHelp" hidden><p>Tocca ✓ alla fine di ogni serie: parte il recupero. Le caselle grigie sono i valori della volta scorsa.</p><p>Per togliere una serie scorrila verso sinistra.</p><p>«Avvia allenamento» segna data e ora di inizio: finiscono nel registro quando salvi l’allenamento.</p><p>«Sono andato in palestra» segna la presenza di oggi e l’orario, anche senza registrare le serie.</p></div><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="pgBody"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
 <section class="panel" id="pi"><h1>Impostazioni</h1><div id="setBody"></div><div id="accBox"></div></section>
 <section class="panel" id="pr"><h1>Progressi</h1><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="prBody"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
 <div class="sheet" id="sheet"><div class="sheet-bg" id="sheetBg"></div><div class="sheet-box" role="dialog" aria-modal="true" aria-label="File Markdown"><div class="sheet-h"><b>File Markdown</b><button class="btns" type="button" id="sheetX">Chiudi</button></div><p class="tg">Testo originale della scheda: non riflette le modifiche fatte nella sezione Scheda.</p><div class="ctl"><button id="mdC">Copia testo</button><button id="mdD">Scarica .md</button></div><div class="mdbox" id="mdout"></div><script type="text/plain" id="mdsrc">
@@ -413,6 +480,31 @@ function showTab(id,push){var show=GROUP[id]||[id];window.scrollTo(0,0);
  if(push!==false&&history.replaceState)history.replaceState(null,'','#'+id);
  if(window.onTabShown)window.onTabShown(id)}
 window.showTab=showTab;
+/* telefono: la barra si nasconde scorrendo in giù o toccando uno spazio vuoto, e torna scorrendo in su o con un altro tocco */
+(function(){var t=document.getElementById('tabs'),ly=scrollY,acc=0,mob=matchMedia('(max-width:767px)');
+ var back=0;
+ /* allenamento avviato («Avvia allenamento»): la barra resta nascosta finché non la richiami */
+ function training(){try{var o=JSON.parse(localStorage.getItem('nu_avvio_v1')||'null');return !!(o&&o.t)}catch(e){return false}}
+ function hide(h){h=!!h&&mob.matches;t.classList.toggle('hid',h);clearTimeout(back);if(h&&!training())back=setTimeout(function(){t.classList.remove('hid')},2000)}
+ var t0=Date.now();addEventListener('scroll',function(){var y=scrollY,d=y-ly;ly=y;if(!d||!mob.matches||Date.now()-t0<800)return;if(y<60){acc=0;hide(false);return}
+  if((d>0)!==(acc>0))acc=0;acc+=d;if(acc>24)hide(true);else if(acc<-24)hide(false);else if(t.classList.contains('hid'))hide(true)},{passive:true});
+ document.addEventListener('click',function(e){if(!mob.matches||e.detail>1||!e.target.closest('main'))return;
+  if(e.target.closest('a,button,input,select,textarea,label,summary,[role=button],[tabindex],[contenteditable],svg,dialog,.slot'))return;
+  hide(!t.classList.contains('hid'))});
+ t.addEventListener('click',function(){hide(false)});
+ var ind=document.createElement('span');ind.className='ind';ind.setAttribute('aria-hidden','true');t.insertBefore(ind,t.firstChild);
+ function place(anim){var a=t.querySelector('a.on');if(!a||!mob.matches){ind.style.setProperty('--io',0);return}
+  var c=a.getAttribute('data-p')=='pg';ind.style.setProperty('--ix',Math.max(4,Math.min(t.clientWidth-68,a.offsetLeft+(a.offsetWidth-64)/2))+'px');ind.style.setProperty('--io',c?0:1);ind.style.setProperty('--is',c?.4:1);
+  if(anim){ind.classList.remove('go');void ind.offsetWidth;ind.classList.add('go')}}
+ var mo=new MutationObserver(function(){place(true)});[].forEach.call(t.querySelectorAll('a'),function(a){mo.observe(a,{attributes:true,attributeFilter:['class']})});
+ addEventListener('resize',function(){place(false)});
+ ind.style.transition='none';place(false);requestAnimationFrame(function(){requestAnimationFrame(function(){ind.style.transition=''})});
+})();
+/* Oggi: scelta di scheda, seduta e data. Dopo la scelta col dito il campo non resta evidenziato («premuto») */
+(function(){var ptr=false;document.addEventListener('pointerdown',function(){ptr=true},true);document.addEventListener('keydown',function(){ptr=false},true);
+ document.addEventListener('change',function(e){var f=e.target;if(ptr&&f.closest&&f.closest('#pg .wtop'))setTimeout(function(){f.blur()},0)},true)})();
+/* «?» accanto al titolo: mostra o nasconde le istruzioni */
+document.addEventListener('click',function(e){var b=e.target.closest('.hlp');if(!b)return;var x=document.getElementById(b.getAttribute('aria-controls')),o=b.getAttribute('aria-expanded')!='true';b.setAttribute('aria-expanded',o);if(x)x.hidden=!o});
 [].forEach.call(tb,function(b){b.onclick=function(ev){ev.preventDefault();showTab(b.getAttribute('data-p'))}});
 })();
 </script>
@@ -1002,7 +1094,7 @@ function renderProg(){
  var host=$('progBody');if(!host)return;
  if(NEWSEL||!PROGS.length){host.innerHTML=chooserHtml();return}
  var p=EDITP?DRAFT:prog(ACT),h='';
- if(PROGS.length>1)h+='<div class="sub2 pn">'+PROGS.map(function(x){return '<button type="button" data-pgo="'+esc(x.id)+'"'+(x.id==ACT?' class="on"':'')+(EDITP&&x.id!=ACT?' disabled':'')+'>'+esc(x.name)+'</button>'}).join('')+(EDITP?'':'<button type="button" data-pnew="1" aria-label="Nuovo programma">＋</button>')+'</div>';
+ if(PROGS.length>1)h+='<div class="sub2 pn">'+PROGS.map(function(x){return '<button type="button" data-pgo="'+esc(x.id)+'"'+(x.id==ACT?' class="on"':'')+(EDITP&&x.id!=ACT?' disabled':'')+'>'+(x.id==PROGS[0].id?'<span class="fol" title="La scheda che segui" aria-label="In uso:"></span>':'')+esc(x.name)+'</button>'}).join('')+(EDITP?'':'<button type="button" data-pnew="1" aria-label="Nuovo programma">＋</button>')+'</div>';
  if(!EDITP){
   h+='<div class="ptool"><button class="btns" type="button" data-pedit="1">Modifica</button>'+(p.sessions.length>1?'<button class="btns" type="button" data-pord="1">Ordina giorni</button>':'')+'<button class="btns" type="button" data-pnew="1">Nuovo programma</button></div>';
  }else h+='<div class="ptool"><button class="btnp" type="button" data-psave="1">Salva modifiche</button><button class="btns" type="button" data-pcancel="1">Annulla</button>'+(p.sessions.length>1?'<button class="btns" type="button" data-pord="1">Ordina giorni</button>':'')+'</div><p class="tg">Scrivi le serie come 4x8, 3xMAX o 3x8 + MAX. Il muscolo serve ai riepiloghi.</p>';
@@ -1174,7 +1266,9 @@ function tempiHtml(list,one){var h='';
 function suggest(){suggest0();var d=cur.date==today()?doneToday():null,ss=sessionsOf(cur.plan);if(d&&!AW&&ss.length>1&&ss[cur.idx]&&ss[cur.idx].label==d.label){cur.idx=(cur.idx+1)%ss.length;NEXTMSG=ss[cur.idx].label}}
 function suggest0(){var x=PRES.x[cur.date],sx=sessionsOf(cur.plan);if(x)for(var q=0;q<sx.length;q++)if(sx[q].label==x.label){cur.idx=q;return}
  var p=cur.date.split('-'),wd=new Date(+p[0],+p[1]-1,+p[2]).getDay(),ss=sessionsOf(cur.plan);for(var i=0;i<ss.length;i++)if(ss[i].day==wd){cur.idx=i;return}}
-function fillProgs(){var pl=$('gPlanL');if(pl)pl.style.display=PROGS.length>1?'':'none';$('gPlan').innerHTML=PROGS.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>'}).join('');$('gPlan').value=cur.plan}
+function fillProgs(){var pl=$('gPlanL');if(pl)pl.style.display=PROGS.length?'':'none';$('gPlan').innerHTML=PROGS.map(function(p){return '<option value="'+esc(p.id)+'">Scheda: '+esc(p.name)+'</option>'}).join('')+'<option value="__new">＋ Nuova scheda…</option>';$('gPlan').value=cur.plan}
+/* la scheda scelta in Oggi diventa quella che segui: va in cima all'elenco, così resta scelta alla prossima apertura e sugli altri dispositivi */
+function followProg(id){for(var k=1;k<PROGS.length;k++)if(PROGS[k].id==id){PROGS.unshift(PROGS.splice(k,1)[0]);savePlans();renderProg();return}}
 function fillDays(){$('gDay').innerHTML=sessionsOf(cur.plan).map(function(s,i){return '<option value="'+i+'">'+esc(s.label)+'</option>'}).join('')}
 function refreshPlanUse(){if(!$('gDay'))return;if(!prog(cur.plan))cur.plan=f0();fillProgs();fillDays();if(cur.idx>=sessionsOf(cur.plan).length)cur.idx=0;$('gDay').value=cur.idx}
 function lastFor(k,exId,date){
@@ -1192,7 +1286,7 @@ function buildUI(){
   +'<div id="presB"></div>'
   +'<p><button class="linkb" id="gClear" type="button">Svuota il modulo</button></p>';
  cur.date=today();fillProgs();fillDays();suggest();$('gDay').value=cur.idx;$('gDate').value=cur.date;
- $('gPlan').onchange=function(){var v=this.value;this.value=cur.plan;awGuard(function(){cur.plan=v;$('gPlan').value=v;cur.idx=0;fillDays();suggest();$('gDay').value=cur.idx;dirty=false;buildForm()},'Cambiare programma')};
+ $('gPlan').onchange=function(){var v=this.value;this.value=cur.plan;if(v=='__new'){NEWSEL=true;showTab('ps');renderProg();return}awGuard(function(){cur.plan=v;$('gPlan').value=v;followProg(v);cur.idx=0;fillDays();suggest();$('gDay').value=cur.idx;dirty=false;buildForm()},'Cambiare programma')};
  $('gDay').onchange=function(){var v=+this.value;this.value=cur.idx;awGuard(function(){cur.idx=v;$('gDay').value=v;dirty=false;buildForm()},'Cambiare seduta')};
  $('gDate').onchange=function(){if(!this.value)return;cur.date=this.value;renderPres();if(!editId&&!dirty){suggest();$('gDay').value=cur.idx;buildForm()}else{refreshLast();awSoon()}};
  $('gSave').onclick=save;$('gClear').onclick=function(){if(editId){editId=null;dirty=false;buildForm();return}awGuard(function(){buildForm()},'Svuotare il modulo')};
@@ -1202,10 +1296,26 @@ function buildUI(){
  $('gForm').addEventListener('click',onFormClick);$('gForm').addEventListener('click',awSoon);$('gForm').addEventListener('change',awSoon);
  $('gForm').addEventListener('toggle',function(ev){if(ev.target.classList&&ev.target.classList.contains('exc'))awSoon()},true);
  ['click','change','toggle'].forEach(function(t){$('gForm').addEventListener(t,wSend,true)});
- var SW=null;$('gForm').addEventListener('touchstart',function(ev){var s=ev.target.closest('.slot');SW=s?{s:s,x:ev.touches[0].clientX,y:ev.touches[0].clientY}:null},{passive:true});
- $('gForm').addEventListener('touchend',function(ev){if(!SW)return;var t=ev.changedTouches[0],dx=t.clientX-SW.x,dy=Math.abs(t.clientY-SW.y);
-  if(dy<30&&dx>50){[].forEach.call($('gForm').querySelectorAll('.slot.sw'),function(o){if(o!==SW.s)o.classList.remove('sw')});SW.s.classList.add('sw')}
-  else if(dy<30&&dx<-30)SW.s.classList.remove('sw');SW=null},{passive:true});
+ /* serie: scorri verso sinistra; oltre metà riga si elimina, a metà strada resta aperto «Elimina» */
+ (function(){var g=$('gForm'),S=null;
+  function closeAll(x){[].forEach.call(g.querySelectorAll('.slot.sw'),function(o){if(o!==x){o.classList.remove('sw');o.style.setProperty('--dx','0px')}})}
+  function kill(sl){var box=sl.parentNode;if(box.children.length<=1){sl.classList.remove('sw');sl.style.setProperty('--dx','0px');sl.querySelector('.del').click();return}
+   sl.style.maxHeight=sl.offsetHeight+'px';sl.offsetHeight;sl.classList.add('gone');setTimeout(function(){sl.classList.remove('gone','sw');sl.querySelector('.del').click()},330)}
+  g.addEventListener('pointerdown',function(e){if(e.target.closest('.del'))return;var sl=e.target.closest('.slot');if(!sl||(e.pointerType=='mouse'&&e.button)){closeAll(null);return}
+   closeAll(sl);S={sl:sl,id:e.pointerId,x:e.clientX,y:e.clientY,b:sl.classList.contains('sw')?-88:0,on:false}});
+  g.addEventListener('pointermove',function(e){if(!S||e.pointerId!=S.id)return;var dx=e.clientX-S.x,dy=e.clientY-S.y;
+   if(!S.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){S=null;return}if(Math.abs(dx)<10)return;S.on=true;S.sl.classList.add('drag');try{S.sl.setPointerCapture(e.pointerId)}catch(_){}
+    if(document.activeElement&&S.sl.contains(document.activeElement))document.activeElement.blur()}
+   var v=Math.min(0,S.b+dx);S.sl.style.setProperty('--dx',v+'px')});
+  function end(e){if(!S||e.pointerId!=S.id)return;var s=S;S=null;if(!s.on)return;s.sl.classList.remove('drag');
+   var v=parseFloat(s.sl.style.getPropertyValue('--dx'))||0,w=s.sl.offsetWidth;
+   var stop=function(ev){ev.stopPropagation();ev.preventDefault()};s.sl.addEventListener('click',stop,true);setTimeout(function(){s.sl.removeEventListener('click',stop,true)},60);
+   if(v<-w*.5){s.sl.style.setProperty('--dx',-w+'px');kill(s.sl)}
+   else if(v<-60){s.sl.classList.add('sw');s.sl.style.setProperty('--dx','-88px')}
+   else{s.sl.classList.remove('sw');s.sl.style.setProperty('--dx','0px')}}
+  g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+  g.addEventListener('click',function(e){var d=e.target.closest('.slot.sw .del');if(d&&!d._go){e.stopImmediatePropagation();e.preventDefault();d._go=1;kill(d.closest('.slot'));setTimeout(function(){d._go=0},400)}},true);
+ })();
  $('gForm').addEventListener('change',function(ev){var sel=ev.target.closest('select[data-vr]');if(!sel)return;var i=+sel.getAttribute('data-vr'),it=ITEMS[i],nv=sel.value,clash=ITEMS.some(function(x,j){return j!=i&&x.bk==it.bk&&x.vr==nv&&document.querySelector('.exc[data-i="'+j+'"]')});
   if(clash){sel.value=it.vr;msg('Questa variante è già presente in questo allenamento.');return}
   it.vr=nv;dirty=true;msg('');updMu(i);var l=document.querySelector('.exc[data-i="'+i+'"] .last');if(l)l.innerHTML=lastHtml(i)});
@@ -1374,7 +1484,7 @@ function cardHtml(i,open){
   +'<div class="last">'+lh+'</div><div class="slots">';
  var pk=(planExIn(cur.plan,it.bk)||planEx(it.bk)||{}).kg||'';
  var un=unitOf(it);for(var j=0;j<n;j++)h+=slotHtml(j,it.sets[j]||{w:'',r:''},ls[j],kgAt(pk,j,n),0,un);
- h+='</div><div class="addrow"><button class="btns" type="button" data-add="'+i+'">+ Serie</button><button class="btns" type="button" data-rem="'+i+'">− Serie</button>'
+ h+='</div><div class="addrow"><button class="btns" type="button" data-add="'+i+'">+ Serie</button>'
   +(it.vars.length?'<button class="btns" type="button" data-addvar="'+i+'">+ Variante</button>':'')
   +(it.dup?'<button class="btns" type="button" data-rmcard="'+i+'">Togli variante</button>':'')
   
