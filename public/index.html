@@ -549,123 +549,17 @@ var MUR=[['Avambracci',/wrist|kitty|avambrac/i],['Spalle posteriori',/reverse fl
  ['Polpacci',/calf|polpacc/i],['Adduttori',/adduct/i],['Glutei',/abduct|hip thrust|glute|gluteo/i],['Femorali',/leg curl|romanian|stacco rum|femoral|nordic/i],
  ['Quadricipiti',/squat|leg extension|leg press|affond|lunge|quadric/i],['Lombari',/hyperext|lombar|good morning/i],['Tricipiti',/skull|pushdown|overhead ext|french|tricip|dip|kickback/i],
  ['Bicipiti',/curl|bicip|chin/i],['Petto',/chest|croci|panca|petto|push-?up|fly|bench|pectoral/i],['Schiena',/lat |lat$|pulldown|rematore|row|trazion|pull-?up|dorsal/i],['Trapezio',/shrug|trapez/i]];
-var DBX=[
-['Chest manubri','Petto','Manubri','4x8','Spinta su panca piana, scapole addotte e gomiti a 45°.'],
-['Panca piana bilanciere','Petto','Bilanciere','4x6','Esercizio base di forza per il petto.'],
-['Chest press macchina','Petto','Macchina','3x10','Comoda per spingere vicino al cedimento in sicurezza.'],
-['Chest manubri 45°','Petto alto','Manubri','3x8-10','Panca inclinata a 30-45° per la parte alta.'],
-['Croci cavo alto','Petto basso','Cavi','3x12','Dall’alto verso il basso: parte bassa del petto.'],
-['Croci cavi bassi','Petto alto','Cavi','3x12','Dal basso verso l’alto: parte alta del petto.'],
-['Croci pec deck','Petto','Macchina','3x12','Isolamento con tensione costante.'],
-['Dip alle parallele','Petto basso','Corpo libero','3x8','Busto inclinato in avanti per coinvolgere il petto.'],
-['Push-up','Petto','Corpo libero','3xMAX','Corpo in linea, petto fino a terra.'],
-['Lat machine','Schiena','Cavi','4x8','Porta i gomiti verso le tasche, non tirare con le braccia.'],
-['Pulldown cavo singolo','Schiena','Cavi','3x10','Un braccio alla volta, più allungamento del dorsale.'],
-['Trazioni alla sbarra','Schiena','Sbarra','3xMAX','Presa prona, scapole verso il basso prima di tirare.'],
-['Rematore con bilanciere','Schiena','Bilanciere','3x8','Busto a 45°, schiena neutra.'],
-['Rematore manubrio a un braccio','Schiena','Manubri','3x10','Appoggio su panca, tira il gomito verso l’anca.'],
-['Low row 45°','Schiena','Cavi','3x10','Spessore della schiena, gomiti vicini al busto.'],
-['Pulley basso','Schiena','Cavi','3x10','Presa neutra, pausa di un secondo in contrazione.'],
-['T-bar row','Schiena','Bilanciere','3x8','Carico alto, busto stabile.'],
-['Pullover ai cavi','Schiena','Cavi','3x12','Braccia quasi tese, isola il dorsale.'],
-['Shrugs con manubri','Trapezio','Manubri','3x12','Spalle verso le orecchie, senza ruotarle.'],
-['Lento avanti manubri','Spalle anteriori','Manubri','3x8','Seduto con schienale, gomiti leggermente avanti.'],
-['Military press','Spalle anteriori','Bilanciere','4x6','In piedi, addome contratto.'],
-['Alzate frontali','Spalle anteriori','Manubri','3x12','Fino all’altezza degli occhi.'],
-['Lateral raises','Spalle laterali','Manubri','3x12','Gomiti leggermente piegati, senza slancio.'],
-['Alzate laterali ai cavi','Spalle laterali','Cavi','3x12','Tensione costante anche in basso.'],
-['Lateral machine','Spalle laterali','Macchina','3x12','Isolamento stabile dei deltoidi laterali.'],
-['Reverse fly','Spalle posteriori','Manubri','3x12','Busto inclinato, apri le braccia senza slanciare.'],
-['Face pull','Spalle posteriori','Cavi','3x15','Corda all’altezza del viso, gomiti alti.'],
-['Reverse pec deck','Spalle posteriori','Macchina','3x12','Isola i deltoidi posteriori.'],
-['Curl bilanciere EZ','Bicipiti','Bilanciere','3x8','Gomiti fermi lungo i fianchi.'],
-['Curl manubri alternato','Bicipiti','Manubri','3x10','Supina il polso durante la salita.'],
-['Curl su panca inclinata','Bicipiti (capo lungo)','Manubri','3x10','Braccia dietro il busto: massimo allungamento.'],
-['Bayesian curl ai cavi','Bicipiti (capo lungo)','Cavi','3x12','Di spalle al cavo, braccio dietro il corpo.'],
-['Spider curl','Bicipiti (capo breve)','Manubri','3x8','Petto sulla panca inclinata, braccia davanti al busto.'],
-['Curl alla Scott','Bicipiti (capo breve)','Bilanciere','3x8','Gomiti poggiati, non estendere del tutto in basso.'],
-['Hammer curl','Brachiale','Manubri','3x10','Presa neutra: brachiale e avambraccio.'],
-['Curl concentrato','Bicipiti','Manubri','3x12','Gomito sulla coscia, picco di contrazione.'],
-['Chin-up','Bicipiti','Sbarra','3xMAX','Presa supina, lavorano anche i dorsali.'],
-['Skull breaker','Tricipiti','Bilanciere','3x8','Bilanciere verso la fronte o oltre la testa.'],
-['Pushdown alla corda','Tricipiti','Cavi','3x10','Gomiti fermi, apri la corda in basso.'],
-['Single pushdown','Tricipiti','Cavi','3x10','Un braccio alla volta, più controllo.'],
-['Overhead extension','Tricipiti (capo lungo)','Cavi','3x12','Braccia sopra la testa: allunga il capo lungo.'],
-['French press manubrio','Tricipiti','Manubri','3x10','Da seduto, gomiti stretti.'],
-['Dip alle parallele (tricipiti)','Tricipiti','Corpo libero','3x8','Busto dritto, gomiti indietro.'],
-['Kickback ai cavi','Tricipiti','Cavi','3x12','Estensione completa del gomito.'],
-['Panca presa stretta','Tricipiti','Bilanciere','3x8','Mani a larghezza spalle.'],
-['Wrist curl','Avambracci','Manubri','3x15','Avambracci poggiati, escursione completa.'],
-['Reverse wrist curl','Avambracci','Manubri','3x15','Palmi in basso, carico leggero.'],
-['Reverse curl','Avambracci','Bilanciere','3x10','Presa prona: brachioradiale.'],
-['Farmer walk','Avambracci','Manubri','3x30s','Cammina con carico pesante e presa salda.'],
-['Serratus punch','Dentato','Manubri','3x12','Da sdraiato, spingi il manubrio verso il soffitto.'],
-['Push-up plus','Dentato','Corpo libero','3x12','Allarga le scapole in alto.'],
-['Cable crunch','Addome','Cavi','3x12','Fletti la colonna, non solo le anche.'],
-['Leg raises','Addome','Corpo libero','3x12','Bacino inclinato a fine movimento.'],
-['Dragon flag','Addome','Corpo libero','3xMAX','Molto intenso: parti dalla sola fase eccentrica.'],
-['Plank','Addome','Corpo libero','3x45s','Corpo in linea, glutei contratti.'],
-['Ab wheel','Addome','Corpo libero','3x10','Schiena neutra, non cedere in lombare.'],
-['Pallof press','Addome','Cavi','3x12','Anti-rotazione: resisti alla trazione del cavo.'],
-['Hyperext','Lombari','Corpo libero','3x12','Sali fino alla linea, senza iperestendere.'],
-['Good morning','Lombari','Bilanciere','3x10','Cerniera dell’anca con schiena neutra.'],
-['Superman','Lombari','Corpo libero','3x12','Pausa di un secondo in alto.'],
-['Hack squat','Quadricipiti','Macchina','4x8','La posizione dei piedi cambia il muscolo colpito.'],
-['Squat bilanciere','Quadricipiti','Bilanciere','4x6','Esercizio base per le gambe.'],
-['Front squat','Quadricipiti','Bilanciere','4x6','Busto più verticale, più quadricipiti.'],
-['Leg press','Quadricipiti','Macchina','4x10','Piedi bassi: quadricipiti; alti: glutei.'],
-['Leg extension','Quadricipiti','Macchina','3x12','Isolamento del quadricipite.'],
-['Affondi camminati','Quadricipiti','Manubri','3x10','Passo lungo per coinvolgere di più i glutei.'],
-['Bulgarian split squat','Quadricipiti','Manubri','3x8','Piede dietro appoggiato su una panca.'],
-['Sissy squat','Quadricipiti','Corpo libero','3x10','Allunga il retto femorale.'],
-['Seated leg curl','Femorali','Macchina','3x10','Da seduti i femorali sono più allungati.'],
-['Lying leg curl','Femorali','Macchina','3x10','Bacino ben aderente alla panca.'],
-['Romanian deadlift','Femorali','Bilanciere','4x6','Cerniera dell’anca, bilanciere vicino alle gambe.'],
-['Stacco a gambe tese','Femorali','Manubri','3x8','Gambe quasi tese, più femorali.'],
-['Nordic curl','Femorali','Corpo libero','3xMAX','Scendi lentamente, aiutati con le mani.'],
-['Hip thrust','Glutei','Bilanciere','4x8','Pausa in alto, mento verso il petto.'],
-['Abductor machine','Glutei','Macchina','3x15','Lavora il medio gluteo.'],
-['Affondi indietro','Glutei','Manubri','3x10','Busto leggermente in avanti.'],
-['Glute bridge','Glutei','Corpo libero','3x12','Spingi sui talloni, contrai in alto.'],
-['Cable kickback glutei','Glutei','Cavi','3x12','Non inarcare la schiena.'],
-['Step-up','Glutei','Manubri','3x10','Panca alta, spingi con il tallone.'],
-['Adductor machine','Adduttori','Macchina','3x12','Chiudi lentamente e controlla l’apertura.'],
-['Copenhagen plank','Adduttori','Corpo libero','3x20s','Gamba superiore appoggiata su una panca.'],
-['Squat sumo','Adduttori','Manubri','3x10','Piedi larghi, punte in fuori.'],
-['Calf in piedi','Polpacci','Macchina','3x12','Gastrocnemio: ginocchia tese, pausa in basso.'],
-['Sitting calf','Polpacci','Macchina','3x15','Soleo: ginocchia piegate.'],
-['Calf alla leg press','Polpacci','Macchina','3x15','Spingi sulle punte con escursione completa.'],
-['Tibialis raise','Altro','Corpo libero','3x15','Per i tibiali, utile anche per le caviglie.']];
-var MOBDB=[
-['Open book','Colonna toracica','U','1x8 per lato','Sdraiato su un fianco, ruota il torace seguendo la mano.'],
-['Cat-camel','Colonna toracica','UL','1x8','In quadrupedia alterna schiena arrotondata ed estesa.'],
-['Thread the needle','Colonna toracica','U','1x8 per lato','In quadrupedia infila un braccio sotto l’altro e ruota.'],
-['Estensioni toraciche su foam roller','Colonna toracica','U','1x10','Rullo sotto le scapole, estendi la parte alta della schiena.'],
-['Wall slides','Spalle e scapole','U','1x10','Schiena e braccia al muro, fai scivolare le braccia in alto.'],
-['Band pull-apart','Spalle e scapole','U','1x15','Elastico leggero, apri le braccia portando le scapole indietro.'],
-['Extrarotazione con elastico','Spalle e scapole','U','1x12 per lato','Gomito al fianco a 90°, ruota l’avambraccio all’esterno.'],
-['Scap push-up','Spalle e scapole','U','1x10','In plank, muovi solo le scapole.'],
-['Shoulder dislocates con elastico','Spalle e scapole','U','1x10','Passa l’elastico da davanti a dietro con le braccia tese.'],
-['Y-T-W raise prono','Spalle e scapole','U','1x6 per lettera','A pancia in giù, solleva le braccia a Y, T e W.'],
-['Mobilità dei polsi','Polsi e gomiti','U','1x10 per direzione','Cerchi, flessione ed estensione del polso.'],
-['Prayer stretch','Polsi e gomiti','U','2x20s','Palmi uniti davanti al petto, abbassa le mani.'],
-['90/90 hip rotations','Anche','L','1x8 per lato','Da seduto, ginocchia a 90°, passa da un lato all’altro.'],
-['World’s greatest stretch','Anche','L','1x5 per lato','Affondo profondo, ruota il busto e porta il braccio in alto.'],
-['Couch stretch','Anche','L','2x30s per lato','Ginocchio a terra, piede dietro su un rialzo, anca in avanti.'],
-['Cossack squat','Anche','L','1x6 per lato','Squat laterale profondo con l’altra gamba tesa.'],
-['Hip airplane','Anche','L','1x5 per lato','Su una gamba, ruota il bacino aprendo l’anca.'],
-['Deep squat hold','Anche','L','2x30s','Accosciata profonda, i gomiti spingono le ginocchia in fuori.'],
-['Frog stretch','Anche','L','2x30s','In quadrupedia, ginocchia larghe, siediti indietro.'],
-['Squat a corpo libero con pausa','Anche','L','1x8','Scendi in profondità, pausa di 2 secondi in basso.'],
-['Knee-to-wall','Caviglie','L','1x10 per lato','Tallone a terra, porta il ginocchio al muro.'],
-['Ankle circles','Caviglie','L','1x10 per direzione','Cerchi lenti della caviglia.'],
-['Glute bridge','Core e bacino','L','1x12','Spingi i talloni, bacino in alto.'],
-['Clamshell con elastico','Core e bacino','L','1x15 per lato','Sul fianco, apri il ginocchio contro l’elastico.'],
-['Dead bug','Core e bacino','UL','1x8 per lato','Sulla schiena, muovi braccio e gamba opposti con la lombare aderente.'],
-['Bird dog','Core e bacino','UL','1x8 per lato','In quadrupedia, estendi braccio e gamba opposti.'],
-['Leg swings','Core e bacino','L','1x10 per lato','Oscilla la gamba avanti-indietro e di lato.'],
-['Chin tucks','Collo','U','1x10','Ritrai il mento senza inclinare la testa.'],
-['Rotazioni del collo controllate','Collo','U','1x5 per lato','Ruota lentamente la testa tenendo le spalle rilassate.']];
+/* database di esercizi, mobilità e routine pronte: file separato esercizi.json (lo genera tools/db_build.py).
+   Si legge all'avvio, prima di disegnare l'app (richiesta sincrona: i dati servono subito, e il service worker
+   la serve dalla copia offline). Se non arriva, si usa la copia salvata nel telefono all'ultima lettura riuscita.
+   DBX: [nome, muscolo, attrezzo, serie, descrizione, unilaterale 0/1, recupero consigliato in s]
+   MOBDB: [nome, zona, gruppo U/L/UL, dose, descrizione] · MOBR: routine di mobilità pronte */
+var DBJ=(function(){var j=null,t='';try{var x=new XMLHttpRequest();x.open('GET','esercizi.json',false);x.send();if((x.status==200||x.status==0)&&x.responseText){t=x.responseText;j=JSON.parse(t)}}catch(e){j=null}
+ if(j&&j.esercizi){try{if(localStorage.getItem('nu_db_v1')!==t)localStorage.setItem('nu_db_v1',t)}catch(e){}}
+ else{try{j=JSON.parse(localStorage.getItem('nu_db_v1')||'null')}catch(e){j=null}}
+ return j&&j.esercizi?j:{esercizi:[],mobilita:[],routine:[]}})();
+var DBX=DBJ.esercizi.map(function(e){return [e.nome,e.muscolo,e.attrezzo,e.serie,e.descrizione,e.uni?1:0,+e.rec||0]});
+var MOBDB=(DBJ.mobilita||[]).map(function(m){return [m.nome,m.zona,m.gruppo,m.dose,m.descrizione]}),MOBR=DBJ.routine||[];
 var MAREE=['Spalle e scapole','Colonna toracica','Anche','Caviglie','Polsi e gomiti','Core e bacino','Collo'];
 var AREAMAP={'Quadricipiti':['Anche','Caviglie'],'Glutei':['Anche','Core e bacino'],'Femorali':['Anche'],'Adduttori':['Anche'],'Polpacci':['Caviglie'],'Petto':['Spalle e scapole','Colonna toracica'],'Spalle anteriori':['Spalle e scapole'],'Spalle laterali':['Spalle e scapole'],'Spalle posteriori':['Spalle e scapole'],'Dentato':['Spalle e scapole'],'Schiena':['Colonna toracica','Spalle e scapole'],'Trapezio':['Colonna toracica','Collo'],'Bicipiti':['Polsi e gomiti'],'Tricipiti':['Polsi e gomiti','Spalle e scapole'],'Avambracci':['Polsi e gomiti'],'Addome':['Core e bacino'],'Lombari':['Core e bacino','Colonna toracica']};
 var TARGET={'Petto':[10,20],'Schiena':[10,20],'Trapezio':[4,12],'Spalle laterali':[8,16],'Spalle posteriori':[6,14],'Bicipiti':[8,16],'Tricipiti':[8,16],'Avambracci':[4,12],'Addome':[6,16],'Quadricipiti':[10,20],'Femorali':[8,16],'Glutei':[6,16],'Polpacci':[8,16]};
@@ -722,7 +616,7 @@ function exAll(tr){var box=tr.querySelector('.exsug'),mu=tr.querySelector('selec
 function exPick(ev){var a=ev.target.closest('[data-exdb],[data-exall]');if(a&&ev.type=='click'){var t=a.closest('.exe');if(a.hasAttribute('data-exall'))t.querySelector('select[data-f=mu]').value='Altro';exAll(t);return}
  var b=ev.target.closest('[data-pick]');if(!b)return;ev.preventDefault();var tr=b.closest('.exe'),d=DBX[+b.getAttribute('data-pick')];
  var e=DRAFT.sessions[+tr.getAttribute('data-i')].ex[+tr.getAttribute('data-j')];e.name=d[0];e.mu=MUSCOLI.indexOf(d[1])>=0?d[1]:guess(d[0]);e.auto=0;
- if(!e.sr||e.sr=='3x10')e.sr=d[3];if(!e.note)e.note=d[4];
+ if(!e.sr||e.sr=='3x10')e.sr=d[3];if(!e.note)e.note=d[4];if(d[5]&&!e.uni){e.uni=1;e._open=true;setTimeout(renderProg,0)}
  var q=function(s){return tr.querySelector(s)};q('input[data-f=name]').value=e.name;q('select[data-f=mu]').value=e.mu;q('input[data-f=sr]').value=e.sr;q('input[data-f=note]').value=e.note;
  if(!e._vcustom){e._vt=varsToText(catVars(e.name));var vi=q('input[data-f=vars]');if(vi)vi.value=e._vt}
  q('.exs b').textContent=e.name;q('.exs .tg').textContent=e.mu;q('summary .srb').textContent=e.sr;var bx=q('.exsug');bx.hidden=true;delete bx.dataset.keep;bx.innerHTML=''}
@@ -800,7 +694,7 @@ function bestSession(p,g){
 function addExTo(pid,si,d){
  var useD=EDITP&&pid==ACT,p=useD?DRAFT:prog(pid);if(!p)return;var s=p.sessions[si];if(!s)return;
  if(s.ex.some(function(e){return norm(e.name)==norm(d[0])})){PMSG='«'+d[0]+'» è già in «'+s.label+'».';renderProg();return}
- s.ex.push({name:d[0],sr:d[3],note:'',mu:d[1],vars:catVars(d[0])});
+ var ne={name:d[0],sr:d[3],note:'',mu:d[1],vars:catVars(d[0])};if(d[5])ne.uni=1;s.ex.push(ne);
  PMSG='Aggiunto «'+d[0]+'» a «'+s.label+'» ('+p.name+').';
  if(useD){renderProg()}else{savePlans();afterPlanChange()}
 }
@@ -832,7 +726,7 @@ function askAdd(d,si){
   function(){var v=$('cfmT').value,k=v.lastIndexOf(':');if(EDITP)BOOK.i=+v.slice(k+1);addExTo(v.slice(0,k),+v.slice(k+1),d)});
 }
 function dbItem(d,i,btn,has,extra){
- return '<div class="dbi"><div><b>'+esc(d[0])+'</b> <small class="tg">'+esc(d[1])+' · '+esc(d[2])+' · '+esc(d[3])+(has?' · già in scheda':'')+'</small><div class="tg">'+esc(d[4])+'</div>'+(extra?'<div class="tg">'+extra+'</div>':'')+'</div>'+btn+'</div>';
+ return '<div class="dbi"><div><b>'+esc(d[0])+'</b> <small class="tg">'+esc(d[1])+' · '+esc(d[2])+' · '+esc(d[3])+(d[5]?' · unilaterale':'')+(d[6]?' · recupero '+recTxt(d[6]):'')+(has?' · già in scheda':'')+'</small><div class="tg">'+esc(d[4])+'</div>'+(extra?'<div class="tg">'+extra+'</div>':'')+'</div>'+btn+'</div>';
 }
 function sugHtml(p){
  var w={};weekly(p).forEach(function(x){var g=grp(x.m);w[g]=(w[g]||0)+x.sets});
@@ -883,7 +777,7 @@ function chooserHtml(){
 function makeProg(ti){
  var np;
  if(ti<0)np={id:newId('p'),name:'Nuovo programma',sessions:[{label:'Giorno 1',day:-1,mob:'UL',ex:[{name:'Nuovo esercizio',sr:'3x10',note:'',mu:'Altro',vars:[]}]}],notes:''};
- else{var t=TPLS[ti],nm='Scheda '+t.n,k=2;while(PROGS.some(function(x){return x.name==nm}))nm='Scheda '+t.n+' ('+(k++)+')';np={id:newId('p'),name:nm,notes:'',sessions:t.s.map(function(x){return {label:x.l,day:x.d,mob:x.m,ex:x.e.map(function(nm){var d=dbFind(nm);return {name:nm,sr:d?d[3]:'3x10',note:'',mu:d?d[1]:guess(nm),vars:catVars(nm)}})}})}}
+ else{var t=TPLS[ti],nm='Scheda '+t.n,k=2;while(PROGS.some(function(x){return x.name==nm}))nm='Scheda '+t.n+' ('+(k++)+')';np={id:newId('p'),name:nm,notes:'',sessions:t.s.map(function(x){return {label:x.l,day:x.d,mob:x.m,ex:x.e.map(function(nm){var d=dbFind(nm),o={name:nm,sr:d?d[3]:'3x10',note:'',mu:d?d[1]:guess(nm),vars:catVars(nm)};if(d&&d[5])o.uni=1;return o})}})}}
  PROGS.push(np);ACT=np.id;NEWP=np.id;NEWSEL=false;EDITP=true;DRAFT=clone(np);renderProg();
 }
 function onDbf(ev){
@@ -952,7 +846,7 @@ function renderMob(){
  h+='<ol class="mlist">'+a.map(function(x,i){return '<li class="mi"><span class="mn" aria-hidden="true">'+(i+1)+'</span><div class="mt"><b>'+esc(x.n)+'</b><span class="tg">'+esc([x.d,x.a].filter(Boolean).join(' · '))+'</span>'+(x.h?'<div class="tg">'+esc(x.h)+'</div>':'')+mobQa(x.n)+'</div><span class="ma">'
   +'<button class="btns" type="button" data-mup="'+i+'" aria-label="Sposta su: '+esc(x.n)+'"'+(i?'':' disabled')+'>↑</button><button class="btns" type="button" data-mdn="'+i+'" aria-label="Sposta giù: '+esc(x.n)+'"'+(i<a.length-1?'':' disabled')+'>↓</button>'
   +'<button class="btns" type="button" data-med="'+i+'">Modifica</button><button class="btns" type="button" data-mrm="'+i+'">Togli</button></span></li>'}).join('')+'</ol>';
- h+='<div class="mfoot"><button class="btnp" type="button" data-mnew="1">＋ Aggiungi esercizio</button>'+(MOBX.t?'<button class="btns" type="button" data-mres="1">Ripristina la routine di base</button>':'')+'</div>';
+ h+='<div class="mfoot"><button class="btnp" type="button" data-mnew="1">＋ Aggiungi esercizio</button>'+(MOBR.length?'<button class="btns" type="button" data-mrt="1">Routine pronte</button>':'')+(MOBX.t?'<button class="btns" type="button" data-mres="1">Ripristina la routine di base</button>':'')+'</div>';
  if(g=='L')h+='<p class="tg">Se hai fastidio ai lombari, aggiungi 1x8 di cat-camel prima di stacchi e iperestensioni.</p>';
  h+='<p class="tg">Usa mobilità attiva e movimenti dinamici, senza stretching statico lungo prima dei carichi. Dopo la mobilità fai 2-3 serie di riscaldamento progressive sul primo esercizio.</p>';
  host.innerHTML=h;
@@ -1000,8 +894,24 @@ function askMob(g,i){
   +'<label class="cfl">Aggiungi a<select id="cfmT"><option value="U"'+(g=='U'?' selected':'')+'>Mobilità Upper</option><option value="L"'+(g=='L'?' selected':'')+'>Mobilità Lower</option></select></label><p class="tg">Va in fondo alla routine scelta e conta nella nota prima delle sedute.</p>',
   function(){doMobAdd($('cfmT').value,i)});
 }
+/* routine pronte: si sceglie una routine e la si mette nella mobilità Upper o Lower, in fondo o al posto di quella attuale */
+function mobRoutines(){
+ var h='<p class="tg">Routine già composte con gli esercizi del database: puoi aggiungerle in fondo alla tua mobilità o usarle al posto di quella attuale.</p>';
+ MOBR.forEach(function(r,i){var n=r.esercizi.length;
+  h+='<div class="dbi"><div><b>'+esc(r.nome)+'</b> <small class="tg">'+n+' esercizi · circa '+mobMinN(n)+' min</small><div class="tg">'+esc(r.descrizione)+'</div><div class="tg">'+esc(r.esercizi.join(' · '))+'</div></div><span class="mb"><button class="btns" type="button" data-mrp="'+i+'">Usa</button></span></div>'});
+ cfmOpen('Routine pronte',h,function(){});$('cfmOk').textContent='Chiudi';$('cfmNo').style.display='none'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#cfm [data-mrp]');if(!b)return;var i=+b.getAttribute('data-mrp');cfmClose();mobUseRoutine(i)});
+function mobUseRoutine(i){var r=MOBR[i];if(!r)return;var g0=r.gruppo=='L'?'L':(r.gruppo=='U'?'U':MOBG);
+ setTimeout(function(){cfmOpen('Usare «'+r.nome+'»?','<p class="tg">'+esc(r.esercizi.join(' · '))+'</p>'
+  +'<label class="cfl">Nella mobilità<select id="mrG"><option value="U"'+(g0=='U'?' selected':'')+'>Mobilità Upper</option><option value="L"'+(g0=='L'?' selected':'')+'>Mobilità Lower</option></select></label>'
+  +'<label class="cfl">Come<select id="mrM"><option value="add">Aggiungi in fondo (salta quelli già presenti)</option><option value="rep">Sostituisci la routine attuale</option></select></label>',
+  function(){var g=$('mrG').value,rp=$('mrM').value=='rep',have={},n=0;if(rp)MOBX[g]=[];MOBX[g].forEach(function(x){have[nk(x.n)]=1});
+   r.esercizi.forEach(function(nm){if(have[nk(nm)])return;var m=mobDb(nm);MOBX[g].push(mobItem(nm,m?m[3]:'',m?m[4]:'',m?m[1]:''));have[nk(nm)]=1;n++});
+   MOBG=g;MMSG=(rp?'Mobilità '+(g=='U'?'Upper':'Lower')+' sostituita con «'+r.nome+'».':'Aggiunti '+n+' esercizi da «'+r.nome+'».');saveMobx();mobChanged()});
+  $('cfmOk').textContent='Usa'},340)}
 function onMob(ev){
  var t=ev.target,b,a=MOBX[MOBG];
+ if(t.closest('[data-mrt]')){mobRoutines();return}
  if(b=t.closest('[data-mobs]')){mobDayForm(+b.getAttribute('data-mobs'));return}
  if(b=t.closest('[data-mg]')){MOBG=b.getAttribute('data-mg');renderMob();return}
  if(b=t.closest('[data-mxadd]')){var q=b.getAttribute('data-mxadd').split(':');askMob(q[0],+q[1]);return}
@@ -1405,6 +1315,7 @@ function restBase(name,sr,mu){var it={base:name,vr:'',sr:sr||'',mu:mu||''};retur
 function recOf(e){var v=parseInt(e&&e.rec,10);return v>0?v:restBase(e.name,e.sr,e.mu)}
 function restSecs(it){var pe=planExIn(cur.plan,it.bk)||planEx(it.bk),v=pe?parseInt(pe.rec,10):0;if(v>0)return v;return restRule(it,curMu(it)||'')}
 function restRule(it,mu){
+ var dd=dbFind(it.base);if(dd&&dd[6])return dd[6];
  var nm=(it.base+' '+(it.vr||'')).toLowerCase(),fm=String(it.sr).match(/x\s*(\d+)/i),first=fm?+fm[1]:10;
  if(/deadlift|stacco|hack|squat|leg press/.test(nm))return 180;
  if(first<=6||/panca|chest|press|rematore|row|lat |lat$|pulldown|trazion|chin|dip|military|lento|thrust|affond|split|step|t-bar|pullover/.test(nm))return 120;
@@ -2245,7 +2156,7 @@ var SETRE=/(\d+(?:\s*-\s*\d+)?)\s*[x×*]\s*(\d+(?:\s*-\s*\d+)?|max)(\s*\+\s*max)
 function dayIdx(t){t=String(t||'').toLowerCase();for(var i=0;i<7;i++){var g=GIORNI[i].replace('ì','i');if(t.indexOf(g)>=0||t.indexOf(GIORNI[i])>=0)return i}
  var ab={lun:1,mar:2,mer:3,gio:4,ven:5,sab:6,dom:0,mon:1,tue:2,wed:3,thu:4,fri:5,sat:6,sun:0};var m=t.match(/^(lun|mar|mer|gio|ven|sab|dom|mon|tue|wed|thu|fri|sat|sun)\b/);return m?ab[m[1]]:-1}
 function cleanName(s){return String(s||'').replace(/^[\s\-•*·–—>\d.)]+/,'').replace(/[\s:\-–—,;]+$/,'').trim()}
-function mkEx(name,sr,note){name=cleanName(name);var d=dbFind(name);return {name:name,sr:sr||(d?d[3]:'3x10'),note:(note||'').trim(),mu:d?d[1]:guess(name),vars:catVars(name)}}
+function mkEx(name,sr,note){name=cleanName(name);var d=dbFind(name),o={name:name,sr:sr||(d?d[3]:'3x10'),note:(note||'').trim(),mu:d?d[1]:guess(name),vars:catVars(name)};if(d&&d[5])o.uni=1;return o}
 /* righe di una tabella: con intestazione si usano le colonne, senza si riconoscono giorni ed esercizi */
 function rowsToSessions(rows){
  rows=rows.map(function(r){return r.map(function(c){return String(c==null?'':c).trim()})}).filter(function(r){return r.some(function(c){return c})});
