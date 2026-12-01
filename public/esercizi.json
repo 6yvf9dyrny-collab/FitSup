@@ -158,7 +158,7 @@
   },
   {
    "nome": "Lento avanti manubri",
-   "muscolo": "Spalle anteriori",
+   "muscolo": "Deltoidi anteriori",
    "attrezzo": "Manubri",
    "serie": "3x8",
    "descrizione": "Seduto con schienale, gomiti leggermente avanti.",
@@ -166,7 +166,7 @@
   },
   {
    "nome": "Military press",
-   "muscolo": "Spalle anteriori",
+   "muscolo": "Deltoidi anteriori",
    "attrezzo": "Bilanciere",
    "serie": "4x6",
    "descrizione": "In piedi, addome contratto.",
@@ -174,7 +174,7 @@
   },
   {
    "nome": "Alzate frontali",
-   "muscolo": "Spalle anteriori",
+   "muscolo": "Deltoidi anteriori",
    "attrezzo": "Manubri",
    "serie": "3x12",
    "descrizione": "Fino all’altezza degli occhi.",
@@ -182,7 +182,7 @@
   },
   {
    "nome": "Lateral raises",
-   "muscolo": "Spalle laterali",
+   "muscolo": "Deltoidi laterali",
    "attrezzo": "Manubri",
    "serie": "3x12",
    "descrizione": "Gomiti leggermente piegati, senza slancio.",
@@ -190,7 +190,7 @@
   },
   {
    "nome": "Alzate laterali ai cavi",
-   "muscolo": "Spalle laterali",
+   "muscolo": "Deltoidi laterali",
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Tensione costante anche in basso.",
@@ -199,7 +199,7 @@
   },
   {
    "nome": "Lateral machine",
-   "muscolo": "Spalle laterali",
+   "muscolo": "Deltoidi laterali",
    "attrezzo": "Macchina",
    "serie": "3x12",
    "descrizione": "Isolamento stabile dei deltoidi laterali.",
@@ -207,7 +207,7 @@
   },
   {
    "nome": "Reverse fly",
-   "muscolo": "Spalle posteriori",
+   "muscolo": "Deltoidi posteriori",
    "attrezzo": "Manubri",
    "serie": "3x12",
    "descrizione": "Busto inclinato, apri le braccia senza slanciare.",
@@ -215,7 +215,7 @@
   },
   {
    "nome": "Face pull",
-   "muscolo": "Spalle posteriori",
+   "muscolo": "Deltoidi posteriori",
    "attrezzo": "Cavi",
    "serie": "3x15",
    "descrizione": "Corda all’altezza del viso, gomiti alti.",
@@ -223,7 +223,7 @@
   },
   {
    "nome": "Reverse pec deck",
-   "muscolo": "Spalle posteriori",
+   "muscolo": "Deltoidi posteriori",
    "attrezzo": "Macchina",
    "serie": "3x12",
    "descrizione": "Isola i deltoidi posteriori.",
@@ -1030,7 +1030,7 @@
   },
   {
    "nome": "Arnold press",
-   "muscolo": "Spalle anteriori",
+   "muscolo": "Deltoidi anteriori",
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Parti con i palmi verso di te e ruota salendo.",
@@ -1038,7 +1038,7 @@
   },
   {
    "nome": "Shoulder press macchina",
-   "muscolo": "Spalle anteriori",
+   "muscolo": "Deltoidi anteriori",
    "attrezzo": "Macchina",
    "serie": "3x10",
    "descrizione": "Spingi sopra la testa senza staccare la schiena.",
@@ -1046,7 +1046,7 @@
   },
   {
    "nome": "Lento avanti Smith",
-   "muscolo": "Spalle anteriori",
+   "muscolo": "Deltoidi anteriori",
    "attrezzo": "Smith machine",
    "serie": "3x8",
    "descrizione": "Da seduto, bilanciere guidato davanti al viso.",
@@ -1054,7 +1054,7 @@
   },
   {
    "nome": "Landmine press",
-   "muscolo": "Spalle anteriori",
+   "muscolo": "Deltoidi anteriori",
    "attrezzo": "Bilanciere",
    "serie": "3x10",
    "descrizione": "Bilanciere in un angolo, spingi in alto e in avanti.",
@@ -1063,7 +1063,7 @@
   },
   {
    "nome": "Push press",
-   "muscolo": "Spalle anteriori",
+   "muscolo": "Deltoidi anteriori",
    "attrezzo": "Bilanciere",
    "serie": "4x5",
    "descrizione": "Piccola spinta delle gambe per sollevare più peso.",
@@ -1071,7 +1071,7 @@
   },
   {
    "nome": "Alzate frontali ai cavi",
-   "muscolo": "Spalle anteriori",
+   "muscolo": "Deltoidi anteriori",
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Cavo basso tra le gambe, sali fino alle spalle.",
@@ -1079,7 +1079,7 @@
   },
   {
    "nome": "Pike push-up",
-   "muscolo": "Spalle anteriori",
+   "muscolo": "Deltoidi anteriori",
    "attrezzo": "Corpo libero",
    "serie": "3xMAX",
    "descrizione": "Bacino in alto, testa verso terra tra le mani.",
@@ -1087,7 +1087,7 @@
   },
   {
    "nome": "Alzate laterali sedute",
-   "muscolo": "Spalle laterali",
+   "muscolo": "Deltoidi laterali",
    "attrezzo": "Manubri",
    "serie": "3x12",
    "descrizione": "Da seduto per togliere lo slancio.",
@@ -1095,7 +1095,7 @@
   },
   {
    "nome": "Alzate laterali su panca inclinata",
-   "muscolo": "Spalle laterali",
+   "muscolo": "Deltoidi laterali",
    "attrezzo": "Manubri",
    "serie": "3x12",
    "descrizione": "Sdraiato su un fianco sulla panca inclinata, un braccio alla volta.",
@@ -1104,7 +1104,7 @@
   },
   {
    "nome": "Alzate laterali con elastico",
-   "muscolo": "Spalle laterali",
+   "muscolo": "Deltoidi laterali",
    "attrezzo": "Elastico",
    "serie": "3x15",
    "descrizione": "Elastico sotto i piedi, sali fino alle spalle.",
@@ -1112,7 +1112,7 @@
   },
   {
    "nome": "Tirata al mento manubri",
-   "muscolo": "Spalle laterali",
+   "muscolo": "Deltoidi laterali",
    "attrezzo": "Manubri",
    "serie": "3x12",
    "descrizione": "Presa larga, gomiti più alti delle mani.",
@@ -1120,7 +1120,7 @@
   },
   {
    "nome": "Y raise ai cavi",
-   "muscolo": "Spalle laterali",
+   "muscolo": "Deltoidi laterali",
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Cavi incrociati dal basso, braccia a Y sopra la testa.",
@@ -1128,7 +1128,7 @@
   },
   {
    "nome": "Reverse fly ai cavi",
-   "muscolo": "Spalle posteriori",
+   "muscolo": "Deltoidi posteriori",
    "attrezzo": "Cavi",
    "serie": "3x15",
    "descrizione": "Cavi incrociati all’altezza delle spalle, apri le braccia.",
@@ -1136,7 +1136,7 @@
   },
   {
    "nome": "Reverse fly su panca inclinata",
-   "muscolo": "Spalle posteriori",
+   "muscolo": "Deltoidi posteriori",
    "attrezzo": "Manubri",
    "serie": "3x12",
    "descrizione": "Petto sulla panca, apri le braccia verso l’esterno.",
@@ -1144,7 +1144,7 @@
   },
   {
    "nome": "Rematore alto al cavo",
-   "muscolo": "Spalle posteriori",
+   "muscolo": "Deltoidi posteriori",
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Corda al viso, gomiti alti e larghi.",
@@ -1152,7 +1152,7 @@
   },
   {
    "nome": "Face pull con elastico",
-   "muscolo": "Spalle posteriori",
+   "muscolo": "Deltoidi posteriori",
    "attrezzo": "Elastico",
    "serie": "3x15",
    "descrizione": "Elastico all’altezza del viso, tira verso la fronte.",
@@ -1160,7 +1160,7 @@
   },
   {
    "nome": "Extrarotazione ai cavi",
-   "muscolo": "Spalle posteriori",
+   "muscolo": "Deltoidi posteriori",
    "attrezzo": "Cavi",
    "serie": "3x15",
    "descrizione": "Gomito al fianco a 90°, ruota l’avambraccio all’esterno.",
@@ -2041,7 +2041,7 @@
   },
   {
    "nome": "Kettlebell press",
-   "muscolo": "Spalle anteriori",
+   "muscolo": "Deltoidi anteriori",
    "attrezzo": "Kettlebell",
    "serie": "3x8",
    "descrizione": "Dalla spalla sopra la testa, polso dritto.",
