@@ -554,7 +554,6 @@ html[data-theme=light] #rest.show{box-shadow:0 10px 30px rgba(0,0,0,.15),0 0 0 1
 
 
 .bmap .mpre{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:var(--s2)}.bmap .mpre::-webkit-scrollbar{display:none}.bmap .mpre button{flex:none}
-.bmap .mpre .mclr{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
 .msel{list-style:none;padding:0;margin:0 0 var(--s3);display:flex;flex-direction:column;gap:6px}
 .msel li{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"i n e" "i s e";column-gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
 .msel li i{grid-area:i;width:12px;height:12px;border-radius:3px;background:#D9D7D5}.msel li i.mu1{background:#CFEFC6}.msel li i.mu2{background:var(--acc)}
@@ -1283,7 +1282,7 @@ function mapHtml(p){
   info='<b>'+MAPS.length+(MAPS.length==1?' muscolo scelto':' muscoli scelti')+'</b> · '+tot+' serie'+per+' · '+ok+' su '+MAPS.length+' al minimo consigliato'}
  else info='<b>'+on+'</b> muscoli allenati su '+MAPG.length+(MAPD<0?' in tutta la scheda. Tocca uno o più muscoli o scegli un gruppo; tocca un giorno per vedere solo quello.':' in questo giorno. Tocca di nuovo «'+esc(p.sessions[MAPD].label)+'» per tornare a tutta la scheda.');
  h+='<div class="chips mpre">'+MAPPRE.map(function(x,i){var on2=x[1].every(mapSel)&&MAPS.length==x[1].length;return '<button type="button" data-mpre="'+i+'"'+(on2?' class="on"':'')+'>'+x[0]+'</button>'}).join('')
-  +(MAPS.length?'<button type="button" data-mpre="x" class="mclr">✕ Azzera</button>':'')+'</div>';
+  +'</div>';
  h+='<p class="minfo">'+info+'</p>';
  if(MAPS.length){
   /* dettaglio dei muscoli scelti ed esercizi della scheda che li allenano */
@@ -2801,17 +2800,21 @@ var KEY='nu_tutorial_v1',ST=[
  {tab:'pm',t:'#mobBody',h:'Mobilità',p:['La routine da fare prima di allenarti: aggiungi, modifica e riordina gli esercizi.']},
  {tab:'pi',t:'#tutRow',h:'Opzioni',p:['Qui scegli il tema chiaro o scuro, importi schede e gestisci l’account.','Da «Guida» puoi rivedere questo tutorial.']},
  {c:1,h:'Tutto pronto',p:['Buon allenamento!'],last:1}];
-var i=0,root=null,prevTab='pg',vis=[];
+var i=0,root=null,prevTab='pg',vis=[],hist=false;
 function $q(sel){var a=sel.split(',');for(var k=0;k<a.length;k++){var e=document.querySelector(a[k]);if(e&&e.getClientRects().length)return e}return null}
 function curTab(){var a=document.querySelector('#tabs a.on');return a?a.getAttribute('data-p'):'pg'}
 function seen(){try{return !!localStorage.getItem(KEY)}catch(e){return true}}
 function done(){try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}}
-function close(){done();if(root){root.remove();root=null}removeEventListener('resize',place);removeEventListener('scroll',place,true);document.removeEventListener('click',onTap,true);document.removeEventListener('keydown',onKey);
+function onPop(){if(root){hist=false;close()}}
+function close(){done();if(root){root.remove();root=null}removeEventListener('popstate',onPop);if(hist){hist=false;try{history.back()}catch(e){}}removeEventListener('resize',place);removeEventListener('scroll',place,true);document.removeEventListener('click',onTap,true);document.removeEventListener('keydown',onKey);
  if(window.showTab)window.showTab(prevTab)}
 function start(){if(root)return;prevTab=curTab();i=0;
  root=document.createElement('div');root.className='tut';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Tutorial di FitSup');
  root.innerHTML='<div class="tut-b"></div><div class="tut-b"></div><div class="tut-b"></div><div class="tut-b"></div><div class="tut-h"></div><div class="tut-c" aria-live="polite"></div>';
- document.body.appendChild(root);addEventListener('resize',place);addEventListener('scroll',place,true);document.addEventListener('click',onTap,true);document.addEventListener('keydown',onKey);show()}
+ document.body.appendChild(root);
+ /* una voce in più nella cronologia: il tasto Indietro di Android chiude il tutorial invece dell'app */
+ try{history.pushState({tut:1},'',location.href);hist=true;addEventListener('popstate',onPop)}catch(e){}
+ addEventListener('resize',place);addEventListener('scroll',place,true);document.addEventListener('click',onTap,true);document.addEventListener('keydown',onKey);show()}
 function onKey(e){if(!root)return;if(e.key=='Escape')close();else if(e.key=='ArrowRight')go(1);else if(e.key=='ArrowLeft')go(-1)}
 function onTap(e){if(!root)return;var s=ST[i];if(s.tap&&e.target.closest(s.t)&&!e.target.closest('.tut'))setTimeout(function(){go(1)},60)}
 function go(d){var n=i+d;if(n<0)return;if(n>=ST.length){close();return}

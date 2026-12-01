@@ -8,6 +8,9 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.media.AudioAttributes;
+import android.media.RingtoneManager;
+import android.net.Uri;
 import android.os.Build;
 
 import org.json.JSONArray;
@@ -17,7 +20,7 @@ import java.util.Calendar;
 
 /** Notifiche di FitSup: timer di recupero, fine recupero e promemoria settimanali. */
 final class Notify {
-    static final String CH_LIVE = "rest_timer", CH_END = "rest_end", CH_REM = "reminders";
+    static final String CH_LIVE = "rest_timer", CH_END = "rest_end_alarm", CH_REM = "reminders";
     static final int ID_LIVE = 1, ID_END = 2, ID_REM = 100;
     static final String ACT_END = "app.fitsup.android.REST_END", ACT_REM = "app.fitsup.android.REMINDER";
     private static final String PREFS = "fitsup";
@@ -34,9 +37,20 @@ final class Notify {
         live.enableVibration(false);
         live.setShowBadge(false);
         live.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
+        // Fine recupero con il suono della sveglia (come un timer), non quello delle notifiche.
+        // Il suono di un canale non si può cambiare dopo la creazione: canale nuovo, il vecchio «rest_end» si toglie.
+        nm.deleteNotificationChannel("rest_end");
         NotificationChannel end = new NotificationChannel(CH_END, "Fine recupero", NotificationManager.IMPORTANCE_HIGH);
-        end.setDescription("Suona quando il recupero è finito.");
+        end.setDescription("Suona come un timer quando il recupero è finito.");
+        Uri alarm = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
+        if (alarm == null) alarm = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
+        end.setSound(alarm, new AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_ALARM)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build());
         end.enableVibration(true);
+        end.setVibrationPattern(new long[] { 0, 500, 250, 500, 250, 500 });
+        end.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
         NotificationChannel rem = new NotificationChannel(CH_REM, "Promemoria allenamento", NotificationManager.IMPORTANCE_DEFAULT);
         nm.createNotificationChannel(live);
         nm.createNotificationChannel(end);
