@@ -500,7 +500,6 @@ html:not(.locked) main{position:relative;z-index:1}
 #progBody .ppg .pd button.on{width:16px;background:var(--acc)}
 #progBody .ptop{display:flex;justify-content:center;gap:8px;margin:0 0 12px}
 #progBody .ptop button{width:64px;height:32px;min-height:32px;padding:0;border-radius:8px;display:inline-flex;align-items:center;justify-content:center}
-#progBody .ptop [data-pedit]{background:var(--acc-soft);border-color:color-mix(in srgb,var(--acc) 45%,transparent);color:var(--acc)}
 #progBody .ptop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #progBody .pdel{display:flex;flex-direction:column;gap:8px}#progBody .pdel button{min-height:40px;font-size:var(--t-s)}
 #progBody .dbx>summary{list-style:none;display:block;position:relative;padding:12px 28px 12px 0}
@@ -572,6 +571,33 @@ html[data-theme=light] #rest.show{box-shadow:0 10px 30px rgba(0,0,0,.15),0 0 0 1
 html:not([data-theme=light]) .slot input::placeholder{color:#C9DCC5;opacity:.8}
 html:not([data-theme=light]) .pinfo{background:#0C1F09;color:#fff}
 html:not([data-theme=light]) .cnt{background:#14321A;color:#fff}
+/* muscolo toccabile sotto l'esercizio (Scheda) e riepilogo dopo il salvataggio */
+.mugo{display:inline-flex;align-items:center;gap:3px;min-height:0;padding:0;margin:0;border:0;border-bottom:1px dashed currentColor;border-radius:0;background:none;color:var(--acc);font:inherit;font-weight:600;cursor:pointer}
+.mugo svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sumi{margin:0 0 var(--s2)}
+.sumap{max-width:300px;margin:0 auto}
+.sumap .m3{pointer-events:none}
+.sumu{display:flex;flex-wrap:wrap;gap:6px;margin:var(--s1) 0 var(--s3)}
+.sumu span{padding:5px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc);font-weight:600;font-size:13px}
+.sumb{display:flex;gap:var(--s2)}.sumb button{flex:1}
+/* ---------- tutorial (primo accesso, poi da Opzioni → Guida) ---------- */
+.tut{position:fixed;inset:0;z-index:200;pointer-events:none}
+.tut-c{pointer-events:auto}
+.tut-b{position:fixed;background:transparent;pointer-events:auto}
+.tut-h{position:fixed;border-radius:14px;box-shadow:0 0 0 2px var(--acc),0 0 0 200vmax rgba(0,0,0,.84);pointer-events:none;transition:left .25s,top .25s,width .25s,height .25s}
+.tut-h.blk{pointer-events:auto}
+.tut-h.none{display:none}
+.tut-c{position:fixed;left:12px;right:12px;margin:0 auto;max-width:360px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;box-shadow:0 10px 32px rgba(0,0,0,.45)}
+.tut-c h3{margin:0 0 6px;font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-weight:400;font-size:26px;letter-spacing:.6px;line-height:1.05;color:var(--acc)}
+.tut-c p{margin:0 0 6px;font-size:15px;line-height:1.4}
+.tut-c .tut-t{color:var(--acc);font-weight:700;font-size:14px}
+.tut-c img{display:block;width:60px;height:60px;margin:0 0 8px;border-radius:14px}
+.tut-n{display:flex;align-items:center;gap:8px;margin-top:10px}
+.tut-n .tut-d{display:flex;gap:5px;flex:1}
+.tut-d i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.tut-d i.on{background:var(--acc);width:16px;border-radius:3px}
+.tut-n button{min-height:40px;padding:0 14px;border-radius:var(--r);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.tut-n .tut-s{background:none;border:0;color:var(--mute);padding:0 6px}
 </style>
 </head>
 <body>
@@ -1204,7 +1230,7 @@ var MAPPRE=[['Parte alta',['Petto','Deltoidi anteriori','Deltoidi laterali','Del
 function mapSel(g){return MAPS.indexOf(g)>=0}
 /* ridisegna la mappa tenendo fermo sullo schermo l'elemento toccato (la pagina non scende né sale) */
 function mapRerender(el){var key=null,top=0;
- if(el){top=el.getBoundingClientRect().top;key=el.closest('.m3')?'.m3[data-v="'+el.closest('.m3').getAttribute('data-v')+'"]':el.hasAttribute('data-mpre')?'[data-mpre="'+el.getAttribute('data-mpre')+'"]':el.hasAttribute('data-mu')?'.mlist2 [data-mu="'+el.getAttribute('data-mu')+'"]':null}
+ if(el){top=el.getBoundingClientRect().top;key=el.closest('.m3')?'.m3[data-v="'+el.closest('.m3').getAttribute('data-v')+'"]':el.hasAttribute('data-mpre')?'[data-mpre="'+el.getAttribute('data-mpre')+'"]':el.hasAttribute('data-mapd')?'[data-mapd="'+el.getAttribute('data-mapd')+'"]':el.hasAttribute('data-mu')?'.mlist2 [data-mu="'+el.getAttribute('data-mu')+'"]':null}
  renderProg();
  if(key){var n=document.querySelector('#bmap '+key)||document.querySelector('#bmap .mpre');if(n){var d=n.getBoundingClientRect().top-top;if(d)window.scrollBy(0,d)}}}
 function mapToggle(g){var i=MAPS.indexOf(g);if(i>=0)MAPS.splice(i,1);else MAPS.push(g)}
@@ -1219,10 +1245,10 @@ var MAPV3={fronte:["addome", "adduttori", "avambracci", "bicipiti", "dentato", "
 function muSlug(g){return g.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'')}
 /* evidenziazione dinamica: l'intensità del verde segue il numero di serie (0 = niente, obiettivo massimo = pieno) */
 function mapAlpha(n,g){if(!n)return 0;var t=mapTarget(g);return .25+.75*Math.min(1,n/t[0])}
-function map3d(o){var bySlug={};MAPG.forEach(function(g){bySlug[muSlug(g)]=g});
- return '<div class="m3wrap'+(MAPS.length?' hassel':'')+'">'+['fronte','retro'].map(function(v){
+function map3d(o,fa){var bySlug={};MAPG.forEach(function(g){bySlug[muSlug(g)]=g});
+ return '<div class="m3wrap'+(MAPS.length&&!fa?' hassel':'')+'">'+['fronte','retro'].map(function(v){
   return '<figure class="m3" data-v="'+v+'"><img src="corpo/'+v+'.png" alt="" width="420" height="880">'
-   +MAPV3[v].map(function(sl,k){var g=bySlug[sl];if(!g)return '';var n=o[g]||0;return '<i class="ml lv'+mapLevel(n,g)+(mapSel(g)?' sel':'')+'" data-mu="'+g+'" style="--m:url(corpo/'+v+'-'+sl+'.png);--a:'+mapAlpha(n,g).toFixed(2)+';--i:'+k+'" aria-hidden="true"></i>'}).join('')
+   +MAPV3[v].map(function(sl,k){var g=bySlug[sl];if(!g)return '';var n=o[g]||0;return '<i class="ml lv'+(fa?(n?2:0):mapLevel(n,g))+(!fa&&mapSel(g)?' sel':'')+'" data-mu="'+g+'" style="--m:url(corpo/'+v+'-'+sl+'.png);--a:'+(fa?fa(n,g):mapAlpha(n,g)).toFixed(2)+';--i:'+k+'" aria-hidden="true"></i>'}).join('')
    +'<figcaption>'+(v=='fronte'?'Fronte':'Retro')+'</figcaption></figure>'}).join('')+'</div>'}
 /* tocco sulla figura: si guarda quale maschera è piena in quel punto */
 var MCANV={};
@@ -1231,15 +1257,31 @@ function muAt(fig,x,y){var v=fig.getAttribute('data-v'),hit='';
   var px=Math.floor(x*c.width),py=Math.floor(y*c.height);if(px<0||py<0||px>=c.width||py>=c.height)return;if(c.ctx.getImageData(px,py,1,1).data[3]>100)hit=sl});
  if(!hit)return '';var g='';MAPG.forEach(function(x){if(muSlug(x)==hit)g=x});return g}
 function mapPreload(){['fronte','retro'].forEach(function(v){MAPV3[v].forEach(function(sl){if(MCANV[v+sl])return;var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.ctx=c.getContext('2d',{willReadFrequently:true});c.ctx.drawImage(im,0,0);MCANV[v+sl]=c};im.src='corpo/'+v+'-'+sl+'.png'})})}
+/* muscolo sotto l'esercizio: un tocco apre la mappa con quel muscolo già scelto */
+var MUICO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M5 9l7 1.5L19 9M12 10.5V15l-3.5 5.5M12 15l3.5 5.5"/></svg>';
+function muLink(mu){var g=grp(mu||'');if(MAPG.indexOf(g)<0)return esc(mu||'');return '<button type="button" class="mugo" data-mugo="'+esc(g)+'" aria-label="'+esc(mu)+': apri la mappa dei muscoli">'+MUICO+esc(mu)+'</button>'}
+function muOpen(gs,day){MAPV=true;MAPS=gs.filter(function(g){return MAPG.indexOf(g)>=0});MAPD=-1;
+ var p=prog(ACT);if(day&&p)p.sessions.forEach(function(s,i){if(s.label==day)MAPD=i});
+ mapPreload();if(EDITP)return;if(window.showTab&&TABNOW!='ps')window.showTab('ps');renderProg();
+ var m=$('bmap');if(m)setTimeout(function(){var y=m.getBoundingClientRect().top+scrollY-12;scrollTo(0,Math.max(0,y))},30)}
+/* riepilogo dopo il salvataggio: i muscoli lavorati nella seduta, colorati in base alle serie fatte */
+function sumOpen(o){var c={},sets=0;o.ex.forEach(function(e){var n=e.sets.filter(function(x){return !x.skip}).length,g=grp(e.mu||'');sets+=n;if(MAPG.indexOf(g)>=0)c[g]=(c[g]||0)+n});
+ var gs=MAPG.filter(function(g){return c[g]}).sort(function(a,b){return c[b]-c[a]});
+ var dur=o.start&&o.end?durTxt(o.end-o.start)+' · ':'';
+ cfmOpen('Allenamento salvato ✓','<p class="tg sumi">'+esc(o.label||'Allenamento')+' · '+dur+sets+(sets==1?' serie':' serie')+' · '+o.ex.length+(o.ex.length==1?' esercizio':' esercizi')+'</p>'
+  +(gs.length?'<div class="sumap">'+map3d(c,function(n){return n?.35+.65*Math.min(1,n/6):0})+'</div><p class="tg">Muscoli lavorati</p><div class="sumu">'+gs.map(function(g){return '<span>'+esc(g)+' <b>'+c[g]+'</b></span>'}).join('')+'</div>':'')
+  +'<div class="pqb sumb">'+(gs.length?'<button class="btns" type="button" data-sumap="'+esc(gs.join('|'))+'" data-sday="'+esc(o.label||'')+'">Vedi la mappa</button>':'')+'<button class="btnp" type="button" data-sumx="1">Fatto</button></div>',null)}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#cfmBody [data-sumap],#cfmBody [data-sumx]');if(!b)return;cfmClose();
+ if(b.hasAttribute('data-sumap'))muOpen(b.getAttribute('data-sumap').split('|'),b.getAttribute('data-sday'))});
 function mapHtml(p){
  var o=mapSets(p),on=MAPG.filter(function(g){return o[g]}).length;
- var h='<section class="bmap" id="bmap"><div class="chips mapd"><button type="button" data-mapd="-1"'+(MAPD<0?' class="on"':'')+'>Settimana</button>'
-  +p.sessions.map(function(s,i){return '<button type="button" data-mapd="'+i+'"'+(MAPD==i?' class="on"':'')+'>'+esc(s.label)+'</button>'}).join('')+'</div>'
+ var h='<section class="bmap" id="bmap"><div class="chips mapd">'
+  +p.sessions.map(function(s,i){return '<button type="button" data-mapd="'+i+'" aria-pressed="'+(MAPD==i)+'"'+(MAPD==i?' class="on"':'')+'>'+esc(s.label)+'</button>'}).join('')+'</div>'
   +map3d(o);
  var per=MAPD<0?' a settimana':' in questo giorno',info;
  if(MAPS.length){var tot=0,ok=0;MAPS.forEach(function(g){tot+=o[g]||0;if(mapLevel(o[g]||0,g)==2)ok++});
   info='<b>'+MAPS.length+(MAPS.length==1?' muscolo scelto':' muscoli scelti')+'</b> · '+tot+' serie'+per+' · '+ok+' su '+MAPS.length+' al minimo consigliato'}
- else info='<b>'+on+'</b> muscoli allenati su '+MAPG.length+(MAPD<0?' in tutta la settimana':' in questo giorno')+'. Tocca uno o più muscoli, o scegli un gruppo.';
+ else info='<b>'+on+'</b> muscoli allenati su '+MAPG.length+(MAPD<0?' in tutta la scheda. Tocca uno o più muscoli o scegli un gruppo; tocca un giorno per vedere solo quello.':' in questo giorno. Tocca di nuovo «'+esc(p.sessions[MAPD].label)+'» per tornare a tutta la scheda.');
  h+='<div class="chips mpre">'+MAPPRE.map(function(x,i){var on2=x[1].every(mapSel)&&MAPS.length==x[1].length;return '<button type="button" data-mpre="'+i+'"'+(on2?' class="on"':'')+'>'+x[0]+'</button>'}).join('')
   +(MAPS.length?'<button type="button" data-mpre="x" class="mclr">✕ Azzera</button>':'')+'</div>';
  h+='<p class="minfo">'+info+'</p>';
@@ -1274,7 +1316,7 @@ function bookGo(k){var p=EDITP?DRAFT:prog(ACT);if(!p)return;if(EDITP&&document.a
   if(ev.key=='ArrowRight')bookGo(BOOK.i+1);else if(ev.key=='ArrowLeft')bookGo(BOOK.i-1)})})();
 function ptable(p,i){
  var s=p.sessions[i];
- if(!EDITP)return '<ul class="exl">'+s.ex.map(function(e){var nv=(e.vars||[]).length;return '<li'+(e.ss?' class="ssg"':'')+'><div>'+(e.ss?'<span class="ssb">Superserie '+esc(e.ss)+'</span>':'')+'<b>'+esc(e.name)+'</b><div class="tg">'+esc(e.mu||'')+(nv?' · '+nv+(nv==1?' variante':' varianti'):'')+(e.mod?' · '+esc(e.mod):'')+(e.uni?' · unilaterale'+(e.um=='fine'?' (recupero dopo entrambi i lati)':''):'')+' · recupero '+recTxt(recOf(e))+'</div>'+(e.note?'<div class="tg">'+esc(e.note)+'</div>':'')+'</div>'+(function(){var lw=e.kg?null:lastW(e.name);return '<span class="srw">'+(e.kg?'<span class="wtb" title="Peso previsto dalla scheda">'+esc(wTxt(e.kg,e.u))+'</span>':(lw?'<span class="wtb wlast" title="Nessun peso nella scheda: peso usato l’ultima volta, '+dL(lw.date)+'">'+esc(lw.w)+' kg</span>':''))+'<span class="srb">'+esc(e.sr)+'</span></span>'})()+'</li>'}).join('')+'</ul>';
+ if(!EDITP)return '<ul class="exl">'+s.ex.map(function(e){var nv=(e.vars||[]).length;return '<li'+(e.ss?' class="ssg"':'')+'><div>'+(e.ss?'<span class="ssb">Superserie '+esc(e.ss)+'</span>':'')+'<b>'+esc(e.name)+'</b><div class="tg">'+muLink(e.mu)+(nv?' · '+nv+(nv==1?' variante':' varianti'):'')+(e.mod?' · '+esc(e.mod):'')+(e.uni?' · unilaterale'+(e.um=='fine'?' (recupero dopo entrambi i lati)':''):'')+' · recupero '+recTxt(recOf(e))+'</div>'+(e.note?'<div class="tg">'+esc(e.note)+'</div>':'')+'</div>'+(function(){var lw=e.kg?null:lastW(e.name);return '<span class="srw">'+(e.kg?'<span class="wtb" title="Peso previsto dalla scheda">'+esc(wTxt(e.kg,e.u))+'</span>':(lw?'<span class="wtb wlast" title="Nessun peso nella scheda: peso usato l’ultima volta, '+dL(lw.date)+'">'+esc(lw.w)+' kg</span>':''))+'<span class="srb">'+esc(e.sr)+'</span></span>'})()+'</li>'}).join('')+'</ul>';
  return '<div class="exed">'+s.ex.map(function(e,j){
   return '<details class="exe" data-i="'+i+'" data-j="'+j+'"'+(e._open?' open':'')+'><summary><span class="exs"><b>'+esc(e.name||'Nuovo esercizio')+'</b><span class="tg">'+esc(e.mu||'')+'</span></span><span class="srw">'+(e.kg?'<span class="wtb">'+esc(wTxt(e.kg,e.u))+'</span>':'')+'<span class="srb">'+esc(e.sr||'–')+'</span></span></summary>'
    +'<div class="exf"><label class="fw">Esercizio<input data-f="name" value="'+esc(e.name)+'" placeholder="Scrivi o scegli: es. femorali" autocomplete="off"></label><button class="btns exdb" type="button" data-exdb="1">Scegli dal database esercizi</button><div class="exsug" hidden></div>'
@@ -1320,9 +1362,10 @@ function onProgClick(ev){
   if(b.getAttribute('data-ssm')=='1'&&ot){var g=ot.ss,mates=S.ex.filter(function(x){return x.ss==g});mates.forEach(function(x){ssJoin(S,me,S.ex.indexOf(x))})}
   me._open=true;renderProg();return}
  if(b=t.closest('[data-mobs]')){ev.preventDefault();if(!EDITP)mobDayForm(+b.getAttribute('data-mobs'));return}
+ if(!EDITP&&(b=t.closest('[data-mugo]'))){muOpen([b.getAttribute('data-mugo')]);return}
  if(t.closest('[data-pmap]')){MAPV=!MAPV;MAPS=[];if(MAPV)mapPreload();renderProg();return}
  if(b=t.closest('[data-mpre]')){var pk=b.getAttribute('data-mpre');if(pk=='x')MAPS=[];else{var pr=MAPPRE[+pk][1];MAPS=b.classList.contains('on')?[]:pr.slice()}mapRerender(b);return}
- if(b=t.closest('[data-mapd]')){MAPD=+b.getAttribute('data-mapd');renderProg();return}
+ if(b=t.closest('[data-mapd]')){var md=+b.getAttribute('data-mapd');MAPD=MAPD==md?-1:md;mapRerender(b);return}
  if(b=t.closest('#bmap .m3')){var r=b.getBoundingClientRect(),gg=muAt(b,(ev.clientX-r.left)/r.width,(ev.clientY-r.top)/r.height);if(gg){mapToggle(gg);mapRerender(b)}return}
  if(b=t.closest('#bmap [data-mu]')){mapToggle(b.getAttribute('data-mu'));mapRerender(b);return}
  if(b=t.closest('[data-ppg]')){if(EDITP)return;var pk=PROGS.findIndex(function(x){return x.id==ACT})+(+b.getAttribute('data-ppg'));if(pk<0||pk>=PROGS.length)return;PPDIR=+b.getAttribute('data-ppg');ACT=PROGS[pk].id;renderProg();renderMobSug();return}
@@ -1717,6 +1760,7 @@ function save(){
  else if(curStart()){var S0=curStart();o.start=S0.t;o.end=Date.now();if(!PRES.d[o.date]||PRES.d[o.date].st!='si'){PRES.d[o.date]={st:'si',time:hhmm(S0.t)};presSave()}START=null;stStore()}
  putSession(o).then(function(ok){
   if(upd){editId=null;dirty=false}else{awReset();var ss=sessionsOf(cur.plan);if(ss.length>1){var k=-1;ss.forEach(function(x,q){if(x.label==label)k=q});cur.idx=((k<0?cur.idx:k)+1)%ss.length;$('gDay').value=cur.idx;NEXTMSG=ss[cur.idx].label}}buildForm();renderReg();
+  if(!upd)sumOpen(o);
   msg((ok?(upd?'Allenamento aggiornato: ':'Allenamento salvato: '):'Account non disponibile, salvato su questo dispositivo: ')+label+', '+dL(o.date)+'.');
  });
 }
@@ -2489,6 +2533,7 @@ function renderSettings(){
  var progOpts=PROGS.map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id==(p&&p.id)?' selected':'')+'>'+esc(x.name)+'</option>'}).join('');
  var tm=temaGet();
  host.innerHTML='<h2>Aspetto</h2><div class="seg temaseg" role="radiogroup" aria-label="Tema">'+[['scuro','Scuro'],['chiaro','Chiaro'],['auto','Automatico']].map(function(o){return '<button type="button" data-tema="'+o[0]+'" role="radio" aria-checked="'+(tm==o[0])+'"'+(tm==o[0]?' class="on"':'')+'>'+o[1]+'</button>'}).join('')+'</div><p class="tg">«Automatico» segue il tema chiaro o scuro del telefono. La schermata d’accesso resta scura.</p>'
+  +'<div id="tutRow"><h2>Guida</h2><p class="tg">Un giro veloce di tutte le sezioni dell’app.</p><div class="ptool"><button class="btns" type="button" data-tutst="1">Rivedi il tutorial</button></div></div>'
   +'<h2>Schede</h2>'
   +'<p class="tg">Importa una scheda da un file Excel, CSV o da una nota (testo). Basta una riga per esercizio con le serie, per esempio «Panca piana 4x8», e una riga con il nome del giorno sopra ogni gruppo.</p><p class="tg"><b>Per cambiare solo uno o due giorni</b>, nel file dai al giorno lo stesso nome che ha nella Scheda (per esempio «Giorno 1») e, prima di importare, lascia attivo «Mantieni gli altri giorni attivi».</p>'
   +'<div class="ptool"><label class="btns filebtn">Scegli un file<input type="file" id="impFileIn" accept=".csv,.tsv,.txt,.md,.xlsx,.xls,.ods,text/plain,text/csv"></label><button class="btns" type="button" data-set="paste">Incolla testo</button></div>'
@@ -2512,7 +2557,7 @@ function renderSettings(){
 function temaGet(){try{return localStorage.getItem('nu_tema_v1')||'scuro'}catch(e){return 'scuro'}}
 function temaApply(){var t=temaGet(),l=t=='chiaro'||(t=='auto'&&matchMedia('(prefers-color-scheme: light)').matches),d=document.documentElement;if(l)d.setAttribute('data-theme','light');else d.removeAttribute('data-theme');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=l?'#F2F6F1':'#0B120A'}
 try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',function(){if(temaGet()=='auto')temaApply()})}catch(e){}
-function onSettings(ev){var tb=ev.target.closest('[data-tema]');if(tb){try{localStorage.setItem('nu_tema_v1',tb.getAttribute('data-tema'))}catch(e){}temaApply();renderSettings();return}var k=ev.target.closest('[data-bk]');if(k){onBk(k);return}if(ev.target.closest('[data-req]')){reqOpen({});return}if(ev.target.closest('[data-qrbk]')){setTimeout(renderSettings,50);return}var b=ev.target.closest('[data-set],[data-ics]');if(!b)return;
+function onSettings(ev){if(ev.target.closest('[data-tutst]')){if(window.tutStart)window.tutStart();return}var tb=ev.target.closest('[data-tema]');if(tb){try{localStorage.setItem('nu_tema_v1',tb.getAttribute('data-tema'))}catch(e){}temaApply();renderSettings();return}var k=ev.target.closest('[data-bk]');if(k){onBk(k);return}if(ev.target.closest('[data-req]')){reqOpen({});return}if(ev.target.closest('[data-qrbk]')){setTimeout(renderSettings,50);return}var b=ev.target.closest('[data-set],[data-ics]');if(!b)return;
  if(b.hasAttribute('data-ics')){icsDownload();return}
  var a=b.getAttribute('data-set'),p=prog(($('expSel')||{}).value)||prog(ACT);
  if(a=='csv'&&p)exportCsv(p);else if(a=='json'&&p)exportJson(p);
@@ -2737,6 +2782,72 @@ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted(
  if(!window.showTab)return;if({pg:1,ps:1,pr:1,pm:1,pi:1}[hs])window.showTab(hs,false);else if(PROGS.length)window.showTab('pg',false)})();
 renderAcc();renderSettings();$('setBody').addEventListener('click',onSettings);ntApply();temaApply();
 if(AUTH)syAll().then(function(){setTimeout(qrCheck,500)});else setTimeout(qrCheck,1200);
+})();
+</script>
+<script>
+/* Tutorial: riflettore sulle parti vere dell'app. Parte da solo al primo accesso dopo l'aggiornamento
+   (nu_tutorial_v1 su questo dispositivo) e si rivede da Opzioni → Guida. */
+(function(){
+var KEY='nu_tutorial_v1',ST=[
+ {c:1,img:1,h:'Benvenuto in FitSup',p:['Un giro veloce di un minuto per vedere dove trovi tutto.','Puoi saltarlo e rivederlo quando vuoi da Opzioni.']},
+ {t:'#tabs',h:'Le sezioni',p:['Da questa barra passi da una sezione all’altra.','Sul telefono si nasconde quando scorri in giù e torna scorrendo in su.']},
+ {t:'#tabs [data-p=ps]',tap:1,h:'La tua scheda',p:['Qui c’è il programma della settimana.'],tt:'Tocca «Scheda» per aprirla'},
+ {tab:'ps',t:'#progBody .ptop',h:'Modifica la scheda',p:['Con questi tasti modifichi giorni, esercizi e serie, e cambi l’ordine dei giorni.','Le modifiche si salvano nel tuo account.']},
+ {tab:'ps',t:'[data-pmap]',h:'Mappa dei muscoli',p:['Apre il corpo umano: tocca uno o più muscoli per vedere quanto li alleni e gli esercizi che li lavorano.','Ci arrivi anche toccando il muscolo verde sotto un esercizio.']},
+ {t:'#tabs [data-p=pg]',tap:1,h:'L’allenamento di oggi',p:['Quando sei in palestra parti da qui.'],tt:'Tocca «Oggi»'},
+ {tab:'pg',t:'#pgBody [data-start],#pgBody',h:'Avvia e registra',p:['«Avvia allenamento» segna l’ora di inizio.','Tocca ✓ alla fine di ogni serie: parte il recupero. Le caselle grigie sono i valori della volta scorsa; per togliere una serie scorrila verso sinistra.']},
+ {tab:'pg',t:'#pg h1 .hlp',h:'Serve un promemoria?',p:['Il tasto «?» riassume come funziona questa pagina.']},
+ {tab:'pr',t:'#calBox',h:'Progressi',p:['Il calendario segna i giorni di allenamento e di riposo.','Più sotto trovi l’andamento del mese e i miglioramenti di ogni esercizio.']},
+ {tab:'pm',t:'#mobBody',h:'Mobilità',p:['La routine da fare prima di allenarti: aggiungi, modifica e riordina gli esercizi.']},
+ {tab:'pi',t:'#tutRow',h:'Opzioni',p:['Qui scegli il tema chiaro o scuro, importi schede e gestisci l’account.','Da «Guida» puoi rivedere questo tutorial.']},
+ {c:1,h:'Tutto pronto',p:['Buon allenamento!'],last:1}];
+var i=0,root=null,prevTab='pg',vis=[];
+function $q(sel){var a=sel.split(',');for(var k=0;k<a.length;k++){var e=document.querySelector(a[k]);if(e&&e.getClientRects().length)return e}return null}
+function curTab(){var a=document.querySelector('#tabs a.on');return a?a.getAttribute('data-p'):'pg'}
+function seen(){try{return !!localStorage.getItem(KEY)}catch(e){return true}}
+function done(){try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}}
+function close(){done();if(root){root.remove();root=null}removeEventListener('resize',place);removeEventListener('scroll',place,true);document.removeEventListener('click',onTap,true);document.removeEventListener('keydown',onKey);
+ if(window.showTab)window.showTab(prevTab)}
+function start(){if(root)return;prevTab=curTab();i=0;
+ root=document.createElement('div');root.className='tut';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Tutorial di FitSup');
+ root.innerHTML='<div class="tut-b"></div><div class="tut-b"></div><div class="tut-b"></div><div class="tut-b"></div><div class="tut-h"></div><div class="tut-c" aria-live="polite"></div>';
+ document.body.appendChild(root);addEventListener('resize',place);addEventListener('scroll',place,true);document.addEventListener('click',onTap,true);document.addEventListener('keydown',onKey);show()}
+function onKey(e){if(!root)return;if(e.key=='Escape')close();else if(e.key=='ArrowRight')go(1);else if(e.key=='ArrowLeft')go(-1)}
+function onTap(e){if(!root)return;var s=ST[i];if(s.tap&&e.target.closest(s.t)&&!e.target.closest('.tut'))setTimeout(function(){go(1)},60)}
+function go(d){var n=i+d;if(n<0)return;if(n>=ST.length){close();return}
+ /* un passo di tocco saltato con «Avanti» apre comunque la sezione, così il passo dopo la trova */
+ if(d>0&&ST[i].tap){var a=document.querySelector(ST[i].t);if(a&&window.showTab)window.showTab(a.getAttribute('data-p'))}
+ i=n;show()}
+function show(){var s=ST[i];if(s.tab&&window.showTab&&curTab()!=s.tab)window.showTab(s.tab);
+ var tabs=document.getElementById('tabs');if(tabs)tabs.classList.remove('hid');
+ var t=s.t?$q(s.t):null;
+ /* passo senza bersaglio (per esempio niente scheda ancora): salta avanti o indietro */
+ if(s.t&&!t&&!s.tap){i+= (i<ST.length-1?1:-1);return show()}
+ if(t&&t.closest('main')){var r=t.getBoundingClientRect(),nav=(tabs?tabs.getBoundingClientRect().height:64)+20;
+  if(r.top<70||r.bottom>innerHeight-nav-180)scrollTo(0,Math.max(0,scrollY+r.top-90))}
+ var c=root.querySelector('.tut-c');
+ c.innerHTML=(s.img?'<img src="icon-192.png" alt="">':'')+'<h3>'+s.h+'</h3>'+s.p.map(function(x){return '<p>'+x+'</p>'}).join('')+(s.tt?'<p class="tut-t">👉 '+s.tt+'</p>':'')
+  +'<div class="tut-n"><div class="tut-d">'+ST.map(function(x,k){return '<i'+(k==i?' class="on"':'')+'></i>'}).join('')+'</div>'
+  +(s.last?'':'<button type="button" class="tut-s" data-tut="x">Salta</button>')
+  +(i>0&&!s.last?'<button type="button" class="btns" data-tut="-1" aria-label="Indietro">‹</button>':'')
+  +'<button type="button" class="btnp" data-tut="1">'+(s.last?'Inizia':i==0?'Iniziamo':'Avanti')+'</button></div>';
+ c.onclick=function(e){var b=e.target.closest('[data-tut]');if(!b)return;var a=b.getAttribute('data-tut');if(a=='x')close();else go(+a)};
+ root._t=t;place();setTimeout(place,80);setTimeout(place,300);
+ var bt=c.querySelector('.btnp');if(bt)try{bt.focus({preventScroll:true})}catch(e){}}
+function place(){if(!root)return;var s=ST[i],t=root._t,h=root.querySelector('.tut-h'),c=root.querySelector('.tut-c'),bs=root.querySelectorAll('.tut-b'),W=innerWidth,H=innerHeight;
+ h.classList.toggle('blk',!s.tap);
+ if(!t){h.className='tut-h none';bs[0].style.cssText='left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.84)';for(var k=1;k<4;k++)bs[k].style.cssText='display:none';
+  c.style.top=Math.max(16,(H-c.offsetHeight)/2)+'px';c.style.bottom='';return}
+ h.classList.remove('none');var r=t.getBoundingClientRect(),p=6,L=Math.max(4,r.left-p),T=Math.max(4,r.top-p),R=Math.min(W-4,r.right+p),B=Math.min(H-4,r.bottom+p,T+H*.5);
+ h.style.left=L+'px';h.style.top=T+'px';h.style.width=(R-L)+'px';h.style.height=(B-T)+'px';
+ bs[0].style.cssText='left:0;top:0;width:100%;height:'+T+'px';bs[1].style.cssText='left:0;top:'+B+'px;width:100%;bottom:0';
+ bs[2].style.cssText='left:0;top:'+T+'px;width:'+L+'px;height:'+(B-T)+'px';bs[3].style.cssText='left:'+R+'px;top:'+T+'px;right:0;height:'+(B-T)+'px';
+ var ch=c.offsetHeight;if(H-B>=ch+24){c.style.top=(B+12)+'px'}else if(T>=ch+24){c.style.top=(T-12-ch)+'px'}else c.style.top=Math.max(12,H-ch-12)+'px'}
+window.tutStart=start;
+/* primo accesso: appena l'app è sbloccata (dopo il login o subito se già dentro) */
+function maybe(){if(!seen()&&!document.documentElement.classList.contains('locked'))setTimeout(function(){if(!seen()&&!document.documentElement.classList.contains('locked'))start()},700)}
+if(document.readyState=='complete')maybe();else addEventListener('load',maybe);
+new MutationObserver(function(){if(!root)maybe()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})}</script>
