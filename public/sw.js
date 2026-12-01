@@ -1,6 +1,6 @@
-const CACHE = "fitsup-v69";
+const CACHE = "fitsup-v70";
 const PREFIX = "fitsup-";
-const FILES = ["./", "./index.html", "./esercizi.json", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
+const FILES = ["./", "./index.html", "./esercizi.json", "./fumo.jpg", "./fonts/BebasNeue-latin.woff2", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
