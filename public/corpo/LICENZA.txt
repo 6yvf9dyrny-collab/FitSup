@@ -1,0 +1,5 @@
+Immagini della mappa dei muscoli di FitSup (fronte.png, retro.png e le maschere dei muscoli).
+Ricavate in Blender dal modello anatomico «Z-Anatomy – The libre 3D atlas of anatomy»
+(https://github.com/Z-Anatomy/Models-of-human-anatomy), licenza CC BY-SA 4.0,
+a sua volta derivato da «BodyParts3D – The Database Center for Life Science», licenza CC BY-SA 2.1 Japan.
+Queste immagini sono distribuite con la stessa licenza: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).

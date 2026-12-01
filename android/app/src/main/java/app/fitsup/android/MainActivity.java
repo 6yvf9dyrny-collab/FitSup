@@ -65,7 +65,7 @@ public class MainActivity extends Activity {
         Notify.channels(this);
 
         web = new WebView(this);
-        web.setBackgroundColor(0xFF000000);
+        web.setBackgroundColor(0xFF0B120A);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);

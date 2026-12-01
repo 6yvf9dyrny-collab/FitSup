@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0B120A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FitSup">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>FitSup</title>
-<script>(function(){var l=true;try{l=!localStorage.getItem('nu_account_v1')}catch(e){}document.documentElement.className='js'+(l?' locked':'')})()</script>
+<script>(function(){var l=true,t='scuro';try{l=!localStorage.getItem('nu_account_v1');t=localStorage.getItem('nu_tema_v1')||'scuro'}catch(e){}var d=document.documentElement;d.className='js'+(l?' locked':'');if(t=='chiaro'||(t=='auto'&&matchMedia('(prefers-color-scheme: light)').matches))d.setAttribute('data-theme','light')})()</script>
 <style>
 /* ---------- token: un solo posto per colori, testo, spazi, angoli ---------- */
 /* tema unico nero e verde, colori presi dall'immagine del fumo verde (fumo.jpg): uguale con il telefono in chiaro o in scuro */
 :root{
- --bg:#000;--card:#040C03;--ink:#F2F7F1;--mute:#8FA88B;--line:#0F2A0B;--head:#071506;
- --acc:#25DA17;--acc-ink:#000;--acc-soft:#041C02;
- --ok:#25DA17;--bad:#ff4d5e;--warn:#ffd000;
- --floor:#0A1C08;--stage:#050F04;
+ --bg:#0B120A;--card:#050C04;--ink:#FFFFFF;--mute:#C9DCC5;--line:#2E6A24;--head:#0C1F09;
+ --acc:#39FF2A;--acc-ink:#000;--acc-soft:#0A3807;
+ --ok:#39FF2A;--bad:#ff4d5e;--warn:#ffd000;
+ --floor:#0E220B;--stage:#0A160A;
  --t-s:13px;--t-m:15px;--t-l:17px;--t-xl:22px;--t-in:16px;
  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;
  --r:10px;--r-card:14px;--hit:44px;--nav-h:64px;
@@ -450,7 +450,7 @@ html.locked .gate{background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55)),ur
 .gate .gcard{background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);border-radius:24px;padding:24px 18px}
 .gate input{background:rgba(4,12,3,.8)}
 .glogo{width:112px;height:112px;border-radius:0;-webkit-mask-image:radial-gradient(circle,#000 52%,transparent 71%);mask-image:radial-gradient(circle,#000 52%,transparent 71%)}
-html:not(.locked) body::before{content:'';position:fixed;left:0;right:0;top:0;height:230px;background:url(fumo.jpg) center top/cover no-repeat;opacity:.38;-webkit-mask-image:linear-gradient(#000 20%,transparent);mask-image:linear-gradient(#000 20%,transparent);pointer-events:none;z-index:0}
+html:not(.locked) body::before{content:'';position:fixed;left:0;right:0;top:0;height:100vh;background:url(fumo.jpg) center/cover no-repeat;opacity:.32;-webkit-mask-image:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,.45));mask-image:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,.45));pointer-events:none;z-index:0}
 html:not(.locked) main{position:relative;z-index:1}
 /* barra in basso: «lampada» (tubelight) sopra la voce attiva, icona del logo nel cerchio di Oggi */
 @media (max-width:767px){
@@ -507,6 +507,71 @@ html:not(.locked) main{position:relative;z-index:1}
 #progBody .dbx>summary::-webkit-details-marker{display:none}
 #progBody .dbx>summary::after{content:'';position:absolute;right:4px;top:50%;margin-top:-7px;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
 #progBody .dbx[open]>summary::after{transform:rotate(-135deg);margin-top:-2px}
+
+/* ---------- tema chiaro (Opzioni → Aspetto) ---------- */
+html[data-theme=light]{--bg:#F2F6F1;--card:#FFFFFF;--head:#EEF4EC;--line:#D3DFD0;--ink:#0D160C;--mute:#566553;--acc:#1FB50F;--ok:#1FB50F;--acc-ink:#000;--acc-soft:#E2F6DE;--floor:#E5ECE3;--stage:#EEF3ED;--bad:#D33A49;--warn:#B07A00;color-scheme:light}
+html[data-theme=light]:not(.locked) body::before{opacity:.16;filter:grayscale(.2)}
+html[data-theme=light] .tabs{background:#FFFFFF;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+html[data-theme=light] #pg .slot.done input{background:color-mix(in srgb,var(--acc) 14%,#fff)}
+html[data-theme=light] .slot input::placeholder{color:var(--mute);opacity:1}
+html[data-theme=light] #rest.show{box-shadow:0 10px 30px rgba(0,0,0,.15),0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent)}
+/* la schermata d'accesso resta scura col fumo verde anche nel tema chiaro */
+.gate{--bg:#0B120A;--card:#081707;--head:#0E270B;--line:#1B4A14;--ink:#F2F7F1;--mute:#8FA88B;--acc:#39FF2A;--acc-ink:#000;--acc-soft:#0A3807;color:var(--ink)}
+.temaseg{margin-bottom:var(--s2)}
+
+/* ---------- Scheda: mappa dei muscoli ---------- */
+:root{--mapbase:#1A241A;--mapoff:#2F3A2F}html[data-theme=light]{--mapbase:#DCE5DA;--mapoff:#BFCBBC}
+#progBody .ptop [data-pmap].on{background:var(--acc-soft);border-color:color-mix(in srgb,var(--acc) 45%,transparent);color:var(--acc)}
+.bmap{margin:var(--s2) 0 var(--s4)}
+.bmap .mapd{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bmap .mapd::-webkit-scrollbar{display:none}.bmap .mapd button{flex:none}
+.bmsvg{display:block;width:100%;max-width:440px;margin:0 auto}
+.bmsvg .mbase{fill:var(--mapbase)}
+.bmsvg .mu{stroke:var(--bg);stroke-width:1;cursor:pointer;transition:fill .25s}
+.bmsvg .mu:focus{outline:none}.bmsvg .mu.sel{stroke:var(--ink);stroke-width:2}
+.bmsvg .mline{fill:none;stroke:var(--bg);stroke-width:1.2;opacity:.7;pointer-events:none}
+.bmsvg .mlab{fill:var(--mute);font-size:12px;text-anchor:middle}
+.mu0{fill:var(--mapoff)}.mu1{fill:color-mix(in srgb,var(--acc) 28%,var(--mapoff))}.mu2{fill:var(--acc)}
+.bmsvg .mu2{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--acc) 55%,transparent))}
+.minfo{text-align:center;margin:var(--s2) 0;font-size:var(--t-s)}
+.mleg{display:flex;justify-content:center;gap:var(--s3);font-size:var(--t-s);color:var(--mute);flex-wrap:wrap}
+.mleg i,.mlist2 i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:#D9D7D5}
+.mleg i.mu1,.mlist2 i.mu1{background:#CFEFC6}.mleg i.mu2,.mlist2 i.mu2{background:var(--acc)}
+.mlist2{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mlist2 li{display:flex;align-items:center;gap:4px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);font-size:var(--t-s);cursor:pointer}
+.mlist2 li span{flex:1}.mlist2 li b{font-variant-numeric:tabular-nums}.mlist2 li.sel{border-color:var(--acc)}
+
+.m3wrap{display:flex;gap:6px;justify-content:center;max-width:440px;margin:0 auto}
+.m3{position:relative;flex:1;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.m3 img{display:block;width:100%;height:auto}
+.m3 .ml{position:absolute;inset:0 0 auto 0;aspect-ratio:420/880;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;mix-blend-mode:multiply;pointer-events:none}
+.m3 .ml{background:#22C912;opacity:var(--a,0)}
+.m3wrap.hassel .ml:not(.sel){opacity:calc(var(--a,0)*.2)}
+/* scelti: mantengono la loro intensità; se non allenati diventano rossi, così si vede subito cosa manca */
+.m3 .ml.sel{opacity:var(--a,0)}.m3 .ml.sel.lv0{background:#E5484D;opacity:.6}
+.mgrad{height:8px;border-radius:4px;margin:6px auto 2px;max-width:260px;background:linear-gradient(90deg,#3a3f3a,#BFEAB6 22%,#22C912)}
+.mgradl{display:flex;justify-content:space-between;max-width:260px;margin:0 auto;font-size:11px;color:var(--mute)}
+
+.m3 figcaption{text-align:center;font-size:12px;color:var(--mute);margin-top:4px}
+
+
+.bmap .mpre{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:var(--s2)}.bmap .mpre::-webkit-scrollbar{display:none}.bmap .mpre button{flex:none}
+.bmap .mpre .mclr{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.msel{list-style:none;padding:0;margin:0 0 var(--s3);display:flex;flex-direction:column;gap:6px}
+.msel li{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"i n e" "i s e";column-gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.msel li i{grid-area:i;width:12px;height:12px;border-radius:3px;background:#D9D7D5}.msel li i.mu1{background:#CFEFC6}.msel li i.mu2{background:var(--acc)}
+.msel li b{grid-area:n;font-size:var(--t-s)}.msel li span{grid-area:s;font-size:12px;color:var(--mute)}
+.msel li em{grid-area:e;font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.msel em.ok{background:var(--acc-soft);color:var(--acc)}.msel em.mid{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}.msel em.no{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.mexh{margin:var(--s3) 0 var(--s2)!important}
+.mex{list-style:none;padding:0;margin:0 0 var(--s3);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;background:var(--card)}
+.mex li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line)}.mex li:last-child{border-bottom:0}
+.mex li span{display:flex;flex-direction:column}.mex li small{font-size:12px}
+.mlist2 li.sel{border-color:var(--acc);background:var(--acc-soft)}
+
+/* contrasto più alto nel tema scuro: leggibile anche sul telefono all'aperto */
+html:not([data-theme=light]) .slot input::placeholder{color:#C9DCC5;opacity:.8}
+html:not([data-theme=light]) .pinfo{background:#0C1F09;color:#fff}
+html:not([data-theme=light]) .cnt{background:#14321A;color:#fff}
 </style>
 </head>
 <body>
@@ -598,15 +663,15 @@ var cur={plan:'',idx:0,date:''},editId=null,ITEMS=[];
 var FIL={view:'e',pr:'',sed:'',ex:'',vr:'',from:'',to:'',ord:'plan',met:'e1'},OPEN={};
 var MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],GG=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
 var GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
-var MUSCOLI=['Petto','Petto alto','Petto basso','Schiena','Trapezio','Spalle anteriori','Spalle laterali','Spalle posteriori','Bicipiti','Bicipiti (capo lungo)','Bicipiti (capo breve)','Brachiale','Tricipiti','Tricipiti (capo lungo)','Avambracci','Dentato','Addome','Lombari','Quadricipiti','Femorali','Glutei','Adduttori','Polpacci','Altro'];
+var MUSCOLI=['Petto','Petto alto','Petto basso','Schiena','Trapezio','Deltoidi anteriori','Deltoidi laterali','Deltoidi posteriori','Bicipiti','Bicipiti (capo lungo)','Bicipiti (capo breve)','Brachiale','Tricipiti','Tricipiti (capo lungo)','Avambracci','Dentato','Addome','Lombari','Quadricipiti','Femorali','Glutei','Adduttori','Polpacci','Altro'];
 var VARC=[[/squat|leg press/i,[['Piedi bassi e stretti','Quadricipiti'],['Piedi medi','Quadricipiti'],['Piedi alti e larghi','Glutei'],['Piedi larghi, punte fuori','Adduttori']]],
  [/^chest|panca|distension/i,[['Panca piana','Petto'],['Inclinata 30-45°','Petto alto'],['Declinata','Petto basso']]],
  [/^croci/i,[['Cavo alto (verso il basso)','Petto basso'],['Cavo medio','Petto'],['Cavo basso (verso l’alto)','Petto alto']]],
  [/lat machine|pulldown/i,[['Presa larga prona','Schiena'],['Presa neutra stretta','Schiena'],['Presa supina','Bicipiti']]],
- [/rematore|low row/i,[['Gomiti stretti al busto','Schiena'],['Gomiti larghi','Spalle posteriori']]],
+ [/rematore|low row/i,[['Gomiti stretti al busto','Schiena'],['Gomiti larghi','Deltoidi posteriori']]],
  [/scott|^curl (bilanciere|manubri|ai cavi)/i,[['Gomito dietro (allungamento)','Bicipiti (capo lungo)'],['Gomito davanti (Scott)','Bicipiti (capo breve)'],['Presa neutra (hammer)','Brachiale'],['Presa prona (reverse)','Avambracci']]],
  [/skull|french/i,[['Davanti alla fronte','Tricipiti'],['Oltre la testa','Tricipiti (capo lungo)']]],
- [/lateral raise|alzate laterali/i,[['Busto dritto','Spalle laterali'],['Busto inclinato in avanti','Spalle posteriori']]],
+ [/lateral raise|alzate laterali/i,[['Busto dritto','Deltoidi laterali'],['Busto inclinato in avanti','Deltoidi posteriori']]],
  [/romanian|stacco rum/i,[['Gambe quasi tese','Femorali'],['Gambe piegate, bacino indietro','Glutei']]],
  [/hyperext/i,[['Schiena dritta','Lombari'],['Schiena arrotondata, punte fuori','Glutei']]]];
 function catVars(name){for(var i=0;i<VARC.length;i++)if(VARC[i][0].test(name))return VARC[i][1].map(function(x){return {l:x[0],mu:x[1]}});return []}
@@ -615,8 +680,8 @@ function parseVars(t,e){var out=[];String(t||'').split(';').forEach(function(p){
   if(m)for(var j=0;j<MUSCOLI.length;j++)if(MUSCOLI[j].toLowerCase()==m.toLowerCase())mu=MUSCOLI[j];
   if(!mu){var g=guess(l);mu=g!='Altro'?g:(e.mu||'Altro')}
   if(l)out.push({l:l,mu:mu})});return out}
-var MUR=[['Avambracci',/wrist|kitty|avambrac/i],['Spalle posteriori',/reverse fly|face pull|posterior|rear delt/i],['Spalle laterali',/lateral|alzate lat/i],
- ['Spalle anteriori',/lento avanti|shoulder press|military|arnold|alzate fron/i],['Addome',/crunch|leg raise|dragon|plank|addom|ab wheel|sit-?up/i],['Dentato',/serratus|dentato/i],
+var MUR=[['Avambracci',/wrist|kitty|avambrac/i],['Deltoidi posteriori',/reverse fly|face pull|posterior|rear delt/i],['Deltoidi laterali',/lateral|alzate lat/i],
+ ['Deltoidi anteriori',/lento avanti|shoulder press|military|arnold|alzate fron/i],['Addome',/crunch|leg raise|dragon|plank|addom|ab wheel|sit-?up/i],['Dentato',/serratus|dentato/i],
  ['Polpacci',/calf|polpacc/i],['Adduttori',/adduct/i],['Glutei',/abduct|hip thrust|glute|gluteo/i],['Femorali',/leg curl|romanian|stacco rum|femoral|nordic/i],
  ['Quadricipiti',/squat|leg extension|leg press|affond|lunge|quadric/i],['Lombari',/hyperext|lombar|good morning/i],['Tricipiti',/skull|pushdown|overhead ext|french|tricip|dip|kickback/i],
  ['Bicipiti',/curl|bicip|chin/i],['Petto',/chest|croci|panca|petto|push-?up|fly|bench|pectoral/i],['Schiena',/lat |lat$|pulldown|rematore|row|trazion|pull-?up|dorsal/i],['Trapezio',/shrug|trapez/i]];
@@ -632,8 +697,8 @@ var DBJ=(function(){var j=null,t='';try{var x=new XMLHttpRequest();x.open('GET',
 var DBX=DBJ.esercizi.map(function(e){return [e.nome,e.muscolo,e.attrezzo,e.serie,e.descrizione,e.uni?1:0,+e.rec||0]});
 var MOBDB=(DBJ.mobilita||[]).map(function(m){return [m.nome,m.zona,m.gruppo,m.dose,m.descrizione]}),MOBR=DBJ.routine||[];
 var MAREE=['Spalle e scapole','Colonna toracica','Anche','Caviglie','Polsi e gomiti','Core e bacino','Collo'];
-var AREAMAP={'Quadricipiti':['Anche','Caviglie'],'Glutei':['Anche','Core e bacino'],'Femorali':['Anche'],'Adduttori':['Anche'],'Polpacci':['Caviglie'],'Petto':['Spalle e scapole','Colonna toracica'],'Spalle anteriori':['Spalle e scapole'],'Spalle laterali':['Spalle e scapole'],'Spalle posteriori':['Spalle e scapole'],'Dentato':['Spalle e scapole'],'Schiena':['Colonna toracica','Spalle e scapole'],'Trapezio':['Colonna toracica','Collo'],'Bicipiti':['Polsi e gomiti'],'Tricipiti':['Polsi e gomiti','Spalle e scapole'],'Avambracci':['Polsi e gomiti'],'Addome':['Core e bacino'],'Lombari':['Core e bacino','Colonna toracica']};
-var TARGET={'Petto':[10,20],'Schiena':[10,20],'Trapezio':[4,12],'Spalle laterali':[8,16],'Spalle posteriori':[6,14],'Bicipiti':[8,16],'Tricipiti':[8,16],'Avambracci':[4,12],'Addome':[6,16],'Quadricipiti':[10,20],'Femorali':[8,16],'Glutei':[6,16],'Polpacci':[8,16]};
+var AREAMAP={'Quadricipiti':['Anche','Caviglie'],'Glutei':['Anche','Core e bacino'],'Femorali':['Anche'],'Adduttori':['Anche'],'Polpacci':['Caviglie'],'Petto':['Spalle e scapole','Colonna toracica'],'Deltoidi anteriori':['Spalle e scapole'],'Deltoidi laterali':['Spalle e scapole'],'Deltoidi posteriori':['Spalle e scapole'],'Dentato':['Spalle e scapole'],'Schiena':['Colonna toracica','Spalle e scapole'],'Trapezio':['Colonna toracica','Collo'],'Bicipiti':['Polsi e gomiti'],'Tricipiti':['Polsi e gomiti','Spalle e scapole'],'Avambracci':['Polsi e gomiti'],'Addome':['Core e bacino'],'Lombari':['Core e bacino','Colonna toracica']};
+var TARGET={'Petto':[10,20],'Schiena':[10,20],'Trapezio':[4,12],'Deltoidi laterali':[8,16],'Deltoidi posteriori':[6,14],'Bicipiti':[8,16],'Tricipiti':[8,16],'Avambracci':[4,12],'Addome':[6,16],'Quadricipiti':[10,20],'Femorali':[8,16],'Glutei':[6,16],'Polpacci':[8,16]};
 var LOWER={'Quadricipiti':1,'Femorali':1,'Glutei':1,'Adduttori':1,'Polpacci':1,'Lombari':1};
 var TPLS=[
 {n:'3 giorni',t:'Full body',d:'Tutto il corpo in ogni seduta, adatto a chi ha poco tempo.',s:[
@@ -650,7 +715,9 @@ var TPLS=[
  {l:'Pull',d:3,m:'U',e:['Lat machine','Rematore con bilanciere','Low row 45°','Face pull','Curl bilanciere EZ','Hammer curl']},
  {l:'Legs',d:5,m:'L',e:['Squat bilanciere','Romanian deadlift','Leg extension','Seated leg curl','Calf in piedi','Cable crunch']}]}];
 var MOBX={U:[],L:[]},DBF={mu:'',eq:'',q:'',open:false,t:0},MOBA='auto',NEWSEL=false,MMSG='',MKEY='nu_mobx_v1',SUG={open:false},MSG2={open:false},CFM=null,CFMTK=0;
-function grp(m){if(/^Petto/.test(m))return 'Petto';if(/^Bicipiti|^Brachiale/.test(m))return 'Bicipiti';if(/^Tricipiti/.test(m))return 'Tricipiti';return m}
+/* «Spalle anteriori/laterali/posteriori» ora si chiamano «Deltoidi …»: i dati salvati con il nome vecchio si leggono col nuovo */
+function muFix(m){return typeof m=='string'?m.replace(/^Spalle (anteriori|laterali|posteriori)$/,'Deltoidi $1'):m}
+function grp(m){m=muFix(m);if(/^Petto/.test(m))return 'Petto';if(/^Bicipiti|^Brachiale/.test(m))return 'Bicipiti';if(/^Tricipiti/.test(m))return 'Tricipiti';return m}
 function nk(s){return String(s).toLowerCase().replace(/[’']/g,'').replace(/\s+/g,' ').trim()}
 function dbFind(n){for(var i=0;i<DBX.length;i++)if(DBX[i][0]==n)return DBX[i];return null}
 function lsMGet(){try{var o=JSON.parse(localStorage.getItem(MKEY)||'null');return o&&o.U&&o.L?o:null}catch(e){return null}}
@@ -697,7 +764,7 @@ function sessionsOf(id){var p=prog(id);return p?p.sessions:[]}
 
 /* ---------- programmi: caricamento e salvataggio ---------- */
 function normProg(p){p.sessions=p.sessions||[];p.notes=typeof p.notes=='string'?p.notes:'';
- p.sessions.forEach(function(s){s.ex=s.ex||[];if(s.day==null)s.day=-1;if(s.time==null)s.time='';if(s.mob==null)s.mob='';s.ex.forEach(function(e){e.note=e.note||'';if(!e.mu)e.mu=guess(e.name);if(e.vars===undefined)e.vars=catVars(e.name)})})}
+ p.sessions.forEach(function(s){s.ex=s.ex||[];if(s.day==null)s.day=-1;if(s.time==null)s.time='';if(s.mob==null)s.mob='';s.ex.forEach(function(e){e.note=e.note||'';e.mu=muFix(e.mu);if(!e.mu)e.mu=guess(e.name);if(e.vars===undefined)e.vars=catVars(e.name)})})}
 function fromLegacy(o,base){
  base.forEach(function(p){if(o[p.id]&&o[p.id].length)p.sessions=o[p.id].map(function(s){var d=p.sessions.filter(function(x){return x.label==s.label})[0];return {label:s.label,day:d?d.day:-1,mob:d?d.mob:'',ex:s.ex}})});
  return base;
@@ -1094,7 +1161,7 @@ function renderProg(){
    +'<button class="pa" type="button" data-ppg="1" aria-label="Scheda successiva"'+(pi<PROGS.length-1?'':' disabled')+'>›</button></div>'}
  else if(PROGS.length>1)h+='<div class="sub2 pn">'+PROGS.map(function(x){return '<button type="button" data-pgo="'+esc(x.id)+'"'+(x.id==ACT?' class="on"':'')+(EDITP&&x.id!=ACT?' disabled':'')+'>'+(x.id==PROGS[0].id?'<span class="fol" title="La scheda che segui" aria-label="In uso:"></span>':'')+esc(x.name)+'</button>'}).join('')+(EDITP?'':'<button type="button" data-pnew="1" aria-label="Nuovo programma">＋</button>')+'</div>';
  if(!EDITP){
-  h+='<div class="ptool ptop"><button class="btns" type="button" data-pedit="1" aria-label="Modifica la scheda" title="Modifica"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/><path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2"/></svg></button>'+(p.sessions.length>1?'<button class="btns" type="button" data-pord="1" aria-label="Ordina i giorni" title="Ordina giorni"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><circle cx="9" cy="5" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="9" cy="19" r="1.6"/><circle cx="15" cy="5" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="15" cy="19" r="1.6"/></svg></button>':'')+'<button class="btns" type="button" data-pnew="1" aria-label="Nuova scheda" title="Nuova scheda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c7.2 0 9 1.8 9 9s-1.8 9-9 9-9-1.8-9-9 1.8-9 9-9z"/><path d="M9 12h6M12 9v6"/></svg></button></div>';
+  h+='<div class="ptool ptop"><button class="btns" type="button" data-pedit="1" aria-label="Modifica la scheda" title="Modifica"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/><path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2"/></svg></button>'+(p.sessions.length>1?'<button class="btns" type="button" data-pord="1" aria-label="Ordina i giorni" title="Ordina giorni"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><circle cx="9" cy="5" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="9" cy="19" r="1.6"/><circle cx="15" cy="5" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="15" cy="19" r="1.6"/></svg></button>':'')+'<button class="btns'+(MAPV?' on':'')+'" type="button" data-pmap="1" aria-pressed="'+MAPV+'" aria-label="Mappa dei muscoli" title="Mappa dei muscoli"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M5 8.5h14M12 8.5v6.5M8.5 21l3.5-6 3.5 6"/></svg></button>'+'<button class="btns" type="button" data-pnew="1" aria-label="Nuova scheda" title="Nuova scheda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c7.2 0 9 1.8 9 9s-1.8 9-9 9-9-1.8-9-9 1.8-9 9-9z"/><path d="M9 12h6M12 9v6"/></svg></button></div>';
  }else h+='<div class="ptool"><button class="btnp" type="button" data-psave="1">Salva modifiche</button><button class="btns" type="button" data-pcancel="1">Annulla</button>'+(p.sessions.length>1?'<button class="btns" type="button" data-pord="1">Ordina giorni</button>':'')+'</div><p class="tg">Scrivi le serie come 4x8, 3xMAX o 3x8 + MAX. Il muscolo serve ai riepiloghi.</p>';
  if(PMSG){h+='<div class="msg">'+esc(PMSG)+'</div>';PMSG=''}
  h+=EDITP?'<div class="fld"><label>Nome del programma<input data-pname="1" value="'+esc(p.name)+'"></label></div>':(PROGS.length>1?'':'<p class="pname">'+esc(p.name)+'</p>');
@@ -1115,7 +1182,7 @@ function renderProg(){
   h+='</section>';
  });
  if(EDITP&&p.sessions.length)h+='</div></section>';
- if(!EDITP)h+=bookHtml(p);
+ if(!EDITP)h+=MAPV?mapHtml(p):bookHtml(p);
  if(EDITP)h+='<button class="btns" type="button" data-sadd="1" style="margin-top:var(--s4)">Modifica programma · '+DRAFT.sessions.length+(DRAFT.sessions.length==1?' giorno':' giorni')+'</button>';
  if(EDITP)h+='<h2>Note del programma</h2><textarea class="nt" data-pnotes="1" placeholder="Una riga per paragrafo; le righe che iniziano con - diventano elenco">'+esc(p.notes)+'</textarea>'+dbHtml(p);
  else{h+='<details class="dbx pdet"'+(PDET?' open':'')+'><summary><span><b>Dettagli e azioni generali della scheda</b><br><span class="tg">Serie settimanali, durata stimata, esercizi consigliati'+(p.notes.trim()?', note':'')+'</span></span></summary>'
@@ -1125,6 +1192,66 @@ function renderProg(){
 }
 /* Scheda «a libro»: un giorno per pagina; si cambia con le frecce grandi, scorrendo col dito o con ← → */
 var BOOK={pid:'',i:-1,dir:0},PDET=false,PPDIR=0;
+/* ---------- mappa dei muscoli: modello umano (fronte e retro) con i muscoli allenati dalla scheda ---------- */
+var MAPV=false,MAPD=-1,MAPS=[];
+/* gruppi pronti per scegliere più muscoli insieme */
+var MAPPRE=[['Parte alta',['Petto','Deltoidi anteriori','Deltoidi laterali','Deltoidi posteriori','Trapezio','Schiena','Bicipiti','Tricipiti','Avambracci']],
+ ['Parte bassa',['Glutei','Quadricipiti','Femorali','Adduttori','Polpacci']],
+ ['Spinta',['Petto','Deltoidi anteriori','Deltoidi laterali','Tricipiti']],
+ ['Tirata',['Schiena','Trapezio','Deltoidi posteriori','Bicipiti','Avambracci']],
+ ['Braccia',['Bicipiti','Tricipiti','Avambracci']],['Deltoidi',['Deltoidi anteriori','Deltoidi laterali','Deltoidi posteriori']],
+ ['Core',['Addome','Dentato','Lombari']]];
+function mapSel(g){return MAPS.indexOf(g)>=0}
+/* ridisegna la mappa tenendo fermo sullo schermo l'elemento toccato (la pagina non scende né sale) */
+function mapRerender(el){var key=null,top=0;
+ if(el){top=el.getBoundingClientRect().top;key=el.closest('.m3')?'.m3[data-v="'+el.closest('.m3').getAttribute('data-v')+'"]':el.hasAttribute('data-mpre')?'[data-mpre="'+el.getAttribute('data-mpre')+'"]':el.hasAttribute('data-mu')?'.mlist2 [data-mu="'+el.getAttribute('data-mu')+'"]':null}
+ renderProg();
+ if(key){var n=document.querySelector('#bmap '+key)||document.querySelector('#bmap .mpre');if(n){var d=n.getBoundingClientRect().top-top;if(d)window.scrollBy(0,d)}}}
+function mapToggle(g){var i=MAPS.indexOf(g);if(i>=0)MAPS.splice(i,1);else MAPS.push(g)}
+var MAPG=['Petto','Deltoidi anteriori','Deltoidi laterali','Deltoidi posteriori','Trapezio','Schiena','Lombari','Bicipiti','Tricipiti','Avambracci','Dentato','Addome','Glutei','Quadricipiti','Femorali','Adduttori','Polpacci'];
+function mapSets(p){var o={},ss=MAPD>=0&&p.sessions[MAPD]?[p.sessions[MAPD]]:p.sessions;
+ ss.forEach(function(s){s.ex.forEach(function(e){var g=grp(e.mu||'');if(MAPG.indexOf(g)<0)return;o[g]=(o[g]||0)+slots(e.sr)})});return o}
+function mapTarget(g){var t=TARGET[g]||[4,12];if(MAPD>=0)return [Math.max(1,Math.round(t[0]/2)),t[1]];return t}
+function mapLevel(n,g){if(!n)return 0;return n>=mapTarget(g)[0]?2:1}
+/* figura 3D dal modello anatomico Z-Anatomy (CC BY-SA 4.0, da BodyParts3D), preparato in Blender: rendering di fronte e retro e una maschera per ogni gruppo muscolare;
+   ogni maschera si colora sopra il rendering (moltiplica: resta l'ombreggiatura 3D) */
+var MAPV3={fronte:["addome", "adduttori", "avambracci", "bicipiti", "dentato", "femorali", "glutei", "lombari", "petto", "polpacci", "quadricipiti", "schiena", "deltoidi-anteriori", "deltoidi-laterali", "tricipiti"],retro:["addome", "adduttori", "avambracci", "dentato", "femorali", "glutei", "lombari", "polpacci", "quadricipiti", "schiena", "deltoidi-laterali", "deltoidi-posteriori", "trapezio", "tricipiti"]};
+function muSlug(g){return g.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'')}
+/* evidenziazione dinamica: l'intensità del verde segue il numero di serie (0 = niente, obiettivo massimo = pieno) */
+function mapAlpha(n,g){if(!n)return 0;var t=mapTarget(g);return .25+.75*Math.min(1,n/t[0])}
+function map3d(o){var bySlug={};MAPG.forEach(function(g){bySlug[muSlug(g)]=g});
+ return '<div class="m3wrap'+(MAPS.length?' hassel':'')+'">'+['fronte','retro'].map(function(v){
+  return '<figure class="m3" data-v="'+v+'"><img src="corpo/'+v+'.png" alt="" width="420" height="880">'
+   +MAPV3[v].map(function(sl,k){var g=bySlug[sl];if(!g)return '';var n=o[g]||0;return '<i class="ml lv'+mapLevel(n,g)+(mapSel(g)?' sel':'')+'" data-mu="'+g+'" style="--m:url(corpo/'+v+'-'+sl+'.png);--a:'+mapAlpha(n,g).toFixed(2)+';--i:'+k+'" aria-hidden="true"></i>'}).join('')
+   +'<figcaption>'+(v=='fronte'?'Fronte':'Retro')+'</figcaption></figure>'}).join('')+'</div>'}
+/* tocco sulla figura: si guarda quale maschera è piena in quel punto */
+var MCANV={};
+function muAt(fig,x,y){var v=fig.getAttribute('data-v'),hit='';
+ MAPV3[v].forEach(function(sl){var c=MCANV[v+sl];if(!c){var im=fig.querySelector('.ml[style*="'+v+'-'+sl+'.png"]');return}
+  var px=Math.floor(x*c.width),py=Math.floor(y*c.height);if(px<0||py<0||px>=c.width||py>=c.height)return;if(c.ctx.getImageData(px,py,1,1).data[3]>100)hit=sl});
+ if(!hit)return '';var g='';MAPG.forEach(function(x){if(muSlug(x)==hit)g=x});return g}
+function mapPreload(){['fronte','retro'].forEach(function(v){MAPV3[v].forEach(function(sl){if(MCANV[v+sl])return;var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.ctx=c.getContext('2d',{willReadFrequently:true});c.ctx.drawImage(im,0,0);MCANV[v+sl]=c};im.src='corpo/'+v+'-'+sl+'.png'})})}
+function mapHtml(p){
+ var o=mapSets(p),on=MAPG.filter(function(g){return o[g]}).length;
+ var h='<section class="bmap" id="bmap"><div class="chips mapd"><button type="button" data-mapd="-1"'+(MAPD<0?' class="on"':'')+'>Settimana</button>'
+  +p.sessions.map(function(s,i){return '<button type="button" data-mapd="'+i+'"'+(MAPD==i?' class="on"':'')+'>'+esc(s.label)+'</button>'}).join('')+'</div>'
+  +map3d(o);
+ var per=MAPD<0?' a settimana':' in questo giorno',info;
+ if(MAPS.length){var tot=0,ok=0;MAPS.forEach(function(g){tot+=o[g]||0;if(mapLevel(o[g]||0,g)==2)ok++});
+  info='<b>'+MAPS.length+(MAPS.length==1?' muscolo scelto':' muscoli scelti')+'</b> · '+tot+' serie'+per+' · '+ok+' su '+MAPS.length+' al minimo consigliato'}
+ else info='<b>'+on+'</b> muscoli allenati su '+MAPG.length+(MAPD<0?' in tutta la settimana':' in questo giorno')+'. Tocca uno o più muscoli, o scegli un gruppo.';
+ h+='<div class="chips mpre">'+MAPPRE.map(function(x,i){var on2=x[1].every(mapSel)&&MAPS.length==x[1].length;return '<button type="button" data-mpre="'+i+'"'+(on2?' class="on"':'')+'>'+x[0]+'</button>'}).join('')
+  +(MAPS.length?'<button type="button" data-mpre="x" class="mclr">✕ Azzera</button>':'')+'</div>';
+ h+='<p class="minfo">'+info+'</p>';
+ if(MAPS.length){
+  /* dettaglio dei muscoli scelti ed esercizi della scheda che li allenano */
+  h+='<ul class="msel">'+MAPS.map(function(g){var n=o[g]||0,t=mapTarget(g),lv=mapLevel(n,g);return '<li><i class="mu'+lv+'"></i><b>'+esc(g)+'</b><span>'+n+' serie · obiettivo '+t[0]+'–'+t[1]+'</span><em class="'+(lv==2?'ok':lv==1?'mid':'no')+'">'+(lv==2?'allenato':lv==1?'poco':'non allenato')+'</em></li>'}).join('')+'</ul>';
+  var ex=[],seen={};(MAPD>=0&&p.sessions[MAPD]?[[p.sessions[MAPD],MAPD]]:p.sessions.map(function(x,i){return [x,i]})).forEach(function(si){si[0].ex.forEach(function(e){var g=grp(e.mu||'');if(!mapSel(g))return;var k=norm(e.name)+'|'+si[1];if(seen[k])return;seen[k]=1;ex.push({n:e.name,sr:e.sr,g:g,d:si[0].label})})});
+  h+='<h3 class="mexh">Esercizi della scheda per questi muscoli</h3>'+(ex.length?'<ul class="mex">'+ex.map(function(x){return '<li><span><b>'+esc(x.n)+'</b><small class="tg">'+esc(x.g)+' · '+esc(x.d)+'</small></span><b class="srb">'+esc(x.sr)+'</b></li>'}).join('')+'</ul>':'<p class="tg">Nessun esercizio della scheda allena questi muscoli'+(MAPD<0?'':' in questo giorno')+'. Puoi aggiungerne dal Database esercizi qui sotto.</p>')}
+ h+='<div class="mgrad" aria-hidden="true"></div><div class="mgradl"><span>0 serie</span><span>più serie</span><span>minimo raggiunto</span></div>'
+  +'<ul class="mlist2">'+MAPG.map(function(g){var n=o[g]||0;return '<li data-mu="'+g+'" role="checkbox" aria-checked="'+mapSel(g)+'"'+(mapSel(g)?' class="sel"':'')+'><i class="mu'+mapLevel(n,g)+'"></i><span>'+esc(g)+'</span><b>'+n+'</b></li>'}).join('')+'</ul>'+'</section>';
+ return h}
+
 function bookStart(p){var wd=new Date().getDay();for(var i=0;i<p.sessions.length;i++)if(p.sessions[i].day==wd)return i;return 0}
 function bookHtml(p){
  var n=p.sessions.length;if(!n)return '';
@@ -1193,6 +1320,11 @@ function onProgClick(ev){
   if(b.getAttribute('data-ssm')=='1'&&ot){var g=ot.ss,mates=S.ex.filter(function(x){return x.ss==g});mates.forEach(function(x){ssJoin(S,me,S.ex.indexOf(x))})}
   me._open=true;renderProg();return}
  if(b=t.closest('[data-mobs]')){ev.preventDefault();if(!EDITP)mobDayForm(+b.getAttribute('data-mobs'));return}
+ if(t.closest('[data-pmap]')){MAPV=!MAPV;MAPS=[];if(MAPV)mapPreload();renderProg();return}
+ if(b=t.closest('[data-mpre]')){var pk=b.getAttribute('data-mpre');if(pk=='x')MAPS=[];else{var pr=MAPPRE[+pk][1];MAPS=b.classList.contains('on')?[]:pr.slice()}mapRerender(b);return}
+ if(b=t.closest('[data-mapd]')){MAPD=+b.getAttribute('data-mapd');renderProg();return}
+ if(b=t.closest('#bmap .m3')){var r=b.getBoundingClientRect(),gg=muAt(b,(ev.clientX-r.left)/r.width,(ev.clientY-r.top)/r.height);if(gg){mapToggle(gg);mapRerender(b)}return}
+ if(b=t.closest('#bmap [data-mu]')){mapToggle(b.getAttribute('data-mu'));mapRerender(b);return}
  if(b=t.closest('[data-ppg]')){if(EDITP)return;var pk=PROGS.findIndex(function(x){return x.id==ACT})+(+b.getAttribute('data-ppg'));if(pk<0||pk>=PROGS.length)return;PPDIR=+b.getAttribute('data-ppg');ACT=PROGS[pk].id;renderProg();renderMobSug();return}
  if(b=t.closest('[data-pgo]')){if(EDITP)return;var nid=b.getAttribute('data-pgo');PPDIR=PROGS.findIndex(function(x){return x.id==nid})>PROGS.findIndex(function(x){return x.id==ACT})?1:-1;ACT=nid;renderProg();renderMobSug();return}
  if(b=t.closest('[data-pnew]')){NEWSEL=true;renderProg();return}
@@ -1765,7 +1897,7 @@ function chart(rs,k){
  var W=320,H=130,L=40,R=14,T=12,B=22;
  function X(t){return tmax==tmin?(L+W-R)/2:L+(t-tmin)/(tmax-tmin)*(W-L-R)}
  function Y(v){return H-B-(v-ymin)/(ymax-ymin)*(H-T-B)}
- var col=pct>3?'#ffd000':(pct>=.5?'#25DA17':(pct<-.5?'#ff4d5e':'#9b9b9b')),g='';
+ var col=pct>3?'#ffd000':(pct>=.5?'#39FF2A':(pct<-.5?'#ff4d5e':'#9b9b9b')),g='';
  for(var i=0;i<3;i++){var yy=T+(H-T-B)*i/2;g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="currentColor" stroke-opacity=".15"/><text x="'+(L-4)+'" y="'+(yy+3)+'" text-anchor="end" font-size="12" fill="currentColor" fill-opacity=".75">'+fmt(ymax-(ymax-ymin)*i/2)+'</text>'}
  g+='<polyline points="'+pts.map(function(p){return X(p.t).toFixed(1)+','+Y(p.y).toFixed(1)}).join(' ')+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
  pts.forEach(function(p){g+='<circle cx="'+X(p.t).toFixed(1)+'" cy="'+Y(p.y).toFixed(1)+'" r="3" fill="currentColor"/>'});
@@ -1807,7 +1939,7 @@ function monBars(avg){
  function Y(v){return T+(mx-v)/(mx-mn)*(H-T-B)}
  var n=avg.length,bw=Math.min(34,(W-L-R)/n*.6),g='';
  [mx,0,mn].filter(function(v,i,a){return a.indexOf(v)==i}).forEach(function(v){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="currentColor" stroke-opacity="'+(v===0?'.5':'.15')+'"/><text x="'+(L-4)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="currentColor" fill-opacity=".75">'+fmt(Math.round(v*10)/10)+'</text>'});
- avg.forEach(function(a,i){var cx=L+(W-L-R)*(i+.5)/n,y0=Y(0),y1=Y(a.slope),col=a.slope>0.05?'#25DA17':(a.slope<-0.05?'#ff4d5e':'#9b9b9b');
+ avg.forEach(function(a,i){var cx=L+(W-L-R)*(i+.5)/n,y0=Y(0),y1=Y(a.slope),col=a.slope>0.05?'#39FF2A':(a.slope<-0.05?'#ff4d5e':'#9b9b9b');
   g+='<rect x="'+(cx-bw/2).toFixed(1)+'" y="'+Math.min(y0,y1).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1.5,Math.abs(y1-y0)).toFixed(1)+'" rx="3" fill="'+col+'"/>'
    +'<text x="'+cx.toFixed(1)+'" y="'+(a.slope>=0?Math.min(y0,y1)-4:Math.max(y0,y1)+12).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="'+col+'">'+kgPer(a.slope).replace(' kg','')+'</text>'
    +'<text x="'+cx.toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity=".75">'+monLab(a.m)+'</text>'});
@@ -1817,7 +1949,7 @@ function monLines(x){
  var W=320,H=160,L=40,R=10,T=14,B=24,t0=dayN(pts[0].d),t1=dayN(pts[pts.length-1].d),ws=pts.map(function(p){return p.w}),mx=Math.max.apply(null,ws),mn=Math.min.apply(null,ws),pd=(mx-mn)*.15||Math.abs(mx)*.05||1;mx+=pd;mn-=pd;
  function X(d){return t1==t0?(L+W-R)/2:L+(dayN(d)-t0)/(t1-t0)*(W-L-R)}function Y(v){return T+(mx-v)/(mx-mn)*(H-T-B)}
  var g='';[mx,(mx+mn)/2,mn].forEach(function(v){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="currentColor" stroke-opacity=".15"/><text x="'+(L-4)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="currentColor" fill-opacity=".75">'+fmt(Math.round(v))+'</text>'});
- ms.forEach(function(mo,i){var xa=X(mo.pts[0].d),xb=X(mo.pts[mo.n-1].d),col=mo.slope===null?'#9b9b9b':(mo.slope>0.05?'#25DA17':(mo.slope<-0.05?'#ff4d5e':'#9b9b9b'));
+ ms.forEach(function(mo,i){var xa=X(mo.pts[0].d),xb=X(mo.pts[mo.n-1].d),col=mo.slope===null?'#9b9b9b':(mo.slope>0.05?'#39FF2A':(mo.slope<-0.05?'#ff4d5e':'#9b9b9b'));
   if(i)g+='<line x1="'+(xa-3).toFixed(1)+'" x2="'+(xa-3).toFixed(1)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="2 3"/>';
   if(mo.fit)g+='<line x1="'+xa.toFixed(1)+'" y1="'+Y(mo.fit.b).toFixed(1)+'" x2="'+xb.toFixed(1)+'" y2="'+Y(mo.fit.b+mo.fit.a*(mo.n-1)).toFixed(1)+'" stroke="'+col+'" stroke-width="2.5" stroke-dasharray="5 3"/>';
   mo.pts.forEach(function(p){g+='<circle cx="'+X(p.d).toFixed(1)+'" cy="'+Y(p.w).toFixed(1)+'" r="3.2" fill="currentColor"/>'});
@@ -2355,7 +2487,9 @@ function setMsg(id,t){var m=$(id);if(m)m.textContent=t}
 function renderSettings(){
  var host=$('setBody');if(!host)return;var p=prog(ACT)||prog(f0()),items=ntItems();
  var progOpts=PROGS.map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id==(p&&p.id)?' selected':'')+'>'+esc(x.name)+'</option>'}).join('');
- host.innerHTML='<h2>Schede</h2>'
+ var tm=temaGet();
+ host.innerHTML='<h2>Aspetto</h2><div class="seg temaseg" role="radiogroup" aria-label="Tema">'+[['scuro','Scuro'],['chiaro','Chiaro'],['auto','Automatico']].map(function(o){return '<button type="button" data-tema="'+o[0]+'" role="radio" aria-checked="'+(tm==o[0])+'"'+(tm==o[0]?' class="on"':'')+'>'+o[1]+'</button>'}).join('')+'</div><p class="tg">«Automatico» segue il tema chiaro o scuro del telefono. La schermata d’accesso resta scura.</p>'
+  +'<h2>Schede</h2>'
   +'<p class="tg">Importa una scheda da un file Excel, CSV o da una nota (testo). Basta una riga per esercizio con le serie, per esempio «Panca piana 4x8», e una riga con il nome del giorno sopra ogni gruppo.</p><p class="tg"><b>Per cambiare solo uno o due giorni</b>, nel file dai al giorno lo stesso nome che ha nella Scheda (per esempio «Giorno 1») e, prima di importare, lascia attivo «Mantieni gli altri giorni attivi».</p>'
   +'<div class="ptool"><label class="btns filebtn">Scegli un file<input type="file" id="impFileIn" accept=".csv,.tsv,.txt,.md,.xlsx,.xls,.ods,text/plain,text/csv"></label><button class="btns" type="button" data-set="paste">Incolla testo</button></div>'
   +'<div id="pasteBox" hidden><textarea id="pasteT" rows="7" placeholder="Upper A&#10;Panca piana 4x8&#10;Lat machine 3x10&#10;&#10;Lower A&#10;Squat 4x6"></textarea><button class="btnp btnw" type="button" data-set="pasteok">Analizza il testo</button></div>'
@@ -2368,12 +2502,17 @@ function renderSettings(){
   +'<p class="tg">'+(isNative()?'Sei nell’app FitSup: i promemoria arrivano anche con l’app chiusa.':'Nel browser i promemoria arrivano solo con l’app aperta. Per riceverli sempre usa il calendario del telefono o l’app FitSup per iPhone o Android.')+'</p>'
   +'<p class="msg" id="ntM"></p>'
   +(isNative()?'':'<p><button class="btns btnw" type="button" data-ics="1">Aggiungi i promemoria al calendario del telefono</button></p><p class="msg" id="icsM"></p>')
+  +'<h2>Crediti</h2><p class="tg">Mappa dei muscoli: modello anatomico <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (CC BY-SA 4.0), derivato da BodyParts3D © The Database Center for Life Science (CC BY-SA 2.1 JP). Le immagini della mappa sono distribuite con licenza CC BY-SA 4.0. Font dei titoli: Bebas Neue © Dharma Type (SIL Open Font License 1.1).</p>'
   +'<h2>Account</h2>';
  var f=$('impFileIn');if(f)f.onchange=function(){impFile(this.files&&this.files[0]);this.value=''};
  var bf=$('bkFileIn');if(bf)bf.onchange=function(){bkFile(this.files&&this.files[0]);this.value=''};
  var n=$('ntOn');if(n)n.onchange=function(){ntToggle(this.checked)};
 }
-function onSettings(ev){var k=ev.target.closest('[data-bk]');if(k){onBk(k);return}if(ev.target.closest('[data-req]')){reqOpen({});return}if(ev.target.closest('[data-qrbk]')){setTimeout(renderSettings,50);return}var b=ev.target.closest('[data-set],[data-ics]');if(!b)return;
+/* tema: scuro (predefinito), chiaro o automatico come il telefono; si ricorda su questo dispositivo */
+function temaGet(){try{return localStorage.getItem('nu_tema_v1')||'scuro'}catch(e){return 'scuro'}}
+function temaApply(){var t=temaGet(),l=t=='chiaro'||(t=='auto'&&matchMedia('(prefers-color-scheme: light)').matches),d=document.documentElement;if(l)d.setAttribute('data-theme','light');else d.removeAttribute('data-theme');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=l?'#F2F6F1':'#0B120A'}
+try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',function(){if(temaGet()=='auto')temaApply()})}catch(e){}
+function onSettings(ev){var tb=ev.target.closest('[data-tema]');if(tb){try{localStorage.setItem('nu_tema_v1',tb.getAttribute('data-tema'))}catch(e){}temaApply();renderSettings();return}var k=ev.target.closest('[data-bk]');if(k){onBk(k);return}if(ev.target.closest('[data-req]')){reqOpen({});return}if(ev.target.closest('[data-qrbk]')){setTimeout(renderSettings,50);return}var b=ev.target.closest('[data-set],[data-ics]');if(!b)return;
  if(b.hasAttribute('data-ics')){icsDownload();return}
  var a=b.getAttribute('data-set'),p=prog(($('expSel')||{}).value)||prog(ACT);
  if(a=='csv'&&p)exportCsv(p);else if(a=='json'&&p)exportJson(p);
@@ -2596,7 +2735,7 @@ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted(
 /* sezione iniziale: quella del link, altrimenti Oggi se c'è già un programma */
 (function(){var hs=(location.hash||'').slice(1);if(hs=='pt')hs='ps';
  if(!window.showTab)return;if({pg:1,ps:1,pr:1,pm:1,pi:1}[hs])window.showTab(hs,false);else if(PROGS.length)window.showTab('pg',false)})();
-renderAcc();renderSettings();$('setBody').addEventListener('click',onSettings);ntApply();
+renderAcc();renderSettings();$('setBody').addEventListener('click',onSettings);ntApply();temaApply();
 if(AUTH)syAll().then(function(){setTimeout(qrCheck,500)});else setTimeout(qrCheck,1200);
 })();
 </script>
