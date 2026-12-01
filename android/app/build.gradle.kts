@@ -14,6 +14,15 @@ android {
         versionName = "1.6"
     }
 
+    signingConfigs {
+        getByName("debug") {
+            // Tutte le firme: alcuni installatori (Xiaomi, Huawei, file manager vecchi) dicono «corrotto» se manca la v1.
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false

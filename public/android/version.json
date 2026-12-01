@@ -1,7 +1,7 @@
 {
-  "code": 6,
-  "name": "1.5",
-  "url": "https://github.com/6yvf9dyrny-collab/FitSup/releases/download/android-1.5/FitSup-1.5.apk",
-  "sha256": "d5e372f6fe2684892fe9eae6b42be3c265d2ff2a4f57f5c041e37371590101a0",
-  "note": "Aggiornamenti automatici: da questa versione l'app ti avvisa da sola quando ne esce una nuova."
+  "code": 7,
+  "name": "1.6",
+  "url": "https://github.com/6yvf9dyrny-collab/FitSup/releases/download/android-1.6/FitSup-1.6.apk",
+  "sha256": "1bcf2dd1d5d9bd3a404078ee82d7d6893f3a2c4c102e324bc3827c3d3c39931d",
+  "note": "Fine recupero con il suono della sveglia, il tasto Indietro chiude il tutorial, icona verde."
 }
