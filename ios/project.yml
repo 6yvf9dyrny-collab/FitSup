@@ -64,3 +64,19 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: app.fitsuppliesios.watchkitapp
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SKIP_INSTALL: YES
+# Schemi condivisi: «FitSup» (iPhone, con widget e orologio dentro) e «FitSupWatch» (solo orologio)
+schemes:
+  FitSup:
+    build:
+      targets:
+        FitSup: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+  FitSupWatch:
+    build:
+      targets:
+        FitSupWatch: all
+    run:
+      config: Debug
