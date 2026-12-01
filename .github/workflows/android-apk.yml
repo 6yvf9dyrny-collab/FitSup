@@ -2,6 +2,9 @@
 # Parte da solo quando cambia la cartella android/ o questo file; si può anche lanciare a mano
 # da GitHub → Actions → «APK Android» → Run workflow.
 # L'APK si scarica dalla pagina dell'esecuzione, sezione «Artifacts» (FitSup-apk).
+# ATTENZIONE: questo APK serve solo a controllare che il progetto compili. È firmato con una chiave di prova
+# diversa a ogni esecuzione, quindi NON si installa sopra l'app e non va usato per gli aggiornamenti.
+# Gli APK da distribuire si compilano sul Mac (chiave fissa) e vanno in GitHub Releases + public/android/version.json.
 name: APK Android
 
 on:

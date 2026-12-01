@@ -118,6 +118,7 @@ public class MainActivity extends Activity {
 
         if (saved != null) web.restoreState(saved); else web.loadUrl(SITE);
         askNotifications(); // subito all'apertura: se lo chiediamo al primo recupero, quel timer si perde
+        Updater.check(this); // c'è una versione nuova dell'app? (al massimo ogni 6 ore)
     }
 
     @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); web.saveState(out); }
@@ -137,6 +138,12 @@ public class MainActivity extends Activity {
     private void openOutside(Uri u) {
         try { startActivity(new Intent(Intent.ACTION_VIEW, u).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
         catch (ActivityNotFoundException ignored) { }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Updater.install(this); // di ritorno dal permesso «installa app sconosciute»: riprende l'aggiornamento scaricato
     }
 
     private void askNotifications() {

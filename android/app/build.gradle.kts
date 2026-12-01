@@ -10,14 +10,15 @@ android {
         applicationId = "app.fitsup.android"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "1.4"
+        versionCode = 6
+        versionName = "1.5"
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Firmata con la chiave di debug: basta per installarla a mano (APK), non per il Play Store.
+            // Firmata con la chiave di debug DEL MAC (~/.android/debug.keystore): gli aggiornamenti automatici
+            // si installano solo se la chiave è sempre la stessa. Compila l'APK da pubblicare sul Mac, non su GitHub.
             signingConfig = signingConfigs.getByName("debug")
         }
     }
