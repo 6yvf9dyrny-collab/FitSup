@@ -2821,13 +2821,14 @@ var KEY='nu_tutorial_v1',ST=[
  {t:'#tabs',h:'Le sezioni',p:['Da questa barra passi da una sezione all’altra.','Sul telefono si nasconde quando scorri in giù e torna scorrendo in su.']},
  {t:'#tabs [data-p=ps]',tap:1,h:'La tua scheda',p:['Qui c’è il programma della settimana.'],tt:'Tocca «Scheda» per aprirla'},
  {tab:'ps',t:'#progBody .ptop',h:'Modifica la scheda',p:['Con questi tasti modifichi giorni, esercizi e serie, e cambi l’ordine dei giorni.','Le modifiche si salvano nel tuo account.']},
- {tab:'ps',t:'[data-pmap]',h:'Mappa dei muscoli',p:['Apre il corpo umano: tocca uno o più muscoli per vedere quanto li alleni e gli esercizi che li lavorano.','Ci arrivi anche toccando il muscolo verde sotto un esercizio.']},
+ {tab:'ps',t:'[data-pmap]',h:'Mappa dei muscoli',p:['Apre il corpo umano: tocca uno o più muscoli per vedere quanto li alleni e gli esercizi che li lavorano.','Ci arrivi anche toccando il nome del muscolo sotto un esercizio.']},
  {t:'#tabs [data-p=pg]',tap:1,h:'L’allenamento di oggi',p:['Quando sei in palestra parti da qui.'],tt:'Tocca «Oggi»'},
- {tab:'pg',t:'#pgBody [data-start],#pgBody',h:'Avvia e registra',p:['«Avvia allenamento» segna l’ora di inizio.','Tocca ✓ alla fine di ogni serie: parte il recupero. Le caselle grigie sono i valori della volta scorsa; per togliere una serie scorrila verso sinistra.']},
- {tab:'pg',t:'#pg h1 .hlp',h:'Serve un promemoria?',p:['Il tasto «?» riassume come funziona questa pagina.']},
+ {tab:'pg',t:'#pgBody [data-start],#pgBody',h:'Avvia e registra',p:['«Avvia allenamento» segna l’ora di inizio.','Tocca ✓ alla fine di ogni serie: parte il recupero. Le caselle grigie sono i valori della volta scorsa; per togliere una serie scorrila verso sinistra.','Quando salvi vedi subito i muscoli che hai lavorato.']},
+ {tab:'pg',t:'#pg h1 .hlp',h:'Serve un promemoria?',p:['Il tasto «?» riassume come funziona la pagina. Lo trovi anche in Mobilità.']},
  {tab:'pr',t:'#calBox',h:'Progressi',p:['Il calendario segna i giorni di allenamento e di riposo.','Più sotto trovi l’andamento del mese e i miglioramenti di ogni esercizio.']},
  {tab:'pm',t:'#mobBody',h:'Mobilità',p:['La routine da fare prima di allenarti: aggiungi, modifica e riordina gli esercizi.']},
- {tab:'pi',t:'#tutRow',h:'Opzioni',p:['Qui scegli il tema chiaro o scuro, importi schede e gestisci l’account.','Da «Guida» puoi rivedere questo tutorial.']},
+ {tab:'pi',t:'.colseg',h:'Il tuo colore',p:['Scegli il colore dell’app: verde, blu, arancio, viola o grigio.','Sopra passi dal tema scuro a quello chiaro.']},
+ {tab:'pi',t:'#tutRow',h:'Opzioni',p:['Qui importi le schede, fai i backup e gestisci l’account.','Da «Guida» puoi rivedere questo tutorial quando vuoi.']},
  {c:1,h:'Tutto pronto',p:['Buon allenamento!'],last:1}];
 var i=0,root=null,prevTab='pg',vis=[],hist=false;
 function $q(sel){var a=sel.split(',');for(var k=0;k<a.length;k++){var e=document.querySelector(a[k]);if(e&&e.getClientRects().length)return e}return null}
