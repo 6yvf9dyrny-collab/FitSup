@@ -14,9 +14,26 @@ android {
         versionName = "1.7"
     }
 
+    // Chiave di FitSup (dal 1.7): la passa l'azione «Pubblica APK» di GitHub, presa dai Secrets del repository.
+    // Senza (compilazione di controllo sulle PR o sul Mac) si firma con la chiave di debug: quell'APK NON si
+    // installa sopra l'app e non va distribuito.
+    val fitsupKey = System.getenv("FITSUP_KEYSTORE")
+
     signingConfigs {
         getByName("debug") {
             // Tutte le firme: alcuni installatori (Xiaomi, Huawei, file manager vecchi) dicono «corrotto» se manca la v1.
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+        }
+        create("fitsup") {
+            if (fitsupKey != null) {
+                storeFile = file(fitsupKey)
+                storeType = "pkcs12"
+                storePassword = System.getenv("FITSUP_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("FITSUP_KEY_ALIAS")
+                keyPassword = System.getenv("FITSUP_KEYSTORE_PASSWORD")
+            }
             enableV1Signing = true
             enableV2Signing = true
             enableV3Signing = true
@@ -26,9 +43,9 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Firmata con la chiave di debug DEL MAC (~/.android/debug.keystore): gli aggiornamenti automatici
-            // si installano solo se la chiave è sempre la stessa. Compila l'APK da pubblicare sul Mac, non su GitHub.
-            signingConfig = signingConfigs.getByName("debug")
+            // Gli aggiornamenti automatici si installano solo se la chiave è sempre la stessa: gli APK da
+            // distribuire li compila e pubblica solo l'azione «Pubblica APK» (.github/workflows/android-release.yml).
+            signingConfig = signingConfigs.getByName(if (fitsupKey != null) "fitsup" else "debug")
         }
     }
 
