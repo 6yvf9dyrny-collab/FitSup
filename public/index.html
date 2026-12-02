@@ -470,6 +470,9 @@ html:not(.locked) main{position:relative;z-index:1}
 #rest .rbar{grid-area:b;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
 #rest .rbar i{display:block;height:100%;width:100%;background:var(--acc);box-shadow:0 0 8px var(--acc);transition:width .25s linear}
 #rest .rc2{grid-area:c;display:flex;gap:6px}
+#rest .rav{flex:none;width:32px;height:32px;margin:-4px 0;border-radius:50%;border:1px solid var(--line);background:var(--head);color:var(--acc);padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+#rest .rav svg{width:17px;height:17px}
+#rest .rav.off{color:var(--mute)}
 #rest .rc2 button{flex:1;min-width:34px;min-height:34px;border-radius:999px;border:1px solid var(--line);background:var(--head);color:var(--ink);font-weight:700;font-size:12px;padding:0;margin:0;cursor:pointer}
 #rest .rc2 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 #rest .rc2 [data-rest="0"]{flex:1.4;background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
@@ -583,6 +586,8 @@ html[data-color=viola]:not(.locked) body::before{filter:hue-rotate(160deg)}
 html[data-color=grigio]:not([data-theme=light]){--bg:#0E0E0E;--card:#070707;--ink:#FFFFFF;--mute:#CFCFCF;--line:#4A4A4A;--head:#161616;--acc:#F2F2F2;--ok:#F2F2F2;--acc-soft:#2A2A2A;--floor:#181818;--stage:#101010;--map:#4F86B8;--mu1:#CBD9E6}
 html[data-color=grigio][data-theme=light]{--bg:#F3F3F3;--card:#FFFFFF;--ink:#111111;--mute:#5C5C5C;--line:#D6D6D6;--head:#ECECEC;--acc:#2B2B2B;--ok:#2B2B2B;--acc-soft:#E4E4E4;--floor:#E7E7E7;--stage:#EFEFEF;--acc-ink:#FFFFFF;--map:#4F86B8;--mu1:#CBD9E6}
 html[data-color=grigio]:not(.locked) body::before{filter:grayscale(1)}
+/* grigio scuro: il tasto centrale acceso non è un disco bianco ma grigio scuro con icona e anello bianchi */
+html[data-color=grigio]:not([data-theme=light]) .tabs a[data-p=pg].on svg{background:#3A3A3A;stroke:#FFFFFF;box-shadow:0 0 0 2px #F2F2F2}
 .colh{margin:var(--s4) 0 var(--s2);font-size:var(--t-m)}
 .colseg{display:flex;gap:var(--s2);justify-content:space-between;margin:0 0 var(--s2)}
 .colseg button{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:4px 0;color:var(--ink);font-size:var(--t-s);cursor:pointer}
@@ -909,7 +914,7 @@ function cfmEnsure(){
  $('cfmBody').addEventListener('click',function(ev){var c=ev.target.closest('[data-impc]');if(c){var k=c.getAttribute('data-impc');cfmClose();
   if(k=='bk'||k=='no'){if(IMP&&IMP.ready){if(IMP.keep)impMerge(IMP.ready,k=='bk');else impApply(IMP.ready,k=='bk')}return}
   var bk=BKS.list[+c.getAttribute('data-i')];if(!bk)return;var np=clone(bk.prog);np.id=newId('p');normProg(np);impApply(np,k=='resbk');setMsg('bkM2','Backup «'+bk.name+'» ripristinato.');return}
-  var b=ev.target.closest('[data-pset]');if(!b)return;presSet(b.getAttribute('data-d'),b.getAttribute('data-pset'));cfmClose()});
+  var b=ev.target.closest('[data-pset]');if(!b)return;var pd=b.getAttribute('data-d'),ps=b.getAttribute('data-pset');cfmClose();if((ps=='no'||ps=='riposo')&&dayTrained(pd)){dayUntrain(pd,ps);return}presSet(pd,ps)});
  document.addEventListener('keydown',function(e){if(e.key=='Escape'&&$('cfm').className.indexOf('show')>=0)cfmClose()});
 }
 function cfmOpen(title,html,ok){
@@ -1512,7 +1517,7 @@ function buildUI(){
  $('pgBody').innerHTML='<div id="presQ"></div><div id="startB"></div><div class="wtop"><label class="wpl" id="gPlanL">Programma<select id="gPlan"></select></label>'
   +'<label>Seduta<select id="gDay"></select></label><label>Data<input type="date" id="gDate"></label></div>'
   +'<div class="msg" id="gNote"></div><div id="gForm"></div>'
-  +'<div class="dock"><div class="msg" id="gMsg" role="status"></div><div class="rest" id="rest" role="timer" aria-live="off"><div class="rh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M12 2v3"/></svg><span id="restL">Recupero</span></div><b id="restT">0:00</b><div class="rbar" aria-hidden="true"><i id="restBar"></i></div><div class="rc2"><button type="button" data-rest="-15" aria-label="Togli 15 secondi">−15</button><button type="button" data-rest="p" id="restP" aria-label="Pausa"><span class="rpa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></span><span class="rpl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></button><button type="button" data-rest="r" aria-label="Ricomincia il recupero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button><button type="button" data-rest="15" aria-label="Aggiungi 15 secondi">+15</button><button type="button" data-rest="0">Fine</button></div></div>'
+  +'<div class="dock"><div class="msg" id="gMsg" role="status"></div><div class="rest" id="rest" role="timer" aria-live="off"><div class="rh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M12 2v3"/></svg><span id="restL">Recupero</span><button type="button" class="rav" data-rest="a" id="restA" aria-label="Avviso a fine recupero"></button></div><b id="restT">0:00</b><div class="rbar" aria-hidden="true"><i id="restBar"></i></div><div class="rc2"><button type="button" data-rest="-15" aria-label="Togli 15 secondi">−15</button><button type="button" data-rest="p" id="restP" aria-label="Pausa"><span class="rpa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></span><span class="rpl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></button><button type="button" data-rest="r" aria-label="Ricomincia il recupero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button><button type="button" data-rest="15" aria-label="Aggiungi 15 secondi">+15</button><button type="button" data-rest="0">Fine</button></div></div>'
   +'</div><button class="btnp gsave" id="gSave" type="button">Salva allenamento</button>'
   +'<div id="presB"></div>'
   +'<p><button class="linkb" id="gClear" type="button">Svuota il modulo</button></p>';
@@ -1521,9 +1526,14 @@ function buildUI(){
  $('gDay').onchange=function(){var v=+this.value;this.value=cur.idx;awGuard(function(){cur.idx=v;$('gDay').value=v;dirty=false;buildForm()},'Cambiare seduta')};
  $('gDate').onchange=function(){if(!this.value)return;cur.date=this.value;renderPres();if(!editId&&!dirty){suggest();$('gDay').value=cur.idx;buildForm()}else{refreshLast();awSoon()}};
  $('gSave').onclick=save;$('gClear').onclick=function(){if(editId){editId=null;dirty=false;buildForm();return}awGuard(function(){buildForm()},'Svuotare il modulo')};
- $('rest').addEventListener('click',onRest);$('presQ').addEventListener('click',onPres);$('startB').addEventListener('click',onStart);$('presB').addEventListener('click',onPresB);
+ $('rest').addEventListener('click',onRest);avPaint();$('presQ').addEventListener('click',onPres);$('startB').addEventListener('click',onStart);$('presB').addEventListener('click',onPresB);
  $('gNote').addEventListener('click',function(ev){if(ev.target.closest('[data-cancel]')){editId=null;dirty=false;buildForm()}});
  $('gForm').addEventListener('input',function(ev){var sc=ev.target.closest&&ev.target.closest('.slot');if(sc)sc.classList.remove('cp');dirty=true;var c=ev.target.closest('.exc');if(c)updSum(+c.getAttribute('data-i'));awSoon()});
+ /* Invio in Oggi: passa alla casella dopo (chili → ripetizioni → chili della serie dopo → esercizio dopo, aprendolo se è chiuso) */
+ $('gForm').addEventListener('keydown',function(ev){if(ev.key!='Enter'||ev.isComposing)return;var t=ev.target;if(!t.matches||!t.matches('input[data-w],input[data-r]'))return;ev.preventDefault();
+  var all=[].slice.call($('gForm').querySelectorAll('input[data-w],input[data-r]')),i=all.indexOf(t);
+  for(var k=i+1;k<all.length;k++){var n=all[k],d=n.closest('details');if(n.disabled)continue;if(d&&!d.open)d.open=true;if(n.getClientRects().length){n.focus();try{n.select()}catch(e){}return}}
+  t.blur()});
  $('gForm').addEventListener('click',onFormClick);$('gForm').addEventListener('click',awSoon);$('gForm').addEventListener('change',awSoon);
  $('gForm').addEventListener('toggle',function(ev){if(ev.target.classList&&ev.target.classList.contains('exc'))awSoon()},true);
  ['click','change','toggle'].forEach(function(t){$('gForm').addEventListener(t,wSend,true)});
@@ -1567,7 +1577,7 @@ function slotHtml(j,st,ls,pk,ad,u,uni){u=u||'kg';var sd=st.sd||'';
  if(uni&&dn)sd='DS';
  return '<div class="slot'+(dn?' done':'')+(ad?' add':'')+(uni?' uni':'')+(sd.indexOf('D')>=0?' dD':'')+(sd.indexOf('S')>=0?' dS':'')+'"><span class="sn" aria-hidden="true">'+n+'</span>'
   +'<input inputmode="decimal" enterkeyhint="next" placeholder="'+esc(pw)+'" aria-label="Serie '+n+', '+(u=='lb'?'libbre':'chili')+'" data-w="'+j+'" value="'+esc(st.kgs?dispW(st,u):st.w)+'">'
-  +'<input inputmode="numeric" enterkeyhint="done" placeholder="'+esc(pr)+'" aria-label="Serie '+n+', ripetizioni" data-r="'+j+'" value="'+esc(st.r)+'">'
+  +'<input inputmode="numeric" enterkeyhint="next" placeholder="'+esc(pr)+'" aria-label="Serie '+n+', ripetizioni" data-r="'+j+'" value="'+esc(st.r)+'">'
   +(uni?'<span class="uok"><button class="ok sd" type="button" data-done="'+j+'" data-side="D" aria-label="Serie '+n+', lato destro fatto" aria-pressed="'+(sd.indexOf('D')>=0)+'">D</button><button class="ok sd" type="button" data-done="'+j+'" data-side="S" aria-label="Serie '+n+', lato sinistro fatto" aria-pressed="'+(sd.indexOf('S')>=0)+'">S</button></span>'
    :'<button class="ok" type="button" data-done="'+j+'" aria-label="Serie '+n+' fatta" aria-pressed="'+dn+'">✓</button>')
   +'<button class="del" type="button" data-del="1" aria-label="Togli la serie '+n+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg></button></div>'}
@@ -1614,21 +1624,28 @@ function restRule(it,mu){
  return 90;
 }
 function fmtS(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+pad(s%60)}
+/* avviso a fine recupero, scelto col tasto sulla barra: suono → vibrazione → muto (vale anche per l'app Android) */
+var AVK='nu_avviso_v1',AVS={suono:['Suono','<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>'],vibra:['Solo vibrazione','<rect x="8" y="4" width="8" height="16" rx="1.5"/><path d="M4 9v6M20 9v6M2 11v2M22 11v2"/>'],muto:['Muto','<path d="M6 16V11a6 6 0 0 1 9.5-4.9M18 11v5l1.5 2H8"/><path d="M10 20.5a2 2 0 0 0 4 0M3 3l18 18"/>']};
+function avGet(){var v='';try{v=localStorage.getItem(AVK)||''}catch(e){}return AVS[v]?v:'suono'}
+function avPaint(){var b=$('restA');if(!b)return;var v=avGet();b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+AVS[v][1]+'</svg>';b.classList.toggle('off',v=='muto');b.setAttribute('aria-label','Avviso a fine recupero: '+AVS[v][0].toLowerCase()+'. Tocca per cambiare');b.title='Fine recupero: '+AVS[v][0]}
+function avNext(){var v={suono:'vibra',vibra:'muto',muto:'suono'}[avGet()];try{localStorage.setItem(AVK,v)}catch(e){}avPaint();msg('Fine recupero: '+AVS[v][0].toLowerCase()+'.');
+ if(v=='suono')beep();else if(v=='vibra'){try{if(navigator.vibrate)navigator.vibrate(200)}catch(e){}}if(REST.t)restNotify()}
 function restNotify(){var left=Math.round((REST.end-Date.now())/1000);
- try{if(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.fitsup)webkit.messageHandlers.fitsup.postMessage(left>0&&REST.t?{type:'rest',seconds:left,title:'Recupero finito',body:'Vai con la prossima serie.',exercise:REST.name||''}:{type:'restCancel'})}catch(e){}}
-function beep(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var a=beep.c||(beep.c=new C());[0,.25,.5].forEach(function(t){var o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.2;o.connect(g);g.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.15)})}catch(e){}}
+ try{if(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.fitsup)webkit.messageHandlers.fitsup.postMessage(left>0&&REST.t?{type:'rest',seconds:left,title:'Recupero finito',body:'Vai con la prossima serie.',exercise:REST.name||'',alert:avGet()}:{type:'restCancel'})}catch(e){}}
+function beep(){try{if(navigator.audioSession)navigator.audioSession.type='transient'}catch(e){}try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var a=beep.c||(beep.c=new C());if(a.state=='suspended')a.resume();[0,.25,.5,1.1,1.35,1.6].forEach(function(t){var o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.35;o.connect(g);g.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.15)})}catch(e){}}
 function stopRest(){if(REST.t)clearInterval(REST.t);REST.t=0;REST.pz=0;restNotify();wSend();var el=$('rest');if(el)el.className='rest'}
 /* barra di avanzamento del recupero: si svuota man mano (REST.tot = durata in secondi) */
 function restBar(left){var b=$('restBar');if(b)b.style.width=Math.max(0,Math.min(100,REST.tot?left/REST.tot*100:0))+'%'}
 function restTick(){
  var el=$('rest');if(!el)return;var left=(REST.end-Date.now())/1000;
- if(left<=0){if(REST.t)clearInterval(REST.t);REST.t=0;if(!document.hidden)restNotify();$('restT').textContent='0:00';$('restL').textContent='Recupero finito';el.className='rest show end';
-  try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}if(!document.hidden)beep();
+ if(left<=0){if(REST.t)clearInterval(REST.t);REST.t=0;var andApp=isNative()&&/Android/i.test(navigator.userAgent);if(!document.hidden&&!andApp)restNotify();$('restT').textContent='0:00';$('restL').textContent='Recupero finito';el.className='rest show end';
+  var av=avGet();if(!andApp&&av!='muto'){try{if(navigator.vibrate)navigator.vibrate([200,100,200,100,200])}catch(e){}if(av=='suono'&&!document.hidden)beep()}
   setTimeout(function(){if(!REST.t&&el.className.indexOf('end')>=0)el.className='rest'},6000);return}
  $('restT').textContent=fmtS(left);restBar(left);
 }
 function startRest(i,secs,lab){REST.name=ITEMS[i]?ITEMS[i].base:'';REST.tot=secs>0?secs:restSecs(ITEMS[i]);REST.pz=0;REST.end=Date.now()+REST.tot*1000;$('restL').textContent=lab||'Recupero';$('rest').className='rest show';if(REST.t)clearInterval(REST.t);REST.t=setInterval(restTick,250);restTick();restNotify();wSend();try{var C=window.AudioContext||window.webkitAudioContext;if(C&&!beep.c)beep.c=new C();if(beep.c&&beep.c.state=='suspended')beep.c.resume()}catch(e){}}
 function onRest(ev){var b=ev.target.closest('[data-rest]');if(!b)return;var a=b.getAttribute('data-rest'),el=$('rest'),p=$('restP');
+ if(a=='a'){avNext();return}
  /* pausa / riprendi: in pausa il tempo che manca resta fermo */
  if(a=='p'){if(REST.pz){REST.end=Date.now()+REST.pz;REST.pz=0;REST.t=setInterval(restTick,250);el.classList.remove('paused');if(p)p.setAttribute('aria-label','Pausa');restTick()}
   else if(REST.t){REST.pz=Math.max(0,REST.end-Date.now());clearInterval(REST.t);REST.t=0;el.classList.add('paused');if(p)p.setAttribute('aria-label','Riprendi')}
@@ -2409,6 +2426,17 @@ window.addEventListener('online',function(){syAll()});
 /* con la tastiera aperta la barra in basso si nasconde (nell'app iPhone resterebbe sopra la tastiera) */
 document.addEventListener('focusin',function(e){if(e.target.matches&&e.target.matches('input:not([type=checkbox]):not([type=range]):not([type=file]):not([type=date]):not([type=time]),textarea'))document.documentElement.classList.add('kb')});
 document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(!a||!a.matches||!a.matches('input:not([type=checkbox]):not([type=range]):not([type=file]):not([type=date]):not([type=time]),textarea'))document.documentElement.classList.remove('kb')},50)});
+/* tastiera chiusa con il tasto del telefono (Android, freccia giù): il campo resta col fuoco e il recupero resterebbe in alto.
+   Se lo schermo, dopo essersi rimpicciolito per la tastiera, torna alla sua altezza piena, togliamo il fuoco al campo. */
+(function(){var vv=window.visualViewport,full=0,small=false;
+ function h(){return vv?vv.height:innerHeight}
+ function f(){var x=h(),kb=document.documentElement.classList.contains('kb');
+  if(!kb){full=Math.max(full,x);small=false;return}
+  if(full&&x<full-150)small=true;
+  else if(small&&x>=full-80){small=false;var a=document.activeElement;if(a&&a.blur)a.blur()}}
+ (vv||window).addEventListener('resize',f);if(vv)addEventListener('resize',f);
+ addEventListener('orientationchange',function(){full=0;small=false;setTimeout(function(){full=h()},500)});
+ full=h()})();
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&AUTH&&Date.now()-(SYNC.last||0)>30000)syAll()});
 
 /* ---------- richiesta di un esercizio che non c'è: messaggio WhatsApp già scritto ---------- */
@@ -2701,6 +2729,16 @@ function dayOpen(ds){
  else h+='<p class="tg">Giorno futuro: puoi già segnarlo come riposo.</p><div class="pqb"><button class="btns" type="button" data-pset="riposo" data-d="'+ds+'">Riposo</button></div>'+(r?'<p><button class="linkb" type="button" data-pset="x" data-d="'+ds+'">Togli il segno</button></p>':'');
  cfmOpen(dNice(ds),h,null);
 }
+/* da «allenato» a saltato o riposo: chiede sempre conferma e, se quel giorno c'è un allenamento registrato, lo elimina */
+function daySess(ds){return Object.keys(SESS).filter(function(k){return SESS[k].date==ds})}
+function dayTrained(ds){return !!trainedSet()[ds]}
+function dayUntrain(ds,st){var ids=daySess(ds),nm=ids.map(function(k){return SESS[k].label||'Allenamento'}),lab=st=='no'?'saltato':'riposo';
+ var h='<p>Il '+esc(dNice(ds))+' è segnato come <b>allenato</b>. Vuoi segnarlo come <b>'+lab+'</b>?</p>'+(ids.length?'<p><b>Verrà eliminato '+(ids.length>1?'anche l’allenamento registrato':'l’allenamento registrato')+'</b>: '+esc(nm.join(', '))+'. Non si può annullare.</p>':'');
+ cfmOpen('Segnare come '+lab+'?',h,function(){
+  var re=false;ids.forEach(function(id){if(editId==id){editId=null;dirty=false;re=true}delSession(id)});
+  QR.list.forEach(function(r){var i=(r.dates||[]).indexOf(ds);if(i>=0){r.dates.splice(i,1);syMark('qr',r.id)}});qrStore();
+  presSet(ds,st);if(ids.length){renderReg();if(re||FORMLIVE||!dirty)buildForm();else refreshLast()}
+  msg(ids.length?'Allenamento eliminato, giorno segnato come '+lab+'.':'Giorno segnato come '+lab+'.')})}
 function presSet(ds,st,rec){
  if(st=='x'){var o=PRES.d[ds];if(o&&o.rec&&PRES.x[o.rec]&&PRES.x[o.rec].from==ds)delete PRES.x[o.rec];delete PRES.d[ds]}
  else{PRES.d[ds]={st:st};if(rec)PRES.d[ds].rec=rec}

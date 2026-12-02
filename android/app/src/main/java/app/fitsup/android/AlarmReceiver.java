@@ -8,7 +8,7 @@ import android.content.Intent;
 public class AlarmReceiver extends BroadcastReceiver {
     @Override public void onReceive(Context c, Intent i) {
         Notify.channels(c);
-        if (Notify.ACT_END.equals(i.getAction())) Notify.showEnd(c, i.getStringExtra("title"), i.getStringExtra("body"));
+        if (Notify.ACT_END.equals(i.getAction())) Notify.showEnd(c, i.getStringExtra("title"), i.getStringExtra("body"), i.getStringExtra("alert"));
         else if (Notify.ACT_REM.equals(i.getAction()))
             Notify.showReminder(c, i.getIntExtra("i", 0), i.getStringExtra("title"), i.getStringExtra("body"));
     }
