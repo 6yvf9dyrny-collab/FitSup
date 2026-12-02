@@ -628,6 +628,12 @@ html[data-color=grigio]:not(.locked) body::before{filter:grayscale(1)}
 .novf{font-size:13px!important;color:var(--mute)}
 .nov .tut-n button{flex:1}
 .tut-n .tut-s{background:none;border:0;color:var(--mute);padding:0 6px}
+.ins-seg{display:flex;gap:6px;margin:8px 0 4px}
+.ins-seg button{flex:1;min-height:38px;border-radius:var(--r);border:1px solid var(--line);background:none;color:var(--ink);font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ins-seg button.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.insl{margin:8px 0 6px;padding:0 0 0 22px}
+.insl li{font-size:15px;line-height:1.4;margin:0 0 6px}
+.insl b{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -2564,7 +2570,7 @@ function renderSettings(){
  var tm=temaGet();
  host.innerHTML='<h2>Aspetto</h2><div class="seg temaseg" role="radiogroup" aria-label="Tema">'+[['scuro','Scuro'],['chiaro','Chiaro'],['auto','Automatico']].map(function(o){return '<button type="button" data-tema="'+o[0]+'" role="radio" aria-checked="'+(tm==o[0])+'"'+(tm==o[0]?' class="on"':'')+'>'+o[1]+'</button>'}).join('')+'</div>'
   +'<h3 class="colh">Tema</h3><div class="colseg" role="radiogroup" aria-label="Tema dell’app">'+COLS.map(function(o){var on=colGet()==o[0];return '<button type="button" data-colore="'+o[0]+'" role="radio" aria-checked="'+on+'" aria-label="'+o[1]+'" title="'+o[1]+'" style="--c:'+o[2]+'"><i aria-hidden="true"></i></button>'}).join('')+'</div>'
-  +'<div id="tutRow"><h2>Guida</h2><p class="tg">Un giro veloce di tutte le sezioni dell’app.</p><div class="ptool"><button class="btns" type="button" data-tutst="1">Rivedi il tutorial</button></div></div>'
+  +'<div id="tutRow"><h2>Guida</h2><p class="tg">Un giro veloce di tutte le sezioni dell’app'+(isNative()?'':' e come aggiungere FitSup alla schermata Home')+'.</p><div class="ptool"><button class="btns" type="button" data-tutst="1">Rivedi il tutorial</button>'+(isNative()?'':'<button class="btns" type="button" data-insst="1">Installa sulla Home</button>')+'</div></div>'
   +'<h2>Schede</h2>'
   +'<p class="tg">Importa una scheda da un file Excel, CSV o da una nota (testo). Basta una riga per esercizio con le serie, per esempio «Panca piana 4x8», e una riga con il nome del giorno sopra ogni gruppo.</p><p class="tg"><b>Per cambiare solo uno o due giorni</b>, nel file dai al giorno lo stesso nome che ha nella Scheda (per esempio «Giorno 1») e, prima di importare, lascia attivo «Mantieni gli altri giorni attivi».</p>'
   +'<div class="ptool"><label class="btns filebtn">Scegli un file<input type="file" id="impFileIn" accept=".csv,.tsv,.txt,.md,.xlsx,.xls,.ods,text/plain,text/csv"></label><button class="btns" type="button" data-set="paste">Incolla testo</button></div>'
@@ -2592,7 +2598,7 @@ var COLS=[['verde','Verde','#39FF2A'],['blu','Blu','#3DA9FF'],['arancio','Aranci
  COLTC={verde:['#0B120A','#F2F6F1'],blu:['#0A0F16','#F1F5F9'],arancio:['#140E09','#F8F4F0'],viola:['#100B16','#F5F2F8'],grigio:['#0E0E0E','#F3F3F3']};
 function colGet(){var c='verde';try{c=localStorage.getItem('nu_colore_v1')||'verde'}catch(e){}return COLTC[c]?c:'verde'}
 try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',function(){if(temaGet()=='auto')temaApply()})}catch(e){}
-function onSettings(ev){var cb=ev.target.closest('[data-colore]');if(cb){try{localStorage.setItem('nu_colore_v1',cb.getAttribute('data-colore'))}catch(e){}temaApply();renderSettings();return}if(ev.target.closest('[data-tutst]')){if(window.tutStart)window.tutStart();return}var tb=ev.target.closest('[data-tema]');if(tb){try{localStorage.setItem('nu_tema_v1',tb.getAttribute('data-tema'))}catch(e){}temaApply();renderSettings();return}var k=ev.target.closest('[data-bk]');if(k){onBk(k);return}if(ev.target.closest('[data-req]')){reqOpen({});return}if(ev.target.closest('[data-qrbk]')){setTimeout(renderSettings,50);return}var b=ev.target.closest('[data-set],[data-ics]');if(!b)return;
+function onSettings(ev){var cb=ev.target.closest('[data-colore]');if(cb){try{localStorage.setItem('nu_colore_v1',cb.getAttribute('data-colore'))}catch(e){}temaApply();renderSettings();return}if(ev.target.closest('[data-tutst]')){if(window.tutStart)window.tutStart();return}if(ev.target.closest('[data-insst]')){if(window.insShow)window.insShow();return}var tb=ev.target.closest('[data-tema]');if(tb){try{localStorage.setItem('nu_tema_v1',tb.getAttribute('data-tema'))}catch(e){}temaApply();renderSettings();return}var k=ev.target.closest('[data-bk]');if(k){onBk(k);return}if(ev.target.closest('[data-req]')){reqOpen({});return}if(ev.target.closest('[data-qrbk]')){setTimeout(renderSettings,50);return}var b=ev.target.closest('[data-set],[data-ics]');if(!b)return;
  if(b.hasAttribute('data-ics')){icsDownload();return}
  var a=b.getAttribute('data-set'),p=prog(($('expSel')||{}).value)||prog(ACT);
  if(a=='csv'&&p)exportCsv(p);else if(a=='json'&&p)exportJson(p);
@@ -2842,6 +2848,35 @@ function novShow(){if(nroot||root)return;nroot=document.createElement('div');nro
  c.onclick=function(e){var b=e.target.closest('[data-nov]');if(b)novClose(b.getAttribute('data-nov')=='go')};document.addEventListener('keydown',novKey);
  try{c.querySelector('.btnp').focus({preventScroll:true})}catch(e){}}
 window.novShow=novShow;
+/* Installa sulla Home: una volta, a chi usa il sito nel browser (non nell'app e non già installato).
+   Si rivede da Opzioni → Guida. */
+var IKEY='nu_installa_v1',iroot=null,bip=null;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();bip=e});
+addEventListener('appinstalled',function(){bip=null;try{localStorage.setItem(IKEY,'1')}catch(e){}});
+function insNative(){return !!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.fitsup)}
+function insDone(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+function insSeen(){try{return !!localStorage.getItem(IKEY)}catch(e){return true}}
+function insIOS(){if(/Android/i.test(navigator.userAgent))return false;return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)}
+var INS={
+ ios:['Apri FitSup con <b>Safari</b>.','Tocca <b>Condividi</b> (il quadrato con la freccia in su). Se non lo vedi, tocca prima <b>⋯</b>.','Scorri e scegli <b>Aggiungi alla schermata Home</b>.','Tocca <b>Aggiungi</b>: l’icona di FitSup compare sulla Home.'],
+ and:['Apri FitSup con <b>Chrome</b>.','Tocca <b>⋮</b> in alto a destra.','Scegli <b>Aggiungi a schermata Home</b> (o <b>Installa app</b>).','Conferma con <b>Installa</b>: l’icona di FitSup compare sulla Home.']};
+function insClose(){try{localStorage.setItem(IKEY,'1')}catch(e){}if(iroot){iroot.remove();iroot=null}document.removeEventListener('keydown',insKey)}
+function insKey(e){if(e.key=='Escape')insClose()}
+function insList(k){return '<ol class="insl">'+INS[k].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>'}
+function insShow(){if(iroot||nroot||root)return;var k=insIOS()?'ios':'and';
+ iroot=document.createElement('div');iroot.className='tut nov';iroot.setAttribute('role','dialog');iroot.setAttribute('aria-modal','true');iroot.setAttribute('aria-label','Installa FitSup sulla Home');
+ iroot.innerHTML='<div class="tut-b" style="inset:0;background:rgba(0,0,0,.84)"></div><div class="tut-c"><h3>FitSup sulla Home</h3><p>Aggiungila alla schermata Home: si apre a tutto schermo come un’app, senza barre del browser.</p>'
+  +(insDone()?'<p class="novf">Su questo telefono è già installata ✓</p>':'')
+  +'<div class="ins-seg" role="group" aria-label="Telefono"><button type="button" data-ins="ios">iPhone</button><button type="button" data-ins="and">Android</button></div><div id="insBody"></div>'
+  +'<div class="tut-n">'+(bip?'<button type="button" class="btns" data-insgo="1">Installa ora</button>':'')+'<button type="button" class="btnp" data-insok="1">Ho capito</button></div></div>';
+ document.body.appendChild(iroot);var c=iroot.querySelector('.tut-c');
+ function sel(x){k=x;[].forEach.call(c.querySelectorAll('[data-ins]'),function(b){var on=b.getAttribute('data-ins')==x;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});c.querySelector('#insBody').innerHTML=insList(x);c.style.top=Math.max(12,(innerHeight-c.offsetHeight)/2)+'px'}
+ sel(k);
+ c.onclick=function(e){var b=e.target.closest('[data-ins]');if(b){sel(b.getAttribute('data-ins'));return}
+  if(e.target.closest('[data-insgo]')&&bip){var p=bip;bip=null;p.prompt();insClose();return}
+  if(e.target.closest('[data-insok]'))insClose()};
+ document.addEventListener('keydown',insKey);try{c.querySelector('.btnp').focus({preventScroll:true})}catch(e){}}
+window.insShow=insShow;
 var KEY='nu_tutorial_v1',ST=[
  {c:1,img:1,h:'Benvenuto in FitSup',p:['Un giro veloce di un minuto per vedere dove trovi tutto.','Puoi saltarlo e rivederlo quando vuoi da Opzioni.']},
  {t:'#tabs',h:'Le sezioni',p:['Da questa barra passi da una sezione all’altra.','Sul telefono si nasconde quando scorri in giù e torna scorrendo in su.']},
@@ -2904,9 +2939,9 @@ function place(){if(!root)return;var s=ST[i],t=root._t,h=root.querySelector('.tu
  var ch=c.offsetHeight;if(H-B>=ch+24){c.style.top=(B+12)+'px'}else if(T>=ch+24){c.style.top=(T-12-ch)+'px'}else c.style.top=Math.max(12,H-ch-12)+'px'}
 window.tutStart=start;
 /* primo accesso: appena l'app è sbloccata (dopo il login o subito se già dentro) */
-function maybe(){if(document.documentElement.classList.contains('locked'))return;setTimeout(function(){if(document.documentElement.classList.contains('locked')||root||nroot)return;if(!seen())start();else if(!novSeen())novShow()},700)}
+function maybe(){if(document.documentElement.classList.contains('locked'))return;setTimeout(function(){if(document.documentElement.classList.contains('locked')||root||nroot||iroot)return;if(!seen())start();else if(!novSeen())novShow();else if(!insSeen()&&!insNative()&&!insDone())insShow()},700)}
 if(document.readyState=='complete')maybe();else addEventListener('load',maybe);
-new MutationObserver(function(){if(!root&&!nroot)maybe()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+new MutationObserver(function(){if(!root&&!nroot&&!iroot)maybe()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})}</script>
