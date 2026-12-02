@@ -4,7 +4,7 @@
 # L'APK si scarica dalla pagina dell'esecuzione, sezione «Artifacts» (FitSup-apk).
 # ATTENZIONE: questo APK serve solo a controllare che il progetto compili. È firmato con una chiave di prova
 # diversa a ogni esecuzione, quindi NON si installa sopra l'app e non va usato per gli aggiornamenti.
-# Gli APK da distribuire si compilano sul Mac (chiave fissa) e vanno in GitHub Releases + public/android/version.json.
+# Gli APK da distribuire li compila l'azione «Pubblica APK» (android-release.yml) con la chiave di FitSup.
 name: APK Android
 
 on:

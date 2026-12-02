@@ -1,0 +1,100 @@
+# Pubblica una nuova versione dell'app Android di FitSup, firmata con la chiave di FitSup (Secrets del repository).
+# Si avvia a mano: GitHub → Actions → «Pubblica APK» → Run workflow.
+# Prima alza versionCode e versionName in android/app/build.gradle.kts (su main).
+# Crea la release «android-<versione>» con l'APK; alla fine, nel riepilogo dell'esecuzione, trovi il blocco da
+# copiare in public/android/version.json (link e impronta SHA-256) per far arrivare l'aggiornamento alle app.
+name: Pubblica APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Versione
+        id: v
+        run: |
+          name=$(grep -o 'versionName = "[^"]*"' android/app/build.gradle.kts | cut -d'"' -f2)
+          code=$(grep -o 'versionCode = [0-9]*' android/app/build.gradle.kts | grep -o '[0-9]*$')
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if gh release view "android-$name" >/dev/null 2>&1; then
+            echo "::error::La release android-$name esiste già: alza versionCode e versionName."
+            exit 1
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Chiave di firma
+        run: |
+          test -n "$KS" || { echo "::error::Manca il Secret ANDROID_KEYSTORE_B64"; exit 1; }
+          printf '%s' "$KS" | base64 -d > "$RUNNER_TEMP/fitsup.p12"
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+
+      - name: Compila l'APK firmato
+        working-directory: android
+        run: ./gradlew --no-daemon assembleRelease
+        env:
+          FITSUP_KEYSTORE: ${{ runner.temp }}/fitsup.p12
+          FITSUP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          FITSUP_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+
+      - name: Controlla la firma
+        run: |
+          apk=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
+          signer=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+          "$signer" verify --print-certs "$apk" | tee certs.txt
+          # impronta SHA-256 del certificato della chiave di FitSup (creata il 2 dicembre 2026)
+          grep -qi "SHA-256 digest: ee9e733edefd6083a17561d0ee979ba70fbacec9401a91267768a7293eea943e" certs.txt || \
+            { echo "::error::L'APK non è firmato con la chiave di FitSup"; exit 1; }
+          mkdir -p out
+          cp "$apk" "out/FitSup-${{ steps.v.outputs.name }}.apk"
+          sha256sum out/*.apk | tee sha.txt
+
+      - name: Crea la release
+        run: |
+          n=${{ steps.v.outputs.name }}
+          gh release create "android-$n" "out/FitSup-$n.apk" \
+            --title "FitSup Android $n" \
+            --notes "FitSup per Android $n (versionCode ${{ steps.v.outputs.code }}), firmata con la chiave di FitSup." \
+            --target "$GITHUB_SHA"
+          url="https://github.com/${{ github.repository }}/releases/download/android-$n/FitSup-$n.apk"
+          sha=$(cut -d' ' -f1 sha.txt)
+          {
+            echo "### FitSup Android $n pubblicata"
+            echo
+            echo "Da copiare in \`public/android/version.json\` (aggiungi la nota):"
+            echo
+            echo '```json'
+            echo "{"
+            echo "  \"code\": ${{ steps.v.outputs.code }},"
+            echo "  \"name\": \"$n\","
+            echo "  \"url\": \"$url\","
+            echo "  \"sha256\": \"$sha\","
+            echo "  \"note\": \"\""
+            echo "}"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+        env:
+          GH_TOKEN: ${{ github.token }}
