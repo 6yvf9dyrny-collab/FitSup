@@ -166,7 +166,7 @@ public class MainActivity extends Activity {
                         String ex = o.optString("exercise", "");
                         Notify.startRest(MainActivity.this, (long) (secs * 1000),
                             o.optString("title", "Recupero finito"), o.optString("body", "Vai con la prossima serie."),
-                            ex.isEmpty() ? "Prossima serie" : ex);
+                            ex.isEmpty() ? "Prossima serie" : ex, o.optString("alert", ""));
                         break;
                     }
                     case "restCancel":
