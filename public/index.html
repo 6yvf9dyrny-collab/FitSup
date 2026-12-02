@@ -11,7 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>FitSup</title>
-<script>(function(){var l=true,t='scuro';try{l=!localStorage.getItem('nu_account_v1');t=localStorage.getItem('nu_tema_v1')||'scuro'}catch(e){}var d=document.documentElement;d.className='js'+(l?' locked':'');if(t=='chiaro'||(t=='auto'&&matchMedia('(prefers-color-scheme: light)').matches))d.setAttribute('data-theme','light')})()</script>
+<script>(function(){var l=true,t='scuro',c='';try{l=!localStorage.getItem('nu_account_v1');t=localStorage.getItem('nu_tema_v1')||'scuro';c=localStorage.getItem('nu_colore_v1')}catch(e){}var d=document.documentElement;d.className='js'+(l?' locked':'');if(c&&c!='verde')d.setAttribute('data-color',c);if(t=='chiaro'||(t=='auto'&&matchMedia('(prefers-color-scheme: light)').matches))d.setAttribute('data-theme','light')})()</script>
 <style>
 /* ---------- token: un solo posto per colori, testo, spazi, angoli ---------- */
 /* tema unico nero e verde, colori presi dall'immagine del fumo verde (fumo.jpg): uguale con il telefono in chiaro o in scuro */
@@ -443,14 +443,14 @@ html.locked main,html.locked .tabs,html.locked header.hd{display:none!important}
 @font-face{font-family:"Bebas Neue";src:url(fonts/BebasNeue-latin.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 .panel h1,.gtitle,#pg .exn,.panel h2,.dayh h2{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.6px;line-height:1.05}
 .panel h1{font-size:40px}.gtitle{font-size:44px}#pg .exn{font-size:24px}.panel h2,.dayh h2{font-size:24px}
-#pg h1{display:flex;align-items:center;justify-content:space-between}
-#pg h1 .hlp{font:700 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;margin-left:auto;width:32px;height:32px;vertical-align:0;background:var(--head);border-color:color-mix(in srgb,var(--acc) 30%,var(--line));color:var(--ink)}
+#pg h1,#pm h1{display:flex;align-items:center;justify-content:space-between}
+#pg h1 .hlp,#pm h1 .hlp{font:700 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;margin-left:auto;width:32px;height:32px;vertical-align:0;background:var(--head);border-color:color-mix(in srgb,var(--acc) 30%,var(--line));color:var(--ink)}
 /* fumo verde: sfondo dell'accesso e alone dietro i titoli */
 html.locked .gate{background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55)),url(fumo.jpg) center/cover no-repeat #000}
 .gate .gcard{background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);border-radius:24px;padding:24px 18px}
 .gate input{background:rgba(4,12,3,.8)}
 .glogo{width:112px;height:112px;border-radius:0;-webkit-mask-image:radial-gradient(circle,#000 52%,transparent 71%);mask-image:radial-gradient(circle,#000 52%,transparent 71%)}
-html:not(.locked) body::before{content:'';position:fixed;left:0;right:0;top:0;height:100vh;background:url(fumo.jpg) center/cover no-repeat;opacity:.32;-webkit-mask-image:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,.45));mask-image:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,.45));pointer-events:none;z-index:0}
+html:not(.locked) body::before{content:'';position:fixed;left:0;right:0;top:0;height:45vh;background:url(fumo.jpg) center/cover no-repeat;opacity:.32;-webkit-mask-image:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,0));mask-image:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,0));pointer-events:none;z-index:0}
 html:not(.locked) main{position:relative;z-index:1}
 /* barra in basso: «lampada» (tubelight) sopra la voce attiva, icona del logo nel cerchio di Oggi */
 @media (max-width:767px){
@@ -519,7 +519,7 @@ html[data-theme=light] #rest.show{box-shadow:0 10px 30px rgba(0,0,0,.15),0 0 0 1
 .temaseg{margin-bottom:var(--s2)}
 
 /* ---------- Scheda: mappa dei muscoli ---------- */
-:root{--mapbase:#1A241A;--mapoff:#2F3A2F}html[data-theme=light]{--mapbase:#DCE5DA;--mapoff:#BFCBBC}
+:root{--mapbase:#1A241A;--mapoff:#2F3A2F;--map:#22C912;--mu1:#CFEFC6}html[data-theme=light]{--mapbase:#DCE5DA;--mapoff:#BFCBBC}
 #progBody .ptop [data-pmap].on{background:var(--acc-soft);border-color:color-mix(in srgb,var(--acc) 45%,transparent);color:var(--acc)}
 .bmap{margin:var(--s2) 0 var(--s4)}
 .bmap .mapd{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bmap .mapd::-webkit-scrollbar{display:none}.bmap .mapd button{flex:none}
@@ -534,7 +534,7 @@ html[data-theme=light] #rest.show{box-shadow:0 10px 30px rgba(0,0,0,.15),0 0 0 1
 .minfo{text-align:center;margin:var(--s2) 0;font-size:var(--t-s)}
 .mleg{display:flex;justify-content:center;gap:var(--s3);font-size:var(--t-s);color:var(--mute);flex-wrap:wrap}
 .mleg i,.mlist2 i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:#D9D7D5}
-.mleg i.mu1,.mlist2 i.mu1{background:#CFEFC6}.mleg i.mu2,.mlist2 i.mu2{background:var(--acc)}
+.mleg i.mu1,.mlist2 i.mu1{background:var(--mu1)}.mleg i.mu2,.mlist2 i.mu2{background:var(--map)}
 .mlist2{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .mlist2 li{display:flex;align-items:center;gap:4px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);font-size:var(--t-s);cursor:pointer}
 .mlist2 li span{flex:1}.mlist2 li b{font-variant-numeric:tabular-nums}.mlist2 li.sel{border-color:var(--acc)}
@@ -543,11 +543,11 @@ html[data-theme=light] #rest.show{box-shadow:0 10px 30px rgba(0,0,0,.15),0 0 0 1
 .m3{position:relative;flex:1;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .m3 img{display:block;width:100%;height:auto}
 .m3 .ml{position:absolute;inset:0 0 auto 0;aspect-ratio:420/880;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;mix-blend-mode:multiply;pointer-events:none}
-.m3 .ml{background:#22C912;opacity:var(--a,0)}
+.m3 .ml{background:var(--map);opacity:var(--a,0)}
 .m3wrap.hassel .ml:not(.sel){opacity:calc(var(--a,0)*.2)}
 /* scelti: mantengono la loro intensità; se non allenati diventano rossi, così si vede subito cosa manca */
 .m3 .ml.sel{opacity:var(--a,0)}.m3 .ml.sel.lv0{background:#E5484D;opacity:.6}
-.mgrad{height:8px;border-radius:4px;margin:6px auto 2px;max-width:260px;background:linear-gradient(90deg,#3a3f3a,#BFEAB6 22%,#22C912)}
+.mgrad{height:8px;border-radius:4px;margin:6px auto 2px;max-width:260px;background:linear-gradient(90deg,#3a3f3a,var(--mu1) 22%,var(--map))}
 .mgradl{display:flex;justify-content:space-between;max-width:260px;margin:0 auto;font-size:11px;color:var(--mute)}
 
 .m3 figcaption{text-align:center;font-size:12px;color:var(--mute);margin-top:4px}
@@ -556,7 +556,7 @@ html[data-theme=light] #rest.show{box-shadow:0 10px 30px rgba(0,0,0,.15),0 0 0 1
 .bmap .mpre{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:var(--s2)}.bmap .mpre::-webkit-scrollbar{display:none}.bmap .mpre button{flex:none}
 .msel{list-style:none;padding:0;margin:0 0 var(--s3);display:flex;flex-direction:column;gap:6px}
 .msel li{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"i n e" "i s e";column-gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
-.msel li i{grid-area:i;width:12px;height:12px;border-radius:3px;background:#D9D7D5}.msel li i.mu1{background:#CFEFC6}.msel li i.mu2{background:var(--acc)}
+.msel li i{grid-area:i;width:12px;height:12px;border-radius:3px;background:#D9D7D5}.msel li i.mu1{background:var(--mu1)}.msel li i.mu2{background:var(--map)}
 .msel li b{grid-area:n;font-size:var(--t-s)}.msel li span{grid-area:s;font-size:12px;color:var(--mute)}
 .msel li em{grid-area:e;font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
 .msel em.ok{background:var(--acc-soft);color:var(--acc)}.msel em.mid{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}.msel em.no{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
@@ -567,9 +567,33 @@ html[data-theme=light] #rest.show{box-shadow:0 10px 30px rgba(0,0,0,.15),0 0 0 1
 .mlist2 li.sel{border-color:var(--acc);background:var(--acc-soft)}
 
 /* contrasto più alto nel tema scuro: leggibile anche sul telefono all'aperto */
-html:not([data-theme=light]) .slot input::placeholder{color:#C9DCC5;opacity:.8}
-html:not([data-theme=light]) .pinfo{background:#0C1F09;color:#fff}
-html:not([data-theme=light]) .cnt{background:#14321A;color:#fff}
+html:not([data-theme=light]) .slot input::placeholder{color:var(--mute);opacity:.8}
+html:not([data-theme=light]) .pinfo{background:var(--head);color:#fff}
+html:not([data-theme=light]) .cnt{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:#fff}
+/* colore dell'app (Opzioni → Aspetto → Colore): il verde è il predefinito; icona e schermata d'accesso restano verdi */
+html[data-color=blu]:not([data-theme=light]){--bg:#0A0F16;--card:#04080E;--ink:#FFFFFF;--mute:#C5D4E3;--line:#24496E;--head:#0A1724;--acc:#3DA9FF;--ok:#3DA9FF;--acc-soft:#082540;--floor:#0B1A2A;--stage:#08121C;--map:#1E8FEF;--mu1:#C8E1F8}
+html[data-color=blu][data-theme=light]{--bg:#F1F5F9;--card:#FFFFFF;--ink:#0B1520;--mute:#52606E;--line:#D0DCE8;--head:#EAF1F8;--acc:#1C7ED6;--ok:#1C7ED6;--acc-soft:#DCEBFA;--floor:#E3EAF2;--stage:#EBF1F7;--map:#1E8FEF;--mu1:#C8E1F8}
+html[data-color=blu]:not(.locked) body::before{filter:hue-rotate(100deg)}
+html[data-color=arancio]:not([data-theme=light]){--bg:#140E09;--card:#0C0704;--ink:#FFFFFF;--mute:#E3D2C5;--line:#6A3F1C;--head:#1F120A;--acc:#FF8A1F;--ok:#FF8A1F;--acc-soft:#3A1E07;--floor:#22150B;--stage:#170E07;--map:#F07A12;--mu1:#FBDDC0}
+html[data-color=arancio][data-theme=light]{--bg:#F8F4F0;--card:#FFFFFF;--ink:#1A120B;--mute:#6B5A4B;--line:#E5D6C8;--head:#F6EDE4;--acc:#D96500;--ok:#D96500;--acc-soft:#FCE7D3;--floor:#EFE6DD;--stage:#F4EEE8;--map:#F07A12;--mu1:#FBDDC0}
+html[data-color=arancio]:not(.locked) body::before{filter:hue-rotate(-80deg) saturate(1.2)}
+html[data-color=viola]:not([data-theme=light]){--bg:#100B16;--card:#09050E;--ink:#FFFFFF;--mute:#D6C8E3;--line:#4E2E6E;--head:#170C24;--acc:#B266FF;--ok:#B266FF;--acc-soft:#2A0F45;--floor:#1A0F2A;--stage:#120A1C;--map:#9A4DF0;--mu1:#E4D2FB}
+html[data-color=viola][data-theme=light]{--bg:#F5F2F8;--card:#FFFFFF;--ink:#150F1C;--mute:#5F5470;--line:#DDD2E8;--head:#EFE8F6;--acc:#8A3FE0;--ok:#8A3FE0;--acc-soft:#EDE0FB;--floor:#E9E3F0;--stage:#F1ECF6;--map:#9A4DF0;--mu1:#E4D2FB}
+html[data-color=viola]:not(.locked) body::before{filter:hue-rotate(160deg)}
+html[data-color=grigio]:not([data-theme=light]){--bg:#0E0E0E;--card:#070707;--ink:#FFFFFF;--mute:#CFCFCF;--line:#4A4A4A;--head:#161616;--acc:#F2F2F2;--ok:#F2F2F2;--acc-soft:#2A2A2A;--floor:#181818;--stage:#101010;--map:#4F86B8;--mu1:#CBD9E6}
+html[data-color=grigio][data-theme=light]{--bg:#F3F3F3;--card:#FFFFFF;--ink:#111111;--mute:#5C5C5C;--line:#D6D6D6;--head:#ECECEC;--acc:#2B2B2B;--ok:#2B2B2B;--acc-soft:#E4E4E4;--floor:#E7E7E7;--stage:#EFEFEF;--acc-ink:#FFFFFF;--map:#4F86B8;--mu1:#CBD9E6}
+html[data-color=grigio]:not(.locked) body::before{filter:grayscale(1)}
+.colh{margin:var(--s4) 0 var(--s2);font-size:var(--t-m)}
+.colseg{display:flex;gap:var(--s2);justify-content:space-between;margin:0 0 var(--s2)}
+.colseg button{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:4px 0;color:var(--ink);font-size:var(--t-s);cursor:pointer}
+.colseg i{width:44px;height:44px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(127,127,127,.35)}
+.colseg button[aria-checked=true] i{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--c)}
+.colseg button[aria-checked=true]{font-weight:700}
+/* leggibilità: righe degli esercizi su due righe, tasti della Scheda più grandi */
+.exl .exm{line-height:1.45}.exl .exm .r2{display:block;font-weight:500}
+#progBody .ptop{gap:10px}#progBody .ptop button{width:68px;height:44px;min-height:44px;border-radius:12px}#progBody .ptop svg{width:22px;height:22px}
+#progBody .ppg .pa{width:48px;height:48px}
+.btnp,.btns{min-height:48px}
 /* muscolo toccabile sotto l'esercizio (Scheda) e riepilogo dopo il salvataggio */
 .mugo{display:inline-flex;align-items:center;gap:3px;min-height:0;padding:0;margin:0;border:0;border-bottom:1px dashed currentColor;border-radius:0;background:none;color:var(--acc);font:inherit;font-weight:600;cursor:pointer}
 .mugo svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -615,7 +639,7 @@ html:not([data-theme=light]) .cnt{background:#14321A;color:#fff}
 <main>
 <section class="panel on" id="ps"><h1>Scheda</h1><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="progBody"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
 <section class="panel" id="pt"><h2>Durata stimata delle sedute</h2><div id="tempiBody"></div></section>
-<section class="panel" id="pm"><h1>Mobilità</h1><p class="lead">La routine da fare prima dell’allenamento. Puoi aggiungere, modificare, togliere e riordinare gli esercizi: le modifiche si salvano da sole.</p><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="mobBody"></div><div id="mobSug"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
+<section class="panel" id="pm"><h1>Mobilità<button class="hlp" type="button" aria-expanded="false" aria-controls="pmHelp" aria-label="Come funziona">?</button></h1><div class="hlpt" id="pmHelp" hidden><p>La routine da fare prima dell’allenamento. Puoi aggiungere, modificare, togliere e riordinare gli esercizi: le modifiche si salvano da sole.</p><p>Per ogni giorno della scheda l’app consiglia gli esercizi in base ai muscoli che alleni: scegli quali fare con «Scegli esercizi». Un giorno senza mobilità la attiva con «Aggiungi mobilità».</p><p>Gli esercizi tuoi, con dosi e note, finiscono nei consigli di ogni giorno.</p></div><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="mobBody"></div><div id="mobSug"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
 <section class="panel" id="pg"><h1>Allenamento<button class="hlp" type="button" aria-expanded="false" aria-controls="pgHelp" aria-label="Come funziona">?</button></h1><div class="hlpt" id="pgHelp" hidden><p>Tocca ✓ alla fine di ogni serie: parte il recupero. Le caselle grigie sono i valori della volta scorsa.</p><p>Per togliere una serie scorrila verso sinistra.</p><p>«Avvia allenamento» segna data e ora di inizio: finiscono nel registro quando salvi l’allenamento.</p><p>«Sono andato in palestra» segna la presenza di oggi e l’orario, anche senza registrare le serie.</p></div><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="pgBody"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
 <section class="panel" id="pi"><h1>Impostazioni</h1><div id="setBody"></div><div id="accBox"></div></section>
 <section class="panel" id="pr"><h1>Progressi</h1><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="prBody"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
@@ -998,7 +1022,7 @@ function mobDaysHtml(){
  p.sessions.forEach(function(s,i){var d=mobDay(s);
   h+='<li class="mi"><div class="mt"><b>'+esc(s.label)+'</b><span class="tg">'+(!s.mob?'Senza mobilità':(d.length?esc(d.map(function(x){return x.n}).join(' · '))+' · circa '+mobMinN(d.length)+' min':'Nessun esercizio scelto'))+(s.mob&&!Array.isArray(s.mobi)?' <i>(consigliati in automatico)</i>':'')+'</span></div>'
    +'<span class="ma"><button class="btns" type="button" data-mobs="'+i+'">'+(s.mob?'Scegli esercizi':'Aggiungi mobilità')+'</button></span></li>'});
- return '<h2>Mobilità di ogni giorno</h2><p class="tg">Per ogni giorno della scheda «'+esc(p.name)+'» l’app consiglia '+MOBTOP+' esercizi in base ai muscoli che alleni quel giorno: tu scegli quali fare con «Scegli esercizi». Un giorno senza mobilità la attiva con «Aggiungi mobilità».</p><ol class="mlist">'+h+'</ol><h2>I tuoi esercizi di mobilità</h2><p class="tg">Qui aggiungi esercizi tuoi e cambi dosi e note: l’app li usa nei consigli di ogni giorno.</p>';
+ return '<h2>Mobilità di ogni giorno</h2><p class="tg">Esercizi consigliati per ogni giorno della scheda.</p><ol class="mlist">'+h+'</ol><h2>I tuoi esercizi di mobilità</h2><p class="tg">I tuoi esercizi, con dosi e note.</p>';
 }
 function renderMob(){
  var host=$('mobBody');if(!host)return;var g=MOBG,a=MOBX[g],h=mobDaysHtml();
@@ -1315,7 +1339,7 @@ function bookGo(k){var p=EDITP?DRAFT:prog(ACT);if(!p)return;if(EDITP&&document.a
   if(ev.key=='ArrowRight')bookGo(BOOK.i+1);else if(ev.key=='ArrowLeft')bookGo(BOOK.i-1)})})();
 function ptable(p,i){
  var s=p.sessions[i];
- if(!EDITP)return '<ul class="exl">'+s.ex.map(function(e){var nv=(e.vars||[]).length;return '<li'+(e.ss?' class="ssg"':'')+'><div>'+(e.ss?'<span class="ssb">Superserie '+esc(e.ss)+'</span>':'')+'<b>'+esc(e.name)+'</b><div class="tg">'+muLink(e.mu)+(nv?' · '+nv+(nv==1?' variante':' varianti'):'')+(e.mod?' · '+esc(e.mod):'')+(e.uni?' · unilaterale'+(e.um=='fine'?' (recupero dopo entrambi i lati)':''):'')+' · recupero '+recTxt(recOf(e))+'</div>'+(e.note?'<div class="tg">'+esc(e.note)+'</div>':'')+'</div>'+(function(){var lw=e.kg?null:lastW(e.name);return '<span class="srw">'+(e.kg?'<span class="wtb" title="Peso previsto dalla scheda">'+esc(wTxt(e.kg,e.u))+'</span>':(lw?'<span class="wtb wlast" title="Nessun peso nella scheda: peso usato l’ultima volta, '+dL(lw.date)+'">'+esc(lw.w)+' kg</span>':''))+'<span class="srb">'+esc(e.sr)+'</span></span>'})()+'</li>'}).join('')+'</ul>';
+ if(!EDITP)return '<ul class="exl">'+s.ex.map(function(e){var nv=(e.vars||[]).length;return '<li'+(e.ss?' class="ssg"':'')+'><div>'+(e.ss?'<span class="ssb">Superserie '+esc(e.ss)+'</span>':'')+'<b>'+esc(e.name)+'</b><div class="tg exm">'+muLink(e.mu)+'<span class="r2">'+[nv?nv+(nv==1?' variante':' varianti'):'',e.mod?esc(e.mod):'',e.uni?'unilaterale'+(e.um=='fine'?' (recupero dopo entrambi i lati)':''):'','recupero '+recTxt(recOf(e))].filter(Boolean).join(' · ')+'</span></div>'+(e.note?'<div class="tg">'+esc(e.note)+'</div>':'')+'</div>'+(function(){var lw=e.kg?null:lastW(e.name);return '<span class="srw">'+(e.kg?'<span class="wtb" title="Peso previsto dalla scheda">'+esc(wTxt(e.kg,e.u))+'</span>':(lw?'<span class="wtb wlast" title="Nessun peso nella scheda: peso usato l’ultima volta, '+dL(lw.date)+'">'+esc(lw.w)+' kg</span>':''))+'<span class="srb">'+esc(e.sr)+'</span></span>'})()+'</li>'}).join('')+'</ul>';
  return '<div class="exed">'+s.ex.map(function(e,j){
   return '<details class="exe" data-i="'+i+'" data-j="'+j+'"'+(e._open?' open':'')+'><summary><span class="exs"><b>'+esc(e.name||'Nuovo esercizio')+'</b><span class="tg">'+esc(e.mu||'')+'</span></span><span class="srw">'+(e.kg?'<span class="wtb">'+esc(wTxt(e.kg,e.u))+'</span>':'')+'<span class="srb">'+esc(e.sr||'–')+'</span></span></summary>'
    +'<div class="exf"><label class="fw">Esercizio<input data-f="name" value="'+esc(e.name)+'" placeholder="Scrivi o scegli: es. femorali" autocomplete="off"></label><button class="btns exdb" type="button" data-exdb="1">Scegli dal database esercizi</button><div class="exsug" hidden></div>'
@@ -2531,7 +2555,8 @@ function renderSettings(){
  var host=$('setBody');if(!host)return;var p=prog(ACT)||prog(f0()),items=ntItems();
  var progOpts=PROGS.map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id==(p&&p.id)?' selected':'')+'>'+esc(x.name)+'</option>'}).join('');
  var tm=temaGet();
- host.innerHTML='<h2>Aspetto</h2><div class="seg temaseg" role="radiogroup" aria-label="Tema">'+[['scuro','Scuro'],['chiaro','Chiaro'],['auto','Automatico']].map(function(o){return '<button type="button" data-tema="'+o[0]+'" role="radio" aria-checked="'+(tm==o[0])+'"'+(tm==o[0]?' class="on"':'')+'>'+o[1]+'</button>'}).join('')+'</div><p class="tg">«Automatico» segue il tema chiaro o scuro del telefono. La schermata d’accesso resta scura.</p>'
+ host.innerHTML='<h2>Aspetto</h2><div class="seg temaseg" role="radiogroup" aria-label="Tema">'+[['scuro','Scuro'],['chiaro','Chiaro'],['auto','Automatico']].map(function(o){return '<button type="button" data-tema="'+o[0]+'" role="radio" aria-checked="'+(tm==o[0])+'"'+(tm==o[0]?' class="on"':'')+'>'+o[1]+'</button>'}).join('')+'</div>'
+  +'<h3 class="colh">Tema</h3><div class="colseg" role="radiogroup" aria-label="Tema dell’app">'+COLS.map(function(o){var on=colGet()==o[0];return '<button type="button" data-colore="'+o[0]+'" role="radio" aria-checked="'+on+'" aria-label="'+o[1]+'" title="'+o[1]+'" style="--c:'+o[2]+'"><i aria-hidden="true"></i></button>'}).join('')+'</div>'
   +'<div id="tutRow"><h2>Guida</h2><p class="tg">Un giro veloce di tutte le sezioni dell’app.</p><div class="ptool"><button class="btns" type="button" data-tutst="1">Rivedi il tutorial</button></div></div>'
   +'<h2>Schede</h2>'
   +'<p class="tg">Importa una scheda da un file Excel, CSV o da una nota (testo). Basta una riga per esercizio con le serie, per esempio «Panca piana 4x8», e una riga con il nome del giorno sopra ogni gruppo.</p><p class="tg"><b>Per cambiare solo uno o due giorni</b>, nel file dai al giorno lo stesso nome che ha nella Scheda (per esempio «Giorno 1») e, prima di importare, lascia attivo «Mantieni gli altri giorni attivi».</p>'
@@ -2554,9 +2579,13 @@ function renderSettings(){
 }
 /* tema: scuro (predefinito), chiaro o automatico come il telefono; si ricorda su questo dispositivo */
 function temaGet(){try{return localStorage.getItem('nu_tema_v1')||'scuro'}catch(e){return 'scuro'}}
-function temaApply(){var t=temaGet(),l=t=='chiaro'||(t=='auto'&&matchMedia('(prefers-color-scheme: light)').matches),d=document.documentElement;if(l)d.setAttribute('data-theme','light');else d.removeAttribute('data-theme');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=l?'#F2F6F1':'#0B120A'}
+function temaApply(){var t=temaGet(),l=t=='chiaro'||(t=='auto'&&matchMedia('(prefers-color-scheme: light)').matches),d=document.documentElement;if(l)d.setAttribute('data-theme','light');else d.removeAttribute('data-theme');var m=document.querySelector('meta[name=theme-color]');var c=colGet();if(c!='verde')d.setAttribute('data-color',c);else d.removeAttribute('data-color');if(m)m.content=(COLTC[c]||COLTC.verde)[l?1:0]}
+/* colore dell'app: si ricorda su questo dispositivo, come il tema */
+var COLS=[['verde','Verde','#39FF2A'],['blu','Blu','#3DA9FF'],['arancio','Arancio','#FF8A1F'],['viola','Viola','#B266FF'],['grigio','Grigio','#F2F2F2']],
+ COLTC={verde:['#0B120A','#F2F6F1'],blu:['#0A0F16','#F1F5F9'],arancio:['#140E09','#F8F4F0'],viola:['#100B16','#F5F2F8'],grigio:['#0E0E0E','#F3F3F3']};
+function colGet(){var c='verde';try{c=localStorage.getItem('nu_colore_v1')||'verde'}catch(e){}return COLTC[c]?c:'verde'}
 try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',function(){if(temaGet()=='auto')temaApply()})}catch(e){}
-function onSettings(ev){if(ev.target.closest('[data-tutst]')){if(window.tutStart)window.tutStart();return}var tb=ev.target.closest('[data-tema]');if(tb){try{localStorage.setItem('nu_tema_v1',tb.getAttribute('data-tema'))}catch(e){}temaApply();renderSettings();return}var k=ev.target.closest('[data-bk]');if(k){onBk(k);return}if(ev.target.closest('[data-req]')){reqOpen({});return}if(ev.target.closest('[data-qrbk]')){setTimeout(renderSettings,50);return}var b=ev.target.closest('[data-set],[data-ics]');if(!b)return;
+function onSettings(ev){var cb=ev.target.closest('[data-colore]');if(cb){try{localStorage.setItem('nu_colore_v1',cb.getAttribute('data-colore'))}catch(e){}temaApply();renderSettings();return}if(ev.target.closest('[data-tutst]')){if(window.tutStart)window.tutStart();return}var tb=ev.target.closest('[data-tema]');if(tb){try{localStorage.setItem('nu_tema_v1',tb.getAttribute('data-tema'))}catch(e){}temaApply();renderSettings();return}var k=ev.target.closest('[data-bk]');if(k){onBk(k);return}if(ev.target.closest('[data-req]')){reqOpen({});return}if(ev.target.closest('[data-qrbk]')){setTimeout(renderSettings,50);return}var b=ev.target.closest('[data-set],[data-ics]');if(!b)return;
  if(b.hasAttribute('data-ics')){icsDownload();return}
  var a=b.getAttribute('data-set'),p=prog(($('expSel')||{}).value)||prog(ACT);
  if(a=='csv'&&p)exportCsv(p);else if(a=='json'&&p)exportJson(p);
