@@ -9,7 +9,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.media.AudioAttributes;
-import android.media.AudioManager;
 import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Build;
@@ -44,7 +43,7 @@ final class Notify {
         nm.deleteNotificationChannel("rest_end");
         nm.deleteNotificationChannel("rest_end_alarm");
         NotificationChannel end = new NotificationChannel(CH_END, "Fine recupero · suoneria", NotificationManager.IMPORTANCE_HIGH);
-        end.setDescription("Con la suoneria attiva: suona come un timer e vibra.");
+        end.setDescription("Tasto 🔔 sulla barra del recupero: suona come un timer e vibra.");
         Uri alarm = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
         if (alarm == null) alarm = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
         end.setSound(alarm, new AudioAttributes.Builder()
@@ -55,13 +54,13 @@ final class Notify {
         end.setVibrationPattern(VIB);
         end.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
         NotificationChannel endV = new NotificationChannel(CH_END_VIB, "Fine recupero · vibrazione", NotificationManager.IMPORTANCE_HIGH);
-        endV.setDescription("Con il telefono in vibrazione: solo vibrazione, nessun suono.");
+        endV.setDescription("Tasto 📳 sulla barra del recupero: solo vibrazione, nessun suono.");
         endV.setSound(null, null);
         endV.enableVibration(true);
         endV.setVibrationPattern(VIB);
         endV.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
         NotificationChannel endS = new NotificationChannel(CH_END_SIL, "Fine recupero · silenzioso", NotificationManager.IMPORTANCE_HIGH);
-        endS.setDescription("Con il telefono silenzioso: solo la notifica, senza suono né vibrazione.");
+        endS.setDescription("Tasto 🔕 sulla barra del recupero: solo la notifica, senza suono né vibrazione.");
         endS.setSound(null, null);
         endS.enableVibration(false);
         endS.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
@@ -122,19 +121,12 @@ final class Notify {
         nm.cancel(ID_LIVE);
     }
 
-    /** alert: «suono», «vibra» o «muto» dal tasto del recupero; altrimenti segue la modalità del telefono. */
+    /** alert: «suono», «vibra» o «muto» dal tasto del recupero (se manca: suono). */
     static void showEnd(Context c, String title, String body, String alert) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         nm.cancel(ID_LIVE);
-        String ch;
-        if ("suono".equals(alert)) ch = CH_END;
-        else if ("vibra".equals(alert)) ch = CH_END_VIB;
-        else if ("muto".equals(alert)) ch = CH_END_SIL;
-        else {
-            int mode = c.getSystemService(AudioManager.class).getRingerMode();
-            ch = mode == AudioManager.RINGER_MODE_NORMAL ? CH_END
-                : mode == AudioManager.RINGER_MODE_VIBRATE ? CH_END_VIB : CH_END_SIL;
-        }
+        // Decide solo il tasto dell'app: le impostazioni di suoneria del telefono non vengono lette.
+        String ch = "vibra".equals(alert) ? CH_END_VIB : "muto".equals(alert) ? CH_END_SIL : CH_END;
         Notification n = new Notification.Builder(c, ch)
             .setSmallIcon(R.drawable.ic_stat)
             .setContentTitle(title == null ? "Recupero finito" : title)
