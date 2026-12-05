@@ -132,6 +132,7 @@ final class Notify {
             .setContentTitle(title == null ? "Recupero finito" : title)
             .setContentText(body == null ? "Vai con la prossima serie." : body)
             .setAutoCancel(true)
+            .setOnlyAlertOnce(true) // se allarme e app arrivano insieme, suona una volta sola
             .setCategory(Notification.CATEGORY_ALARM)
             .setContentIntent(openApp(c))
             .build();
