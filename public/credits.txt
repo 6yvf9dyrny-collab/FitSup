@@ -44,7 +44,7 @@ AndroidX Core e AndroidX WebKit, © The Android Open Source Project
 4. Strumenti
 ------------
 
-Blender (https://www.blender.org), usato per preparare le immagini della mappa. Le immagini prodotte con Blender non sono soggette alla sua licenza.
+Blender (https://www.blender.org), usato per preparare le immagini della mappa e lo sfondo di fumo verde (fumo.jpg), generato da FitSup con texture procedurali (scena in design/sfondo-fumo.blend). Le immagini prodotte con Blender non sono soggette alla sua licenza.
 
 
 5. Database degli esercizi
