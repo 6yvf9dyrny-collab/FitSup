@@ -1,6 +1,6 @@
 {
  "versione": 1,
- "nota": "Database di FitSup. rec = recupero consigliato in secondi; uni = 1 se si esegue un lato alla volta; sec = muscoli secondari (mezza serie ciascuno sulla mappa). Generato da tools/db_build.py.",
+ "nota": "Database di FitSup. rec = recupero consigliato in secondi; uni = 1 se si esegue un lato alla volta; sec = muscoli secondari (mezza serie ciascuno sulla mappa); prima = muscolo principale prima della revisione. Generato da tools/db_build.py.",
  "esercizi": [
   {
    "nome": "Chest manubri",
@@ -386,6 +386,7 @@
    "serie": "3x10",
    "descrizione": "Braccia dietro il busto: massimo allungamento.",
    "rec": 90,
+   "prima": "Bicipiti (capo lungo)",
    "sec": [
     "Avambracci"
    ]
@@ -398,6 +399,7 @@
    "descrizione": "Di spalle al cavo, braccio dietro il corpo.",
    "rec": 90,
    "uni": 1,
+   "prima": "Bicipiti (capo lungo)",
    "sec": [
     "Avambracci"
    ]
@@ -409,6 +411,7 @@
    "serie": "3x8",
    "descrizione": "Petto sulla panca inclinata, braccia davanti al busto.",
    "rec": 90,
+   "prima": "Bicipiti (capo breve)",
    "sec": [
     "Avambracci"
    ]
@@ -420,6 +423,7 @@
    "serie": "3x8",
    "descrizione": "Gomiti poggiati, non estendere del tutto in basso.",
    "rec": 90,
+   "prima": "Bicipiti (capo breve)",
    "sec": [
     "Avambracci"
    ]
@@ -454,6 +458,7 @@
    "serie": "3xMAX",
    "descrizione": "Presa supina, lavorano anche i dorsali.",
    "rec": 120,
+   "prima": "Bicipiti",
    "sec": [
     "Bicipiti",
     "Petto",
@@ -688,6 +693,7 @@
    "serie": "3x10",
    "descrizione": "Cerniera dell’anca con schiena neutra.",
    "rec": 120,
+   "prima": "Lombari",
    "sec": [
     "Lombari",
     "Glutei",
@@ -961,6 +967,7 @@
    "serie": "3x10",
    "descrizione": "Piedi larghi, punte in fuori.",
    "rec": 120,
+   "prima": "Adduttori",
    "sec": [
     "Adduttori",
     "Glutei"
@@ -1017,6 +1024,7 @@
    "serie": "3x8",
    "descrizione": "Panca declinata, scendi sulla parte bassa dello sterno.",
    "rec": 120,
+   "prima": "Petto basso",
    "sec": [
     "Tricipiti"
    ]
@@ -1419,6 +1427,7 @@
    "serie": "3x5",
    "descrizione": "Bilanciere vicino alle tibie, spingi il pavimento con le gambe.",
    "rec": 180,
+   "prima": "Schiena",
    "sec": [
     "Lombari",
     "Femorali",
@@ -1435,6 +1444,7 @@
    "serie": "3x5",
    "descrizione": "Stacco parziale dai fermi all’altezza delle ginocchia.",
    "rec": 180,
+   "prima": "Schiena",
    "sec": [
     "Lombari",
     "Trapezio",
@@ -1491,6 +1501,7 @@
    "serie": "3x12",
    "descrizione": "Barra larga, porta i gomiti in alto e in fuori.",
    "rec": 90,
+   "prima": "Trapezio",
    "sec": [
     "Trapezio",
     "Deltoidi anteriori",
@@ -1781,6 +1792,7 @@
    "serie": "3x10",
    "descrizione": "Il bilanciere sale strisciando sul busto, gomiti indietro.",
    "rec": 90,
+   "prima": "Bicipiti (capo lungo)",
    "sec": [
     "Avambracci"
    ]
@@ -1793,6 +1805,7 @@
    "descrizione": "Seduto, gomito sulla coscia, maniglia al cavo basso.",
    "rec": 90,
    "uni": 1,
+   "prima": "Bicipiti (capo breve)",
    "sec": [
     "Avambracci"
    ]
@@ -1804,6 +1817,7 @@
    "serie": "3x10",
    "descrizione": "Sali con i palmi in alto, scendi con i palmi in basso.",
    "rec": 90,
+   "prima": "Brachiale",
    "sec": [
     "Avambracci"
    ]
@@ -1986,6 +2000,7 @@
    "descrizione": "Un manubrio solo, cammina senza piegarti di lato.",
    "rec": 60,
    "uni": 1,
+   "prima": "Avambracci",
    "sec": [
     "Lombari",
     "Avambracci",
@@ -2171,6 +2186,7 @@
    "serie": "3x12",
    "descrizione": "Busto fermo sulla panca, sollevi le gambe.",
    "rec": 90,
+   "prima": "Lombari",
    "sec": [
     "Femorali",
     "Lombari"
@@ -2460,6 +2476,7 @@
    "serie": "3x6",
    "descrizione": "Bilanciere esagonale, maniglie ai fianchi.",
    "rec": 180,
+   "prima": "Femorali",
    "sec": [
     "Glutei",
     "Femorali",
@@ -2733,6 +2750,7 @@
    "descrizione": "Da sdraiato ad in piedi tenendo la kettlebell sopra la testa.",
    "rec": 120,
    "uni": 1,
+   "prima": "Altro",
    "sec": [
     "Deltoidi posteriori",
     "Addome",
@@ -2749,6 +2767,7 @@
    "descrizione": "Porta la kettlebell alla spalla con la spinta delle anche.",
    "rec": 120,
    "uni": 1,
+   "prima": "Altro",
    "sec": [
     "Femorali",
     "Trapezio",
@@ -2764,6 +2783,7 @@
    "descrizione": "Dalla spinta delle anche fino sopra la testa in un solo movimento.",
    "rec": 120,
    "uni": 1,
+   "prima": "Altro",
    "sec": [
     "Femorali",
     "Deltoidi anteriori",
@@ -2778,6 +2798,7 @@
    "serie": "3x10",
    "descrizione": "Front squat che termina con la spinta sopra la testa.",
    "rec": 180,
+   "prima": "Altro",
    "sec": [
     "Deltoidi anteriori",
     "Tricipiti",
@@ -2792,6 +2813,7 @@
    "serie": "3x12",
    "descrizione": "Piegamento, salto con i piedi alle mani e salto in alto.",
    "rec": 90,
+   "prima": "Altro",
    "sec": [
     "Petto",
     "Tricipiti",
@@ -2807,6 +2829,7 @@
    "serie": "4x20m",
    "descrizione": "Spingi la slitta con passi corti e busto inclinato.",
    "rec": 120,
+   "prima": "Altro",
    "sec": [
     "Glutei",
     "Polpacci",
@@ -2821,6 +2844,7 @@
    "serie": "4x30s",
    "descrizione": "Onde alternate con le corde, ginocchia morbide.",
    "rec": 90,
+   "prima": "Altro",
    "sec": [
     "Deltoidi laterali",
     "Bicipiti",
@@ -2848,6 +2872,7 @@
    "serie": "5x3",
    "descrizione": "Dal pavimento alle spalle con un’esplosione delle anche.",
    "rec": 180,
+   "prima": "Altro",
    "sec": [
     "Femorali",
     "Quadricipiti",

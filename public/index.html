@@ -577,6 +577,7 @@ html[data-theme=light] #rest.show{box-shadow:0 10px 30px rgba(0,0,0,.15),0 0 0 1
 .mex li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line)}.mex li:last-child{border-bottom:0}
 .mex li span{display:flex;flex-direction:column}.mex li small{font-size:12px}
 .mlist2 li.sel{border-color:var(--acc);background:var(--acc-soft)}
+.mrev{list-style:none;padding:0;margin:var(--s3) 0 0}.mrev li{padding:var(--s2) 0;border-top:1px solid var(--line)}.mrev .chips{padding:var(--s1) 0 0}.mrall{margin-top:var(--s2)}
 
 /* contrasto più alto nel tema scuro: leggibile anche sul telefono all'aperto */
 html:not([data-theme=light]) .slot input::placeholder{color:var(--mute);opacity:.8}
@@ -780,13 +781,13 @@ var MUR=[['Avambracci',/wrist|kitty|avambrac/i],['Deltoidi posteriori',/reverse 
 /* database di esercizi, mobilità e routine pronte: file separato esercizi.json (lo genera tools/db_build.py).
    Si legge all'avvio, prima di disegnare l'app (richiesta sincrona: i dati servono subito, e il service worker
    la serve dalla copia offline). Se non arriva, si usa la copia salvata nel telefono all'ultima lettura riuscita.
-   DBX: [nome, muscolo, attrezzo, serie, descrizione, unilaterale 0/1, recupero consigliato in s, muscoli secondari]
+   DBX: [nome, muscolo, attrezzo, serie, descrizione, unilaterale 0/1, recupero consigliato in s, muscoli secondari, muscolo prima della revisione]
    MOBDB: [nome, zona, gruppo U/L/UL, dose, descrizione] · MOBR: routine di mobilità pronte */
 var DBJ=(function(){var j=null,t='';try{var x=new XMLHttpRequest();x.open('GET','esercizi.json',false);x.send();if((x.status==200||x.status==0)&&x.responseText){t=x.responseText;j=JSON.parse(t)}}catch(e){j=null}
  if(j&&j.esercizi){try{if(localStorage.getItem('nu_db_v1')!==t)localStorage.setItem('nu_db_v1',t)}catch(e){}}
  else{try{j=JSON.parse(localStorage.getItem('nu_db_v1')||'null')}catch(e){j=null}}
  return j&&j.esercizi?j:{esercizi:[],mobilita:[],routine:[]}})();
-var DBX=DBJ.esercizi.map(function(e){return [e.nome,e.muscolo,e.attrezzo,e.serie,e.descrizione,e.uni?1:0,+e.rec||0,e.sec||[]]});
+var DBX=DBJ.esercizi.map(function(e){return [e.nome,e.muscolo,e.attrezzo,e.serie,e.descrizione,e.uni?1:0,+e.rec||0,e.sec||[],e.prima||'']});
 var MOBDB=(DBJ.mobilita||[]).map(function(m){return [m.nome,m.zona,m.gruppo,m.dose,m.descrizione]}),MOBR=DBJ.routine||[];
 var MAREE=['Spalle e scapole','Colonna toracica','Anche','Caviglie','Polsi e gomiti','Core e bacino','Collo'];
 var AREAMAP={'Quadricipiti':['Anche','Caviglie'],'Glutei':['Anche','Core e bacino'],'Femorali':['Anche'],'Adduttori':['Anche'],'Polpacci':['Caviglie'],'Petto':['Spalle e scapole','Colonna toracica'],'Deltoidi anteriori':['Spalle e scapole'],'Deltoidi laterali':['Spalle e scapole'],'Deltoidi posteriori':['Spalle e scapole'],'Dentato':['Spalle e scapole'],'Schiena':['Colonna toracica','Spalle e scapole'],'Trapezio':['Colonna toracica','Collo'],'Bicipiti':['Polsi e gomiti'],'Tricipiti':['Polsi e gomiti','Spalle e scapole'],'Avambracci':['Polsi e gomiti'],'Addome':['Core e bacino'],'Lombari':['Core e bacino','Colonna toracica']};
@@ -950,6 +951,30 @@ function cfmOpen(title,html,ok){
  var el=$('cfm'),tk=++CFMTK;el.className='sheet show';requestAnimationFrame(function(){requestAnimationFrame(function(){if(tk===CFMTK)el.className='sheet show open'})});document.body.style.overflow='hidden';
 }
 function cfmClose(){var el=$('cfm');if(!el)return;CFM=null;var tk=++CFMTK;el.className='sheet show';document.body.style.overflow='';setTimeout(function(){if(tk===CFMTK)el.className='sheet'},300)}
+/* revisione dei muscoli (HyperResearch): negli esercizi delle schede già create che hanno ancora il muscolo di prima
+   si chiede se confermarlo o passare a quello della ricerca. Ogni scelta si ricorda e non si richiede */
+var MRKEY='nu_mu_rev_v1',MRV=null,MRASK=false;
+function mrDone(){try{return JSON.parse(localStorage.getItem(MRKEY)||'{}')||{}}catch(e){return {}}}
+function mrList(){var dn=mrDone(),out=[],seen={};
+ PROGS.forEach(function(p){p.sessions.forEach(function(s){s.ex.forEach(function(e){var d=dbFind(e.name);if(!d||!d[8]||e.mu!==d[8]||d[1]==e.mu)return;
+  var k=e.name+'|'+d[8];if(dn[k]||seen[k])return;seen[k]=1;out.push({n:e.name,k:k,da:d[8],a:d[1]})})})});return out}
+function muRevCheck(){if(MRASK||EDITP||TABNOW!='ps'||document.documentElement.classList.contains('locked'))return;var l=mrList();if(!l.length)return;
+ var c=$('cfm');if(c&&c.className.indexOf('show')>=0)return;MRASK=true;MRV=l.map(function(){return 0});
+ setTimeout(function(){var c=$('cfm');if(c&&c.className.indexOf('show')>=0){MRASK=false;return}
+  cfmOpen('Conferma i muscoli',mrHtml(l),function(){mrApply(l)});$('cfmOk').textContent='Salva';$('cfmNo').textContent='Più tardi'},400)}
+function mrHtml(l){return '<p class="tg">Abbiamo rivisto con le ricerche scientifiche il muscolo principale di alcuni esercizi. '
+  +'Nella tua scheda '+(l.length==1?'questo esercizio ha':'questi esercizi hanno')+' ancora quello di prima: confermalo o passa a quello indicato dalla ricerca.</p>'
+  +'<div class="pqb mrall"><button class="btns" type="button" data-mrall="1">Usa la ricerca per tutti</button></div>'
+  +'<ul class="mrev">'+l.map(function(x,i){return '<li><b>'+esc(x.n)+'</b><div class="chips">'
+   +'<button type="button" data-mrv="'+i+'" data-v="0" aria-pressed="'+(MRV[i]==0)+'"'+(MRV[i]==0?' class="on"':'')+'>Confermo '+esc(x.da)+'</button>'
+   +'<button type="button" data-mrv="'+i+'" data-v="1" aria-pressed="'+(MRV[i]==1)+'"'+(MRV[i]==1?' class="on"':'')+'>Ricerca: '+esc(x.a)+'</button></div></li>'}).join('')+'</ul>'}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#cfmBody [data-mrv],#cfmBody [data-mrall]');if(!b||!MRV)return;
+ if(b.hasAttribute('data-mrall'))MRV=MRV.map(function(){return 1});else MRV[+b.getAttribute('data-mrv')]=+b.getAttribute('data-v');
+ var l=mrList();if(l.length!=MRV.length)return;$('cfmBody').innerHTML=mrHtml(l)});
+function mrApply(l){var dn=mrDone(),ch={};l.forEach(function(x,i){dn[x.k]=MRV[i]?'ricerca':'confermato';if(MRV[i])ch[x.n]=x});
+ try{localStorage.setItem(MRKEY,JSON.stringify(dn))}catch(e){}
+ if(Object.keys(ch).length){PROGS.forEach(function(p){p.sessions.forEach(function(s){s.ex.forEach(function(e){var x=ch[e.name];if(x&&e.mu===x.da)e.mu=x.a})})});savePlans()}
+ MRV=null;renderProg()}
 function askAdd(d,si){
  var opts='';
  if(EDITP){var p=DRAFT;opts='<optgroup label="'+esc(p.name)+'">'+p.sessions.map(function(s,i){return '<option value="'+esc(p.id)+':'+i+'"'+(i==si?' selected':'')+'>'+esc(s.label)+'</option>'}).join('')+'</optgroup>'}
@@ -1284,7 +1309,7 @@ function renderProg(){
  else{h+='<details class="dbx pdet"'+(PDET?' open':'')+'><summary><span><b>Dettagli e azioni generali della scheda</b><br><span class="tg">Serie settimanali, durata stimata, esercizi consigliati'+(p.notes.trim()?', note':'')+'</span></span></summary>'
    +weeklyHtml(p)+'<h2>Durata stimata delle sedute</h2><div id="tempiSlot"></div>'+sugHtml(p)+(p.notes.trim()?'<h2>Note</h2><div class="notes">'+notesHtml(p.notes)+'</div>':'')+'</details>'+dbHtml(p);
   h+='<h2>Elimina</h2><p class="tg">Gli allenamenti già registrati restano in Progressi.</p><div class="ptool pdel"><button class="btns dang" type="button" data-pdel="1">Elimina questo programma</button><button class="btns dang" type="button" data-pall="1">Elimina tutti i programmi</button></div>'}
- host.innerHTML=h;if(!EDITP)renderTempi();
+ host.innerHTML=h;if(!EDITP){renderTempi();muRevCheck()}
 }
 /* Scheda «a libro»: un giorno per pagina; si cambia con le frecce grandi, scorrendo col dito o con ← → */
 var BOOK={pid:'',i:-1,dir:0},PDET=false,PPDIR=0;
