@@ -804,13 +804,13 @@ var MUR=[['Avambracci',/wrist|kitty|avambrac/i],['Deltoidi posteriori',/reverse 
 /* database di esercizi, mobilità e routine pronte: file separato esercizi.json (lo genera tools/db_build.py).
    Si legge all'avvio, prima di disegnare l'app (richiesta sincrona: i dati servono subito, e il service worker
    la serve dalla copia offline). Se non arriva, si usa la copia salvata nel telefono all'ultima lettura riuscita.
-   DBX: [nome, muscolo, attrezzo, serie, descrizione, unilaterale 0/1, recupero consigliato in s, muscoli secondari, muscolo prima della revisione]
+   DBX: [nome, muscolo, attrezzo, serie, descrizione, unilaterale 0/1, recupero consigliato in s, muscoli secondari, muscolo prima della revisione, capi (cap)]
    MOBDB: [nome, zona, gruppo U/L/UL, dose, descrizione] · MOBR: routine di mobilità pronte */
 var DBJ=(function(){var j=null,t='';try{var x=new XMLHttpRequest();x.open('GET','esercizi.json',false);x.send();if((x.status==200||x.status==0)&&x.responseText){t=x.responseText;j=JSON.parse(t)}}catch(e){j=null}
  if(j&&j.esercizi){try{if(localStorage.getItem('nu_db_v1')!==t)localStorage.setItem('nu_db_v1',t)}catch(e){}}
  else{try{j=JSON.parse(localStorage.getItem('nu_db_v1')||'null')}catch(e){j=null}}
  return j&&j.esercizi?j:{esercizi:[],mobilita:[],routine:[]}})();
-var DBX=DBJ.esercizi.map(function(e){return [e.nome,e.muscolo,e.attrezzo,e.serie,e.descrizione,e.uni?1:0,+e.rec||0,e.sec||[],e.prima||'']});
+var DBX=DBJ.esercizi.map(function(e){return [e.nome,e.muscolo,e.attrezzo,e.serie,e.descrizione,e.uni?1:0,+e.rec||0,e.sec||[],e.prima||'',e.cap||null]});
 var MOBDB=(DBJ.mobilita||[]).map(function(m){return [m.nome,m.zona,m.gruppo,m.dose,m.descrizione]}),MOBR=DBJ.routine||[];
 var MAREE=['Spalle e scapole','Colonna toracica','Anche','Caviglie','Polsi e gomiti','Core e bacino','Collo'];
 var AREAMAP={'Quadricipiti':['Anche','Caviglie'],'Glutei':['Anche','Core e bacino'],'Femorali':['Anche'],'Adduttori':['Anche'],'Polpacci':['Caviglie'],'Petto':['Spalle e scapole','Colonna toracica'],'Deltoidi anteriori':['Spalle e scapole'],'Deltoidi laterali':['Spalle e scapole'],'Deltoidi posteriori':['Spalle e scapole'],'Dentato':['Spalle e scapole'],'Schiena':['Colonna toracica','Spalle e scapole'],'Trapezio':['Colonna toracica','Collo'],'Bicipiti':['Polsi e gomiti'],'Tricipiti':['Polsi e gomiti','Spalle e scapole'],'Avambracci':['Polsi e gomiti'],'Addome':['Core e bacino'],'Lombari':['Core e bacino','Colonna toracica']};
@@ -1400,36 +1400,113 @@ function renderProg(){
 var BOOK={pid:'',i:-1,dir:0},PDET=false,PPDIR=0;
 /* ---------- mappa dei muscoli: modello umano (fronte e retro) con i muscoli allenati dalla scheda ---------- */
 var MAPV=false,MAPD=-1,MAPS=[],MAPZ='',MAPH=[];
-/* mappa a due livelli: un macro-gruppo si apre nella vista isolata con i suoi capi (per ora solo i Bicipiti) */
+/* mappa a due livelli: un macro-gruppo si apre nella vista isolata con i suoi capi o sotto-muscoli.
+   t = id dei sotto-muscoli in tools/tassonomia-muscoli.json, tg = gruppo della tassonomia, g = gruppo della mappa completa,
+   deep = muscolo in parte coperto da altri (la zona colorata ne mostra la sagoma). sib: un capo con enfasi dà ½ serie agli altri capi. */
+function mzH(k,l,lat,t,tg,g,deep){return {k:k,l:l,lat:lat,t:t,tg:tg,g:g,deep:deep||''}}
 var MZ={'Bicipiti':{img:'bicipiti',cap:'Braccio destro, visto di fronte',heads:[
- {k:'capo-lungo',l:'Capo lungo',lat:'Biceps brachii caput longum',mu:'Bicipiti (capo lungo)'},
- {k:'capo-breve',l:'Capo breve',lat:'Biceps brachii caput breve',mu:'Bicipiti (capo breve)'},
- {k:'brachiale',l:'Brachiale',lat:'Brachialis',mu:'Brachiale'}],
- note:'Nel curl normale i due capi del bicipite lavorano insieme: le serie di «Bicipiti» contano per entrambi. Con il braccio dietro il busto (panca inclinata, Bayesian, drag) si dà enfasi al capo lungo, con il braccio davanti (Scott, spider) al capo breve: le prove sono deboli, quindi l\'altro capo conta comunque ½ serie. Il brachiale lavora in ogni flessione del gomito (½ serie); conta una serie piena nella presa a martello e con il braccio davanti, dove cresce di più.'}};
-/* serie di un capo: piene se l'esercizio è per quel capo (enfasi) o per tutto il bicipite, mezze se lo allena di riflesso.
-   Braccio davanti (curl per il capo breve): serie piena anche al brachiale (cresce di più, risonanza). */
-function mzRole(e,h){var m=muFix(e.mu||''),g=grp(m);
+ {k:'capo-lungo',l:'Capo lungo',lat:'Biceps brachii caput longum',mu:'Bicipiti (capo lungo)',g:'Bicipiti'},
+ {k:'capo-breve',l:'Capo breve',lat:'Biceps brachii caput breve',mu:'Bicipiti (capo breve)',g:'Bicipiti'},
+ {k:'brachiale',l:'Brachiale',lat:'Brachialis',mu:'Brachiale',g:'Bicipiti'}],
+ note:'Nel curl normale i due capi del bicipite lavorano insieme: le serie di «Bicipiti» contano per entrambi. Con il braccio dietro il busto (panca inclinata, Bayesian, drag) si dà enfasi al capo lungo, con il braccio davanti (Scott, spider) al capo breve: le prove sono deboli, quindi l\'altro capo conta comunque ½ serie. Il brachiale lavora in ogni flessione del gomito (½ serie); conta una serie piena nella presa a martello e con il braccio davanti, dove cresce di più.'},
+ 'Tricipiti':{img:'tricipiti',cap:'Braccio destro, visto da dietro',sib:1,heads:[
+ mzH('capo-lungo','Capo lungo','Triceps brachii caput longum',['tri_lungo'],'tricipiti','Tricipiti'),
+ mzH('capo-laterale','Capo laterale','Triceps brachii caput laterale',['tri_laterale'],'tricipiti','Tricipiti'),
+ mzH('capo-mediale','Capo mediale','Triceps brachii caput mediale',['tri_mediale'],'tricipiti','Tricipiti','In gran parte sotto gli altri due capi')],
+ note:'Le serie di «Tricipiti» contano per tutti e tre i capi: nessuno studio dimostra che un esercizio faccia crescere di più il capo laterale o il mediale. Il capo lungo passa anche dalla spalla: con il braccio sopra la testa lavora più allungato, e le estensioni sopra la testa hanno fatto crescere di più il tricipite (Maeo 2023, risonanza). Un capo con enfasi conta 1 serie, gli altri ½.'},
+ 'Petto':{img:'petto',cap:'Torace, visto di fronte',sib:1,w:['fascio','fasci'],heads:[
+ mzH('clavicolare','Fascio clavicolare (alto)','Pectoralis major, pars clavicularis',['petto_alto'],'petto','Petto'),
+ mzH('sternocostale','Fascio sternocostale (medio)','Pectoralis major, pars sternocostalis',['petto_medio'],'petto','Petto'),
+ mzH('addominale','Fascio addominale (basso)','Pectoralis major, pars abdominalis',['petto_basso'],'petto','Petto')],
+ note:'Ogni esercizio conta una serie piena per il fascio che lavora di più e ½ serie per gli altri: le panche piane e le croci soprattutto il fascio sternocostale, le inclinate il clavicolare, le declinate e le dip il fascio basso. Le differenze vengono soprattutto da studi EMG: sulla crescita le prove sono poche.'},
+ 'Deltoidi':{img:'deltoidi',cap:'Spalla destra, vista di lato',heads:[
+ mzH('anteriore','Deltoide anteriore','Deltoideus, pars clavicularis',['delt_ant'],'spalle','Deltoidi anteriori'),
+ mzH('laterale','Deltoide laterale','Deltoideus, pars acromialis',['delt_lat'],'spalle','Deltoidi laterali'),
+ mzH('posteriore','Deltoide posteriore','Deltoideus, pars spinalis',['delt_post'],'spalle','Deltoidi posteriori')],
+ note:'Le tre parti del deltoide hanno esercizi propri: spinte sopra la testa e panche per l\'anteriore, alzate laterali per il laterale, rematori e alzate a busto flesso per il posteriore. Le mezze serie vengono dai muscoli secondari di ogni esercizio.'},
+ 'Schiena':{w:['muscolo','muscoli'],img:'schiena',cap:'Schiena, vista da dietro',heads:[
+ mzH('gran-dorsale','Gran dorsale','Latissimus dorsi',['gran_dorsale'],'dorsali','Schiena'),
+ mzH('trapezio-alto','Trapezio superiore','Trapezius, pars descendens',['trap_sup'],'trapezio','Trapezio'),
+ mzH('trapezio-medio','Trapezio medio','Trapezius, pars transversa',['trap_medio'],'trapezio','Trapezio'),
+ mzH('trapezio-basso','Trapezio inferiore','Trapezius, pars ascendens',['trap_inf'],'trapezio','Trapezio'),
+ mzH('grande-rotondo','Grande rotondo','Teres major',['grande_rotondo'],'dorsali','Schiena'),
+ mzH('romboidi','Romboidi','Rhomboideus major et minor',['romboidi'],'trapezio','Trapezio','Sotto il trapezio'),
+ mzH('erettori','Erettori spinali','Erector spinae',['erettori'],'lombari','Lombari','In parte sotto il gran dorsale e la fascia lombare')],
+ note:'Trazioni e lat machine colpiscono soprattutto il gran dorsale; i rematori anche trapezio medio, romboidi e deltoide posteriore; le scrollate il trapezio superiore; stacchi e iperestensioni gli erettori spinali. Le serie di «Schiena» e «Trapezio» valgono per tutti i muscoli del loro gruppo.'},
+ 'Quadricipiti':{w:['muscolo','muscoli'],img:'quadricipiti',cap:'Coscia destra, vista di fronte',sib:1,heads:[
+ mzH('retto-femorale','Retto femorale','Rectus femoris',['retto_femorale'],'quadricipiti','Quadricipiti'),
+ mzH('vasto-laterale','Vasto laterale','Vastus lateralis',['vasti'],'quadricipiti','Quadricipiti'),
+ mzH('vasto-mediale','Vasto mediale','Vastus medialis',['vasti'],'quadricipiti','Quadricipiti'),
+ mzH('vasto-intermedio','Vasto intermedio','Vastus intermedius',['vasti'],'quadricipiti','Quadricipiti','Sotto il retto femorale')],
+ note:'Squat, pressa e affondi fanno lavorare soprattutto i vasti; il retto femorale passa anche dall\'anca e cresce di più con la leg extension (risonanza). I tre vasti contano insieme: gli studi non separano bene le loro risposte.'},
+ 'Femorali':{w:['muscolo','muscoli'],img:'femorali',cap:'Coscia destra, vista da dietro',sib:1,heads:[
+ mzH('bicipite-femorale','Bicipite femorale','Biceps femoris, caput longum et breve',['bic_femorale'],'femorali','Femorali'),
+ mzH('semitendinoso','Semitendinoso','Semitendinosus',['semitendinoso'],'femorali','Femorali'),
+ mzH('semimembranoso','Semimembranoso','Semimembranosus',['semimembranoso'],'femorali','Femorali')],
+ note:'Nei leg curl lavorano soprattutto semitendinoso e capo breve del bicipite femorale; negli esercizi a cerniera dell\'anca il lavoro è più uniforme. Le serie di «Femorali» valgono per tutti e tre.'},
+ 'Glutei':{w:['muscolo','muscoli'],img:'glutei',cap:'Anca destra, vista da dietro',heads:[
+ mzH('grande','Grande gluteo','Gluteus maximus',['gluteo_grande'],'glutei','Glutei'),
+ mzH('medio','Medio gluteo','Gluteus medius',['gluteo_medio'],'glutei','Glutei'),
+ mzH('piccolo','Piccolo gluteo','Gluteus minimus',['gluteo_piccolo'],'glutei','Glutei','Sotto il medio gluteo')],
+ note:'Il grande gluteo estende l\'anca (hip thrust, squat, stacchi); medio e piccolo la allontanano e la tengono stabile su una gamba (abduzioni, affondi, step-up).'},
+ 'Polpacci':{w:['muscolo','muscoli'],img:'polpacci',cap:'Gamba destra, vista da dietro',sib:1,heads:[
+ mzH('gastrocnemio','Gastrocnemio','Gastrocnemius, caput mediale et laterale',['gastrocnemio'],'polpacci','Polpacci'),
+ mzH('soleo','Soleo','Soleus',['soleo'],'polpacci','Polpacci','In gran parte sotto il gastrocnemio')],
+ note:'Il gastrocnemio lavora soprattutto a ginocchio teso (calf in piedi), il soleo in ogni calf. Da seduti il gastrocnemio lavora poco, ma il soleo non cresce più che in piedi (Kinoshita 2023, risonanza).'},
+ 'Addome':{w:['muscolo','muscoli'],img:'addome',cap:'Addome, visto di fronte',heads:[
+ mzH('retto','Retto dell\'addome','Rectus abdominis',['retto_addome'],'addome','Addome','Avvolto dalla guaina dei muscoli obliqui'),
+ mzH('obliqui','Obliqui','Obliquus externus et internus abdominis',['obliqui'],'addome','Addome')],
+ note:'Crunch e sollevamenti delle gambe lavorano soprattutto il retto dell\'addome; rotazioni ed esercizi anti-rotazione gli obliqui. Le serie di «Addome» valgono per entrambi.'},
+ 'Avambracci':{w:['muscolo','muscoli'],img:'avambracci',cap:'Avambraccio destro, dal lato del pollice',heads:[
+ mzH('brachioradiale','Brachioradiale','Brachioradialis',['brachioradiale'],'avambracci','Avambracci'),
+ mzH('flessori','Flessori di polso e dita','Flexores carpi et digitorum',['flessori_polso'],'avambracci','Avambracci'),
+ mzH('estensori','Estensori di polso e dita','Extensores carpi et digitorum',['estensori_polso'],'avambracci','Avambracci')],
+ note:'Il brachioradiale lavora nei curl a presa neutra o prona; i flessori nelle prese e nei curl di polso; gli estensori nei reverse curl e nelle estensioni di polso.'}};
+/* gruppi della mappa completa che aprono una vista condivisa */
+var MZK={'Deltoidi anteriori':'Deltoidi','Deltoidi laterali':'Deltoidi','Deltoidi posteriori':'Deltoidi','Trapezio':'Schiena','Lombari':'Schiena'};
+function mzKey(g){return MZ[g]?g:MZK[g]||''}
+/* etichetta dell'app → id della tassonomia (per gli esercizi fuori dal database) */
+var MZL={'Petto':'petto','Petto alto':'petto_alto','Petto basso':'petto_basso','Schiena':'dorsali','Trapezio':'trapezio','Deltoidi anteriori':'delt_ant','Deltoidi laterali':'delt_lat','Deltoidi posteriori':'delt_post',
+ 'Tricipiti':'tricipiti','Tricipiti (capo lungo)':'tri_lungo','Avambracci':'avambracci','Dentato':'dentato','Addome':'addome','Lombari':'lombari','Quadricipiti':'quadricipiti','Femorali':'femorali','Glutei':'glutei','Adduttori':'adduttori','Polpacci':'polpacci',
+ 'Bicipiti':'bicipiti','Bicipiti (capo lungo)':'bic_lungo','Bicipiti (capo breve)':'bic_breve','Brachiale':'brachiale'};
+/* sotto-muscolo → gruppo della tassonomia */
+var MZG={};Object.keys(MZ).forEach(function(z){MZ[z].heads.forEach(function(h){(h.t||[]).forEach(function(t){MZG[t]=h.tg})})});
+/* [principale, co-principali, secondari] dal database (cap) o, se l'esercizio non c'è o ha un altro muscolo, dall'etichetta */
+function mzCap(e){var d=dbFind(e.b||e.name),m=muFix(e.mu||'');
+ if(d&&d[9]&&grp(d[1])==grp(m))return d[9];
+ return [MZL[m]||'',[],exSec(e).map(function(x){return MZL[x]||''})]}
+/* serie di un capo: piene se l'esercizio è per quel capo (o per tutto il suo gruppo), ½ se lo allena da secondario
+   o se un altro capo dello stesso muscolo ha l'enfasi (sib) */
+function mzRole(e,h,z){
+ if(!h.t)return mzRoleBic(e,h);
+ var c=mzCap(e),inH=function(id){return !!id&&(h.t.indexOf(id)>=0||id==h.tg)};
+ if(inH(c[0])||(c[1]||[]).some(inH))return 1;
+ if(z&&z.sib&&MZG[c[0]]==h.tg)return SECW;
+ return (c[2]||[]).some(inH)?SECW:0}
+/* bicipiti: regola rivista sulle prove (capi come enfasi, braccio davanti = brachiale pieno) */
+function mzRoleBic(e,h){var m=muFix(e.mu||''),g=grp(m);
  if(m==h.mu)return 1;
  if(h.k!='brachiale'){if(m=='Bicipiti')return 1;if(m=='Brachiale'||g=='Bicipiti')return SECW}
  else if(m=='Bicipiti (capo breve)')return 1;else if(g=='Bicipiti')return SECW;
  return exSec(e).indexOf('Bicipiti')>=0?SECW:0}
 function mzSets(p,z){var o={},ss=MAPD>=0&&p.sessions[MAPD]?[p.sessions[MAPD]]:p.sessions;
- z.heads.forEach(function(h){o[h.k]=0});ss.forEach(function(s){s.ex.forEach(function(e){var n=slots(e.sr);z.heads.forEach(function(h){o[h.k]+=n*mzRole(e,h)})})});return o}
-function mzHtml(p,g){var z=MZ[g],o=mzSets(p,z),t=mapTarget(g),fa=function(n){return n?.25+.75*Math.min(1,n/t[0]):0},sel=function(k){return MAPH.indexOf(k)>=0};
- var h='<div class="mzh"><button class="btns" type="button" data-mzback="1">‹ Indietro</button><b>'+esc(g)+'</b><span class="tg">Tocca un capo</span></div>'
-  +'<div class="m3wrap mzw'+(MAPH.length?' hassel':'')+'"><figure class="m3 mzf" data-z="'+z.img+'"><img src="corpo/'+z.img+'.png" alt="'+esc(g)+': '+z.heads.map(function(x){return x.l}).join(', ')+'" width="600" height="840">'
-  +z.heads.map(function(x,k){var n=o[x.k];return '<i class="ml lv'+(n?2:0)+(sel(x.k)?' sel':'')+'" style="--m:url(corpo/'+z.img+'-'+x.k+'.png);--a:'+fa(n).toFixed(2)+';--i:'+k+'" aria-hidden="true"></i>'}).join('')
+ z.heads.forEach(function(h){o[h.k]=0});ss.forEach(function(s){s.ex.forEach(function(e){var n=slots(e.sr);z.heads.forEach(function(h){o[h.k]+=n*mzRole(e,h,z)})})});return o}
+function mzHtml(p,g){var z=MZ[g],w=z.w||['capo','capi'],o=mzSets(p,z),t=mapTarget(z.heads[0].g||g),fa=function(n){return n?.25+.75*Math.min(1,n/t[0]):0},sel=function(k){return MAPH.indexOf(k)>=0};
+ var h='<div class="mzh"><button class="btns" type="button" data-mzback="1">‹ Indietro</button><b>'+esc(g)+'</b><span class="tg">Tocca un '+w[0]+'</span></div>'
+  +'<div class="m3wrap mzw'+(MAPH.length?' hassel':'')+'"><figure class="m3 mzf" data-z="'+z.img+'"><img src="corpo/'+z.img+'.webp" alt="'+esc(g)+': '+z.heads.map(function(x){return x.l}).join(', ')+'" width="600" height="840">'
+  +mzOrd(z).map(function(x,k){var n=o[x.k];return '<i class="ml lv'+(n?2:0)+(sel(x.k)?' sel':'')+'" style="--m:url(corpo/'+z.img+'-'+x.k+'.png);--a:'+fa(n).toFixed(2)+';--i:'+k+'" aria-hidden="true"></i>'}).join('')
   +'<figcaption>'+esc(z.cap)+'</figcaption></figure></div>'
-  +'<ul class="mzl">'+z.heads.map(function(x){var n=o[x.k];return '<li data-mzh="'+x.k+'" role="checkbox" aria-checked="'+sel(x.k)+'"'+(sel(x.k)?' class="sel"':'')+'><i class="mu'+(n?(n>=t[0]?2:1):0)+'"></i><span><b>'+esc(x.l)+'</b><small><i>'+esc(x.lat)+'</i></small></span><b>'+nS(n)+'</b></li>'}).join('')+'</ul>'
-  +'<p class="minfo">Serie'+(MAPD<0?' a settimana':' in questo giorno')+' per capo. '+esc(z.note)+'</p>';
+  +'<ul class="mzl">'+z.heads.map(function(x){var n=o[x.k];return '<li data-mzh="'+x.k+'" role="checkbox" aria-checked="'+sel(x.k)+'"'+(sel(x.k)?' class="sel"':'')+'><i class="mu'+(n?(n>=t[0]?2:1):0)+'"></i><span><b>'+esc(x.l)+'</b><small><i>'+esc(x.lat)+'</i>'+(x.deep?' · '+esc(x.deep):'')+'</small></span><b>'+nS(n)+'</b></li>'}).join('')+'</ul>'
+  +'<p class="minfo">Serie'+(MAPD<0?' a settimana':' in questo giorno')+' per '+w[0]+'. '+esc(z.note)+'</p>';
  if(MAPH.length){var ex=[],seen={};
   (MAPD>=0&&p.sessions[MAPD]?[[p.sessions[MAPD],MAPD]]:p.sessions.map(function(x,i){return [x,i]})).forEach(function(si){si[0].ex.forEach(function(e){
-   var hs=z.heads.filter(function(x){return sel(x.k)}).map(function(x){return [x,mzRole(e,x)]}).filter(function(y){return y[1]>0});if(!hs.length)return;
+   var hs=z.heads.filter(function(x){return sel(x.k)}).map(function(x){return [x,mzRole(e,x,z)]}).filter(function(y){return y[1]>0});if(!hs.length)return;
    var k=norm(e.name)+'|'+si[1];if(seen[k])return;seen[k]=1;ex.push({n:e.name,sr:e.sr,d:si[0].label,full:hs.some(function(y){return y[1]==1}),hs:hs,mu:muFix(e.mu||'')})})});
   ex.sort(function(a,b){return b.full-a.full});
-  h+='<h3 class="mexh">Esercizi della scheda per '+(MAPH.length==1?'questo capo':'questi capi')+'</h3>'+(ex.length?'<ul class="mex">'+ex.map(function(x){return '<li><span><b>'+esc(x.n)+'</b><small class="tg">'+x.hs.map(function(y){return esc(y[0].l)+(y[1]<1?' (½ serie)':x.mu==y[0].mu&&y[0].k!='brachiale'?' (enfasi)':'')}).join(' · ')+' · '+esc(x.d)+'</small></span><b class="srb">'+esc(x.sr)+'</b></li>'}).join('')+'</ul>':'<p class="tg">Nessun esercizio della scheda allena '+(MAPH.length==1?'questo capo':'questi capi')+(MAPD<0?'':' in questo giorno')+'.</p>')}
+  h+='<h3 class="mexh">Esercizi della scheda per '+(MAPH.length==1?'questo '+w[0]:'questi '+w[1])+'</h3>'+(ex.length?'<ul class="mex">'+ex.map(function(x){return '<li><span><b>'+esc(x.n)+'</b><small class="tg">'+x.hs.map(function(y){return esc(y[0].l)+(y[1]<1?' (½ serie)':x.mu==y[0].mu&&y[0].k!='brachiale'?' (enfasi)':'')}).join(' · ')+' · '+esc(x.d)+'</small></span><b class="srb">'+esc(x.sr)+'</b></li>'}).join('')+'</ul>':'<p class="tg">Nessun esercizio della scheda allena '+(MAPH.length==1?'questo '+w[0]:'questi '+w[1])+(MAPD<0?'':' in questo giorno')+'.</p>')}
  return h}
-function mzAt(fig,x,y){var z=MZ[MAPZ];if(!z)return '';var hit='';z.heads.forEach(function(hd){var c=MCANV['z'+z.img+hd.k];if(!c)return;var px=Math.floor(x*c.width),py=Math.floor(y*c.height);if(px<0||py<0||px>=c.width||py>=c.height)return;if(c.ctx.getImageData(px,py,1,1).data[3]>100)hit=hd.k});return hit}
+function mzOrd(z){return z.heads.filter(function(h){return h.deep}).concat(z.heads.filter(function(h){return !h.deep}))}
+function mzAt(fig,x,y){var z=MZ[MAPZ];if(!z)return '';var hit='';mzOrd(z).forEach(function(hd){var c=MCANV['z'+z.img+hd.k];if(!c)return;var px=Math.floor(x*c.width),py=Math.floor(y*c.height);if(px<0||py<0||px>=c.width||py>=c.height)return;if(c.ctx.getImageData(px,py,1,1).data[3]>100)hit=hd.k});return hit}
 function mzPreload(g){var z=MZ[g];if(!z)return;z.heads.forEach(function(hd){var key='z'+z.img+hd.k;if(MCANV[key])return;var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.ctx=c.getContext('2d',{willReadFrequently:true});c.ctx.drawImage(im,0,0);MCANV[key]=c};im.src='corpo/'+z.img+'-'+hd.k+'.png'})}
 /* gruppi pronti per scegliere più muscoli insieme */
 var MAPPRE=[['Parte alta',['Petto','Deltoidi anteriori','Deltoidi laterali','Deltoidi posteriori','Trapezio','Schiena','Bicipiti','Tricipiti','Avambracci']],
@@ -1582,10 +1659,10 @@ function onProgClick(ev){
  if(t.closest('[data-pmap]')){MAPV=!MAPV;MAPS=[];MAPZ='';MAPH=[];if(MAPV)mapPreload();renderProg();return}
  if(b=t.closest('[data-mpre]')){var pk=b.getAttribute('data-mpre');if(pk=='x')MAPS=[];else{var pr=MAPPRE[+pk][1];MAPS=b.classList.contains('on')?[]:pr.slice()}mapRerender(b);return}
  if(b=t.closest('[data-mapd]')){var md=+b.getAttribute('data-mapd');MAPD=MAPD==md?-1:md;mapRerender(b);return}
- if(t.closest('[data-mzback]')){var bz=MAPZ;MAPZ='';if(MAPH.length&&!mapSel(bz))MAPS.push(bz);MAPH=[];renderProg();var bm=$('bmap');if(bm)bm.scrollIntoView({block:'start'});return}
+ if(t.closest('[data-mzback]')){var bz=MZ[MAPZ];MAPZ='';if(bz)bz.heads.forEach(function(x){if(MAPH.indexOf(x.k)>=0&&x.g&&!mapSel(x.g))MAPS.push(x.g)});MAPH=[];renderProg();var bm=$('bmap');if(bm)bm.scrollIntoView({block:'start'});return}
  if(b=t.closest('#bmap .mzf')){var rz=b.getBoundingClientRect(),hk=mzAt(b,(ev.clientX-rz.left)/rz.width,(ev.clientY-rz.top)/rz.height);if(hk){var ih=MAPH.indexOf(hk);if(ih>=0)MAPH.splice(ih,1);else MAPH.push(hk);mapRerender(b)}return}
  if(b=t.closest('#bmap [data-mzh]')){var hk2=b.getAttribute('data-mzh'),ih2=MAPH.indexOf(hk2);if(ih2>=0)MAPH.splice(ih2,1);else MAPH.push(hk2);mapRerender(b);return}
- if(b=t.closest('#bmap .m3')){var r=b.getBoundingClientRect(),gg=muAt(b,(ev.clientX-r.left)/r.width,(ev.clientY-r.top)/r.height);if(gg&&MZ[gg]){MAPZ=gg;MAPH=[];mzPreload(gg);renderProg();var bm2=$('bmap');if(bm2)bm2.scrollIntoView({block:'start'});return}if(gg){mapToggle(gg);mapRerender(b)}return}
+ if(b=t.closest('#bmap .m3')){var r=b.getBoundingClientRect(),gg=muAt(b,(ev.clientX-r.left)/r.width,(ev.clientY-r.top)/r.height);if(gg&&mzKey(gg)){MAPZ=mzKey(gg);MAPH=[];mzPreload(MAPZ);renderProg();var bm2=$('bmap');if(bm2)bm2.scrollIntoView({block:'start'});return}if(gg){mapToggle(gg);mapRerender(b)}return}
  if(b=t.closest('#bmap [data-mu]')){mapToggle(b.getAttribute('data-mu'));mapRerender(b);return}
  if(b=t.closest('[data-ppg]')){if(EDITP)return;var pk=PROGS.findIndex(function(x){return x.id==ACT})+(+b.getAttribute('data-ppg'));if(pk<0||pk>=PROGS.length)return;PPDIR=+b.getAttribute('data-ppg');ACT=PROGS[pk].id;renderProg();renderMobSug();return}
  if(b=t.closest('[data-pgo]')){if(EDITP)return;var nid=b.getAttribute('data-pgo');PPDIR=PROGS.findIndex(function(x){return x.id==nid})>PROGS.findIndex(function(x){return x.id==ACT})?1:-1;ACT=nid;renderProg();renderMobSug();return}

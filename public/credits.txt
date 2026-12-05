@@ -7,7 +7,7 @@ Questo file raccoglie le attribuzioni degli autori e le licenze dei materiali di
 1. Mappa anatomica dei muscoli
 ------------------------------
 
-Immagini: fronte.png, retro.png, le maschere dei singoli muscoli e le viste di dettaglio con i capi (bicipiti*.png) nella cartella «corpo».
+Immagini: fronte.png, retro.png, le maschere dei singoli muscoli, le viste di dettaglio (bicipiti, tricipiti, petto, deltoidi, schiena, quadricipiti, femorali, glutei, polpacci, addome, avambracci) e le maschere dei loro capi e sotto-muscoli, nella cartella «corpo».
 
 Ricavate in Blender dal modello anatomico:
   Z-Anatomy – The libre 3D atlas of anatomy
