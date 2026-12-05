@@ -1,7 +1,7 @@
 {
-  "code": 8,
-  "name": "1.7",
-  "url": "https://github.com/6yvf9dyrny-collab/FitSup/releases/download/android-1.7/FitSup-1.7.apk",
-  "sha256": "19cc49101eea82fddbf7cff7cb1561923d0e148bce1918ec479786f5f2871f4f",
-  "note": "Nuova chiave di firma: se l'aggiornamento non si installa, disinstalla FitSup e installa la 1.7 dalla pagina delle release; poi rifai l'accesso. Novità: tasto suono / vibrazione / muto per la fine del recupero."
+  "code": 9,
+  "name": "1.8",
+  "url": "https://github.com/6yvf9dyrny-collab/FitSup/releases/download/android-1.8/FitSup-1.8.apk",
+  "sha256": "c3464ba8f2764695f84e4e12a98c28923d2ed2d8b87d85feaf3019a436993789",
+  "note": "Novità: i tasti ai bordi non finiscono più sotto le barre del telefono, chiudendo la tastiera la casella si deseleziona, a fine recupero l'avviso arriva subito anche con l'app aperta."
 }
