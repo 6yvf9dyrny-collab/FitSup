@@ -577,6 +577,7 @@ html[data-theme=light] #rest.show{box-shadow:0 10px 30px rgba(0,0,0,.15),0 0 0 1
 .mex li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line)}.mex li:last-child{border-bottom:0}
 .mex li span{display:flex;flex-direction:column}.mex li small{font-size:12px}
 .mlist2 li.sel{border-color:var(--acc);background:var(--acc-soft)}
+.fzb{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}.fzv{margin:var(--s1) 0 var(--s2)}.fzv .linkb{margin-left:4px}
 .mrev{list-style:none;padding:0;margin:var(--s3) 0 0}.mrev li{padding:var(--s2) 0;border-top:1px solid var(--line)}.mrev .chips{padding:var(--s1) 0 0}.mrall{margin-top:var(--s2)}
 
 /* contrasto più alto nel tema scuro: leggibile anche sul telefono all'aperto */
@@ -839,6 +840,41 @@ function muExact(v){var f=fold(v);if(!f)return '';for(var i=0;i<MUSCOLI.length;i
 function exMatches(v){var f=fold(v);if(f.length<2)return [];var w=f.split(' ');
  return DBX.map(function(d,i){var t=fold(d[0]),m=fold(d[1]),ok=w.every(function(x){return t.indexOf(x)>=0||m.indexOf(x)>=0});
   return ok?{i:i,sc:(t.indexOf(f)==0?0:m.indexOf(f)==0?1:2)}:null}).filter(Boolean).sort(function(a,b){return a.sc-b.sc}).slice(0,12).map(function(o){return o.i})}
+/* ricerca fuzzy per i nomi scritti a mano: senza virgole, accenti e ordine delle parole, con piccoli errori di battitura.
+   Le parole generiche (attrezzi, preposizioni) non bastano da sole a collegare due esercizi */
+var FZP={con:1,a:1,al:1,alla:1,ai:1,agli:1,allo:1,un:1,una:1,su:1,di:1,da:1,in:1,e:1,il:1,la:1,le:1,lo:1,per:1,the:1,with:1},
+ FZG={manubri:1,manubrio:1,cavi:1,cavo:1,bilanciere:1,macchina:1,machine:1,elastico:1,kettlebell:1,smith:1,panca:1,presa:1,corpo:1,libero:1,singolo:1,braccio:1,press:1};
+function fzW(w){return FZP[w]?0:FZG[w]?.5:1}
+function fzTok(v){return fold(v).replace(/[^a-z0-9°]+/g,' ').trim().split(' ').filter(Boolean)}
+function fzLev(a,b){if(Math.abs(a.length-b.length)>1)return 2;var d=[],i,j;for(i=0;i<=b.length;i++)d[i]=i;
+ for(i=1;i<=a.length;i++){var pr=d[0];d[0]=i;for(j=1;j<=b.length;j++){var t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,pr+(a[i-1]==b[j-1]?0:1));pr=t}}return d[b.length]}
+function fzEq(x,y){return x==y||(x.length>=4&&y.indexOf(x)==0)||(x.length>=4&&y.length>=4&&fzLev(x,y)<=1)}
+/* {i, same}: esercizio del database più vicino al nome scritto (same = stesse parole), oppure null */
+function fzFind(v){var it=fzTok(v);if(!it.length)return null;var so=it.slice().sort().join(' '),best=null,
+ wi=it.reduce(function(t,w){return t+fzW(w)},0);if(!wi)return null;
+ for(var i=0;i<DBX.length;i++){var dt=fzTok(DBX[i][0]);if(dt.join(' ')==it.join(' '))return {i:i,same:true,exact:true};if(dt.length==it.length&&(dt.slice().sort().join(' ')==so||dt.every(function(w){return it.some(function(x){return fzEq(x,w)})})&&it.every(function(x){return dt.some(function(w){return fzEq(x,w)})})))return {i:i,same:true};
+  var wd=0,md=0,sg=0,ms=0,ex=0;dt.forEach(function(w){var k=fzW(w),hit=it.some(function(x){return fzEq(x,w)});wd+=k;if(hit)md+=k;if(k==1){sg++;if(hit){ms++;if(it.some(function(x){return x==w||(x.length>=4&&w.indexOf(x)==0)}))ex++}}});
+  if(!ex||ms/sg<.5||!wd)continue;
+  var mi=it.reduce(function(t,x){return t+(dt.some(function(w){return fzEq(x,w)})?fzW(x):0)},0),P=md/wd,R=mi/wi,sc=2*P*R/(P+R);
+  if(sc>=.4&&(!best||sc>best.sc))best={i:i,sc:sc}}
+ return best?{i:best.i,same:false}:null}
+var FZ=null;
+function fzCheck(tr){if(!EDITP||!DRAFT)return;var e=DRAFT.sessions[+tr.getAttribute('data-i')].ex[+tr.getAttribute('data-j')],v=(e.name||'').trim();
+ if(!v||e.vr||e._fz==fold(v)||dbFind(v))return;var m=fzFind(v);if(!m)return;var d=DBX[m.i];FZ={i:+tr.getAttribute('data-i'),j:+tr.getAttribute('data-j'),d:m.i,v:v};if(m.exact){fzApply('same');return}
+ cfmOpen(m.same?'Esercizio già nel database':'Esercizio simile nel database',
+  m.same?'<p>Abbiamo trovato <b>«'+esc(d[0])+'»</b> nel database. È lo stesso esercizio di «'+esc(v)+'»?</p>'
+   +'<div class="fzb"><button class="btnp" type="button" data-fz="same">Sì, usa «'+esc(d[0])+'»</button><button class="btns" type="button" data-fz="new">No, crealo come nuovo</button></div>'
+  :'<p>Abbiamo trovato <b>«'+esc(d[0])+'»</b> nel database. Vuoi collegare «'+esc(v)+'» come sua variante o crearlo come nuovo esercizio?</p>'
+   +'<p class="tg">Come variante, statistiche e serie per muscolo vanno su «'+esc(d[0])+'» e il nome che hai scritto resta come etichetta.</p>'
+   +'<div class="fzb"><button class="btnp" type="button" data-fz="link">Collega come variante</button><button class="btns" type="button" data-fz="new">Crea nuovo esercizio</button></div>',null)}
+function fzApply(k){var x=FZ;FZ=null;cfmClose();if(!x||!DRAFT)return;var S=DRAFT.sessions[x.i],e=S&&S.ex[x.j];if(!e||(e.name||'').trim()!=x.v)return;var d=DBX[x.d];
+ if(k=='new'){e._fz=fold(x.v);return}
+ var lbl=x.v.charAt(0).toUpperCase()+x.v.slice(1);e.name=d[0];e.mu=MUSCOLI.indexOf(d[1])>=0?d[1]:guess(d[0]);e.auto=0;if(!e.sr||e.sr=='3x10')e.sr=d[3];if(!e.note)e.note=d[4];if(d[5]&&!e.uni)e.uni=1;
+ var vs=e._vcustom?parseVars(e._vt,e):catVars(d[0]);
+ if(k=='link'){var g=guess(lbl);if(!vs.some(function(y){return fold(y.l)==fold(lbl)}))vs.push({l:lbl,mu:g!='Altro'&&grp(g)!=grp(e.mu)?g:e.mu});e.vr=lbl}
+ e._vt=varsToText(vs);e._vcustom=1;e._open=true;renderProg()}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#cfmBody [data-fz]');if(b)fzApply(b.getAttribute('data-fz'))});
+document.addEventListener('change',function(ev){var el=ev.target;if(!el.matches||!el.matches('#progBody .exe input[data-f=name]'))return;var tr=el.closest('.exe');setTimeout(function(){fzCheck(tr)},120)});
 function exSug(tr,v){var box=tr.querySelector('.exsug');if(!box)return;var l=exMatches(v);
  if(!l.length||(l.length==1&&fold(DBX[l[0]][0])==fold(v))){box.hidden=true;box.innerHTML='';return}
  box.innerHTML=l.map(function(i){var d=DBX[i];return '<button type="button" data-pick="'+i+'"><b>'+esc(d[0])+'</b><span class="tg">'+esc(d[1])+' · '+esc(d[2])+' · '+esc(d[3])+'</span></button>'}).join('');box.hidden=false}
@@ -849,7 +885,7 @@ function exAll(tr){var box=tr.querySelector('.exsug'),mu=tr.querySelector('selec
  box.innerHTML=h;box.hidden=false;box.dataset.keep=1}
 function exPick(ev){var a=ev.target.closest('[data-exdb],[data-exall]');if(a&&ev.type=='click'){var t=a.closest('.exe');if(a.hasAttribute('data-exall'))t.querySelector('select[data-f=mu]').value='Altro';exAll(t);return}
  var b=ev.target.closest('[data-pick]');if(!b)return;ev.preventDefault();var tr=b.closest('.exe'),d=DBX[+b.getAttribute('data-pick')];
- var e=DRAFT.sessions[+tr.getAttribute('data-i')].ex[+tr.getAttribute('data-j')];e.name=d[0];e.mu=MUSCOLI.indexOf(d[1])>=0?d[1]:guess(d[0]);e.auto=0;
+ var e=DRAFT.sessions[+tr.getAttribute('data-i')].ex[+tr.getAttribute('data-j')];delete e.vr;e.name=d[0];e.mu=MUSCOLI.indexOf(d[1])>=0?d[1]:guess(d[0]);e.auto=0;
  if(!e.sr||e.sr=='3x10')e.sr=d[3];if(!e.note)e.note=d[4];if(d[5]&&!e.uni){e.uni=1;e._open=true;setTimeout(renderProg,0)}
  var q=function(s){return tr.querySelector(s)};q('input[data-f=name]').value=e.name;q('select[data-f=mu]').value=e.mu;q('input[data-f=sr]').value=e.sr;q('input[data-f=note]').value=e.note;
  if(!e._vcustom){e._vt=varsToText(catVars(e.name));var vi=q('input[data-f=vars]');if(vi)vi.value=e._vt}
@@ -1414,10 +1450,10 @@ function bookGo(k){var p=EDITP?DRAFT:prog(ACT);if(!p)return;if(EDITP&&document.a
   if(ev.key=='ArrowRight')bookGo(BOOK.i+1);else if(ev.key=='ArrowLeft')bookGo(BOOK.i-1)})})();
 function ptable(p,i){
  var s=p.sessions[i];
- if(!EDITP)return '<ul class="exl">'+s.ex.map(function(e){var nv=(e.vars||[]).length;return '<li'+(e.ss?' class="ssg"':'')+'><div>'+(e.ss?'<span class="ssb">Superserie '+esc(e.ss)+'</span>':'')+'<b>'+esc(e.name)+'</b><div class="tg exm">'+muLink(e.mu)+'<span class="r2">'+[nv?nv+(nv==1?' variante':' varianti'):'',e.mod?esc(e.mod):'',e.uni?'unilaterale'+(e.um=='fine'?' (recupero dopo entrambi i lati)':''):'','recupero '+recTxt(recOf(e))].filter(Boolean).join(' · ')+'</span></div>'+(e.note?'<div class="tg">'+esc(e.note)+'</div>':'')+'</div>'+(function(){var lw=e.kg?null:lastW(e.name);return '<span class="srw">'+(e.kg?'<span class="wtb" title="Peso previsto dalla scheda">'+esc(wTxt(e.kg,e.u))+'</span>':(lw?'<span class="wtb wlast" title="Nessun peso nella scheda: peso usato l’ultima volta, '+dL(lw.date)+'">'+esc(lw.w)+' kg</span>':''))+'<span class="srb">'+esc(e.sr)+'</span></span>'})()+'</li>'}).join('')+'</ul>';
+ if(!EDITP)return '<ul class="exl">'+s.ex.map(function(e){var nv=(e.vars||[]).length;return '<li'+(e.ss?' class="ssg"':'')+'><div>'+(e.ss?'<span class="ssb">Superserie '+esc(e.ss)+'</span>':'')+'<b>'+esc(e.name)+'</b>'+(e.vr?' <span class="tg">· '+esc(e.vr)+'</span>':'')+'<div class="tg exm">'+muLink(e.mu)+'<span class="r2">'+[nv?nv+(nv==1?' variante':' varianti'):'',e.mod?esc(e.mod):'',e.uni?'unilaterale'+(e.um=='fine'?' (recupero dopo entrambi i lati)':''):'','recupero '+recTxt(recOf(e))].filter(Boolean).join(' · ')+'</span></div>'+(e.note?'<div class="tg">'+esc(e.note)+'</div>':'')+'</div>'+(function(){var lw=e.kg?null:lastW(e.name);return '<span class="srw">'+(e.kg?'<span class="wtb" title="Peso previsto dalla scheda">'+esc(wTxt(e.kg,e.u))+'</span>':(lw?'<span class="wtb wlast" title="Nessun peso nella scheda: peso usato l’ultima volta, '+dL(lw.date)+'">'+esc(lw.w)+' kg</span>':''))+'<span class="srb">'+esc(e.sr)+'</span></span>'})()+'</li>'}).join('')+'</ul>';
  return '<div class="exed">'+s.ex.map(function(e,j){
-  return '<details class="exe" data-i="'+i+'" data-j="'+j+'"'+(e._open?' open':'')+'><summary>'+'<span class="drg" role="button" tabindex="0" aria-label="Trascina per spostare l’esercizio (o usa le frecce)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>'+'<span class="exs"><b>'+esc(e.name||'Nuovo esercizio')+'</b><span class="tg">'+esc(e.mu||'')+'</span></span><span class="srw">'+(e.kg?'<span class="wtb">'+esc(wTxt(e.kg,e.u))+'</span>':'')+'<span class="srb">'+esc(e.sr||'–')+'</span></span></summary>'
-   +'<div class="exf"><label class="fw">Esercizio<input data-f="name" value="'+esc(e.name)+'" placeholder="Scrivi o scegli: es. femorali" autocomplete="off"></label><button class="btns exdb" type="button" data-exdb="1">Scegli dal database esercizi</button><div class="exsug" hidden></div>'
+  return '<details class="exe" data-i="'+i+'" data-j="'+j+'"'+(e._open?' open':'')+'><summary>'+'<span class="drg" role="button" tabindex="0" aria-label="Trascina per spostare l’esercizio (o usa le frecce)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>'+'<span class="exs"><b>'+esc((e.name||'Nuovo esercizio')+(e.vr?' · '+e.vr:''))+'</b><span class="tg">'+esc(e.mu||'')+'</span></span><span class="srw">'+(e.kg?'<span class="wtb">'+esc(wTxt(e.kg,e.u))+'</span>':'')+'<span class="srb">'+esc(e.sr||'–')+'</span></span></summary>'
+   +'<div class="exf"><label class="fw">Esercizio<input data-f="name" value="'+esc(e.name)+'" placeholder="Scrivi o scegli: es. femorali" autocomplete="off"></label>'+(e.vr?'<p class="tg fzv">Variante «'+esc(e.vr)+'» collegata a «'+esc(e.name)+'»: statistiche e serie vanno su «'+esc(e.name)+'». <button class="linkb" type="button" data-fzun="1">Scollega</button></p>':'')+'<button class="btns exdb" type="button" data-exdb="1">Scegli dal database esercizi</button><div class="exsug" hidden></div>'
    +'<div class="row2"><label>Serie<input data-f="sr" value="'+esc(e.sr)+'" placeholder="4x8"></label><label>Muscolo'+muSel(e.mu,'data-f="mu"')+'</label></div>'
    +'<div class="row2"><label>Peso<span class="wun"><input data-f="kg" inputmode="text" autocomplete="off" value="'+esc(e.kg||'')+'" placeholder="es. 60 oppure 45-40"><button class="btns wto" type="button" data-wto="1" aria-label="Aggiungi freccia">→</button><select data-f="u" aria-label="Unità"><option value="">kg</option><option value="lb"'+(e.u=='lb'?' selected':'')+'>lb</option></select></span></label><label>Recupero'+recSel(e)+'</label></div>'
    +uniEd(e)
@@ -1484,9 +1520,10 @@ function onProgClick(ev){
  if(t.closest('[data-pedit]')){EDITP=true;DRAFT=clone(prog(ACT));renderProg();return}
  if(t.closest('[data-pcancel]')){EDITP=false;DRAFT=null;
   if(NEWP&&NEWP==ACT){PROGS=PROGS.filter(function(x){return x.id!=NEWP});ACT=f0()}NEWP='';renderProg();return}
+ if(t.closest('[data-fzun]')&&EDITP){var tz=t.closest('.exe'),ez=DRAFT.sessions[+tz.getAttribute('data-i')].ex[+tz.getAttribute('data-j')];if(ez.vr){var lb=ez.vr,vs2=parseVars(ez._vt!==undefined?ez._vt:varsToText(ez.vars),ez).filter(function(v){return v.l!=lb});ez.name=lb;delete ez.vr;ez._vt=varsToText(vs2);ez._vcustom=1;ez._fz=fold(lb);ez.mu=guess(lb)!='Altro'?guess(lb):ez.mu;ez._open=true;renderProg()}return}
  if(t.closest('[data-psave]')){
   DRAFT.name=(DRAFT.name||'').trim()||'Programma';
-  DRAFT.sessions.forEach(function(s,i){s.label=(s.label||'').trim()||'Giorno '+(i+1);s.ex=s.ex.filter(function(e){return e.name.trim()});ssClean(s);s.ex.forEach(function(e){e.name=e.name.trim();e.sr=(e.sr||'').trim()||'3x10';e.note=(e.note||'').trim();if(e.kg)e.kg=kgList(e.kg).join('→');delete e._ssq;if(!e.ss)delete e.ss;if(!e.mod)delete e.mod;if(!e.rir)delete e.rir;delete e._ssown;if(!e.mu)e.mu=guess(e.name);if(e._vt!==undefined)e.vars=parseVars(e._vt,e);delete e._vt;delete e._vcustom;delete e.auto;delete e._open;if(!e.vars)e.vars=[]})});
+  DRAFT.sessions.forEach(function(s,i){s.label=(s.label||'').trim()||'Giorno '+(i+1);s.ex=s.ex.filter(function(e){return e.name.trim()});ssClean(s);s.ex.forEach(function(e){e.name=e.name.trim();e.sr=(e.sr||'').trim()||'3x10';e.note=(e.note||'').trim();if(e.kg)e.kg=kgList(e.kg).join('→');delete e._ssq;if(!e.ss)delete e.ss;if(!e.mod)delete e.mod;if(!e.rir)delete e.rir;delete e._ssown;if(!e.mu)e.mu=guess(e.name);if(e._vt!==undefined)e.vars=parseVars(e._vt,e);delete e._vt;delete e._vcustom;delete e.auto;delete e._open;delete e._fz;if(!e.vars)e.vars=[];if(e.vr&&!e.vars.some(function(v){return v.l==e.vr}))delete e.vr})});
   for(var k=0;k<PROGS.length;k++)if(PROGS[k].id==DRAFT.id)PROGS[k]=clone(DRAFT);
   EDITP=false;DRAFT=null;NEWP='';savePlans();PMSG='Programma salvato.';afterPlanChange();return}
  if(!EDITP)return;
@@ -1526,7 +1563,7 @@ function onProgInput(ev){
   if(v=='Superserie'){delete e2.mod;if(!e2.ss)e2.ss=ssFree(S2)}else{var g=e2.ss;delete e2.ss;if(v)e2.mod=v;else delete e2.mod;if(g){S2.ex.forEach(function(x){if(x.ss==g)x._g=1});var cnt=S2.ex.filter(function(x){return x.ss==g}).length;if(cnt<2)S2.ex.forEach(function(x){if(x.ss==g)delete x.ss});S2.ex.forEach(function(x){delete x._g})}}
   e2._open=true;renderProg();return}
  if(tr&&el.hasAttribute('data-f')){var e=DRAFT.sessions[+tr.getAttribute('data-i')].ex[+tr.getAttribute('data-j')],ff=el.getAttribute('data-f');e[ff]=el.value;
-  if(ff=='name'){exSug(tr,el.value);var mm=muExact(el.value);if(mm){e.mu=mm;e.auto=1;var s0=tr.querySelector('select[data-f=mu]');if(s0)s0.value=mm}}
+  if(ff=='name'){if(e.vr&&ev.type!='change'){delete e.vr;var vl=tr.querySelector('.fzv');if(vl)vl.remove()}exSug(tr,el.value);var mm=muExact(el.value);if(mm){e.mu=mm;e.auto=1;var s0=tr.querySelector('select[data-f=mu]');if(s0)s0.value=mm}}
   if(ff=='name'&&!muExact(el.value)){var g=guess(el.value),sel=tr.querySelector('select[data-f=mu]');if(sel&&(e.mu=='Altro'||e.auto)){e.mu=g;e.auto=1;sel.value=g}}
   if(ff=='vars'){e._vt=el.value;e._vcustom=1}
   if(ff=='u'&&!e.u)delete e.u;if(ff=='kg'||ff=='sr'||ff=='u'){var sw=tr.querySelector('summary .srw');if(sw)sw.innerHTML=(e.kg?'<span class="wtb">'+esc(wTxt(e.kg,e.u))+'</span>':'')+'<span class="srb">'+esc(e.sr||'–')+'</span>'}
@@ -1792,7 +1829,7 @@ function buildItems(){
  if(saved)saved.ex.forEach(function(e){var base=e.b||e.name,bk=norm(base),pe=planEx(bk),vars=pe?(pe.vars||[]):catVars(base);var dp=!!seen[bk];seen[bk]=1;
   items.push({base:base,bk:bk,sr:e.sr,vr:e.vr||'',vars:vars,mu:e.mu||(pe?pe.mu:guess(base)),sets:(e.sets||[]).map(function(t){return Object.assign({kgs:1},t)}),dup:dp})});
  var same=!saved||(s&&saved.plan==cur.plan&&saved.label==s.label);
- if(s&&same)s.ex.forEach(function(e){var bk=norm(e.name);if(!seen[bk]){seen[bk]=1;var vars=e.vars||[],lv=lastVar(bk);if(!vars.some(function(v){return v.l==lv}))lv='';
+ if(s&&same)s.ex.forEach(function(e){var bk=norm(e.name);if(!seen[bk]){seen[bk]=1;var vars=e.vars||[],lv=e.vr&&vars.some(function(v){return v.l==e.vr})?e.vr:lastVar(bk);if(!vars.some(function(v){return v.l==lv}))lv='';
   items.push({base:e.name,bk:bk,sr:e.sr,vr:lv,vars:vars,mu:e.mu||guess(e.name),sets:[]})}});
  return items;
 }
