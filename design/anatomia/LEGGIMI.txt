@@ -2,8 +2,10 @@ Scene di Blender usate per la mappa dei muscoli di FitSup.
 
 - fitsup-anatomia.blend: figura intera, fronte e retro. Da qui escono public/corpo/fronte.png, retro.png
   e le maschere dei gruppi muscolari.
-- fitsup-anatomia-dettagli.blend: viste di dettaglio della mappa a due livelli (per ora il braccio destro
-  per i Bicipiti: capo lungo, capo breve, brachiale). Da qui escono public/corpo/bicipiti*.png.
+- fitsup-anatomia-dettagli.blend: viste di dettaglio della mappa a due livelli. Per ogni muscolo c'è una camera
+  «Det <muscolo>» (collezione «Inquadrature dettagli») con il suo punto di mira, le posizioni delle luci, i capi
+  e i muscoli profondi nelle proprietà. Lo script interno «rendi_dettagli.py» rifà public/corpo/<muscolo>.webp
+  e le maschere <muscolo>-<capo>.png. Per l'addome, alla maschera degli obliqui va tolta la sagoma del retto.
 
 Fonte del modello: Z-Anatomy (https://github.com/Z-Anatomy/Models-of-human-anatomy), CC BY-SA 4.0,
 derivato da BodyParts3D © The Database Center for Life Science, CC BY-SA 2.1 Japan.
