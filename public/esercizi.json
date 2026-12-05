@@ -5086,433 +5086,895 @@
    "zona": "Colonna toracica",
    "gruppo": "U",
    "dose": "1x8 per lato",
-   "descrizione": "Sdraiato su un fianco, ruota il torace seguendo la mano."
+   "descrizione": "Sdraiato su un fianco, ruota il torace seguendo la mano.",
+   "tipo": "prima",
+   "punti": [
+    "Ginocchia piegate a 90° e unite, una sopra l’altra.",
+    "Apri il braccio di sopra fino a terra dall’altro lato seguendo la mano con lo sguardo.",
+    "Le ginocchia restano ferme: ruota solo il torace."
+   ]
   },
   {
    "nome": "Cat-camel",
    "zona": "Colonna toracica",
    "gruppo": "UL",
    "dose": "1x8",
-   "descrizione": "In quadrupedia alterna schiena arrotondata ed estesa."
+   "descrizione": "In quadrupedia alterna schiena arrotondata ed estesa.",
+   "tipo": "prima",
+   "punti": [
+    "Mani sotto le spalle, ginocchia sotto le anche.",
+    "Inspira estendendo la schiena, espira arrotondandola vertebra per vertebra.",
+    "Movimento lento, senza forzare la zona lombare."
+   ]
   },
   {
    "nome": "Thread the needle",
    "zona": "Colonna toracica",
    "gruppo": "U",
    "dose": "1x8 per lato",
-   "descrizione": "In quadrupedia infila un braccio sotto l’altro e ruota."
+   "descrizione": "In quadrupedia infila un braccio sotto l’altro e ruota.",
+   "tipo": "prima",
+   "punti": [
+    "Parti in quadrupedia.",
+    "Fai scivolare un braccio sotto il corpo fino ad appoggiare la spalla, poi riaprilo verso il soffitto.",
+    "Bacino fermo sopra le ginocchia."
+   ]
   },
   {
    "nome": "Estensioni toraciche su foam roller",
    "zona": "Colonna toracica",
    "gruppo": "U",
    "dose": "1x10",
-   "descrizione": "Rullo sotto le scapole, estendi la parte alta della schiena."
+   "descrizione": "Rullo sotto le scapole, estendi la parte alta della schiena.",
+   "tipo": "prima",
+   "punti": [
+    "Rullo sotto le scapole, mani dietro la testa, glutei a terra.",
+    "Estendi la parte alta della schiena sopra il rullo, poi torna.",
+    "Sposta il rullo di qualche centimetro; non scendere sulla zona lombare."
+   ]
   },
   {
    "nome": "Wall slides",
    "zona": "Spalle e scapole",
    "gruppo": "U",
    "dose": "1x10",
-   "descrizione": "Schiena e braccia al muro, fai scivolare le braccia in alto."
+   "descrizione": "Schiena e braccia al muro, fai scivolare le braccia in alto.",
+   "tipo": "prima",
+   "punti": [
+    "Talloni, glutei, schiena e testa vicino al muro.",
+    "Braccia a W contro il muro, falle salire a Y senza staccarle.",
+    "Coste basse: non inarcare la schiena."
+   ]
   },
   {
    "nome": "Band pull-apart",
    "zona": "Spalle e scapole",
    "gruppo": "U",
    "dose": "1x15",
-   "descrizione": "Elastico leggero, apri le braccia portando le scapole indietro."
+   "descrizione": "Elastico leggero, apri le braccia portando le scapole indietro.",
+   "tipo": "prima",
+   "punti": [
+    "Braccia tese davanti, elastico leggero all’altezza delle spalle.",
+    "Apri le braccia avvicinando le scapole.",
+    "Spalle basse, lontane dalle orecchie."
+   ]
   },
   {
    "nome": "Extrarotazione con elastico",
    "zona": "Spalle e scapole",
    "gruppo": "U",
    "dose": "1x12 per lato",
-   "descrizione": "Gomito al fianco a 90°, ruota l’avambraccio all’esterno."
+   "descrizione": "Gomito al fianco a 90°, ruota l’avambraccio all’esterno.",
+   "tipo": "prima",
+   "punti": [
+    "Gomito attaccato al fianco, piegato a 90°.",
+    "Ruota l’avambraccio verso l’esterno senza staccare il gomito.",
+    "Torna lentamente, carico leggero."
+   ]
   },
   {
    "nome": "Scap push-up",
    "zona": "Spalle e scapole",
    "gruppo": "U",
    "dose": "1x10",
-   "descrizione": "In plank, muovi solo le scapole."
+   "descrizione": "In plank, muovi solo le scapole.",
+   "tipo": "prima",
+   "punti": [
+    "Posizione di plank a braccia tese.",
+    "Lascia scendere il petto tra le scapole, poi spingi il pavimento lontano.",
+    "Le braccia restano tese: si muovono solo le scapole."
+   ]
   },
   {
    "nome": "Shoulder dislocates con elastico",
    "zona": "Spalle e scapole",
    "gruppo": "U",
    "dose": "1x10",
-   "descrizione": "Passa l’elastico da davanti a dietro con le braccia tese."
+   "descrizione": "Passa l’elastico da davanti a dietro con le braccia tese.",
+   "tipo": "prima",
+   "punti": [
+    "Impugnatura larga, braccia tese.",
+    "Porta l’elastico sopra la testa e dietro, poi torna davanti.",
+    "Se le braccia si piegano, allarga la presa."
+   ]
   },
   {
    "nome": "Y-T-W raise prono",
    "zona": "Spalle e scapole",
    "gruppo": "U",
    "dose": "1x6 per lettera",
-   "descrizione": "A pancia in giù, solleva le braccia a Y, T e W."
+   "descrizione": "A pancia in giù, solleva le braccia a Y, T e W.",
+   "tipo": "prima",
+   "punti": [
+    "A pancia in giù, fronte appoggiata.",
+    "Solleva le braccia a Y, poi a T, poi a W, pollici in alto.",
+    "Pausa di un secondo in alto, collo rilassato."
+   ]
   },
   {
    "nome": "Mobilità dei polsi",
    "zona": "Polsi e gomiti",
    "gruppo": "U",
    "dose": "1x10 per direzione",
-   "descrizione": "Cerchi, flessione ed estensione del polso."
+   "descrizione": "Cerchi, flessione ed estensione del polso.",
+   "tipo": "prima",
+   "punti": [
+    "Fai cerchi lenti nei due sensi.",
+    "Poi flessione ed estensione, anche a mani a terra in quadrupedia.",
+    "Senza dolore: aumenta l’ampiezza poco alla volta."
+   ]
   },
   {
    "nome": "Prayer stretch",
    "zona": "Polsi e gomiti",
    "gruppo": "U",
    "dose": "2x20s",
-   "descrizione": "Palmi uniti davanti al petto, abbassa le mani."
+   "descrizione": "Palmi uniti davanti al petto, abbassa le mani.",
+   "tipo": "dopo",
+   "punti": [
+    "Palmi uniti davanti al petto, gomiti larghi.",
+    "Abbassa le mani tenendo i palmi a contatto.",
+    "Respira e resta dove senti un allungamento leggero."
+   ]
   },
   {
    "nome": "90/90 hip rotations",
    "zona": "Anche",
    "gruppo": "L",
    "dose": "1x8 per lato",
-   "descrizione": "Da seduto, ginocchia a 90°, passa da un lato all’altro."
+   "descrizione": "Da seduto, ginocchia a 90°, passa da un lato all’altro.",
+   "tipo": "prima",
+   "punti": [
+    "Da seduto, una gamba davanti e una di lato, entrambe a 90°.",
+    "Ruota le ginocchia dall’altra parte, aiutandoti con le mani se serve.",
+    "Busto alto, movimento lento."
+   ]
   },
   {
    "nome": "World’s greatest stretch",
    "zona": "Anche",
    "gruppo": "L",
    "dose": "1x5 per lato",
-   "descrizione": "Affondo profondo, ruota il busto e porta il braccio in alto."
+   "descrizione": "Affondo profondo, ruota il busto e porta il braccio in alto.",
+   "tipo": "prima",
+   "punti": [
+    "Fai un affondo lungo e porta la mano interna a terra.",
+    "Abbassa il gomito verso il piede davanti, poi ruota il braccio verso il soffitto.",
+    "Ginocchio dietro teso o appoggiato."
+   ]
   },
   {
    "nome": "Couch stretch",
    "zona": "Anche",
    "gruppo": "L",
    "dose": "2x30s per lato",
-   "descrizione": "Ginocchio a terra, piede dietro su un rialzo, anca in avanti."
+   "descrizione": "Ginocchio a terra, piede dietro su un rialzo, anca in avanti.",
+   "tipo": "dopo",
+   "punti": [
+    "Ginocchio a terra vicino al muro o alla panca, piede dietro sollevato.",
+    "Stringi i glutei e porta il bacino in avanti.",
+    "Busto alto; se è troppo, allontana il ginocchio."
+   ]
   },
   {
    "nome": "Cossack squat",
    "zona": "Anche",
    "gruppo": "L",
    "dose": "1x6 per lato",
-   "descrizione": "Squat laterale profondo con l’altra gamba tesa."
+   "descrizione": "Squat laterale profondo con l’altra gamba tesa.",
+   "tipo": "prima",
+   "punti": [
+    "Gambe molto larghe, punte leggermente in fuori.",
+    "Scendi su una gamba tenendo l’altra tesa, punta verso l’alto.",
+    "Tallone a terra, petto alto."
+   ]
   },
   {
    "nome": "Hip airplane",
    "zona": "Anche",
    "gruppo": "L",
    "dose": "1x5 per lato",
-   "descrizione": "Su una gamba, ruota il bacino aprendo l’anca."
+   "descrizione": "Su una gamba, ruota il bacino aprendo l’anca.",
+   "tipo": "prima",
+   "punti": [
+    "In piedi su una gamba, busto inclinato in avanti.",
+    "Ruota il bacino aprendolo verso l’esterno, poi chiudilo.",
+    "Appoggiati a qualcosa se serve equilibrio."
+   ]
   },
   {
    "nome": "Deep squat hold",
    "zona": "Anche",
    "gruppo": "L",
    "dose": "2x30s",
-   "descrizione": "Accosciata profonda, i gomiti spingono le ginocchia in fuori."
+   "descrizione": "Accosciata profonda, i gomiti spingono le ginocchia in fuori.",
+   "tipo": "prima",
+   "punti": [
+    "Scendi in accosciata profonda, talloni a terra.",
+    "I gomiti spingono le ginocchia in fuori.",
+    "Respira con calma; puoi tenerti a un appoggio."
+   ]
   },
   {
    "nome": "Frog stretch",
    "zona": "Anche",
    "gruppo": "L",
    "dose": "2x30s",
-   "descrizione": "In quadrupedia, ginocchia larghe, siediti indietro."
+   "descrizione": "In quadrupedia, ginocchia larghe, siediti indietro.",
+   "tipo": "dopo",
+   "punti": [
+    "In quadrupedia allarga le ginocchia, piedi in linea con le ginocchia.",
+    "Porta il bacino indietro piano.",
+    "Schiena neutra, senza rimbalzi."
+   ]
   },
   {
    "nome": "Squat a corpo libero con pausa",
    "zona": "Anche",
    "gruppo": "L",
    "dose": "1x8",
-   "descrizione": "Scendi in profondità, pausa di 2 secondi in basso."
+   "descrizione": "Scendi in profondità, pausa di 2 secondi in basso.",
+   "tipo": "prima",
+   "punti": [
+    "Piedi alla larghezza delle spalle.",
+    "Scendi in profondità e fai 2 secondi di pausa in basso.",
+    "Ginocchia in linea con le punte."
+   ]
   },
   {
    "nome": "Knee-to-wall",
    "zona": "Caviglie",
    "gruppo": "L",
    "dose": "1x10 per lato",
-   "descrizione": "Tallone a terra, porta il ginocchio al muro."
+   "descrizione": "Tallone a terra, porta il ginocchio al muro.",
+   "tipo": "prima",
+   "punti": [
+    "Piede a un palmo dal muro, tallone a terra.",
+    "Porta il ginocchio a toccare il muro sopra le dita.",
+    "Se ci arrivi facilmente, allontana il piede."
+   ]
   },
   {
    "nome": "Ankle circles",
    "zona": "Caviglie",
    "gruppo": "L",
    "dose": "1x10 per direzione",
-   "descrizione": "Cerchi lenti della caviglia."
+   "descrizione": "Cerchi lenti della caviglia.",
+   "tipo": "prima",
+   "punti": [
+    "Solleva un piede da terra.",
+    "Disegna cerchi ampi e lenti nei due sensi.",
+    "Muovi solo la caviglia."
+   ]
   },
   {
    "nome": "Glute bridge",
    "zona": "Core e bacino",
    "gruppo": "L",
    "dose": "1x12",
-   "descrizione": "Spingi i talloni, bacino in alto."
+   "descrizione": "Spingi i talloni, bacino in alto.",
+   "tipo": "prima",
+   "punti": [
+    "Sulla schiena, piedi vicino ai glutei.",
+    "Spingi sui talloni e solleva il bacino stringendo i glutei.",
+    "Non inarcare la schiena in alto."
+   ]
   },
   {
    "nome": "Clamshell con elastico",
    "zona": "Core e bacino",
    "gruppo": "L",
    "dose": "1x15 per lato",
-   "descrizione": "Sul fianco, apri il ginocchio contro l’elastico."
+   "descrizione": "Sul fianco, apri il ginocchio contro l’elastico.",
+   "tipo": "prima",
+   "punti": [
+    "Sul fianco, ginocchia piegate, elastico sopra le ginocchia.",
+    "Apri il ginocchio di sopra tenendo i piedi uniti.",
+    "Il bacino non ruota all’indietro."
+   ]
   },
   {
    "nome": "Dead bug",
    "zona": "Core e bacino",
    "gruppo": "UL",
    "dose": "1x8 per lato",
-   "descrizione": "Sulla schiena, muovi braccio e gamba opposti con la lombare aderente."
+   "descrizione": "Sulla schiena, muovi braccio e gamba opposti con la lombare aderente.",
+   "tipo": "prima",
+   "punti": [
+    "Sulla schiena, braccia in alto, ginocchia a 90°.",
+    "Allunga braccio e gamba opposti senza staccare la zona lombare.",
+    "Espira mentre allunghi."
+   ]
   },
   {
    "nome": "Bird dog",
    "zona": "Core e bacino",
    "gruppo": "UL",
    "dose": "1x8 per lato",
-   "descrizione": "In quadrupedia, estendi braccio e gamba opposti."
+   "descrizione": "In quadrupedia, estendi braccio e gamba opposti.",
+   "tipo": "prima",
+   "punti": [
+    "In quadrupedia, schiena neutra.",
+    "Allunga braccio e gamba opposti fino alla linea del corpo.",
+    "Il bacino non ruota: pausa di un secondo."
+   ]
   },
   {
    "nome": "Leg swings",
    "zona": "Core e bacino",
    "gruppo": "L",
    "dose": "1x10 per lato",
-   "descrizione": "Oscilla la gamba avanti-indietro e di lato."
+   "descrizione": "Oscilla la gamba avanti-indietro e di lato.",
+   "tipo": "prima",
+   "punti": [
+    "Tieniti a un appoggio.",
+    "Oscilla la gamba avanti e indietro, poi di lato.",
+    "Ampiezza crescente, busto fermo."
+   ]
   },
   {
    "nome": "Chin tucks",
    "zona": "Collo",
    "gruppo": "U",
    "dose": "1x10",
-   "descrizione": "Ritrai il mento senza inclinare la testa."
+   "descrizione": "Ritrai il mento senza inclinare la testa.",
+   "tipo": "prima",
+   "punti": [
+    "Seduto o in piedi, sguardo avanti.",
+    "Porta il mento indietro, come a fare il doppio mento.",
+    "Tieni 2 secondi e rilascia."
+   ]
   },
   {
    "nome": "Rotazioni del collo controllate",
    "zona": "Collo",
    "gruppo": "U",
    "dose": "1x5 per lato",
-   "descrizione": "Ruota lentamente la testa tenendo le spalle rilassate."
+   "descrizione": "Ruota lentamente la testa tenendo le spalle rilassate.",
+   "tipo": "prima",
+   "punti": [
+    "Spalle basse e rilassate.",
+    "Ruota la testa lentamente da un lato all’altro.",
+    "Fermati prima del fastidio."
+   ]
   },
   {
    "nome": "Sleeper stretch",
    "zona": "Spalle e scapole",
    "gruppo": "U",
    "dose": "2x30s per lato",
-   "descrizione": "Su un fianco, braccio a 90°, spingi delicatamente la mano verso terra."
+   "descrizione": "Su un fianco, braccio a 90°, spingi delicatamente la mano verso terra.",
+   "tipo": "dopo",
+   "punti": [
+    "Sdraiato sul fianco, braccio di sotto davanti a 90°.",
+    "Con l’altra mano spingi piano il polso verso terra.",
+    "Allungamento leggero, mai dolore alla spalla."
+   ]
   },
   {
    "nome": "Cross body stretch",
    "zona": "Spalle e scapole",
    "gruppo": "U",
    "dose": "2x30s per lato",
-   "descrizione": "Porta il braccio teso davanti al petto e tiralo con l’altro."
+   "descrizione": "Porta il braccio teso davanti al petto e tiralo con l’altro.",
+   "tipo": "dopo",
+   "punti": [
+    "Braccio teso davanti al petto.",
+    "Tiralo verso di te con l’altra mano sopra il gomito.",
+    "Spalla bassa."
+   ]
   },
   {
    "nome": "Pec stretch al muro",
    "zona": "Spalle e scapole",
    "gruppo": "U",
    "dose": "2x30s per lato",
-   "descrizione": "Avambraccio al muro, ruota il busto dalla parte opposta."
+   "descrizione": "Avambraccio al muro, ruota il busto dalla parte opposta.",
+   "tipo": "dopo",
+   "punti": [
+    "Avambraccio sul muro, gomito all’altezza della spalla.",
+    "Ruota piano il busto dalla parte opposta.",
+    "Prova anche con il gomito più alto."
+   ]
   },
   {
    "nome": "Lat stretch alla panca",
    "zona": "Spalle e scapole",
    "gruppo": "U",
    "dose": "2x30s",
-   "descrizione": "In ginocchio, gomiti sulla panca, porta il petto verso terra."
+   "descrizione": "In ginocchio, gomiti sulla panca, porta il petto verso terra.",
+   "tipo": "dopo",
+   "punti": [
+    "In ginocchio, gomiti sulla panca, mani unite.",
+    "Porta il bacino indietro e il petto verso terra.",
+    "Respira lungo nella schiena."
+   ]
   },
   {
    "nome": "Scapular CARs",
    "zona": "Spalle e scapole",
    "gruppo": "U",
    "dose": "1x5 per direzione",
-   "descrizione": "Cerchi lenti e ampi con le scapole."
+   "descrizione": "Cerchi lenti e ampi con le scapole.",
+   "tipo": "prima",
+   "punti": [
+    "Braccia lungo i fianchi.",
+    "Alza, porta indietro, abbassa e porta avanti le scapole in un cerchio.",
+    "Lento e ampio, senza muovere il collo."
+   ]
   },
   {
    "nome": "Shoulder CARs",
    "zona": "Spalle e scapole",
    "gruppo": "U",
    "dose": "1x5 per lato",
-   "descrizione": "Cerchi lenti con il braccio teso, busto fermo."
+   "descrizione": "Cerchi lenti con il braccio teso, busto fermo.",
+   "tipo": "prima",
+   "punti": [
+    "In piedi, busto fermo e addome attivo.",
+    "Disegna il cerchio più ampio possibile con il braccio teso.",
+    "Lento: il busto non deve ruotare."
+   ]
   },
   {
    "nome": "Dead hang",
    "zona": "Spalle e scapole",
    "gruppo": "U",
    "dose": "2x30s",
-   "descrizione": "Appeso alla sbarra, lascia allungare spalle e dorsali."
+   "descrizione": "Appeso alla sbarra, lascia allungare spalle e dorsali.",
+   "tipo": "prima",
+   "punti": [
+    "Appeso alla sbarra, presa alla larghezza delle spalle.",
+    "Lascia allungare spalle e dorsali.",
+    "Scendi se senti fastidio alle spalle."
+   ]
   },
   {
    "nome": "Rotazioni toraciche in quadrupedia",
    "zona": "Colonna toracica",
    "gruppo": "U",
    "dose": "1x8 per lato",
-   "descrizione": "Mano dietro la testa, ruota il gomito verso il soffitto."
+   "descrizione": "Mano dietro la testa, ruota il gomito verso il soffitto.",
+   "tipo": "prima",
+   "punti": [
+    "In quadrupedia, una mano dietro la testa.",
+    "Porta il gomito verso il braccio a terra, poi verso il soffitto.",
+    "Segui il gomito con lo sguardo."
+   ]
   },
   {
    "nome": "Child’s pose",
    "zona": "Colonna toracica",
    "gruppo": "UL",
    "dose": "2x30s",
-   "descrizione": "Seduto sui talloni, braccia avanti, petto verso terra."
+   "descrizione": "Seduto sui talloni, braccia avanti, petto verso terra.",
+   "tipo": "dopo",
+   "punti": [
+    "Seduto sui talloni, ginocchia un po’ larghe.",
+    "Braccia avanti, petto verso terra.",
+    "Respira lento e lascia andare la schiena."
+   ]
   },
   {
    "nome": "Rotazioni del busto seduto",
    "zona": "Colonna toracica",
    "gruppo": "U",
    "dose": "1x10 per lato",
-   "descrizione": "Seduto, bastone sulle spalle, ruota il busto."
+   "descrizione": "Seduto, bastone sulle spalle, ruota il busto.",
+   "tipo": "prima",
+   "punti": [
+    "Seduto con il bastone sulle spalle.",
+    "Ruota il busto da un lato all’altro.",
+    "Bacino fermo sulla sedia."
+   ]
   },
   {
    "nome": "Cobra",
    "zona": "Colonna toracica",
    "gruppo": "UL",
    "dose": "1x10",
-   "descrizione": "Da prono, solleva il petto spingendo con le mani."
+   "descrizione": "Da prono, solleva il petto spingendo con le mani.",
+   "tipo": "prima",
+   "punti": [
+    "A pancia in giù, mani sotto le spalle.",
+    "Spingi e solleva il petto, bacino a terra.",
+    "Glutei rilassati, sali solo fin dove è comodo."
+   ]
   },
   {
    "nome": "Stretching flessori del polso",
    "zona": "Polsi e gomiti",
    "gruppo": "U",
    "dose": "2x20s per lato",
-   "descrizione": "Braccio teso, palmo in alto, tira le dita verso di te."
+   "descrizione": "Braccio teso, palmo in alto, tira le dita verso di te.",
+   "tipo": "dopo",
+   "punti": [
+    "Braccio teso, palmo verso l’alto.",
+    "Tira le dita verso di te con l’altra mano.",
+    "Allungamento leggero."
+   ]
   },
   {
    "nome": "Stretching estensori del polso",
    "zona": "Polsi e gomiti",
    "gruppo": "U",
    "dose": "2x20s per lato",
-   "descrizione": "Braccio teso, palmo in basso, piega il polso."
+   "descrizione": "Braccio teso, palmo in basso, piega il polso.",
+   "tipo": "dopo",
+   "punti": [
+    "Braccio teso, palmo verso il basso.",
+    "Piega il polso e spingi il dorso della mano verso di te.",
+    "Gomito disteso."
+   ]
   },
   {
    "nome": "Pronazione e supinazione con peso",
    "zona": "Polsi e gomiti",
    "gruppo": "U",
    "dose": "1x10 per lato",
-   "descrizione": "Avambraccio appoggiato, ruota un manubrio leggero."
+   "descrizione": "Avambraccio appoggiato, ruota un manubrio leggero.",
+   "tipo": "prima",
+   "punti": [
+    "Avambraccio appoggiato, manubrio leggero tenuto da un’estremità.",
+    "Ruota il palmo in alto e in basso.",
+    "Lento e controllato."
+   ]
   },
   {
    "nome": "Pigeon stretch",
    "zona": "Anche",
    "gruppo": "L",
    "dose": "2x30s per lato",
-   "descrizione": "Gamba davanti piegata, gamba dietro tesa, busto in avanti."
+   "descrizione": "Gamba davanti piegata, gamba dietro tesa, busto in avanti.",
+   "tipo": "dopo",
+   "punti": [
+    "Gamba davanti piegata, gamba dietro tesa.",
+    "Bacino dritto, porta il busto in avanti.",
+    "Metti un cuscino sotto l’anca se serve."
+   ]
   },
   {
    "nome": "Stretching flessori dell’anca",
    "zona": "Anche",
    "gruppo": "L",
    "dose": "2x30s per lato",
-   "descrizione": "Affondo con il ginocchio a terra, bacino avanti."
+   "descrizione": "Affondo con il ginocchio a terra, bacino avanti.",
+   "tipo": "dopo",
+   "punti": [
+    "Affondo con il ginocchio dietro a terra.",
+    "Stringi il gluteo e porta il bacino in avanti.",
+    "Busto alto."
+   ]
   },
   {
    "nome": "Hip CARs",
    "zona": "Anche",
    "gruppo": "L",
    "dose": "1x5 per lato",
-   "descrizione": "In quadrupedia, cerchi lenti e ampi con il ginocchio."
+   "descrizione": "In quadrupedia, cerchi lenti e ampi con il ginocchio.",
+   "tipo": "prima",
+   "punti": [
+    "In quadrupedia.",
+    "Solleva il ginocchio e disegna un cerchio ampio con l’anca.",
+    "Il resto del corpo resta fermo."
+   ]
   },
   {
    "nome": "Butterfly stretch",
    "zona": "Anche",
    "gruppo": "L",
    "dose": "2x30s",
-   "descrizione": "Seduto, piante dei piedi unite, ginocchia verso terra."
+   "descrizione": "Seduto, piante dei piedi unite, ginocchia verso terra.",
+   "tipo": "dopo",
+   "punti": [
+    "Seduto, piante dei piedi unite.",
+    "Lascia scendere le ginocchia verso terra.",
+    "Schiena dritta, puoi spingere piano con i gomiti."
+   ]
   },
   {
    "nome": "Stretching femorali in piedi",
    "zona": "Anche",
    "gruppo": "L",
    "dose": "2x30s per lato",
-   "descrizione": "Tallone su un rialzo, busto in avanti a schiena dritta."
+   "descrizione": "Tallone su un rialzo, busto in avanti a schiena dritta.",
+   "tipo": "dopo",
+   "punti": [
+    "Tallone su un rialzo basso, gamba tesa.",
+    "Porta il busto in avanti a schiena dritta, piegandoti dalle anche.",
+    "Punta del piede verso l’alto."
+   ]
   },
   {
    "nome": "Stretching adduttori laterale",
    "zona": "Anche",
    "gruppo": "L",
    "dose": "2x30s per lato",
-   "descrizione": "Gambe larghe, piega un ginocchio e scendi di lato."
+   "descrizione": "Gambe larghe, piega un ginocchio e scendi di lato.",
+   "tipo": "dopo",
+   "punti": [
+    "Gambe larghe, punte avanti.",
+    "Piega un ginocchio e scendi di lato.",
+    "L’altra gamba resta tesa."
+   ]
   },
   {
    "nome": "Squat to stand",
    "zona": "Anche",
    "gruppo": "L",
    "dose": "1x8",
-   "descrizione": "Prendi le punte dei piedi, scendi in squat e risali allungando."
+   "descrizione": "Prendi le punte dei piedi, scendi in squat e risali allungando.",
+   "tipo": "prima",
+   "punti": [
+    "Gambe tese, afferra le punte dei piedi.",
+    "Scendi in squat tenendo le punte, petto alto.",
+    "Risali stendendo le gambe senza lasciare le punte."
+   ]
   },
   {
    "nome": "Spiderman lunge",
    "zona": "Anche",
    "gruppo": "L",
    "dose": "1x5 per lato",
-   "descrizione": "Affondo profondo con la mano dentro il piede davanti."
+   "descrizione": "Affondo profondo con la mano dentro il piede davanti.",
+   "tipo": "prima",
+   "punti": [
+    "Affondo lungo, mano a terra dentro il piede davanti.",
+    "Abbassa il bacino verso terra.",
+    "Torna e cambia lato."
+   ]
   },
   {
    "nome": "Stretching polpacci al muro",
    "zona": "Caviglie",
    "gruppo": "L",
    "dose": "2x30s per lato",
-   "descrizione": "Mani al muro, gamba dietro tesa, tallone a terra."
+   "descrizione": "Mani al muro, gamba dietro tesa, tallone a terra.",
+   "tipo": "dopo",
+   "punti": [
+    "Mani al muro, una gamba dietro tesa.",
+    "Tallone dietro a terra, porta il bacino verso il muro.",
+    "Punta del piede dritta."
+   ]
   },
   {
    "nome": "Stretching soleo",
    "zona": "Caviglie",
    "gruppo": "L",
    "dose": "2x30s per lato",
-   "descrizione": "Come lo stretching al muro ma con il ginocchio piegato."
+   "descrizione": "Come lo stretching al muro ma con il ginocchio piegato.",
+   "tipo": "dopo",
+   "punti": [
+    "Come lo stretching al muro.",
+    "Piega il ginocchio dietro tenendo il tallone a terra.",
+    "Senti l’allungamento più in basso."
+   ]
   },
   {
    "nome": "Ankle CARs",
    "zona": "Caviglie",
    "gruppo": "L",
    "dose": "1x5 per direzione",
-   "descrizione": "Cerchi lenti con la caviglia sollevata."
+   "descrizione": "Cerchi lenti con la caviglia sollevata.",
+   "tipo": "prima",
+   "punti": [
+    "Solleva un piede.",
+    "Disegna il cerchio più ampio possibile con la caviglia.",
+    "Lento, la gamba resta ferma."
+   ]
   },
   {
    "nome": "Tibialis stretch in ginocchio",
    "zona": "Caviglie",
    "gruppo": "L",
    "dose": "2x30s",
-   "descrizione": "Seduto sui talloni con i dorsi dei piedi a terra."
+   "descrizione": "Seduto sui talloni con i dorsi dei piedi a terra.",
+   "tipo": "dopo",
+   "punti": [
+    "Seduto sui talloni, dorsi dei piedi a terra.",
+    "Porta indietro il peso, puoi sollevare le ginocchia.",
+    "Fermati prima del fastidio."
+   ]
   },
   {
    "nome": "Pelvic tilt",
    "zona": "Core e bacino",
    "gruppo": "L",
    "dose": "1x10",
-   "descrizione": "Schiena a terra, alterna bacino in avanti e indietro."
+   "descrizione": "Schiena a terra, alterna bacino in avanti e indietro.",
+   "tipo": "prima",
+   "punti": [
+    "Sulla schiena, ginocchia piegate.",
+    "Schiaccia la zona lombare a terra, poi inarcala leggermente.",
+    "Movimento piccolo, guidato dal bacino."
+   ]
   },
   {
    "nome": "Rotazioni del bacino in piedi",
    "zona": "Core e bacino",
    "gruppo": "L",
    "dose": "1x10 per direzione",
-   "descrizione": "Mani sui fianchi, cerchi ampi con il bacino."
+   "descrizione": "Mani sui fianchi, cerchi ampi con il bacino.",
+   "tipo": "prima",
+   "punti": [
+    "Mani sui fianchi, ginocchia morbide.",
+    "Disegna cerchi ampi con il bacino.",
+    "Spalle ferme."
+   ]
   },
   {
    "nome": "Fire hydrant",
    "zona": "Core e bacino",
    "gruppo": "L",
    "dose": "1x10 per lato",
-   "descrizione": "In quadrupedia, solleva il ginocchio di lato."
+   "descrizione": "In quadrupedia, solleva il ginocchio di lato.",
+   "tipo": "prima",
+   "punti": [
+    "In quadrupedia.",
+    "Solleva il ginocchio di lato tenendolo piegato.",
+    "Il bacino non si inclina."
+   ]
   },
   {
    "nome": "Stretching lombare a ginocchia al petto",
    "zona": "Core e bacino",
    "gruppo": "L",
    "dose": "2x30s",
-   "descrizione": "Sdraiato, abbraccia le ginocchia al petto."
+   "descrizione": "Sdraiato, abbraccia le ginocchia al petto.",
+   "tipo": "dopo",
+   "punti": [
+    "Sdraiato, abbraccia le ginocchia.",
+    "Portale verso il petto e lascia rilassare la schiena.",
+    "Respira lento."
+   ]
   },
   {
    "nome": "Stretching dei trapezi",
    "zona": "Collo",
    "gruppo": "U",
    "dose": "2x20s per lato",
-   "descrizione": "Inclina la testa di lato e aiutati con la mano."
+   "descrizione": "Inclina la testa di lato e aiutati con la mano.",
+   "tipo": "dopo",
+   "punti": [
+    "Inclina la testa di lato.",
+    "Appoggia la mano sulla testa e aggiungi poco peso.",
+    "Spalla opposta bassa."
+   ]
   },
   {
    "nome": "Stretching elevatore della scapola",
    "zona": "Collo",
    "gruppo": "U",
    "dose": "2x20s per lato",
-   "descrizione": "Porta il naso verso l’ascella e tira dolcemente."
+   "descrizione": "Porta il naso verso l’ascella e tira dolcemente.",
+   "tipo": "dopo",
+   "punti": [
+    "Ruota la testa e porta il naso verso l’ascella.",
+    "La mano accompagna la testa in basso.",
+    "Spalla opposta bassa."
+   ]
+  }
+ ],
+ "mobilita_per_esercizio": [
+  {
+   "per": "lo squat e gli affondi",
+   "re": "squat|affond|lunge|hack|leg press|pressa|bulgar|step.?up|pistol|thruster",
+   "no": "",
+   "mob": [
+    "Knee-to-wall",
+    "90/90 hip rotations",
+    "Deep squat hold",
+    "Squat a corpo libero con pausa"
+   ]
+  },
+  {
+   "per": "gli stacchi",
+   "re": "stacc|deadlift|rdl|romanian|good morning|hip thrust|swing|clean|snatch",
+   "no": "",
+   "mob": [
+    "Hip airplane",
+    "Leg swings",
+    "Cat-camel",
+    "World’s greatest stretch"
+   ]
+  },
+  {
+   "per": "le spinte sopra la testa",
+   "re": "lento|military|overhead|shoulder press|arnold|push press|kettlebell press|alzate frontali",
+   "no": "",
+   "mob": [
+    "Wall slides",
+    "Shoulder dislocates con elastico",
+    "Estensioni toraciche su foam roller",
+    "Open book"
+   ]
+  },
+  {
+   "per": "trazioni e lat machine",
+   "re": "trazion|pull.?up|chin.?up|lat machine|pulldown|lat pull",
+   "no": "",
+   "mob": [
+    "Wall slides",
+    "Dead hang",
+    "Shoulder dislocates con elastico",
+    "Thread the needle"
+   ]
+  },
+  {
+   "per": "le spinte di petto",
+   "re": "panca|bench|chest|croci|dip|piegament|push.?up|fly|pectoral",
+   "no": "",
+   "mob": [
+    "Band pull-apart",
+    "Scap push-up",
+    "Extrarotazione con elastico",
+    "Thread the needle"
+   ]
+  },
+  {
+   "per": "i rematori",
+   "re": "rematore|row|pulley|face pull|scrollat|shrug",
+   "no": "",
+   "mob": [
+    "Scapular CARs",
+    "Rotazioni toraciche in quadrupedia",
+    "Cat-camel"
+   ]
+  },
+  {
+   "per": "curl e braccia",
+   "re": "curl|french|skull|push.?down|kickback|polso|wrist|farmer|hammer",
+   "no": "leg|femoral|gamba|nordic",
+   "mob": [
+    "Mobilità dei polsi",
+    "Pronazione e supinazione con peso"
+   ]
+  },
+  {
+   "per": "polpacci e salti",
+   "re": "calf|polpacc|saltell|box jump|jump",
+   "no": "",
+   "mob": [
+    "Ankle circles",
+    "Knee-to-wall",
+    "Ankle CARs"
+   ]
+  },
+  {
+   "per": "l’addome",
+   "re": "crunch|plank|addom|russian|leg raise|ab wheel|windmill|turkish|hollow",
+   "no": "",
+   "mob": [
+    "Dead bug",
+    "Bird dog",
+    "Cat-camel"
+   ]
   }
  ],
  "routine": [
   {
    "nome": "Riscaldamento parte alta",
-   "descrizione": "Prima di petto, schiena, spalle e braccia. Circa 8 minuti.",
+   "descrizione": "Prima di petto, schiena, spalle e braccia.",
    "gruppo": "U",
    "esercizi": [
     "Cat-camel",
@@ -5526,7 +5988,7 @@
   },
   {
    "nome": "Riscaldamento parte bassa",
-   "descrizione": "Prima di gambe e glutei. Circa 8 minuti.",
+   "descrizione": "Prima di gambe e glutei.",
    "gruppo": "L",
    "esercizi": [
     "Leg swings",
@@ -5539,7 +6001,7 @@
   },
   {
    "nome": "Riscaldamento total body",
-   "descrizione": "Prima di un full body. Circa 10 minuti.",
+   "descrizione": "Prima di un full body.",
    "gruppo": "UL",
    "esercizi": [
     "Cat-camel",
@@ -5553,7 +6015,7 @@
   },
   {
    "nome": "Defaticamento parte alta",
-   "descrizione": "Dopo l’allenamento della parte alta. Allunghi lenti, circa 6 minuti.",
+   "descrizione": "Dopo l’allenamento della parte alta: allunghi lenti.",
    "gruppo": "U",
    "esercizi": [
     "Child’s pose",
@@ -5565,7 +6027,7 @@
   },
   {
    "nome": "Defaticamento parte bassa",
-   "descrizione": "Dopo l’allenamento delle gambe. Allunghi lenti, circa 8 minuti.",
+   "descrizione": "Dopo l’allenamento delle gambe: allunghi lenti.",
    "gruppo": "L",
    "esercizi": [
     "Couch stretch",

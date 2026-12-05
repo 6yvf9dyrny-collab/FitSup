@@ -354,17 +354,112 @@ MOB_NUOVI = [
 ('Stretching elevatore della scapola','Collo','U','2x20s per lato','Porta il naso verso l’ascella e tira dolcemente.'),
 ]
 
+# ---------------------------------------------------------------- mobilità: quando farla e come si fa
+# tipo: «prima» = mobilità dinamica o attiva (riscaldamento), «dopo» = allungamento statico (defaticamento).
+# Le tenute a tempo sono allungamenti, tranne quelle attive qui sotto.
+MOB_TENUTE_ATTIVE = {'Deep squat hold', 'Dead hang'}
+def mob_tipo(m):
+    return 'dopo' if re.search(r'\d+\s*s\b', m[3]) and m[0] not in MOB_TENUTE_ATTIVE else 'prima'
+
+# 2-3 indicazioni di esecuzione per ogni esercizio («Come si fa» nell'app)
+MOB_PUNTI = {
+'Open book': ['Ginocchia piegate a 90° e unite, una sopra l’altra.', 'Apri il braccio di sopra fino a terra dall’altro lato seguendo la mano con lo sguardo.', 'Le ginocchia restano ferme: ruota solo il torace.'],
+'Cat-camel': ['Mani sotto le spalle, ginocchia sotto le anche.', 'Inspira estendendo la schiena, espira arrotondandola vertebra per vertebra.', 'Movimento lento, senza forzare la zona lombare.'],
+'Thread the needle': ['Parti in quadrupedia.', 'Fai scivolare un braccio sotto il corpo fino ad appoggiare la spalla, poi riaprilo verso il soffitto.', 'Bacino fermo sopra le ginocchia.'],
+'Estensioni toraciche su foam roller': ['Rullo sotto le scapole, mani dietro la testa, glutei a terra.', 'Estendi la parte alta della schiena sopra il rullo, poi torna.', 'Sposta il rullo di qualche centimetro; non scendere sulla zona lombare.'],
+'Wall slides': ['Talloni, glutei, schiena e testa vicino al muro.', 'Braccia a W contro il muro, falle salire a Y senza staccarle.', 'Coste basse: non inarcare la schiena.'],
+'Band pull-apart': ['Braccia tese davanti, elastico leggero all’altezza delle spalle.', 'Apri le braccia avvicinando le scapole.', 'Spalle basse, lontane dalle orecchie.'],
+'Extrarotazione con elastico': ['Gomito attaccato al fianco, piegato a 90°.', 'Ruota l’avambraccio verso l’esterno senza staccare il gomito.', 'Torna lentamente, carico leggero.'],
+'Scap push-up': ['Posizione di plank a braccia tese.', 'Lascia scendere il petto tra le scapole, poi spingi il pavimento lontano.', 'Le braccia restano tese: si muovono solo le scapole.'],
+'Shoulder dislocates con elastico': ['Impugnatura larga, braccia tese.', 'Porta l’elastico sopra la testa e dietro, poi torna davanti.', 'Se le braccia si piegano, allarga la presa.'],
+'Y-T-W raise prono': ['A pancia in giù, fronte appoggiata.', 'Solleva le braccia a Y, poi a T, poi a W, pollici in alto.', 'Pausa di un secondo in alto, collo rilassato.'],
+'Mobilità dei polsi': ['Fai cerchi lenti nei due sensi.', 'Poi flessione ed estensione, anche a mani a terra in quadrupedia.', 'Senza dolore: aumenta l’ampiezza poco alla volta.'],
+'Prayer stretch': ['Palmi uniti davanti al petto, gomiti larghi.', 'Abbassa le mani tenendo i palmi a contatto.', 'Respira e resta dove senti un allungamento leggero.'],
+'90/90 hip rotations': ['Da seduto, una gamba davanti e una di lato, entrambe a 90°.', 'Ruota le ginocchia dall’altra parte, aiutandoti con le mani se serve.', 'Busto alto, movimento lento.'],
+'World’s greatest stretch': ['Fai un affondo lungo e porta la mano interna a terra.', 'Abbassa il gomito verso il piede davanti, poi ruota il braccio verso il soffitto.', 'Ginocchio dietro teso o appoggiato.'],
+'Couch stretch': ['Ginocchio a terra vicino al muro o alla panca, piede dietro sollevato.', 'Stringi i glutei e porta il bacino in avanti.', 'Busto alto; se è troppo, allontana il ginocchio.'],
+'Cossack squat': ['Gambe molto larghe, punte leggermente in fuori.', 'Scendi su una gamba tenendo l’altra tesa, punta verso l’alto.', 'Tallone a terra, petto alto.'],
+'Hip airplane': ['In piedi su una gamba, busto inclinato in avanti.', 'Ruota il bacino aprendolo verso l’esterno, poi chiudilo.', 'Appoggiati a qualcosa se serve equilibrio.'],
+'Deep squat hold': ['Scendi in accosciata profonda, talloni a terra.', 'I gomiti spingono le ginocchia in fuori.', 'Respira con calma; puoi tenerti a un appoggio.'],
+'Frog stretch': ['In quadrupedia allarga le ginocchia, piedi in linea con le ginocchia.', 'Porta il bacino indietro piano.', 'Schiena neutra, senza rimbalzi.'],
+'Squat a corpo libero con pausa': ['Piedi alla larghezza delle spalle.', 'Scendi in profondità e fai 2 secondi di pausa in basso.', 'Ginocchia in linea con le punte.'],
+'Knee-to-wall': ['Piede a un palmo dal muro, tallone a terra.', 'Porta il ginocchio a toccare il muro sopra le dita.', 'Se ci arrivi facilmente, allontana il piede.'],
+'Ankle circles': ['Solleva un piede da terra.', 'Disegna cerchi ampi e lenti nei due sensi.', 'Muovi solo la caviglia.'],
+'Glute bridge': ['Sulla schiena, piedi vicino ai glutei.', 'Spingi sui talloni e solleva il bacino stringendo i glutei.', 'Non inarcare la schiena in alto.'],
+'Clamshell con elastico': ['Sul fianco, ginocchia piegate, elastico sopra le ginocchia.', 'Apri il ginocchio di sopra tenendo i piedi uniti.', 'Il bacino non ruota all’indietro.'],
+'Dead bug': ['Sulla schiena, braccia in alto, ginocchia a 90°.', 'Allunga braccio e gamba opposti senza staccare la zona lombare.', 'Espira mentre allunghi.'],
+'Bird dog': ['In quadrupedia, schiena neutra.', 'Allunga braccio e gamba opposti fino alla linea del corpo.', 'Il bacino non ruota: pausa di un secondo.'],
+'Leg swings': ['Tieniti a un appoggio.', 'Oscilla la gamba avanti e indietro, poi di lato.', 'Ampiezza crescente, busto fermo.'],
+'Chin tucks': ['Seduto o in piedi, sguardo avanti.', 'Porta il mento indietro, come a fare il doppio mento.', 'Tieni 2 secondi e rilascia.'],
+'Rotazioni del collo controllate': ['Spalle basse e rilassate.', 'Ruota la testa lentamente da un lato all’altro.', 'Fermati prima del fastidio.'],
+'Sleeper stretch': ['Sdraiato sul fianco, braccio di sotto davanti a 90°.', 'Con l’altra mano spingi piano il polso verso terra.', 'Allungamento leggero, mai dolore alla spalla.'],
+'Cross body stretch': ['Braccio teso davanti al petto.', 'Tiralo verso di te con l’altra mano sopra il gomito.', 'Spalla bassa.'],
+'Pec stretch al muro': ['Avambraccio sul muro, gomito all’altezza della spalla.', 'Ruota piano il busto dalla parte opposta.', 'Prova anche con il gomito più alto.'],
+'Lat stretch alla panca': ['In ginocchio, gomiti sulla panca, mani unite.', 'Porta il bacino indietro e il petto verso terra.', 'Respira lungo nella schiena.'],
+'Scapular CARs': ['Braccia lungo i fianchi.', 'Alza, porta indietro, abbassa e porta avanti le scapole in un cerchio.', 'Lento e ampio, senza muovere il collo.'],
+'Shoulder CARs': ['In piedi, busto fermo e addome attivo.', 'Disegna il cerchio più ampio possibile con il braccio teso.', 'Lento: il busto non deve ruotare.'],
+'Dead hang': ['Appeso alla sbarra, presa alla larghezza delle spalle.', 'Lascia allungare spalle e dorsali.', 'Scendi se senti fastidio alle spalle.'],
+'Rotazioni toraciche in quadrupedia': ['In quadrupedia, una mano dietro la testa.', 'Porta il gomito verso il braccio a terra, poi verso il soffitto.', 'Segui il gomito con lo sguardo.'],
+'Child’s pose': ['Seduto sui talloni, ginocchia un po’ larghe.', 'Braccia avanti, petto verso terra.', 'Respira lento e lascia andare la schiena.'],
+'Rotazioni del busto seduto': ['Seduto con il bastone sulle spalle.', 'Ruota il busto da un lato all’altro.', 'Bacino fermo sulla sedia.'],
+'Cobra': ['A pancia in giù, mani sotto le spalle.', 'Spingi e solleva il petto, bacino a terra.', 'Glutei rilassati, sali solo fin dove è comodo.'],
+'Stretching flessori del polso': ['Braccio teso, palmo verso l’alto.', 'Tira le dita verso di te con l’altra mano.', 'Allungamento leggero.'],
+'Stretching estensori del polso': ['Braccio teso, palmo verso il basso.', 'Piega il polso e spingi il dorso della mano verso di te.', 'Gomito disteso.'],
+'Pronazione e supinazione con peso': ['Avambraccio appoggiato, manubrio leggero tenuto da un’estremità.', 'Ruota il palmo in alto e in basso.', 'Lento e controllato.'],
+'Pigeon stretch': ['Gamba davanti piegata, gamba dietro tesa.', 'Bacino dritto, porta il busto in avanti.', 'Metti un cuscino sotto l’anca se serve.'],
+'Stretching flessori dell’anca': ['Affondo con il ginocchio dietro a terra.', 'Stringi il gluteo e porta il bacino in avanti.', 'Busto alto.'],
+'Hip CARs': ['In quadrupedia.', 'Solleva il ginocchio e disegna un cerchio ampio con l’anca.', 'Il resto del corpo resta fermo.'],
+'Butterfly stretch': ['Seduto, piante dei piedi unite.', 'Lascia scendere le ginocchia verso terra.', 'Schiena dritta, puoi spingere piano con i gomiti.'],
+'Stretching femorali in piedi': ['Tallone su un rialzo basso, gamba tesa.', 'Porta il busto in avanti a schiena dritta, piegandoti dalle anche.', 'Punta del piede verso l’alto.'],
+'Stretching adduttori laterale': ['Gambe larghe, punte avanti.', 'Piega un ginocchio e scendi di lato.', 'L’altra gamba resta tesa.'],
+'Squat to stand': ['Gambe tese, afferra le punte dei piedi.', 'Scendi in squat tenendo le punte, petto alto.', 'Risali stendendo le gambe senza lasciare le punte.'],
+'Spiderman lunge': ['Affondo lungo, mano a terra dentro il piede davanti.', 'Abbassa il bacino verso terra.', 'Torna e cambia lato.'],
+'Stretching polpacci al muro': ['Mani al muro, una gamba dietro tesa.', 'Tallone dietro a terra, porta il bacino verso il muro.', 'Punta del piede dritta.'],
+'Stretching soleo': ['Come lo stretching al muro.', 'Piega il ginocchio dietro tenendo il tallone a terra.', 'Senti l’allungamento più in basso.'],
+'Ankle CARs': ['Solleva un piede.', 'Disegna il cerchio più ampio possibile con la caviglia.', 'Lento, la gamba resta ferma.'],
+'Tibialis stretch in ginocchio': ['Seduto sui talloni, dorsi dei piedi a terra.', 'Porta indietro il peso, puoi sollevare le ginocchia.', 'Fermati prima del fastidio.'],
+'Pelvic tilt': ['Sulla schiena, ginocchia piegate.', 'Schiaccia la zona lombare a terra, poi inarcala leggermente.', 'Movimento piccolo, guidato dal bacino.'],
+'Rotazioni del bacino in piedi': ['Mani sui fianchi, ginocchia morbide.', 'Disegna cerchi ampi con il bacino.', 'Spalle ferme.'],
+'Fire hydrant': ['In quadrupedia.', 'Solleva il ginocchio di lato tenendolo piegato.', 'Il bacino non si inclina.'],
+'Stretching lombare a ginocchia al petto': ['Sdraiato, abbraccia le ginocchia.', 'Portale verso il petto e lascia rilassare la schiena.', 'Respira lento.'],
+'Stretching dei trapezi': ['Inclina la testa di lato.', 'Appoggia la mano sulla testa e aggiungi poco peso.', 'Spalla opposta bassa.'],
+'Stretching elevatore della scapola': ['Ruota la testa e porta il naso verso l’ascella.', 'La mano accompagna la testa in basso.', 'Spalla opposta bassa.'],
+}
+
+# esercizi della scheda → mobilità più utile (consigli in base agli esercizi, non solo ai muscoli)
+# re = parole nel nome dell'esercizio (minuscolo), no = parole che lo escludono, per = motivo mostrato nell'app
+MOB_PER_ESERCIZIO = [
+ {'per': 'lo squat e gli affondi', 're': r'squat|affond|lunge|hack|leg press|pressa|bulgar|step.?up|pistol|thruster', 'no': '',
+  'mob': ['Knee-to-wall', '90/90 hip rotations', 'Deep squat hold', 'Squat a corpo libero con pausa']},
+ {'per': 'gli stacchi', 're': r'stacc|deadlift|rdl|romanian|good morning|hip thrust|swing|clean|snatch', 'no': '',
+  'mob': ['Hip airplane', 'Leg swings', 'Cat-camel', 'World’s greatest stretch']},
+ {'per': 'le spinte sopra la testa', 're': r'lento|military|overhead|shoulder press|arnold|push press|kettlebell press|alzate frontali', 'no': '',
+  'mob': ['Wall slides', 'Shoulder dislocates con elastico', 'Estensioni toraciche su foam roller', 'Open book']},
+ {'per': 'trazioni e lat machine', 're': r'trazion|pull.?up|chin.?up|lat machine|pulldown|lat pull', 'no': '',
+  'mob': ['Wall slides', 'Dead hang', 'Shoulder dislocates con elastico', 'Thread the needle']},
+ {'per': 'le spinte di petto', 're': r'panca|bench|chest|croci|dip|piegament|push.?up|fly|pectoral', 'no': '',
+  'mob': ['Band pull-apart', 'Scap push-up', 'Extrarotazione con elastico', 'Thread the needle']},
+ {'per': 'i rematori', 're': r'rematore|row|pulley|face pull|scrollat|shrug', 'no': '',
+  'mob': ['Scapular CARs', 'Rotazioni toraciche in quadrupedia', 'Cat-camel']},
+ {'per': 'curl e braccia', 're': r'curl|french|skull|push.?down|kickback|polso|wrist|farmer|hammer', 'no': r'leg|femoral|gamba|nordic',
+  'mob': ['Mobilità dei polsi', 'Pronazione e supinazione con peso']},
+ {'per': 'polpacci e salti', 're': r'calf|polpacc|saltell|box jump|jump', 'no': '',
+  'mob': ['Ankle circles', 'Knee-to-wall', 'Ankle CARs']},
+ {'per': 'l’addome', 're': r'crunch|plank|addom|russian|leg raise|ab wheel|windmill|turkish|hollow', 'no': '',
+  'mob': ['Dead bug', 'Bird dog', 'Cat-camel']},
+]
+
 # ---------------------------------------------------------------- routine pronte (solo esercizi di mobilità qui sopra)
 ROUTINE = [
-('Riscaldamento parte alta','Prima di petto, schiena, spalle e braccia. Circa 8 minuti.','U',
+('Riscaldamento parte alta','Prima di petto, schiena, spalle e braccia.','U',
  ['Cat-camel','Open book','Band pull-apart','Wall slides','Extrarotazione con elastico','Scap push-up','Mobilità dei polsi']),
-('Riscaldamento parte bassa','Prima di gambe e glutei. Circa 8 minuti.','L',
+('Riscaldamento parte bassa','Prima di gambe e glutei.','L',
  ['Leg swings','90/90 hip rotations','World’s greatest stretch','Knee-to-wall','Glute bridge','Squat a corpo libero con pausa']),
-('Riscaldamento total body','Prima di un full body. Circa 10 minuti.','UL',
+('Riscaldamento total body','Prima di un full body.','UL',
  ['Cat-camel','World’s greatest stretch','Band pull-apart','Leg swings','Scap push-up','Squat to stand','Dead bug']),
-('Defaticamento parte alta','Dopo l’allenamento della parte alta. Allunghi lenti, circa 6 minuti.','U',
+('Defaticamento parte alta','Dopo l’allenamento della parte alta: allunghi lenti.','U',
  ['Child’s pose','Pec stretch al muro','Lat stretch alla panca','Cross body stretch','Stretching dei trapezi']),
-('Defaticamento parte bassa','Dopo l’allenamento delle gambe. Allunghi lenti, circa 8 minuti.','L',
+('Defaticamento parte bassa','Dopo l’allenamento delle gambe: allunghi lenti.','L',
  ['Couch stretch','Pigeon stretch','Stretching femorali in piedi','Butterfly stretch','Stretching polpacci al muro','Stretching lombare a ginocchia al petto']),
 ('10 minuti al mattino','Per sciogliersi appena svegli, senza attrezzi.','UL',
  ['Cat-camel','Child’s pose','Open book','Hip CARs','Deep squat hold','Shoulder CARs','Chin tucks']),
@@ -435,6 +530,13 @@ def main():
     for m in mob:
         if m[1] not in AREE: err.append('zona sconosciuta: %s (%s)' % (m[1], m[0]))
         if m[2] not in ('U', 'L', 'UL'): err.append('gruppo sconosciuto: ' + m[0])
+    for m in mob:
+        if m[0] not in MOB_PUNTI: err.append('mobilità senza «come si fa»: ' + m[0])
+    for k in MOB_PUNTI:
+        if nk(k) not in mn: err.append('come si fa per una mobilità che non c’è: ' + k)
+    for x in MOB_PER_ESERCIZIO:
+        for n in x['mob']:
+            if nk(n) not in mn: err.append('mobilità per «%s» mancante: «%s»' % (x['per'], n))
     for r in ROUTINE:
         for n in r[3]:
             if nk(n) not in mn: err.append('routine «%s»: esercizio di mobilità mancante «%s»' % (r[0], n))
@@ -448,7 +550,9 @@ def main():
                       **({'prima': o} if (o := vecchio.get(e[0])) else {}),
                       **({'sec': z} if (z := [m for m in sec.get(e[0], []) if m != grp(e[1])]) else {}),
                       **({'cap': c} if (c := cap.get(e[0])) else {})} for e in ex],
-        'mobilita': [{'nome': m[0], 'zona': m[1], 'gruppo': m[2], 'dose': m[3], 'descrizione': m[4]} for m in mob],
+        'mobilita': [{'nome': m[0], 'zona': m[1], 'gruppo': m[2], 'dose': m[3], 'descrizione': m[4],
+                      'tipo': mob_tipo(m), 'punti': MOB_PUNTI[m[0]]} for m in mob],
+        'mobilita_per_esercizio': MOB_PER_ESERCIZIO,
         'routine': [{'nome': r[0], 'descrizione': r[1], 'gruppo': r[2], 'esercizi': r[3]} for r in ROUTINE],
     }
     path = os.path.join(ROOT, 'public', 'esercizi.json')
