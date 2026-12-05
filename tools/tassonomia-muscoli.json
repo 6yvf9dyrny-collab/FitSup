@@ -1,0 +1,3876 @@
+{
+ "versione": 1,
+ "nota": "PROPOSTA, non ancora applicata. Generato da tools/tassonomia_build.py. Evidenze nel report research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md. evidenza: forte = crescita misurata (risonanza/ecografia); moderata = due-tre studi EMG concordi o un solo studio di imaging piccolo/estrapolato (l'EMG da sola non supera mai moderata); debole = un solo studio EMG, sola anatomia/biomeccanica o analogia con un esercizio studiato; discordante = prove in conflitto (prevale sugli altri livelli). secondari vuoto = esercizio di isolamento senza secondari rilevanti. sotto_muscolo null = nessuna porzione prevale in modo dimostrato. Un id in 'secondari' può essere un gruppo intero.",
+ "gruppi": [
+  {
+   "id": "petto",
+   "nome": "Petto",
+   "sotto_muscoli": [
+    {
+     "id": "petto_alto",
+     "nome": "Petto alto",
+     "anatomia": "Gran pettorale, fascio clavicolare"
+    },
+    {
+     "id": "petto_medio",
+     "nome": "Petto centrale",
+     "anatomia": "Gran pettorale, fascio sternocostale"
+    },
+    {
+     "id": "petto_basso",
+     "nome": "Petto basso",
+     "anatomia": "Gran pettorale, fascio addominale (costale inferiore)"
+    }
+   ]
+  },
+  {
+   "id": "spalle",
+   "nome": "Spalle",
+   "sotto_muscoli": [
+    {
+     "id": "delt_ant",
+     "nome": "Deltoide anteriore",
+     "anatomia": "Deltoide, parte clavicolare"
+    },
+    {
+     "id": "delt_lat",
+     "nome": "Deltoide laterale",
+     "anatomia": "Deltoide, parte acromiale"
+    },
+    {
+     "id": "delt_post",
+     "nome": "Deltoide posteriore",
+     "anatomia": "Deltoide, parte spinale"
+    },
+    {
+     "id": "cuffia",
+     "nome": "Cuffia dei rotatori",
+     "anatomia": "Sovraspinato, infraspinato, piccolo rotondo, sottoscapolare"
+    }
+   ]
+  },
+  {
+   "id": "dorsali",
+   "nome": "Dorsali",
+   "sotto_muscoli": [
+    {
+     "id": "gran_dorsale",
+     "nome": "Gran dorsale",
+     "anatomia": "Muscolo gran dorsale"
+    },
+    {
+     "id": "grande_rotondo",
+     "nome": "Grande rotondo",
+     "anatomia": "Muscolo grande rotondo"
+    }
+   ]
+  },
+  {
+   "id": "trapezio",
+   "nome": "Trapezio e romboidi",
+   "sotto_muscoli": [
+    {
+     "id": "trap_sup",
+     "nome": "Trapezio alto",
+     "anatomia": "Trapezio, parte discendente"
+    },
+    {
+     "id": "trap_medio",
+     "nome": "Trapezio medio",
+     "anatomia": "Trapezio, parte trasversa"
+    },
+    {
+     "id": "trap_inf",
+     "nome": "Trapezio basso",
+     "anatomia": "Trapezio, parte ascendente"
+    },
+    {
+     "id": "romboidi",
+     "nome": "Romboidi",
+     "anatomia": "Romboide maggiore e minore"
+    }
+   ]
+  },
+  {
+   "id": "dentato",
+   "nome": "Dentato",
+   "sotto_muscoli": [
+    {
+     "id": "dentato_ant",
+     "nome": "Dentato anteriore",
+     "anatomia": "Muscolo dentato anteriore"
+    }
+   ]
+  },
+  {
+   "id": "bicipiti",
+   "nome": "Bicipiti",
+   "sotto_muscoli": [
+    {
+     "id": "bic_lungo",
+     "nome": "Bicipite capo lungo",
+     "anatomia": "Bicipite brachiale, capo lungo"
+    },
+    {
+     "id": "bic_breve",
+     "nome": "Bicipite capo breve",
+     "anatomia": "Bicipite brachiale, capo breve"
+    },
+    {
+     "id": "brachiale",
+     "nome": "Brachiale",
+     "anatomia": "Muscolo brachiale"
+    }
+   ]
+  },
+  {
+   "id": "tricipiti",
+   "nome": "Tricipiti",
+   "sotto_muscoli": [
+    {
+     "id": "tri_lungo",
+     "nome": "Tricipite capo lungo",
+     "anatomia": "Tricipite brachiale, capo lungo"
+    },
+    {
+     "id": "tri_laterale",
+     "nome": "Tricipite capo laterale",
+     "anatomia": "Tricipite brachiale, capo laterale"
+    },
+    {
+     "id": "tri_mediale",
+     "nome": "Tricipite capo mediale",
+     "anatomia": "Tricipite brachiale, capo mediale"
+    }
+   ]
+  },
+  {
+   "id": "avambracci",
+   "nome": "Avambracci",
+   "sotto_muscoli": [
+    {
+     "id": "brachioradiale",
+     "nome": "Brachioradiale",
+     "anatomia": "Muscolo brachioradiale"
+    },
+    {
+     "id": "flessori_polso",
+     "nome": "Flessori di polso e dita",
+     "anatomia": "Flessori radiale e ulnare del carpo, palmare lungo, flessori delle dita"
+    },
+    {
+     "id": "estensori_polso",
+     "nome": "Estensori di polso e dita",
+     "anatomia": "Estensori radiali e ulnare del carpo, estensore delle dita"
+    }
+   ]
+  },
+  {
+   "id": "addome",
+   "nome": "Addome",
+   "sotto_muscoli": [
+    {
+     "id": "retto_addome",
+     "nome": "Retto dell'addome",
+     "anatomia": "Muscolo retto dell'addome"
+    },
+    {
+     "id": "obliqui",
+     "nome": "Obliqui",
+     "anatomia": "Obliquo esterno e interno dell'addome"
+    },
+    {
+     "id": "trasverso",
+     "nome": "Trasverso dell'addome",
+     "anatomia": "Muscolo trasverso dell'addome"
+    }
+   ]
+  },
+  {
+   "id": "lombari",
+   "nome": "Lombari",
+   "sotto_muscoli": [
+    {
+     "id": "erettori",
+     "nome": "Erettori spinali",
+     "anatomia": "Ileocostale, lunghissimo, spinale; multifido"
+    },
+    {
+     "id": "quadrato_lombi",
+     "nome": "Quadrato dei lombi",
+     "anatomia": "Muscolo quadrato dei lombi"
+    }
+   ]
+  },
+  {
+   "id": "glutei",
+   "nome": "Glutei",
+   "sotto_muscoli": [
+    {
+     "id": "gluteo_grande",
+     "nome": "Grande gluteo",
+     "anatomia": "Muscolo grande gluteo"
+    },
+    {
+     "id": "gluteo_medio",
+     "nome": "Medio gluteo",
+     "anatomia": "Muscolo medio gluteo"
+    },
+    {
+     "id": "gluteo_piccolo",
+     "nome": "Piccolo gluteo",
+     "anatomia": "Muscolo piccolo gluteo"
+    }
+   ]
+  },
+  {
+   "id": "quadricipiti",
+   "nome": "Quadricipiti",
+   "sotto_muscoli": [
+    {
+     "id": "retto_femorale",
+     "nome": "Retto femorale",
+     "anatomia": "Quadricipite, retto femorale (biarticolare)"
+    },
+    {
+     "id": "vasti",
+     "nome": "Vasti",
+     "anatomia": "Vasto laterale, vasto mediale, vasto intermedio"
+    }
+   ]
+  },
+  {
+   "id": "femorali",
+   "nome": "Femorali",
+   "sotto_muscoli": [
+    {
+     "id": "bic_femorale",
+     "nome": "Bicipite femorale",
+     "anatomia": "Bicipite femorale, capo lungo e capo breve"
+    },
+    {
+     "id": "semitendinoso",
+     "nome": "Semitendinoso",
+     "anatomia": "Muscolo semitendinoso"
+    },
+    {
+     "id": "semimembranoso",
+     "nome": "Semimembranoso",
+     "anatomia": "Muscolo semimembranoso"
+    }
+   ]
+  },
+  {
+   "id": "adduttori",
+   "nome": "Adduttori",
+   "sotto_muscoli": [
+    {
+     "id": "grande_adduttore",
+     "nome": "Grande adduttore",
+     "anatomia": "Muscolo grande adduttore"
+    },
+    {
+     "id": "adduttore_lungo",
+     "nome": "Adduttore lungo e breve",
+     "anatomia": "Adduttore lungo, adduttore breve, pettineo, gracile"
+    }
+   ]
+  },
+  {
+   "id": "polpacci",
+   "nome": "Polpacci",
+   "sotto_muscoli": [
+    {
+     "id": "gastrocnemio",
+     "nome": "Gastrocnemio",
+     "anatomia": "Gastrocnemio, capo mediale e laterale"
+    },
+    {
+     "id": "soleo",
+     "nome": "Soleo",
+     "anatomia": "Muscolo soleo"
+    }
+   ]
+  },
+  {
+   "id": "tibiali",
+   "nome": "Tibiali",
+   "sotto_muscoli": [
+    {
+     "id": "tibiale_ant",
+     "nome": "Tibiale anteriore",
+     "anatomia": "Muscolo tibiale anteriore"
+    }
+   ]
+  },
+  {
+   "id": "flessori_anca",
+   "nome": "Flessori dell'anca",
+   "sotto_muscoli": [
+    {
+     "id": "ileopsoas",
+     "nome": "Ileopsoas",
+     "anatomia": "Grande psoas e iliaco"
+    },
+    {
+     "id": "tfl",
+     "nome": "Tensore della fascia lata",
+     "anatomia": "Muscolo tensore della fascia lata"
+    }
+   ]
+  }
+ ],
+ "mappa_vecchie_etichette": {
+  "Petto": "Petto",
+  "Petto alto": "Petto › Petto alto",
+  "Petto basso": "Petto › Petto basso",
+  "Schiena": "Dorsali",
+  "Trapezio": "Trapezio e romboidi",
+  "Deltoidi anteriori": "Spalle › Deltoide anteriore",
+  "Deltoidi laterali": "Spalle › Deltoide laterale",
+  "Deltoidi posteriori": "Spalle › Deltoide posteriore",
+  "Bicipiti": "Bicipiti",
+  "Bicipiti (capo lungo)": "Bicipiti › Bicipite capo lungo",
+  "Bicipiti (capo breve)": "Bicipiti › Bicipite capo breve",
+  "Brachiale": "Bicipiti › Brachiale",
+  "Tricipiti": "Tricipiti",
+  "Tricipiti (capo lungo)": "Tricipiti › Tricipite capo lungo",
+  "Avambracci": "Avambracci",
+  "Dentato": "Dentato",
+  "Addome": "Addome",
+  "Lombari": "Lombari",
+  "Quadricipiti": "Quadricipiti",
+  "Femorali": "Femorali",
+  "Glutei": "Glutei",
+  "Adduttori": "Adduttori",
+  "Polpacci": "Polpacci",
+  "Altro": "(da assegnare esercizio per esercizio)"
+ },
+ "esercizi": [
+  {
+   "nome": "Chest manubri",
+   "muscolo_attuale": "Petto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_medio",
+   "secondari": [
+    "delt_ant",
+    "tricipiti"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Panca piana bilanciere",
+   "muscolo_attuale": "Petto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_medio",
+   "secondari": [
+    "delt_ant",
+    "tricipiti"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Chest press macchina",
+   "muscolo_attuale": "Petto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_medio",
+   "secondari": [
+    "delt_ant",
+    "tricipiti"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Chest manubri 45°",
+   "muscolo_attuale": "Petto alto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_alto",
+   "secondari": [
+    "delt_ant",
+    "tricipiti",
+    "petto_medio"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "imaging",
+   "nota": "Inclinazione ottimale per il fascio clavicolare circa 30°; oltre 45° cresce soprattutto il deltoide anteriore."
+  },
+  {
+   "nome": "Croci cavo alto",
+   "muscolo_attuale": "Petto basso",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_basso",
+   "secondari": [
+    "petto_medio",
+    "delt_ant"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Nessuno studio misura la porzione bassa (fascio addominale) del pettorale: l'attribuzione segue la direzione delle fibre (spinta dall'alto verso il basso). Inferenza anatomica."
+  },
+  {
+   "nome": "Croci cavi bassi",
+   "muscolo_attuale": "Petto alto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_alto",
+   "secondari": [
+    "delt_ant",
+    "petto_medio"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Attribuzione basata sull'orientamento delle fibre; pochi dati EMG sui cavi, nessun dato di ipertrofia."
+  },
+  {
+   "nome": "Croci pec deck",
+   "muscolo_attuale": "Petto",
+   "gruppo": "petto",
+   "sotto_muscolo": null,
+   "secondari": [
+    "delt_ant"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "imaging",
+   "nota": "Dopo 12 settimane di pec deck il petto alto e quello centrale crescono in modo uguale (ecografia): nessuna zona prevale."
+  },
+  {
+   "nome": "Dip alle parallele",
+   "muscolo_attuale": "Petto basso",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_basso",
+   "secondari": [
+    "tricipiti",
+    "delt_ant"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Il dip è un esercizio composto petto+tricipiti; l'EMG (McKenzie 2022) misura il tricipite ma non porzioni del pettorale. Fascio basso per direzione delle fibre: inferenza anatomica."
+  },
+  {
+   "nome": "Push-up",
+   "muscolo_attuale": "Petto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_medio",
+   "secondari": [
+    "tricipiti",
+    "delt_ant",
+    "dentato_ant",
+    "retto_addome"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Lat machine",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "grande_rotondo",
+    "trap_inf",
+    "romboidi",
+    "bicipiti",
+    "brachiale",
+    "delt_post"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "La larghezza o il tipo di presa cambia poco l'attivazione del gran dorsale; la presa supina aumenta il bicipite."
+  },
+  {
+   "nome": "Pulldown cavo singolo",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "grande_rotondo",
+    "trap_inf",
+    "bicipiti"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Trazioni alla sbarra",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "grande_rotondo",
+    "trap_inf",
+    "romboidi",
+    "bicipiti",
+    "brachiale",
+    "brachioradiale"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "La larghezza o il tipo di presa cambia poco l'attivazione del gran dorsale; la presa supina aumenta il bicipite."
+  },
+  {
+   "nome": "Rematore con bilanciere",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "trap_medio",
+    "romboidi",
+    "delt_post",
+    "bicipiti",
+    "erettori"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Gomiti vicini al busto: più gran dorsale; gomiti larghi (60-90°): più trapezio medio, romboidi e deltoide posteriore. L'EMG distingue poco tra varianti."
+  },
+  {
+   "nome": "Rematore manubrio a un braccio",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "trap_medio",
+    "romboidi",
+    "delt_post",
+    "bicipiti"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Gomiti vicini al busto: più gran dorsale; gomiti larghi (60-90°): più trapezio medio, romboidi e deltoide posteriore. L'EMG distingue poco tra varianti."
+  },
+  {
+   "nome": "Low row 45°",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "trap_medio",
+    "romboidi",
+    "delt_post",
+    "bicipiti"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Gomiti vicini al busto: più gran dorsale; gomiti larghi (60-90°): più trapezio medio, romboidi e deltoide posteriore. L'EMG distingue poco tra varianti."
+  },
+  {
+   "nome": "Pulley basso",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "trap_medio",
+    "romboidi",
+    "delt_post",
+    "bicipiti"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Gomiti vicini al busto: più gran dorsale; gomiti larghi (60-90°): più trapezio medio, romboidi e deltoide posteriore. L'EMG distingue poco tra varianti."
+  },
+  {
+   "nome": "T-bar row",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "trap_medio",
+    "romboidi",
+    "delt_post",
+    "bicipiti",
+    "erettori"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Gomiti vicini al busto: più gran dorsale; gomiti larghi (60-90°): più trapezio medio, romboidi e deltoide posteriore. L'EMG distingue poco tra varianti."
+  },
+  {
+   "nome": "Pullover ai cavi",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "grande_rotondo",
+    "tri_lungo",
+    "petto_medio"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Shrugs con manubri",
+   "muscolo_attuale": "Trapezio",
+   "gruppo": "trapezio",
+   "sotto_muscolo": "trap_sup",
+   "secondari": [
+    "flessori_polso",
+    "trap_medio"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Lento avanti manubri",
+   "muscolo_attuale": "Deltoidi anteriori",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_ant",
+   "secondari": [
+    "delt_lat",
+    "tricipiti",
+    "trap_sup",
+    "dentato_ant"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Military press",
+   "muscolo_attuale": "Deltoidi anteriori",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_ant",
+   "secondari": [
+    "delt_lat",
+    "tricipiti",
+    "trap_sup",
+    "dentato_ant",
+    "retto_addome"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Alzate frontali",
+   "muscolo_attuale": "Deltoidi anteriori",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_ant",
+   "secondari": [
+    "petto_alto",
+    "delt_lat",
+    "trap_sup",
+    "dentato_ant"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Lateral raises",
+   "muscolo_attuale": "Deltoidi laterali",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_lat",
+   "secondari": [
+    "delt_ant",
+    "trap_sup",
+    "cuffia",
+    "dentato_ant"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Alzate laterali ai cavi",
+   "muscolo_attuale": "Deltoidi laterali",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_lat",
+   "secondari": [
+    "delt_ant",
+    "trap_sup",
+    "cuffia"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Lateral machine",
+   "muscolo_attuale": "Deltoidi laterali",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_lat",
+   "secondari": [
+    "trap_sup",
+    "cuffia"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Reverse fly",
+   "muscolo_attuale": "Deltoidi posteriori",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_post",
+   "secondari": [
+    "delt_lat",
+    "trap_medio",
+    "romboidi",
+    "cuffia"
+   ],
+   "evidenza": "discordante",
+   "tipo_evidenza": "misto",
+   "nota": "Uno studio EMG (2025) trova nelle alzate posteriori più deltoide laterale che posteriore: l'esecuzione conta molto."
+  },
+  {
+   "nome": "Face pull",
+   "muscolo_attuale": "Deltoidi posteriori",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_post",
+   "secondari": [
+    "trap_medio",
+    "trap_inf",
+    "romboidi",
+    "cuffia"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Reverse pec deck",
+   "muscolo_attuale": "Deltoidi posteriori",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_post",
+   "secondari": [
+    "trap_medio",
+    "romboidi"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Curl bilanciere EZ",
+   "muscolo_attuale": "Bicipiti",
+   "gruppo": "bicipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "brachiale",
+    "brachioradiale",
+    "delt_ant"
+   ],
+   "evidenza": "forte",
+   "tipo_evidenza": "imaging",
+   "nota": "La presa EZ semi-prona sposta un po' di lavoro verso il brachioradiale. Con il braccio lungo il busto i due capi lavorano in modo simile; nessuna porzione prevale in modo dimostrato."
+  },
+  {
+   "nome": "Curl manubri alternato",
+   "muscolo_attuale": "Bicipiti",
+   "gruppo": "bicipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "brachiale",
+    "brachioradiale"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Con il braccio lungo il busto i due capi lavorano in modo simile; nessuna porzione prevale in modo dimostrato."
+  },
+  {
+   "nome": "Curl su panca inclinata",
+   "muscolo_attuale": "Bicipiti (capo lungo)",
+   "gruppo": "bicipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "brachiale",
+    "brachioradiale"
+   ],
+   "evidenza": "discordante",
+   "tipo_evidenza": "imaging",
+   "nota": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+  },
+  {
+   "nome": "Bayesian curl ai cavi",
+   "muscolo_attuale": "Bicipiti (capo lungo)",
+   "gruppo": "bicipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "brachiale",
+    "brachioradiale"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+  },
+  {
+   "nome": "Spider curl",
+   "muscolo_attuale": "Bicipiti (capo breve)",
+   "gruppo": "bicipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "brachiale",
+    "brachioradiale"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+  },
+  {
+   "nome": "Curl alla Scott",
+   "muscolo_attuale": "Bicipiti (capo breve)",
+   "gruppo": "bicipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "brachiale",
+    "brachioradiale"
+   ],
+   "evidenza": "discordante",
+   "tipo_evidenza": "imaging",
+   "nota": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+  },
+  {
+   "nome": "Hammer curl",
+   "muscolo_attuale": "Brachiale",
+   "gruppo": "bicipiti",
+   "sotto_muscolo": "brachiale",
+   "secondari": [
+    "brachioradiale",
+    "bicipiti"
+   ],
+   "evidenza": "discordante",
+   "tipo_evidenza": "misto",
+   "nota": "Il brachiale lavora con qualsiasi presa ma non si misura con EMG di superficie. Sul brachioradiale gli studi non concordano: uno (2023) lo trova più attivo con presa supina che neutra."
+  },
+  {
+   "nome": "Curl concentrato",
+   "muscolo_attuale": "Bicipiti",
+   "gruppo": "bicipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "brachiale",
+    "brachioradiale"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+  },
+  {
+   "nome": "Chin-up",
+   "muscolo_attuale": "Bicipiti",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "bicipiti",
+    "brachiale",
+    "petto_basso",
+    "trap_inf"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Lavora molto anche il bicipite (più che nelle trazioni prone), ma il gran dorsale resta il motore principale."
+  },
+  {
+   "nome": "Skull breaker",
+   "muscolo_attuale": "Tricipiti",
+   "gruppo": "tricipiti",
+   "sotto_muscolo": null,
+   "secondari": [],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Con il bilanciere oltre la testa il capo lungo è più allungato, ma senza dati diretti."
+  },
+  {
+   "nome": "Pushdown alla corda",
+   "muscolo_attuale": "Tricipiti",
+   "gruppo": "tricipiti",
+   "sotto_muscolo": null,
+   "secondari": [],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Con spalla neutra o estesa il capo lungo è accorciato, ma nessuno studio dimostra che il capo laterale o mediale prevalga: tricipite intero."
+  },
+  {
+   "nome": "Single pushdown",
+   "muscolo_attuale": "Tricipiti",
+   "gruppo": "tricipiti",
+   "sotto_muscolo": null,
+   "secondari": [],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Con spalla neutra o estesa il capo lungo è accorciato, ma nessuno studio dimostra che il capo laterale o mediale prevalga: tricipite intero."
+  },
+  {
+   "nome": "Overhead extension",
+   "muscolo_attuale": "Tricipiti (capo lungo)",
+   "gruppo": "tricipiti",
+   "sotto_muscolo": "tri_lungo",
+   "secondari": [
+    "tri_laterale",
+    "tri_mediale"
+   ],
+   "evidenza": "forte",
+   "tipo_evidenza": "imaging",
+   "nota": "Braccia sopra la testa: capo lungo allungato. Maeo 2022 (risonanza): crescita del capo lungo circa 1,5 volte maggiore rispetto al pushdown."
+  },
+  {
+   "nome": "French press manubrio",
+   "muscolo_attuale": "Tricipiti",
+   "gruppo": "tricipiti",
+   "sotto_muscolo": "tri_lungo",
+   "secondari": [
+    "tri_laterale",
+    "tri_mediale"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Braccia sopra la testa: capo lungo allungato. Maeo 2022 (risonanza): crescita del capo lungo circa 1,5 volte maggiore rispetto al pushdown."
+  },
+  {
+   "nome": "Dip alle parallele (tricipiti)",
+   "muscolo_attuale": "Tricipiti",
+   "gruppo": "tricipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "petto_basso",
+    "delt_ant"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Con spalla neutra o estesa il capo lungo è accorciato, ma nessuno studio dimostra che il capo laterale o mediale prevalga: tricipite intero."
+  },
+  {
+   "nome": "Kickback ai cavi",
+   "muscolo_attuale": "Tricipiti",
+   "gruppo": "tricipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "delt_post"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Con spalla neutra o estesa il capo lungo è accorciato, ma nessuno studio dimostra che il capo laterale o mediale prevalga: tricipite intero."
+  },
+  {
+   "nome": "Panca presa stretta",
+   "muscolo_attuale": "Tricipiti",
+   "gruppo": "tricipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "petto_medio",
+    "delt_ant"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Il petto resta molto attivo; restringere la presa aumenta il tricipite ma non lo rende l'unico motore."
+  },
+  {
+   "nome": "Wrist curl",
+   "muscolo_attuale": "Avambracci",
+   "gruppo": "avambracci",
+   "sotto_muscolo": "flessori_polso",
+   "secondari": [],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Reverse wrist curl",
+   "muscolo_attuale": "Avambracci",
+   "gruppo": "avambracci",
+   "sotto_muscolo": "estensori_polso",
+   "secondari": [],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Reverse curl",
+   "muscolo_attuale": "Avambracci",
+   "gruppo": "avambracci",
+   "sotto_muscolo": "brachioradiale",
+   "secondari": [
+    "brachiale",
+    "estensori_polso",
+    "bicipiti"
+   ],
+   "evidenza": "discordante",
+   "tipo_evidenza": "misto",
+   "nota": "La presa prona riduce soprattutto il bicipite, quindi il brachioradiale pesa di più in proporzione; in valore assoluto però non risulta più attivo che nel curl supinato (EMG 2023)."
+  },
+  {
+   "nome": "Farmer walk",
+   "muscolo_attuale": "Avambracci",
+   "gruppo": "avambracci",
+   "sotto_muscolo": "flessori_polso",
+   "secondari": [
+    "trap_sup",
+    "obliqui",
+    "quadrato_lombi",
+    "gluteo_medio"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Serratus punch",
+   "muscolo_attuale": "Dentato",
+   "gruppo": "dentato",
+   "sotto_muscolo": "dentato_ant",
+   "secondari": [
+    "delt_ant",
+    "petto_medio"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Push-up plus",
+   "muscolo_attuale": "Dentato",
+   "gruppo": "dentato",
+   "sotto_muscolo": "dentato_ant",
+   "secondari": [
+    "petto_medio",
+    "tricipiti",
+    "delt_ant"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Cable crunch",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "retto_addome",
+   "secondari": [
+    "obliqui"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Leg raises",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "retto_addome",
+   "secondari": [
+    "ileopsoas",
+    "retto_femorale",
+    "obliqui"
+   ],
+   "evidenza": "discordante",
+   "tipo_evidenza": "misto",
+   "co_principale": [
+    "ileopsoas"
+   ],
+   "nota": "Il movimento è prodotto dai flessori dell'anca; il retto dell'addome stabilizza il bacino. Classificato in Addome per uso pratico. La divisione addome alto/basso non è supportata: il retto si attiva in modo simile nelle due zone."
+  },
+  {
+   "nome": "Dragon flag",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "retto_addome",
+   "secondari": [
+    "obliqui",
+    "gran_dorsale",
+    "ileopsoas"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Plank",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": null,
+   "secondari": [
+    "trasverso",
+    "gluteo_grande",
+    "delt_ant"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Retto e obliqui sono entrambi molto attivi; il trasverso non si misura con EMG di superficie."
+  },
+  {
+   "nome": "Ab wheel",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "retto_addome",
+   "secondari": [
+    "obliqui",
+    "trasverso",
+    "gran_dorsale",
+    "delt_ant"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Pallof press",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "obliqui",
+   "secondari": [
+    "trasverso",
+    "retto_addome",
+    "gluteo_medio"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Hyperext",
+   "muscolo_attuale": "Lombari",
+   "gruppo": "lombari",
+   "sotto_muscolo": "erettori",
+   "secondari": [
+    "femorali",
+    "gluteo_grande"
+   ],
+   "evidenza": "discordante",
+   "tipo_evidenza": "misto",
+   "nota": "In uno studio con risonanza (Bourne 2017) un esercizio di estensione d'anca ha fatto crescere i femorali, soprattutto il capo lungo del bicipite femorale. L'EMG vede molto lavoro degli erettori soprattutto se la schiena si arrotonda: il muscolo principale dipende dall'esecuzione."
+  },
+  {
+   "nome": "Good morning",
+   "muscolo_attuale": "Lombari",
+   "gruppo": "femorali",
+   "sotto_muscolo": null,
+   "secondari": [
+    "erettori",
+    "gluteo_grande",
+    "grande_adduttore"
+   ],
+   "evidenza": "discordante",
+   "tipo_evidenza": "misto",
+   "nota": "Cerniera d'anca con carico sulla schiena: femorali e glutei muovono, gli erettori tengono la colonna. Negli esercizi a cerniera dell'anca l'attivazione dei femorali è più uniforme che nel leg curl; gli esercizi di estensione d'anca fanno crescere di più il capo lungo del bicipite femorale (Bourne 2017, risonanza). Anche glutei e grande adduttore lavorano molto."
+  },
+  {
+   "nome": "Superman",
+   "muscolo_attuale": "Lombari",
+   "gruppo": "lombari",
+   "sotto_muscolo": "erettori",
+   "secondari": [
+    "gluteo_grande",
+    "trap_inf",
+    "delt_post"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Hack squat",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "gluteo_grande",
+    "grande_adduttore",
+    "retto_femorale"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Lo squat fa crescere i vasti ma quasi non il retto femorale; in profondità crescono anche grande gluteo e adduttori (Kubo 2019, risonanza). I femorali quasi non crescono."
+  },
+  {
+   "nome": "Squat bilanciere",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "gluteo_grande",
+    "grande_adduttore",
+    "soleo",
+    "erettori"
+   ],
+   "evidenza": "forte",
+   "tipo_evidenza": "imaging",
+   "nota": "Lo squat fa crescere i vasti ma quasi non il retto femorale; in profondità crescono anche grande gluteo e adduttori (Kubo 2019, risonanza). I femorali quasi non crescono."
+  },
+  {
+   "nome": "Front squat",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "gluteo_grande",
+    "grande_adduttore",
+    "soleo",
+    "erettori",
+    "retto_addome"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Lo squat fa crescere i vasti ma quasi non il retto femorale; in profondità crescono anche grande gluteo e adduttori (Kubo 2019, risonanza). I femorali quasi non crescono."
+  },
+  {
+   "nome": "Leg press",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "retto_femorale",
+    "gluteo_grande",
+    "grande_adduttore"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Revisione sistematica EMG (Martín-Fuentes 2020): vasti più attivi, retto femorale poco sotto. In 8 settimane la leg press fa crescere di più il vasto laterale, la leg extension il retto femorale (2024)."
+  },
+  {
+   "nome": "Leg extension",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "retto_femorale",
+   "secondari": [
+    "vasti"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "imaging",
+   "nota": "Unico esercizio comune che fa crescere bene il retto femorale (risonanza); schienale più reclinato = retto più allungato. I vasti lavorano comunque molto."
+  },
+  {
+   "nome": "Affondi camminati",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "gluteo_grande",
+    "grande_adduttore",
+    "gluteo_medio"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Bulgarian split squat",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "gluteo_grande",
+    "grande_adduttore",
+    "gluteo_medio"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Busto inclinato in avanti e passo lungo spostano il lavoro verso il grande gluteo."
+  },
+  {
+   "nome": "Sissy squat",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "retto_femorale",
+   "secondari": [
+    "vasti"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Seated leg curl",
+   "muscolo_attuale": "Femorali",
+   "gruppo": "femorali",
+   "sotto_muscolo": "semitendinoso",
+   "secondari": [
+    "bic_femorale",
+    "semimembranoso",
+    "gastrocnemio"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "imaging",
+   "nota": "I leg curl colpiscono soprattutto semitendinoso e capo breve del bicipite femorale (EMG ad alta densità); da seduti crescono di più i biarticolari (risonanza)."
+  },
+  {
+   "nome": "Lying leg curl",
+   "muscolo_attuale": "Femorali",
+   "gruppo": "femorali",
+   "sotto_muscolo": "semitendinoso",
+   "secondari": [
+    "bic_femorale",
+    "semimembranoso",
+    "gastrocnemio"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "imaging",
+   "nota": "I leg curl colpiscono soprattutto semitendinoso e capo breve del bicipite femorale (EMG ad alta densità); da seduti crescono di più i biarticolari (risonanza)."
+  },
+  {
+   "nome": "Romanian deadlift",
+   "muscolo_attuale": "Femorali",
+   "gruppo": "femorali",
+   "sotto_muscolo": null,
+   "secondari": [
+    "gluteo_grande",
+    "grande_adduttore",
+    "erettori"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Femorali senza un capo prevalente: un'analisi indica il semitendinoso, l'EMG ad alta densità non vede differenze, e l'unico studio di crescita (Bourne 2017, risonanza) riguarda l'estensione d'anca a 45° e favorisce il capo lungo del bicipite femorale. Glutei e grande adduttore lavorano molto."
+  },
+  {
+   "nome": "Stacco a gambe tese",
+   "muscolo_attuale": "Femorali",
+   "gruppo": "femorali",
+   "sotto_muscolo": null,
+   "secondari": [
+    "gluteo_grande",
+    "grande_adduttore",
+    "erettori"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Femorali senza un capo prevalente: un'analisi indica il semitendinoso, l'EMG ad alta densità non vede differenze, e l'unico studio di crescita (Bourne 2017, risonanza) riguarda l'estensione d'anca a 45° e favorisce il capo lungo del bicipite femorale. Glutei e grande adduttore lavorano molto."
+  },
+  {
+   "nome": "Nordic curl",
+   "muscolo_attuale": "Femorali",
+   "gruppo": "femorali",
+   "sotto_muscolo": "semitendinoso",
+   "secondari": [
+    "bic_femorale",
+    "gastrocnemio"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "imaging",
+   "nota": "Il Nordic colpisce soprattutto il semitendinoso (EMG e risonanza)."
+  },
+  {
+   "nome": "Hip thrust",
+   "muscolo_attuale": "Glutei",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "femorali",
+    "grande_adduttore",
+    "vasti"
+   ],
+   "evidenza": "discordante",
+   "tipo_evidenza": "imaging",
+   "nota": "L'EMG del grande gluteo è più alta che nello squat, ma la crescita misurata è simile (Plotkin 2023)."
+  },
+  {
+   "nome": "Abductor machine",
+   "muscolo_attuale": "Glutei",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_medio",
+   "secondari": [
+    "gluteo_piccolo",
+    "gluteo_grande",
+    "tfl"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Nessuno studio EMG sulla macchina. Con il blocco nervoso (Hoch 2025) medio e piccolo gluteo producono la maggior parte della forza di abduzione, il grande gluteo circa metà, il tensore della fascia lata circa il 15% (solo ad anca flessa)."
+  },
+  {
+   "nome": "Affondi indietro",
+   "muscolo_attuale": "Glutei",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "vasti",
+    "grande_adduttore",
+    "gluteo_medio"
+   ],
+   "evidenza": "discordante",
+   "tipo_evidenza": "misto",
+   "nota": "Negli affondi i quadricipiti restano molto coinvolti; il busto in avanti sposta il carico sui glutei."
+  },
+  {
+   "nome": "Glute bridge",
+   "muscolo_attuale": "Glutei",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "femorali"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Cable kickback glutei",
+   "muscolo_attuale": "Glutei",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "femorali",
+    "gluteo_medio"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Step-up",
+   "muscolo_attuale": "Glutei",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "vasti",
+    "gluteo_medio",
+    "grande_adduttore"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Quasi uguale a «Step-up frontale alto»: valutare se unirli."
+  },
+  {
+   "nome": "Adductor machine",
+   "muscolo_attuale": "Adduttori",
+   "gruppo": "adduttori",
+   "sotto_muscolo": null,
+   "secondari": [
+    "gluteo_grande"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "A seconda dell'angolo dell'anca cambia l'adduttore più attivo; dati scarsi."
+  },
+  {
+   "nome": "Copenhagen plank",
+   "muscolo_attuale": "Adduttori",
+   "gruppo": "adduttori",
+   "sotto_muscolo": "adduttore_lungo",
+   "secondari": [
+    "obliqui",
+    "gluteo_medio"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Squat sumo",
+   "muscolo_attuale": "Adduttori",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "grande_adduttore",
+    "adduttore_lungo",
+    "gluteo_grande"
+   ],
+   "evidenza": "discordante",
+   "tipo_evidenza": "misto",
+   "nota": "Il passo largo aumenta poco adduttori e glutei; i quadricipiti restano i principali. Gli adduttori crescono soprattutto con la profondità, non con la larghezza."
+  },
+  {
+   "nome": "Calf in piedi",
+   "muscolo_attuale": "Polpacci",
+   "gruppo": "polpacci",
+   "sotto_muscolo": "gastrocnemio",
+   "secondari": [
+    "soleo"
+   ],
+   "evidenza": "forte",
+   "tipo_evidenza": "imaging",
+   "nota": "Ginocchio teso: gastrocnemio allungato e molto più stimolato (Kinoshita 2023, risonanza)."
+  },
+  {
+   "nome": "Sitting calf",
+   "muscolo_attuale": "Polpacci",
+   "gruppo": "polpacci",
+   "sotto_muscolo": "soleo",
+   "secondari": [
+    "gastrocnemio"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "imaging",
+   "nota": "A ginocchio flesso il gastrocnemio lavora poco, quindi lavora soprattutto il soleo. Però in 12 settimane (risonanza, Kinoshita 2023) il soleo cresce in modo simile da seduti e in piedi: il calf seduto non dà più crescita del soleo."
+  },
+  {
+   "nome": "Calf alla leg press",
+   "muscolo_attuale": "Polpacci",
+   "gruppo": "polpacci",
+   "sotto_muscolo": "gastrocnemio",
+   "secondari": [
+    "soleo"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Ginocchio teso: gastrocnemio allungato e molto più stimolato (Kinoshita 2023, risonanza)."
+  },
+  {
+   "nome": "Tibialis raise",
+   "muscolo_attuale": "Altro",
+   "gruppo": "tibiali",
+   "sotto_muscolo": "tibiale_ant",
+   "secondari": [],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Panca inclinata bilanciere",
+   "muscolo_attuale": "Petto alto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_alto",
+   "secondari": [
+    "petto_medio",
+    "delt_ant",
+    "tricipiti"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "imaging",
+   "nota": "Inclinazione ottimale per il fascio clavicolare circa 30°; oltre 45° cresce soprattutto il deltoide anteriore. Un RCT con ecografia (Chaves 2020) trova più crescita del petto alto con la panca inclinata."
+  },
+  {
+   "nome": "Panca declinata bilanciere",
+   "muscolo_attuale": "Petto basso",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_medio",
+   "secondari": [
+    "petto_basso",
+    "tricipiti"
+   ],
+   "evidenza": "discordante",
+   "tipo_evidenza": "misto",
+   "nota": "Coratella 2019: sulla declinata il fascio sternocostale lavora come sulla piana, il clavicolare e il deltoide anteriore meno. Nessuno studio misura una porzione bassa separata; altri studi non vedono differenze dalla piana."
+  },
+  {
+   "nome": "Panca piana Smith",
+   "muscolo_attuale": "Petto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_medio",
+   "secondari": [
+    "delt_ant",
+    "tricipiti"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Panca inclinata Smith",
+   "muscolo_attuale": "Petto alto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_alto",
+   "secondari": [
+    "petto_medio",
+    "delt_ant",
+    "tricipiti"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Inclinazione ottimale per il fascio clavicolare circa 30°; oltre 45° cresce soprattutto il deltoide anteriore."
+  },
+  {
+   "nome": "Chest press inclinata macchina",
+   "muscolo_attuale": "Petto alto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_alto",
+   "secondari": [
+    "delt_ant",
+    "tricipiti"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Chest press a un braccio",
+   "muscolo_attuale": "Petto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_medio",
+   "secondari": [
+    "delt_ant",
+    "tricipiti",
+    "obliqui"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Croci manubri panca piana",
+   "muscolo_attuale": "Petto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_medio",
+   "secondari": [
+    "delt_ant",
+    "bicipiti"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Croci manubri panca inclinata",
+   "muscolo_attuale": "Petto alto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_alto",
+   "secondari": [
+    "delt_ant",
+    "petto_medio"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Croci ai cavi a metà altezza",
+   "muscolo_attuale": "Petto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_medio",
+   "secondari": [
+    "delt_ant"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Croce al cavo singolo",
+   "muscolo_attuale": "Petto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_medio",
+   "secondari": [
+    "delt_ant"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Svend press",
+   "muscolo_attuale": "Petto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_medio",
+   "secondari": [
+    "petto_alto",
+    "delt_ant"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Push-up declinati",
+   "muscolo_attuale": "Petto alto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_alto",
+   "secondari": [
+    "delt_ant",
+    "tricipiti",
+    "dentato_ant"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Push-up inclinati",
+   "muscolo_attuale": "Petto basso",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_basso",
+   "secondari": [
+    "tricipiti",
+    "delt_ant"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Spinta verso il basso rispetto al busto, come la panca declinata. Nessuno studio misura la porzione bassa: inferenza anatomica."
+  },
+  {
+   "nome": "Push-up presa larga",
+   "muscolo_attuale": "Petto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_medio",
+   "secondari": [
+    "delt_ant",
+    "tricipiti"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Floor press manubri",
+   "muscolo_attuale": "Petto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_medio",
+   "secondari": [
+    "tricipiti",
+    "delt_ant"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Pullover manubrio",
+   "muscolo_attuale": "Petto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_medio",
+   "secondari": [
+    "gran_dorsale",
+    "tri_lungo",
+    "grande_rotondo",
+    "dentato_ant"
+   ],
+   "evidenza": "discordante",
+   "tipo_evidenza": "misto",
+   "co_principale": [
+    "gran_dorsale"
+   ],
+   "nota": "Petto e dorsale lavorano insieme; l'EMG mostra di solito più gran pettorale. Solo il pulldown a braccia tese al cavo è un esercizio da dorsale."
+  },
+  {
+   "nome": "Chest press con elastico",
+   "muscolo_attuale": "Petto",
+   "gruppo": "petto",
+   "sotto_muscolo": "petto_medio",
+   "secondari": [
+    "delt_ant",
+    "tricipiti",
+    "dentato_ant"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Lat machine presa stretta",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "romboidi",
+    "trap_medio",
+    "bicipiti",
+    "grande_rotondo"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "La larghezza o il tipo di presa cambia poco l'attivazione del gran dorsale; la presa supina aumenta il bicipite."
+  },
+  {
+   "nome": "Lat machine presa inversa",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "bicipiti",
+    "brachiale",
+    "trap_inf"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "La larghezza o il tipo di presa cambia poco l'attivazione del gran dorsale; la presa supina aumenta il bicipite."
+  },
+  {
+   "nome": "Pulldown a braccia tese",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "grande_rotondo",
+    "tri_lungo",
+    "delt_post",
+    "petto_basso"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Trazioni presa neutra",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "grande_rotondo",
+    "trap_inf",
+    "romboidi",
+    "bicipiti",
+    "brachiale",
+    "brachioradiale"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "La larghezza o il tipo di presa cambia poco l'attivazione del gran dorsale; la presa supina aumenta il bicipite."
+  },
+  {
+   "nome": "Trazioni assistite",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "grande_rotondo",
+    "trap_inf",
+    "romboidi",
+    "bicipiti",
+    "brachiale"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Trazioni negative",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "grande_rotondo",
+    "trap_inf",
+    "romboidi",
+    "bicipiti",
+    "brachiale"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Rematore Pendlay",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "trap_medio",
+    "romboidi",
+    "delt_post",
+    "bicipiti",
+    "erettori"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Gomiti vicini al busto: più gran dorsale; gomiti larghi (60-90°): più trapezio medio, romboidi e deltoide posteriore. L'EMG distingue poco tra varianti."
+  },
+  {
+   "nome": "Rematore Yates",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "bicipiti",
+    "trap_medio",
+    "romboidi",
+    "erettori"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Gomiti vicini al busto: più gran dorsale; gomiti larghi (60-90°): più trapezio medio, romboidi e deltoide posteriore. L'EMG distingue poco tra varianti."
+  },
+  {
+   "nome": "Rematore manubri su panca inclinata",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "trap_medio",
+    "romboidi",
+    "delt_post",
+    "bicipiti"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Gomiti vicini al busto: più gran dorsale; gomiti larghi (60-90°): più trapezio medio, romboidi e deltoide posteriore. L'EMG distingue poco tra varianti."
+  },
+  {
+   "nome": "Rematore al cavo a un braccio",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "trap_medio",
+    "romboidi",
+    "delt_post",
+    "bicipiti"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Gomiti vicini al busto: più gran dorsale; gomiti larghi (60-90°): più trapezio medio, romboidi e deltoide posteriore. L'EMG distingue poco tra varianti."
+  },
+  {
+   "nome": "Rematore macchina",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "trap_medio",
+    "romboidi",
+    "delt_post",
+    "bicipiti"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Gomiti vicini al busto: più gran dorsale; gomiti larghi (60-90°): più trapezio medio, romboidi e deltoide posteriore. L'EMG distingue poco tra varianti."
+  },
+  {
+   "nome": "Rematore macchina a un braccio",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "trap_medio",
+    "romboidi",
+    "delt_post",
+    "bicipiti"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Gomiti vicini al busto: più gran dorsale; gomiti larghi (60-90°): più trapezio medio, romboidi e deltoide posteriore. L'EMG distingue poco tra varianti."
+  },
+  {
+   "nome": "Seal row",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "trap_medio",
+    "romboidi",
+    "delt_post",
+    "bicipiti"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Gomiti vicini al busto: più gran dorsale; gomiti larghi (60-90°): più trapezio medio, romboidi e deltoide posteriore. L'EMG distingue poco tra varianti."
+  },
+  {
+   "nome": "Rematore inverso",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "trap_medio",
+    "romboidi",
+    "delt_post",
+    "bicipiti",
+    "retto_addome"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Gomiti vicini al busto: più gran dorsale; gomiti larghi (60-90°): più trapezio medio, romboidi e deltoide posteriore. L'EMG distingue poco tra varianti."
+  },
+  {
+   "nome": "Meadows row",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "trap_medio",
+    "romboidi",
+    "delt_post",
+    "bicipiti"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Gomiti vicini al busto: più gran dorsale; gomiti larghi (60-90°): più trapezio medio, romboidi e deltoide posteriore. L'EMG distingue poco tra varianti."
+  },
+  {
+   "nome": "Rematore con elastico",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "trap_medio",
+    "romboidi",
+    "delt_post",
+    "bicipiti"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Gomiti vicini al busto: più gran dorsale; gomiti larghi (60-90°): più trapezio medio, romboidi e deltoide posteriore. L'EMG distingue poco tra varianti."
+  },
+  {
+   "nome": "Stacco da terra",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "erettori",
+    "femorali",
+    "vasti",
+    "grande_adduttore",
+    "trap_sup",
+    "flessori_polso"
+   ],
+   "evidenza": "discordante",
+   "tipo_evidenza": "misto",
+   "nota": "Muscolo principale = quello che produce il movimento (momento all'anca). Gli erettori spinali hanno l'EMG più alta nelle revisioni, ma lavorano in isometria per tenere la colonna: sono stabilizzatori. Mancano studi di crescita."
+  },
+  {
+   "nome": "Rack pull",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "erettori",
+    "trap_sup",
+    "femorali",
+    "flessori_polso"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Muscolo principale = quello che produce il movimento (momento all'anca). Gli erettori spinali hanno l'EMG più alta nelle revisioni, ma lavorano in isometria per tenere la colonna: sono stabilizzatori. Mancano studi di crescita."
+  },
+  {
+   "nome": "Pullover macchina",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "grande_rotondo",
+    "tri_lungo",
+    "petto_basso"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Shrugs con bilanciere",
+   "muscolo_attuale": "Trapezio",
+   "gruppo": "trapezio",
+   "sotto_muscolo": "trap_sup",
+   "secondari": [
+    "flessori_polso",
+    "trap_medio"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Shrugs alla macchina",
+   "muscolo_attuale": "Trapezio",
+   "gruppo": "trapezio",
+   "sotto_muscolo": "trap_sup",
+   "secondari": [
+    "trap_medio"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Kelso shrug",
+   "muscolo_attuale": "Trapezio",
+   "gruppo": "trapezio",
+   "sotto_muscolo": "trap_medio",
+   "secondari": [
+    "romboidi",
+    "trap_inf",
+    "delt_post"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Tirata al mento con cavo",
+   "muscolo_attuale": "Trapezio",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_lat",
+   "secondari": [
+    "trap_sup",
+    "delt_ant",
+    "bicipiti"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Con presa larga il deltoide laterale lavora più del trapezio alto (EMG); con presa stretta cresce il trapezio."
+  },
+  {
+   "nome": "Arnold press",
+   "muscolo_attuale": "Deltoidi anteriori",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_ant",
+   "secondari": [
+    "delt_lat",
+    "tricipiti",
+    "trap_sup"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Shoulder press macchina",
+   "muscolo_attuale": "Deltoidi anteriori",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_ant",
+   "secondari": [
+    "delt_lat",
+    "tricipiti"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Lento avanti Smith",
+   "muscolo_attuale": "Deltoidi anteriori",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_ant",
+   "secondari": [
+    "delt_lat",
+    "tricipiti",
+    "trap_sup"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Landmine press",
+   "muscolo_attuale": "Deltoidi anteriori",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_ant",
+   "secondari": [
+    "petto_alto",
+    "tricipiti",
+    "dentato_ant"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Push press",
+   "muscolo_attuale": "Deltoidi anteriori",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_ant",
+   "secondari": [
+    "tricipiti",
+    "delt_lat",
+    "trap_sup",
+    "vasti",
+    "gluteo_grande"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Alzate frontali ai cavi",
+   "muscolo_attuale": "Deltoidi anteriori",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_ant",
+   "secondari": [
+    "petto_alto",
+    "delt_lat"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Pike push-up",
+   "muscolo_attuale": "Deltoidi anteriori",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_ant",
+   "secondari": [
+    "tricipiti",
+    "petto_alto",
+    "trap_sup",
+    "dentato_ant"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Alzate laterali sedute",
+   "muscolo_attuale": "Deltoidi laterali",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_lat",
+   "secondari": [
+    "delt_ant",
+    "trap_sup",
+    "cuffia"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Alzate laterali su panca inclinata",
+   "muscolo_attuale": "Deltoidi laterali",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_lat",
+   "secondari": [
+    "cuffia",
+    "trap_sup"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Alzate laterali con elastico",
+   "muscolo_attuale": "Deltoidi laterali",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_lat",
+   "secondari": [
+    "delt_ant",
+    "trap_sup",
+    "cuffia"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Tirata al mento manubri",
+   "muscolo_attuale": "Deltoidi laterali",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_lat",
+   "secondari": [
+    "trap_sup",
+    "delt_ant",
+    "bicipiti"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Y raise ai cavi",
+   "muscolo_attuale": "Deltoidi laterali",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_lat",
+   "secondari": [
+    "trap_inf",
+    "delt_post"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "In piedi al cavo, braccia a Y: il deltoide laterale solleva il braccio, il trapezio basso ruota la scapola verso l'alto. Le prove EMG sul trapezio basso riguardano la Y da proni, non al cavo: attribuzione debole."
+  },
+  {
+   "nome": "Reverse fly ai cavi",
+   "muscolo_attuale": "Deltoidi posteriori",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_post",
+   "secondari": [
+    "trap_medio",
+    "romboidi",
+    "cuffia"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Reverse fly su panca inclinata",
+   "muscolo_attuale": "Deltoidi posteriori",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_post",
+   "secondari": [
+    "trap_medio",
+    "romboidi",
+    "cuffia"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Rematore alto al cavo",
+   "muscolo_attuale": "Deltoidi posteriori",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_post",
+   "secondari": [
+    "trap_medio",
+    "trap_inf",
+    "romboidi",
+    "cuffia"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Face pull con elastico",
+   "muscolo_attuale": "Deltoidi posteriori",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_post",
+   "secondari": [
+    "trap_medio",
+    "trap_inf",
+    "romboidi",
+    "cuffia"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Extrarotazione ai cavi",
+   "muscolo_attuale": "Deltoidi posteriori",
+   "gruppo": "spalle",
+   "sotto_muscolo": "cuffia",
+   "secondari": [
+    "delt_post"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Rotazione esterna a gomito al fianco: lavorano soprattutto infraspinato e piccolo rotondo (EMG riabilitativo)."
+  },
+  {
+   "nome": "Curl bilanciere dritto",
+   "muscolo_attuale": "Bicipiti",
+   "gruppo": "bicipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "brachiale",
+    "brachioradiale"
+   ],
+   "evidenza": "forte",
+   "tipo_evidenza": "imaging",
+   "nota": "Con il braccio lungo il busto i due capi lavorano in modo simile; nessuna porzione prevale in modo dimostrato."
+  },
+  {
+   "nome": "Curl manubri simultaneo",
+   "muscolo_attuale": "Bicipiti",
+   "gruppo": "bicipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "brachiale",
+    "brachioradiale"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Con il braccio lungo il busto i due capi lavorano in modo simile; nessuna porzione prevale in modo dimostrato."
+  },
+  {
+   "nome": "Curl ai cavi",
+   "muscolo_attuale": "Bicipiti",
+   "gruppo": "bicipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "brachiale",
+    "brachioradiale"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Con il braccio lungo il busto i due capi lavorano in modo simile; nessuna porzione prevale in modo dimostrato."
+  },
+  {
+   "nome": "Curl al cavo singolo",
+   "muscolo_attuale": "Bicipiti",
+   "gruppo": "bicipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "brachiale",
+    "brachioradiale"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Con il braccio lungo il busto i due capi lavorano in modo simile; nessuna porzione prevale in modo dimostrato."
+  },
+  {
+   "nome": "Curl alla macchina",
+   "muscolo_attuale": "Bicipiti",
+   "gruppo": "bicipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "brachiale",
+    "brachioradiale"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+  },
+  {
+   "nome": "Curl con elastico",
+   "muscolo_attuale": "Bicipiti",
+   "gruppo": "bicipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "brachiale",
+    "brachioradiale"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Con il braccio lungo il busto i due capi lavorano in modo simile; nessuna porzione prevale in modo dimostrato."
+  },
+  {
+   "nome": "Drag curl",
+   "muscolo_attuale": "Bicipiti (capo lungo)",
+   "gruppo": "bicipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "brachiale",
+    "brachioradiale"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+  },
+  {
+   "nome": "Curl concentrato al cavo",
+   "muscolo_attuale": "Bicipiti (capo breve)",
+   "gruppo": "bicipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "brachiale",
+    "brachioradiale"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+  },
+  {
+   "nome": "Curl Zottman",
+   "muscolo_attuale": "Brachiale",
+   "gruppo": "bicipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "brachioradiale",
+    "brachiale",
+    "estensori_polso"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Salita a palmi in su (bicipite), discesa a palmi in giù (brachioradiale ed estensori)."
+  },
+  {
+   "nome": "Hammer curl alla corda",
+   "muscolo_attuale": "Brachiale",
+   "gruppo": "bicipiti",
+   "sotto_muscolo": "brachiale",
+   "secondari": [
+    "brachioradiale",
+    "bicipiti"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Cross body hammer curl",
+   "muscolo_attuale": "Brachiale",
+   "gruppo": "bicipiti",
+   "sotto_muscolo": "brachiale",
+   "secondari": [
+    "brachioradiale",
+    "bicipiti"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Pushdown barra dritta",
+   "muscolo_attuale": "Tricipiti",
+   "gruppo": "tricipiti",
+   "sotto_muscolo": null,
+   "secondari": [],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Con spalla neutra o estesa il capo lungo è accorciato, ma nessuno studio dimostra che il capo laterale o mediale prevalga: tricipite intero."
+  },
+  {
+   "nome": "Pushdown presa inversa",
+   "muscolo_attuale": "Tricipiti",
+   "gruppo": "tricipiti",
+   "sotto_muscolo": null,
+   "secondari": [],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "L'idea che la presa inversa colpisca il capo mediale non ha prove."
+  },
+  {
+   "nome": "Overhead extension manubrio a un braccio",
+   "muscolo_attuale": "Tricipiti (capo lungo)",
+   "gruppo": "tricipiti",
+   "sotto_muscolo": "tri_lungo",
+   "secondari": [
+    "tri_laterale",
+    "tri_mediale"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Braccia sopra la testa: capo lungo allungato. Maeo 2022 (risonanza): crescita del capo lungo circa 1,5 volte maggiore rispetto al pushdown."
+  },
+  {
+   "nome": "Overhead extension con elastico",
+   "muscolo_attuale": "Tricipiti (capo lungo)",
+   "gruppo": "tricipiti",
+   "sotto_muscolo": "tri_lungo",
+   "secondari": [
+    "tri_laterale",
+    "tri_mediale"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Braccia sopra la testa: capo lungo allungato. Maeo 2022 (risonanza): crescita del capo lungo circa 1,5 volte maggiore rispetto al pushdown."
+  },
+  {
+   "nome": "Skull breaker manubri",
+   "muscolo_attuale": "Tricipiti",
+   "gruppo": "tricipiti",
+   "sotto_muscolo": null,
+   "secondari": [],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "JM press",
+   "muscolo_attuale": "Tricipiti",
+   "gruppo": "tricipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "petto_medio",
+    "delt_ant"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Kickback manubrio",
+   "muscolo_attuale": "Tricipiti",
+   "gruppo": "tricipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "delt_post"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Con spalla neutra o estesa il capo lungo è accorciato, ma nessuno studio dimostra che il capo laterale o mediale prevalga: tricipite intero."
+  },
+  {
+   "nome": "Dip alla panca",
+   "muscolo_attuale": "Tricipiti",
+   "gruppo": "tricipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "delt_ant"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Con spalla neutra o estesa il capo lungo è accorciato, ma nessuno studio dimostra che il capo laterale o mediale prevalga: tricipite intero."
+  },
+  {
+   "nome": "Dip alla macchina",
+   "muscolo_attuale": "Tricipiti",
+   "gruppo": "tricipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "petto_basso",
+    "delt_ant"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Con spalla neutra o estesa il capo lungo è accorciato, ma nessuno studio dimostra che il capo laterale o mediale prevalga: tricipite intero."
+  },
+  {
+   "nome": "Push-up presa stretta",
+   "muscolo_attuale": "Tricipiti",
+   "gruppo": "tricipiti",
+   "sotto_muscolo": null,
+   "secondari": [
+    "petto_medio",
+    "delt_ant",
+    "dentato_ant"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Tricipiti alla macchina",
+   "muscolo_attuale": "Tricipiti",
+   "gruppo": "tricipiti",
+   "sotto_muscolo": null,
+   "secondari": [],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Wrist curl dietro la schiena",
+   "muscolo_attuale": "Avambracci",
+   "gruppo": "avambracci",
+   "sotto_muscolo": "flessori_polso",
+   "secondari": [],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Wrist roller",
+   "muscolo_attuale": "Avambracci",
+   "gruppo": "avambracci",
+   "sotto_muscolo": "flessori_polso",
+   "secondari": [
+    "estensori_polso",
+    "delt_ant"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Appeso alla sbarra",
+   "muscolo_attuale": "Avambracci",
+   "gruppo": "avambracci",
+   "sotto_muscolo": "flessori_polso",
+   "secondari": [
+    "gran_dorsale",
+    "trap_inf"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Pinch grip con dischi",
+   "muscolo_attuale": "Avambracci",
+   "gruppo": "avambracci",
+   "sotto_muscolo": "flessori_polso",
+   "secondari": [],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Lavorano soprattutto i flessori delle dita e i muscoli del pollice."
+  },
+  {
+   "nome": "Suitcase carry",
+   "muscolo_attuale": "Avambracci",
+   "gruppo": "addome",
+   "sotto_muscolo": "obliqui",
+   "secondari": [
+    "quadrato_lombi",
+    "flessori_polso",
+    "trap_sup",
+    "gluteo_medio"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Portare il peso da un lato solo impegna soprattutto obliqui e quadrato dei lombi del lato opposto; la presa è secondaria."
+  },
+  {
+   "nome": "Serratus al cavo",
+   "muscolo_attuale": "Dentato",
+   "gruppo": "dentato",
+   "sotto_muscolo": "dentato_ant",
+   "secondari": [
+    "delt_ant",
+    "petto_medio"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Wall slide con foam roller",
+   "muscolo_attuale": "Dentato",
+   "gruppo": "dentato",
+   "sotto_muscolo": "dentato_ant",
+   "secondari": [
+    "trap_inf",
+    "trap_sup"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Crunch",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "retto_addome",
+   "secondari": [
+    "obliqui"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Crunch inverso",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "retto_addome",
+   "secondari": [
+    "obliqui",
+    "ileopsoas"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "La divisione addome alto/basso non è supportata: il retto si attiva in modo simile nelle due zone."
+  },
+  {
+   "nome": "Crunch alla macchina",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "retto_addome",
+   "secondari": [
+    "obliqui"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Hanging knee raise",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "retto_addome",
+   "secondari": [
+    "ileopsoas",
+    "obliqui",
+    "retto_femorale",
+    "flessori_polso"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "co_principale": [
+    "ileopsoas"
+   ],
+   "nota": "Il movimento è prodotto soprattutto dai flessori dell'anca (ileopsoas, EMG intramuscolare); il retto dell'addome è co-principale e stabilizza il bacino."
+  },
+  {
+   "nome": "Toes to bar",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "retto_addome",
+   "secondari": [
+    "ileopsoas",
+    "obliqui",
+    "gran_dorsale",
+    "flessori_polso"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "co_principale": [
+    "ileopsoas"
+   ],
+   "nota": "Il movimento è prodotto soprattutto dai flessori dell'anca (ileopsoas, EMG intramuscolare); il retto dell'addome è co-principale e stabilizza il bacino."
+  },
+  {
+   "nome": "Leg raises alla sedia romana",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "retto_addome",
+   "secondari": [
+    "ileopsoas",
+    "obliqui"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "co_principale": [
+    "ileopsoas"
+   ],
+   "nota": "Il movimento è prodotto soprattutto dai flessori dell'anca (ileopsoas, EMG intramuscolare); il retto dell'addome è co-principale e stabilizza il bacino."
+  },
+  {
+   "nome": "Russian twist",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "obliqui",
+   "secondari": [
+    "retto_addome",
+    "ileopsoas"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Woodchopper ai cavi",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "obliqui",
+   "secondari": [
+    "retto_addome",
+    "trasverso",
+    "delt_ant"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Plank laterale",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "obliqui",
+   "secondari": [
+    "quadrato_lombi",
+    "trasverso",
+    "gluteo_medio",
+    "retto_addome"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Hollow hold",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "retto_addome",
+   "secondari": [
+    "obliqui",
+    "trasverso",
+    "ileopsoas"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Dead bug con peso",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "retto_addome",
+   "secondari": [
+    "obliqui",
+    "trasverso"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Mountain climber",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "retto_addome",
+   "secondari": [
+    "ileopsoas",
+    "delt_ant",
+    "obliqui"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Ab wheel in ginocchio",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "retto_addome",
+   "secondari": [
+    "obliqui",
+    "trasverso",
+    "gran_dorsale"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Bicicletta",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "obliqui",
+   "secondari": [
+    "retto_addome",
+    "ileopsoas"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Plank con tocco della spalla",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "obliqui",
+   "secondari": [
+    "trasverso",
+    "retto_addome",
+    "delt_ant",
+    "gluteo_medio"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Iperestensioni inverse",
+   "muscolo_attuale": "Lombari",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "femorali",
+    "erettori"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Il busto è fermo e si estende l'anca: lavorano soprattutto glutei e femorali, come nel «Reverse hyper ai cavi»."
+  },
+  {
+   "nome": "Bird dog con peso",
+   "muscolo_attuale": "Lombari",
+   "gruppo": "lombari",
+   "sotto_muscolo": "erettori",
+   "secondari": [
+    "gluteo_grande",
+    "gluteo_medio",
+    "obliqui",
+    "delt_post"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Back extension 45° con peso",
+   "muscolo_attuale": "Lombari",
+   "gruppo": "lombari",
+   "sotto_muscolo": "erettori",
+   "secondari": [
+    "femorali",
+    "gluteo_grande"
+   ],
+   "evidenza": "discordante",
+   "tipo_evidenza": "misto",
+   "nota": "In uno studio con risonanza (Bourne 2017) un esercizio di estensione d'anca ha fatto crescere i femorali, soprattutto il capo lungo del bicipite femorale. L'EMG vede molto lavoro degli erettori soprattutto se la schiena si arrotonda: il muscolo principale dipende dall'esecuzione."
+  },
+  {
+   "nome": "Squat Smith",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "gluteo_grande",
+    "grande_adduttore",
+    "soleo"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Lo squat fa crescere i vasti ma quasi non il retto femorale; in profondità crescono anche grande gluteo e adduttori (Kubo 2019, risonanza). I femorali quasi non crescono."
+  },
+  {
+   "nome": "Goblet squat",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "gluteo_grande",
+    "grande_adduttore",
+    "soleo",
+    "erettori"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Lo squat fa crescere i vasti ma quasi non il retto femorale; in profondità crescono anche grande gluteo e adduttori (Kubo 2019, risonanza). I femorali quasi non crescono."
+  },
+  {
+   "nome": "Squat con kettlebell",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "gluteo_grande",
+    "grande_adduttore",
+    "soleo",
+    "erettori"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Lo squat fa crescere i vasti ma quasi non il retto femorale; in profondità crescono anche grande gluteo e adduttori (Kubo 2019, risonanza). I femorali quasi non crescono."
+  },
+  {
+   "nome": "Pendulum squat",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "gluteo_grande",
+    "grande_adduttore"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Belt squat",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "gluteo_grande",
+    "grande_adduttore"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Leg press a un piede",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "retto_femorale",
+    "gluteo_grande",
+    "gluteo_medio"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Leg extension a una gamba",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "retto_femorale",
+   "secondari": [
+    "vasti"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "imaging",
+   "nota": "Vedi «Leg extension»."
+  },
+  {
+   "nome": "Affondi in avanti",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "gluteo_grande",
+    "grande_adduttore",
+    "gluteo_medio"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Affondi statici",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "gluteo_grande",
+    "grande_adduttore",
+    "gluteo_medio"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Affondi al Smith",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "gluteo_grande",
+    "grande_adduttore"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Squat a corpo libero",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "gluteo_grande",
+    "grande_adduttore",
+    "soleo"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Lo squat fa crescere i vasti ma quasi non il retto femorale; in profondità crescono anche grande gluteo e adduttori (Kubo 2019, risonanza). I femorali quasi non crescono."
+  },
+  {
+   "nome": "Pistol squat",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "gluteo_grande",
+    "gluteo_medio",
+    "grande_adduttore"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Wall sit",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "retto_femorale"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Step-up frontale alto",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "gluteo_grande",
+    "gluteo_medio"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Quasi uguale a «Step-up» (classificato Glutei): valutare se unirli."
+  },
+  {
+   "nome": "Spanish squat con elastico",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "retto_femorale"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Stacco rumeno manubri",
+   "muscolo_attuale": "Femorali",
+   "gruppo": "femorali",
+   "sotto_muscolo": null,
+   "secondari": [
+    "gluteo_grande",
+    "grande_adduttore",
+    "erettori"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Femorali senza un capo prevalente: un'analisi indica il semitendinoso, l'EMG ad alta densità non vede differenze, e l'unico studio di crescita (Bourne 2017, risonanza) riguarda l'estensione d'anca a 45° e favorisce il capo lungo del bicipite femorale. Glutei e grande adduttore lavorano molto."
+  },
+  {
+   "nome": "Stacco rumeno a una gamba",
+   "muscolo_attuale": "Femorali",
+   "gruppo": "femorali",
+   "sotto_muscolo": null,
+   "secondari": [
+    "gluteo_grande",
+    "gluteo_medio"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Femorali senza un capo prevalente: un'analisi indica il semitendinoso, l'EMG ad alta densità non vede differenze, e l'unico studio di crescita (Bourne 2017, risonanza) riguarda l'estensione d'anca a 45° e favorisce il capo lungo del bicipite femorale. Glutei e grande adduttore lavorano molto."
+  },
+  {
+   "nome": "Leg curl in piedi",
+   "muscolo_attuale": "Femorali",
+   "gruppo": "femorali",
+   "sotto_muscolo": "semitendinoso",
+   "secondari": [
+    "bic_femorale",
+    "gastrocnemio"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "I leg curl colpiscono soprattutto semitendinoso e capo breve del bicipite femorale (EMG ad alta densità); da seduti crescono di più i biarticolari (risonanza)."
+  },
+  {
+   "nome": "Leg curl con fitball",
+   "muscolo_attuale": "Femorali",
+   "gruppo": "femorali",
+   "sotto_muscolo": "semitendinoso",
+   "secondari": [
+    "bic_femorale",
+    "gluteo_grande",
+    "gastrocnemio"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "I leg curl colpiscono soprattutto semitendinoso e capo breve del bicipite femorale (EMG ad alta densità); da seduti crescono di più i biarticolari (risonanza)."
+  },
+  {
+   "nome": "Glute ham raise",
+   "muscolo_attuale": "Femorali",
+   "gruppo": "femorali",
+   "sotto_muscolo": "semitendinoso",
+   "secondari": [
+    "bic_femorale",
+    "gastrocnemio",
+    "gluteo_grande"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Kettlebell swing",
+   "muscolo_attuale": "Femorali",
+   "gruppo": "femorali",
+   "sotto_muscolo": null,
+   "secondari": [
+    "gluteo_grande",
+    "erettori"
+   ],
+   "evidenza": "discordante",
+   "tipo_evidenza": "misto",
+   "nota": "Gli studi EMG vedono femorali e glutei entrambi molto attivi; prevalenza incerta."
+  },
+  {
+   "nome": "Stacco con trap bar",
+   "muscolo_attuale": "Femorali",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "gluteo_grande",
+    "femorali",
+    "erettori",
+    "trap_sup",
+    "flessori_polso"
+   ],
+   "evidenza": "discordante",
+   "tipo_evidenza": "misto",
+   "nota": "Con la trap bar lavorano più i quadricipiti e meno femorali ed erettori rispetto allo stacco classico (EMG); rimane un esercizio di anca e ginocchio insieme."
+  },
+  {
+   "nome": "Leg curl con elastico",
+   "muscolo_attuale": "Femorali",
+   "gruppo": "femorali",
+   "sotto_muscolo": "semitendinoso",
+   "secondari": [
+    "bic_femorale",
+    "gastrocnemio"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "I leg curl colpiscono soprattutto semitendinoso e capo breve del bicipite femorale (EMG ad alta densità); da seduti crescono di più i biarticolari (risonanza)."
+  },
+  {
+   "nome": "Hip thrust macchina",
+   "muscolo_attuale": "Glutei",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "femorali",
+    "grande_adduttore",
+    "vasti"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Hip thrust Smith",
+   "muscolo_attuale": "Glutei",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "femorali",
+    "grande_adduttore",
+    "vasti"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Hip thrust a una gamba",
+   "muscolo_attuale": "Glutei",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "gluteo_medio",
+    "femorali"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Glute bridge con bilanciere",
+   "muscolo_attuale": "Glutei",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "femorali",
+    "grande_adduttore"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Pull-through al cavo",
+   "muscolo_attuale": "Glutei",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "femorali",
+    "erettori"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Kickback alla macchina",
+   "muscolo_attuale": "Glutei",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "femorali",
+    "gluteo_medio"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Abduzioni ai cavi",
+   "muscolo_attuale": "Glutei",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_medio",
+   "secondari": [
+    "gluteo_piccolo",
+    "gluteo_grande",
+    "tfl"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Abduzioni con elastico",
+   "muscolo_attuale": "Glutei",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_medio",
+   "secondari": [
+    "gluteo_grande",
+    "gluteo_piccolo"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Da seduti lavorano anche le fibre alte del grande gluteo."
+  },
+  {
+   "nome": "Frog pump",
+   "muscolo_attuale": "Glutei",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "gluteo_medio"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Affondi laterali",
+   "muscolo_attuale": "Glutei",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "vasti",
+    "adduttori"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Curtsy lunge",
+   "muscolo_attuale": "Glutei",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "gluteo_medio",
+    "vasti",
+    "adduttori"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Monster walk",
+   "muscolo_attuale": "Glutei",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_medio",
+   "secondari": [
+    "gluteo_piccolo",
+    "tfl",
+    "gluteo_grande"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Reverse hyper ai cavi",
+   "muscolo_attuale": "Glutei",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "femorali",
+    "erettori"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Adduzioni ai cavi",
+   "muscolo_attuale": "Adduttori",
+   "gruppo": "adduttori",
+   "sotto_muscolo": "adduttore_lungo",
+   "secondari": [
+    "grande_adduttore"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Adduzioni con elastico",
+   "muscolo_attuale": "Adduttori",
+   "gruppo": "adduttori",
+   "sotto_muscolo": "adduttore_lungo",
+   "secondari": [
+    "grande_adduttore"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Cossack squat con peso",
+   "muscolo_attuale": "Adduttori",
+   "gruppo": "adduttori",
+   "sotto_muscolo": "grande_adduttore",
+   "secondari": [
+    "vasti",
+    "gluteo_grande",
+    "adduttore_lungo"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Adduzioni a terra",
+   "muscolo_attuale": "Adduttori",
+   "gruppo": "adduttori",
+   "sotto_muscolo": "adduttore_lungo",
+   "secondari": [
+    "grande_adduttore"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Squeeze con pallone",
+   "muscolo_attuale": "Adduttori",
+   "gruppo": "adduttori",
+   "sotto_muscolo": "adduttore_lungo",
+   "secondari": [
+    "grande_adduttore"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Calf al Smith",
+   "muscolo_attuale": "Polpacci",
+   "gruppo": "polpacci",
+   "sotto_muscolo": "gastrocnemio",
+   "secondari": [
+    "soleo"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Ginocchio teso: gastrocnemio allungato e molto più stimolato (Kinoshita 2023, risonanza)."
+  },
+  {
+   "nome": "Calf su gradino a una gamba",
+   "muscolo_attuale": "Polpacci",
+   "gruppo": "polpacci",
+   "sotto_muscolo": "gastrocnemio",
+   "secondari": [
+    "soleo"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Ginocchio teso: gastrocnemio allungato e molto più stimolato (Kinoshita 2023, risonanza)."
+  },
+  {
+   "nome": "Calf con manubri",
+   "muscolo_attuale": "Polpacci",
+   "gruppo": "polpacci",
+   "sotto_muscolo": "gastrocnemio",
+   "secondari": [
+    "soleo"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Ginocchio teso: gastrocnemio allungato e molto più stimolato (Kinoshita 2023, risonanza)."
+  },
+  {
+   "nome": "Donkey calf",
+   "muscolo_attuale": "Polpacci",
+   "gruppo": "polpacci",
+   "sotto_muscolo": "gastrocnemio",
+   "secondari": [
+    "soleo"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Ginocchio teso: gastrocnemio allungato e molto più stimolato (Kinoshita 2023, risonanza)."
+  },
+  {
+   "nome": "Calf seduto con manubri",
+   "muscolo_attuale": "Polpacci",
+   "gruppo": "polpacci",
+   "sotto_muscolo": "soleo",
+   "secondari": [
+    "gastrocnemio"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "imaging",
+   "nota": "Come il calf seduto: lavora soprattutto il soleo, ma il soleo non cresce più che col calf in piedi (Kinoshita 2023)."
+  },
+  {
+   "nome": "Saltelli sul posto",
+   "muscolo_attuale": "Polpacci",
+   "gruppo": "polpacci",
+   "sotto_muscolo": null,
+   "secondari": [
+    "vasti",
+    "gluteo_grande"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Turkish get-up",
+   "muscolo_attuale": "Altro",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_ant",
+   "secondari": [
+    "cuffia",
+    "obliqui",
+    "gluteo_grande",
+    "tricipiti",
+    "trap_sup"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "corpo_intero": true
+  },
+  {
+   "nome": "Kettlebell clean",
+   "muscolo_attuale": "Altro",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "femorali",
+    "trap_sup",
+    "erettori",
+    "flessori_polso"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "corpo_intero": true
+  },
+  {
+   "nome": "Kettlebell snatch",
+   "muscolo_attuale": "Altro",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "femorali",
+    "delt_ant",
+    "trap_sup",
+    "erettori"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "corpo_intero": true
+  },
+  {
+   "nome": "Thruster",
+   "muscolo_attuale": "Altro",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "delt_ant",
+    "tricipiti",
+    "gluteo_grande",
+    "trap_sup"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "corpo_intero": true
+  },
+  {
+   "nome": "Burpee",
+   "muscolo_attuale": "Altro",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "petto_medio",
+    "tricipiti",
+    "delt_ant",
+    "gluteo_grande",
+    "polpacci"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "corpo_intero": true
+  },
+  {
+   "nome": "Sled push",
+   "muscolo_attuale": "Altro",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "gluteo_grande",
+    "gastrocnemio",
+    "delt_ant",
+    "tricipiti"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "corpo_intero": true
+  },
+  {
+   "nome": "Battle rope",
+   "muscolo_attuale": "Altro",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_ant",
+   "secondari": [
+    "delt_lat",
+    "bicipiti",
+    "tricipiti",
+    "obliqui",
+    "avambracci"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "corpo_intero": true
+  },
+  {
+   "nome": "Box jump",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "gluteo_grande",
+    "gastrocnemio",
+    "soleo"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  },
+  {
+   "nome": "Clean con bilanciere",
+   "muscolo_attuale": "Altro",
+   "gruppo": "glutei",
+   "sotto_muscolo": "gluteo_grande",
+   "secondari": [
+    "femorali",
+    "vasti",
+    "trap_sup",
+    "erettori",
+    "gastrocnemio"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "corpo_intero": true
+  },
+  {
+   "nome": "Kettlebell goblet lunge",
+   "muscolo_attuale": "Quadricipiti",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
+   "secondari": [
+    "gluteo_grande",
+    "grande_adduttore",
+    "gluteo_medio"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Kettlebell rematore",
+   "muscolo_attuale": "Schiena",
+   "gruppo": "dorsali",
+   "sotto_muscolo": "gran_dorsale",
+   "secondari": [
+    "trap_medio",
+    "romboidi",
+    "delt_post",
+    "bicipiti"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Gomiti vicini al busto: più gran dorsale; gomiti larghi (60-90°): più trapezio medio, romboidi e deltoide posteriore. L'EMG distingue poco tra varianti."
+  },
+  {
+   "nome": "Kettlebell press",
+   "muscolo_attuale": "Deltoidi anteriori",
+   "gruppo": "spalle",
+   "sotto_muscolo": "delt_ant",
+   "secondari": [
+    "delt_lat",
+    "tricipiti",
+    "trap_sup",
+    "dentato_ant"
+   ],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg"
+  },
+  {
+   "nome": "Windmill con kettlebell",
+   "muscolo_attuale": "Addome",
+   "gruppo": "addome",
+   "sotto_muscolo": "obliqui",
+   "secondari": [
+    "gluteo_medio",
+    "femorali",
+    "quadrato_lombi",
+    "cuffia"
+   ],
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica"
+  }
+ ],
+ "cambi": [
+  {
+   "nome": "Curl su panca inclinata",
+   "tipo": "sotto_muscolo",
+   "da": "Bicipiti (capo lungo)",
+   "a": "Bicipiti",
+   "evidenza": "discordante",
+   "motivo": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+  },
+  {
+   "nome": "Bayesian curl ai cavi",
+   "tipo": "sotto_muscolo",
+   "da": "Bicipiti (capo lungo)",
+   "a": "Bicipiti",
+   "evidenza": "debole",
+   "motivo": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+  },
+  {
+   "nome": "Spider curl",
+   "tipo": "sotto_muscolo",
+   "da": "Bicipiti (capo breve)",
+   "a": "Bicipiti",
+   "evidenza": "debole",
+   "motivo": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+  },
+  {
+   "nome": "Curl alla Scott",
+   "tipo": "sotto_muscolo",
+   "da": "Bicipiti (capo breve)",
+   "a": "Bicipiti",
+   "evidenza": "discordante",
+   "motivo": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+  },
+  {
+   "nome": "Chin-up",
+   "tipo": "gruppo",
+   "da": "Bicipiti",
+   "a": "Dorsali › Gran dorsale",
+   "evidenza": "moderata",
+   "motivo": "Lavora molto anche il bicipite (più che nelle trazioni prone), ma il gran dorsale resta il motore principale."
+  },
+  {
+   "nome": "Good morning",
+   "tipo": "gruppo",
+   "da": "Lombari",
+   "a": "Femorali",
+   "evidenza": "discordante",
+   "motivo": "Cerniera d'anca con carico sulla schiena: femorali e glutei muovono, gli erettori tengono la colonna. Negli esercizi a cerniera dell'anca l'attivazione dei femorali è più uniforme che nel leg curl; gli esercizi di estensione d'anca fanno crescere di più il capo lungo del bicipite femorale (Bourne 2017, risonanza). Anche glutei e grande adduttore lavorano molto."
+  },
+  {
+   "nome": "Squat sumo",
+   "tipo": "gruppo",
+   "da": "Adduttori",
+   "a": "Quadricipiti › Vasti",
+   "evidenza": "discordante",
+   "motivo": "Il passo largo aumenta poco adduttori e glutei; i quadricipiti restano i principali. Gli adduttori crescono soprattutto con la profondità, non con la larghezza."
+  },
+  {
+   "nome": "Tibialis raise",
+   "tipo": "gruppo",
+   "da": "Altro",
+   "a": "Tibiali › Tibiale anteriore",
+   "evidenza": "moderata",
+   "motivo": null
+  },
+  {
+   "nome": "Panca declinata bilanciere",
+   "tipo": "sotto_muscolo",
+   "da": "Petto basso",
+   "a": "Petto › Petto centrale",
+   "evidenza": "discordante",
+   "motivo": "Coratella 2019: sulla declinata il fascio sternocostale lavora come sulla piana, il clavicolare e il deltoide anteriore meno. Nessuno studio misura una porzione bassa separata; altri studi non vedono differenze dalla piana."
+  },
+  {
+   "nome": "Stacco da terra",
+   "tipo": "gruppo",
+   "da": "Schiena",
+   "a": "Glutei › Grande gluteo",
+   "evidenza": "discordante",
+   "motivo": "Muscolo principale = quello che produce il movimento (momento all'anca). Gli erettori spinali hanno l'EMG più alta nelle revisioni, ma lavorano in isometria per tenere la colonna: sono stabilizzatori. Mancano studi di crescita."
+  },
+  {
+   "nome": "Rack pull",
+   "tipo": "gruppo",
+   "da": "Schiena",
+   "a": "Glutei › Grande gluteo",
+   "evidenza": "debole",
+   "motivo": "Muscolo principale = quello che produce il movimento (momento all'anca). Gli erettori spinali hanno l'EMG più alta nelle revisioni, ma lavorano in isometria per tenere la colonna: sono stabilizzatori. Mancano studi di crescita."
+  },
+  {
+   "nome": "Tirata al mento con cavo",
+   "tipo": "gruppo",
+   "da": "Trapezio",
+   "a": "Spalle › Deltoide laterale",
+   "evidenza": "moderata",
+   "motivo": "Con presa larga il deltoide laterale lavora più del trapezio alto (EMG); con presa stretta cresce il trapezio."
+  },
+  {
+   "nome": "Extrarotazione ai cavi",
+   "tipo": "sotto_muscolo",
+   "da": "Deltoidi posteriori",
+   "a": "Spalle › Cuffia dei rotatori",
+   "evidenza": "moderata",
+   "motivo": "Rotazione esterna a gomito al fianco: lavorano soprattutto infraspinato e piccolo rotondo (EMG riabilitativo)."
+  },
+  {
+   "nome": "Drag curl",
+   "tipo": "sotto_muscolo",
+   "da": "Bicipiti (capo lungo)",
+   "a": "Bicipiti",
+   "evidenza": "debole",
+   "motivo": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+  },
+  {
+   "nome": "Curl concentrato al cavo",
+   "tipo": "sotto_muscolo",
+   "da": "Bicipiti (capo breve)",
+   "a": "Bicipiti",
+   "evidenza": "debole",
+   "motivo": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+  },
+  {
+   "nome": "Curl Zottman",
+   "tipo": "sotto_muscolo",
+   "da": "Brachiale",
+   "a": "Bicipiti",
+   "evidenza": "debole",
+   "motivo": "Salita a palmi in su (bicipite), discesa a palmi in giù (brachioradiale ed estensori)."
+  },
+  {
+   "nome": "Suitcase carry",
+   "tipo": "gruppo",
+   "da": "Avambracci",
+   "a": "Addome › Obliqui",
+   "evidenza": "moderata",
+   "motivo": "Portare il peso da un lato solo impegna soprattutto obliqui e quadrato dei lombi del lato opposto; la presa è secondaria."
+  },
+  {
+   "nome": "Iperestensioni inverse",
+   "tipo": "gruppo",
+   "da": "Lombari",
+   "a": "Glutei › Grande gluteo",
+   "evidenza": "debole",
+   "motivo": "Il busto è fermo e si estende l'anca: lavorano soprattutto glutei e femorali, come nel «Reverse hyper ai cavi»."
+  },
+  {
+   "nome": "Stacco con trap bar",
+   "tipo": "gruppo",
+   "da": "Femorali",
+   "a": "Quadricipiti › Vasti",
+   "evidenza": "discordante",
+   "motivo": "Con la trap bar lavorano più i quadricipiti e meno femorali ed erettori rispetto allo stacco classico (EMG); rimane un esercizio di anca e ginocchio insieme."
+  },
+  {
+   "nome": "Turkish get-up",
+   "tipo": "gruppo",
+   "da": "Altro",
+   "a": "Spalle › Deltoide anteriore",
+   "evidenza": "debole",
+   "motivo": null
+  },
+  {
+   "nome": "Kettlebell clean",
+   "tipo": "gruppo",
+   "da": "Altro",
+   "a": "Glutei › Grande gluteo",
+   "evidenza": "debole",
+   "motivo": null
+  },
+  {
+   "nome": "Kettlebell snatch",
+   "tipo": "gruppo",
+   "da": "Altro",
+   "a": "Glutei › Grande gluteo",
+   "evidenza": "debole",
+   "motivo": null
+  },
+  {
+   "nome": "Thruster",
+   "tipo": "gruppo",
+   "da": "Altro",
+   "a": "Quadricipiti › Vasti",
+   "evidenza": "debole",
+   "motivo": null
+  },
+  {
+   "nome": "Burpee",
+   "tipo": "gruppo",
+   "da": "Altro",
+   "a": "Quadricipiti › Vasti",
+   "evidenza": "debole",
+   "motivo": null
+  },
+  {
+   "nome": "Sled push",
+   "tipo": "gruppo",
+   "da": "Altro",
+   "a": "Quadricipiti › Vasti",
+   "evidenza": "debole",
+   "motivo": null
+  },
+  {
+   "nome": "Battle rope",
+   "tipo": "gruppo",
+   "da": "Altro",
+   "a": "Spalle › Deltoide anteriore",
+   "evidenza": "debole",
+   "motivo": null
+  },
+  {
+   "nome": "Clean con bilanciere",
+   "tipo": "gruppo",
+   "da": "Altro",
+   "a": "Glutei › Grande gluteo",
+   "evidenza": "debole",
+   "motivo": null
+  }
+ ],
+ "proposte_nuovi_esercizi": [
+  {
+   "nome": "Pulley barra larga",
+   "gruppo": "trapezio",
+   "sotto_muscolo": "trap_medio",
+   "co_principale": [
+    "romboidi",
+    "gran_dorsale"
+   ],
+   "secondari": [
+    "trap_inf",
+    "delt_post",
+    "delt_lat",
+    "bicipiti"
+   ],
+   "evidenza": "debole",
+   "nota": "Gomiti larghi: trapezio (+17-19%) e deltoide laterale (+20%) lavorano di più che con presa stretta, dove il gran dorsale lavora il 24% in più (Padovan 2025, EMG ad alta densità)."
+  }
+ ]
+}
