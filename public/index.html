@@ -298,6 +298,11 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .mck{display:flex;gap:var(--s3);align-items:center;min-height:var(--hit);padding:var(--s2) 0;border-bottom:1px solid var(--line)}.mck input{width:22px;height:22px;flex:none;accent-color:var(--acc)}
 .mck small{display:block}.mrow small{display:block;font-weight:400;color:var(--mute);font-size:var(--t-s)}.mrow{padding-top:var(--s2);padding-bottom:var(--s2)}
 .mox summary{cursor:pointer;min-height:var(--hit);display:flex;align-items:center;font-weight:700;color:var(--acc)}
+.mckw{border-bottom:1px solid var(--line);padding-bottom:var(--s1)}.mckw .mck{border-bottom:0}
+.mhow{font-size:var(--t-s);margin-top:var(--s1)}.mhow summary{cursor:pointer;color:var(--acc);font-weight:600;display:inline-block;padding:2px 0;list-style:none}.mhow summary::-webkit-details-marker{display:none}.mhow summary::after{content:' ▾'}.mhow[open] summary::after{content:' ▴'}.mhow p,.mhow ul{margin:var(--s1) 0}.mhow ul{padding-left:1.2em}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s2) var(--s3);margin:var(--s2) 0 var(--s3)}.mbox>summary{cursor:pointer;min-height:var(--hit);display:flex;align-items:center;list-style:none}.mbox>summary::-webkit-details-marker{display:none}.mbox>summary>span>b{display:block}.mbox.done{border-color:var(--acc)}
+.mrl{list-style:none;margin:0;padding:0}.mrun{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s2);border-bottom:1px solid var(--line);padding-bottom:var(--s1)}.mrun:last-child{border-bottom:0}.mrun .mck{flex:1;border-bottom:0;min-width:0}.mrun .mhow{flex-basis:100%;margin-top:0}.mrun.ok b{text-decoration:line-through;opacity:.7}
+.mtm{min-width:76px;font-variant-numeric:tabular-nums}.mtm.on{border-color:var(--acc);color:var(--acc)}
 .mq{display:inline-block;margin-top:var(--s1);font-size:var(--t-s);font-weight:600;color:var(--acc);text-decoration:underline;padding:2px 0}
 .mdh{display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap;margin:var(--s3) 0 var(--s1)}
 .mrow{display:flex;justify-content:space-between;align-items:center;min-height:var(--hit);padding:0 var(--s3);margin:0 0 var(--s2);background:var(--acc-soft);border-radius:var(--r);text-decoration:none;font-weight:600;font-size:var(--t-s)}
@@ -725,7 +730,7 @@ textarea.parin{min-height:84px;resize:vertical}
 <main>
 <section class="panel on" id="ps"><div class="phd"><h1>Scheda</h1><button type="button" class="bell" id="bell" aria-label="Notifiche" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><i aria-hidden="true"></i></button></div><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="progBody"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
 <section class="panel" id="pt"><h2>Durata stimata delle sedute</h2><div id="tempiBody"></div></section>
-<section class="panel" id="pm"><h1>Mobilità<button class="hlp" type="button" aria-expanded="false" aria-controls="pmHelp" aria-label="Come funziona">?</button></h1><div class="hlpt" id="pmHelp" hidden><p>La routine da fare prima dell’allenamento. Puoi aggiungere, modificare, togliere e riordinare gli esercizi: le modifiche si salvano da sole.</p><p>Per ogni giorno della scheda l’app consiglia gli esercizi in base ai muscoli che alleni: scegli quali fare con «Scegli esercizi». Un giorno senza mobilità la attiva con «Aggiungi mobilità».</p><p>Gli esercizi tuoi, con dosi e note, finiscono nei consigli di ogni giorno.</p></div><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="mobBody"></div><div id="mobSug"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
+<section class="panel" id="pm"><h1>Mobilità<button class="hlp" type="button" aria-expanded="false" aria-controls="pmHelp" aria-label="Come funziona">?</button></h1><div class="hlpt" id="pmHelp" hidden><p>Ogni giorno della scheda ha la sua mobilità, consigliata in base agli esercizi che fai (squat → caviglie e anche, lento avanti → spalle…). La trovi in Oggi sopra gli esercizi: spunta quelli fatti e usa il timer per le tenute. Scegli quali fare con «Scegli esercizi».</p><p>Prima dell’allenamento ci sono solo esercizi dinamici; gli allungamenti sono nel defaticamento facoltativo, sotto gli esercizi.</p><p>Le routine «quando vuoi» sono per i giorni di riposo o una pausa. I tuoi esercizi, con dosi e note, hanno la precedenza nei consigli.</p></div><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="mobBody"></div><div id="mobSug"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
 <section class="panel" id="pg"><h1>Allenamento<button class="hlp" type="button" aria-expanded="false" aria-controls="pgHelp" aria-label="Come funziona">?</button></h1><div class="hlpt" id="pgHelp" hidden><p>Tocca ✓ alla fine di ogni serie: parte il recupero. Le caselle grigie sono i valori della volta scorsa.</p><p>Per togliere una serie scorrila verso sinistra.</p><p>«Avvia allenamento» segna data e ora di inizio: finiscono nel registro quando salvi l’allenamento.</p><p>«Sono andato in palestra» segna la presenza di oggi e l’orario, anche senza registrare le serie.</p></div><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="pgBody"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
 <section class="panel" id="pi"><h1>Impostazioni</h1><div id="setBody"></div><div id="accBox"></div></section>
 <section class="panel" id="pr"><h1>Progressi</h1><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="prBody"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
@@ -824,13 +829,14 @@ var MUR=[['Avambracci',/wrist|kitty|avambrac/i],['Deltoidi posteriori',/reverse 
    Si legge all'avvio, prima di disegnare l'app (richiesta sincrona: i dati servono subito, e il service worker
    la serve dalla copia offline). Se non arriva, si usa la copia salvata nel telefono all'ultima lettura riuscita.
    DBX: [nome, muscolo, attrezzo, serie, descrizione, unilaterale 0/1, recupero consigliato in s, muscoli secondari, muscolo prima della revisione, capi (cap)]
-   MOBDB: [nome, zona, gruppo U/L/UL, dose, descrizione] · MOBR: routine di mobilità pronte */
+   MOBDB: [nome, zona, gruppo U/L/UL, dose, descrizione, tipo prima/dopo, punti di «come si fa»] · MOBR: routine di mobilità pronte */
 var DBJ=(function(){var j=null,t='';try{var x=new XMLHttpRequest();x.open('GET','esercizi.json',false);x.send();if((x.status==200||x.status==0)&&x.responseText){t=x.responseText;j=JSON.parse(t)}}catch(e){j=null}
  if(j&&j.esercizi){try{if(localStorage.getItem('nu_db_v1')!==t)localStorage.setItem('nu_db_v1',t)}catch(e){}}
  else{try{j=JSON.parse(localStorage.getItem('nu_db_v1')||'null')}catch(e){j=null}}
  return j&&j.esercizi?j:{esercizi:[],mobilita:[],routine:[]}})();
 var DBX=DBJ.esercizi.map(function(e){return [e.nome,e.muscolo,e.attrezzo,e.serie,e.descrizione,e.uni?1:0,+e.rec||0,e.sec||[],e.prima||'',e.cap||null]});
-var MOBDB=(DBJ.mobilita||[]).map(function(m){return [m.nome,m.zona,m.gruppo,m.dose,m.descrizione]}),MOBR=DBJ.routine||[];
+var MOBDB=(DBJ.mobilita||[]).map(function(m){return [m.nome,m.zona,m.gruppo,m.dose,m.descrizione,m.tipo||'',m.punti||[]]}),MOBR=DBJ.routine||[],
+ MOBPER=(DBJ.mobilita_per_esercizio||[]).map(function(x){return {per:x.per,mob:x.mob||[],r:new RegExp(x.re,'i'),q:x.no?new RegExp(x.no,'i'):null}});
 var MAREE=['Spalle e scapole','Colonna toracica','Anche','Caviglie','Polsi e gomiti','Core e bacino','Collo'];
 var AREAMAP={'Quadricipiti':['Anche','Caviglie'],'Glutei':['Anche','Core e bacino'],'Femorali':['Anche'],'Adduttori':['Anche'],'Polpacci':['Caviglie'],'Petto':['Spalle e scapole','Colonna toracica'],'Deltoidi anteriori':['Spalle e scapole'],'Deltoidi laterali':['Spalle e scapole'],'Deltoidi posteriori':['Spalle e scapole'],'Dentato':['Spalle e scapole'],'Schiena':['Colonna toracica','Spalle e scapole'],'Trapezio':['Colonna toracica','Collo'],'Bicipiti':['Polsi e gomiti'],'Tricipiti':['Polsi e gomiti','Spalle e scapole'],'Avambracci':['Polsi e gomiti'],'Addome':['Core e bacino'],'Lombari':['Core e bacino','Colonna toracica']};
 var TARGET={'Petto':[10,20],'Schiena':[10,20],'Trapezio':[4,12],'Deltoidi laterali':[8,16],'Deltoidi posteriori':[6,14],'Bicipiti':[8,16],'Tricipiti':[8,16],'Avambracci':[4,12],'Addome':[6,16],'Quadricipiti':[10,20],'Femorali':[8,16],'Glutei':[6,16],'Polpacci':[8,16]};
@@ -1146,145 +1152,185 @@ function onDbf(ev){
  var el=ev.target,k=el.getAttribute&&el.getAttribute('data-dbf');if(!k)return;
  if(k=='t')DBF.t=+el.value;else{if(DBF[k]===el.value)return;DBF[k]=el.value;var r=$('dbRes');if(r)r.innerHTML=dbResHtml()}
 }
-/* ---------- Mobilità: routine modificabile (Upper e Lower) ----------
-   MOBX = {v:2, t:ultima modifica (ms, assente se è ancora la base), U:[MobItem], L:[MobItem]}
-   MobItem = {id, n:nome, a:area, d:serie×ripetizioni o durata, h:note}. L'ordine della lista è l'ordine di esecuzione. */
+/* ---------- Mobilità ----------
+   MOBX = {v:3, t:ultima modifica (ms, assente se è ancora la base), U:[MobItem], L:[]}: un solo elenco, «i tuoi esercizi», in U
+   (L resta vuoto per compatibilità con i backup e le versioni precedenti, che avevano Upper e Lower).
+   MobItem = {id, n:nome, a:area, d:serie×ripetizioni o durata, h:note}.
+   Ogni giorno della scheda ha la sua mobilità, accesa di default (s.moff = spenta; s.mobi = nomi scelti, se manca valgono i consigliati). */
 var MOBDEF={U:[['Open book','1x8 per lato','Da sdraiato su un fianco'],['Cat-camel','1x8','Lento, con respiro'],['Wall slides','1x10','Schiena e braccia a contatto con il muro'],['Band pull-apart','1x15','Elastico leggero, scapole indietro'],['Extrarotazione con elastico','1x12 per lato','Gomito al fianco'],['Mobilità dei polsi','1x10 per direzione','Cerchi, flessione ed estensione'],['Scap push-up','1x10','Prepara il dentato per il serratus punch']],
  L:[['90/90 hip rotations','1x8 per lato','Anche mobili per hack squat e stacco'],['World’s greatest stretch','1x5 per lato','Affondo con rotazione del busto'],['Knee-to-wall','1x10 per lato','Utile per hack squat e calf'],['Glute bridge','1x12','Attiva glutei e femorali'],['Leg swings','1x10 per lato','In avanti e di lato'],['Squat a corpo libero con pausa','1x8','2" in basso']]};
 var MOBG='U';
 function mobDb(n){var k=nk(n);for(var i=0;i<MOBDB.length;i++)if(nk(MOBDB[i][0])==k)return MOBDB[i];return null}
 function mobItem(n,d,h,a){var m=mobDb(n);return {id:newId('m'),n:n,a:a||(m?m[1]:''),d:d||'',h:h||''}}
 /* id fissi per la routine di base: restano uguali a ogni avvio e su ogni dispositivo */
-function mobDefault(){var o={v:2,U:[],L:[]};['U','L'].forEach(function(g){MOBDEF[g].forEach(function(x,i){var it=mobItem(x[0],x[1],x[2]);it.id='mb'+g+i;o[g].push(it)})});return o}
-/* il vecchio formato (base fissa + «aggiunti da te») diventa una sola lista modificabile */
+function mobDefault(){var o={v:3,U:[],L:[]};['U','L'].forEach(function(g){MOBDEF[g].forEach(function(x,i){var it=mobItem(x[0],x[1],x[2]);it.id='mb'+g+i;o.U.push(it)})});return o}
+/* formati vecchi: base fissa + «aggiunti da te» (v1), poi Upper e Lower separati (v2): diventano un solo elenco */
 function mobNorm(o){
  if(!o||!Array.isArray(o.U)||!Array.isArray(o.L))return mobDefault();
- if(o.v!==2){var d=mobDefault();['U','L'].forEach(function(g){o[g].forEach(function(x){if(x&&x.n)d[g].push(x)})});if(o.U.length||o.L.length)d.t=Date.now();o=d}
- var r={v:2,U:[],L:[]};if(o.t)r.t=o.t;
- ['U','L'].forEach(function(g){r[g]=o[g].filter(function(x){return x&&x.n}).map(function(x){return {id:x.id||newId('m'),n:String(x.n).slice(0,80),a:String(x.a||'').slice(0,40),d:String(x.d||'').slice(0,40),h:String(x.h||'').slice(0,160)}})});
+ if(o.v!==2&&o.v!==3){var d=mobDefault();['U','L'].forEach(function(g){o[g].forEach(function(x){if(x&&x.n)d.U.push(x)})});if(o.U.length||o.L.length)d.t=Date.now();o=d}
+ var r={v:3,U:[],L:[]},seen={};if(o.t)r.t=o.t;
+ o.U.concat(o.L).forEach(function(x){if(!x||!x.n)return;var k=nk(x.n);if(seen[k])return;seen[k]=1;
+  r.U.push({id:x.id||newId('m'),n:String(x.n).slice(0,80),a:String(x.a||'').slice(0,40),d:String(x.d||'').slice(0,40),h:String(x.h||'').slice(0,160)})});
  return r}
-/* niente foto: per vedere come si fa un esercizio di mobilità si apre la ricerca immagini con il suo nome */
+/* «Come si fa»: descrizione e indicazioni dal database; la ricerca immagini resta come link secondario */
 function mobQ(n){return 'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(n+' esercizio mobilità')}
 function mobQa(n){return '<a class="mq" href="'+mobQ(n)+'" target="_blank" rel="noopener" aria-label="Cerca come si fa: '+esc(n)+'">Come si fa ↗</a>'}
+function mobHow(x){var m=mobDb(x.n),pt=m&&m[6]||[],ds=m?m[4]:'';
+ return '<details class="mhow"><summary>Come si fa</summary>'+(ds?'<p>'+esc(ds)+'</p>':'')+(pt.length?'<ul>'+pt.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>':'')
+  +(x.h&&x.h!=ds?'<p class="tg">Nota: '+esc(x.h)+'</p>':'')+'<a class="mq" href="'+mobQ(x.n)+'" target="_blank" rel="noopener">Cerca immagini ↗</a></details>'}
+/* prima (dinamica, riscaldamento) o dopo (allungamenti statici): dal database, altrimenti dalla dose (una tenuta a tempo è «dopo») */
+function mobTipo(x){var m=mobDb(x.n);if(m&&m[5])return m[5];return /\d+\s*s\b/i.test(x.d||'')?'dopo':'prima'}
+/* tempo stimato dalla dose: 3 s a ripetizione, le tenute per la loro durata, 10 s tra le serie, 15 s per prepararsi */
+function mobSecs(d){d=String(d||'').toLowerCase();
+ var k=/per lettera/.test(d)?3:/per (lato|direzione|gamba|braccio)/.test(d)?2:1,mn=d.match(/(\d+(?:[.,]\d+)?)\s*min/),m=d.match(/(\d+)\s*x\s*(\d+)\s*(s|sec)?\b/);
+ if(mn)return parseFloat(mn[1].replace(',','.'))*60*k+15;
+ if(!m)return 60;var a=+m[1],b=+m[2];return m[3]?a*b*k+(a*k-1)*10+15:a*b*k*3+15}
+function mobMinL(l){if(!l||!l.length)return 0;var t=0;l.forEach(function(x){t+=mobSecs(x.d)});return Math.max(2,Math.round(t/60))}
 function mobMinN(n){return n?Math.max(3,Math.round(n*1.3)):0}
-function mobMin(g){return mobMinN(g=='UL'?MOBX.U.length+MOBX.L.length:(MOBX[g]||[]).length)}
-/* mobilità del giorno: l'app consiglia gli esercizi in base ai muscoli allenati quel giorno,
-   l'utente ne sceglie alcuni (s.mobi = nomi scelti; se manca valgono i primi MOBAUTO consigliati) */
+function mobMin(){return mobMinL(MOBX.U)}
 var MOBTOP=7,MOBAUTO=3;
+function mobOn(s){return !!s&&!s.moff}
 function mobPool(){var r=[],seen={};
- ['U','L'].forEach(function(g){MOBX[g].forEach(function(x){var k=nk(x.n);if(seen[k])return;seen[k]=1;var m=mobDb(x.n);r.push({n:x.n,a:x.a||(m?m[1]:''),d:x.d,h:x.h,mine:/^mb[UL]\d/.test(x.id)?1:2})})});
+ MOBX.U.concat(MOBX.L).forEach(function(x){var k=nk(x.n);if(seen[k])return;seen[k]=1;var m=mobDb(x.n);r.push({n:x.n,a:x.a||(m?m[1]:''),d:x.d||(m?m[3]:''),h:x.h,mine:/^mb[UL]\d/.test(x.id)?1:2})});
  MOBDB.forEach(function(m){var k=nk(m[0]);if(seen[k])return;seen[k]=1;r.push({n:m[0],a:m[1],d:m[3],h:m[4]})});
  return r}
+function mobFind(n){var k=nk(n),p=mobPool();for(var i=0;i<p.length;i++)if(nk(p[i].n)==k)return p[i];return {n:n,a:'',d:'',h:''}}
 function mobAreas(s){var sc={};(s.ex||[]).forEach(function(e){(AREAMAP[grp(e.mu||'')]||[]).forEach(function(a){sc[a]=(sc[a]||0)+slots(e.sr)})});return sc}
-function mobRank(s){
- var sc=mobAreas(s),pool=mobPool(),i=0;pool.forEach(function(x){x.sc=sc[x.a]||0;x.o=i++});
+/* esercizi della scheda → mobilità più utile (squat → caviglie e anche, lento avanti → spalle sopra la testa…); il primo esercizio pesa il doppio */
+function mobPer(s){var b={};(s.ex||[]).forEach(function(e,ei){var n=String(e.name||'').toLowerCase(),w=ei?1:2;
+ MOBPER.forEach(function(x){if(!x.r.test(n)||(x.q&&x.q.test(n)))return;x.mob.forEach(function(m,j){var k=nk(m),o=b[k]=b[k]||{sc:0,per:[]};o.sc+=slots(e.sr)*(1.5-j*.2)*w;if(o.per.indexOf(x.per)<0)o.per.push(x.per)})})});
+ return b}
+function mobRank(s,kind){kind=kind||'prima';
+ var sc=mobAreas(s),bon=mobPer(s),pool=mobPool().filter(function(x){return mobTipo(x)==kind}),i=0;
+ pool.forEach(function(x){var b=bon[nk(x.n)];x.sc=(sc[x.a]||0)+(b?b.sc*3:0);x.per=b?b.per:null;x.o=i++});
  pool.sort(function(a,b){return b.sc-a.sc||(b.mine||0)-(a.mine||0)||a.o-b.o});
- /* scelta a turno tra le aree: ogni esercizio già preso dimezza il peso della sua area, così i consigli non sono tutti uguali */
+ /* scelta a turno: ogni esercizio già preso dimezza il peso del suo motivo (es. «squat») e un po’ quello della sua area, così i consigli coprono tutto il giorno */
  var cand=pool.filter(function(x){return x.sc>0}),top=[],used={},tk={};
- while(top.length<MOBTOP&&cand.length){var bi=0,bv=-1;cand.forEach(function(x,i){var v=x.sc/Math.pow(2,used[x.a]||0);if(v>bv){bv=v;bi=i}});var x=cand.splice(bi,1)[0];used[x.a]=(used[x.a]||0)+1;top.push(x)}
+ function gk(x){return x.per?x.per[0]:x.a}
+ while(top.length<MOBTOP&&cand.length){var bi=0,bv=-1;cand.forEach(function(x,i){var v=x.sc/Math.pow(2,(used[gk(x)]||0)+(used[x.a]||0)/2);if(v>bv){bv=v;bi=i}});var x=cand.splice(bi,1)[0];used[gk(x)]=(used[gk(x)]||0)+1;if(gk(x)!=x.a)used[x.a]=(used[x.a]||0)+1;top.push(x)}
  top.forEach(function(x){tk[nk(x.n)]=1});
  return {top:top,rest:pool.filter(function(x){return !tk[nk(x.n)]}),areas:Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]})}}
 function mobDay(s){
- if(!s.mob)return [];var rk=mobRank(s);
+ if(!mobOn(s))return [];var rk=mobRank(s);
  if(!Array.isArray(s.mobi))return rk.top.slice(0,MOBAUTO);
  var all={};rk.top.concat(rk.rest).forEach(function(x){all[nk(x.n)]=x});
- return s.mobi.map(function(n){return all[nk(n)]||{n:n,a:'',d:'',h:''}})}
-function mobChanged(){renderMob();renderMobSug();renderProg();renderTempi()}
-function mobShow(g){MOBG=g=='L'?'L':'U';renderMob()}
-function mobHave(){var h={};['U','L'].forEach(function(g){MOBX[g].forEach(function(x){h[nk(x.n)]=1})});return h}
+ return s.mobi.map(function(n){return all[nk(n)]||mobFind(n)})}
+/* defaticamento facoltativo: allungamenti per i muscoli del giorno */
+function mobCool(s){return (s&&s.ex&&s.ex.length)?mobRank(s,'dopo').top.slice(0,4):[]}
+function mobChanged(){renderMob();renderMobSug();renderProg();renderTempi();mobToday()}
+function mobShow(){renderMob()}
+function mobHave(){var h={};MOBX.U.forEach(function(x){h[nk(x.n)]=1});return h}
+
+/* ---------- mobilità guidata: lista da spuntare con timer per le tenute ----------
+   Le spunte valgono solo per oggi e restano su questo dispositivo (non vanno in Progressi). */
+var MOKKEY='nu_mobok_v1',MOK=(function(){try{return JSON.parse(localStorage.getItem(MOKKEY)||'{}')||{}}catch(e){return {}}})();
+function mokGet(k){var o=MOK[k];return o&&o.d==today()?o.x:{}}
+function mokSet(k,n,on){var o=MOK[k];if(!o||o.d!=today())o=MOK[k]={d:today(),x:{}};if(on)o.x[nk(n)]=1;else delete o.x[nk(n)];
+ Object.keys(MOK).forEach(function(q){if(MOK[q].d!=today())delete MOK[q]});try{localStorage.setItem(MOKKEY,JSON.stringify(MOK))}catch(e){}}
+function mobHold(d){var m=String(d||'').match(/(\d+)\s*s\b/i);return m?+m[1]:0}
+function mobCntTxt(n,t){return n?(n==t?'✓ Fatto: ':n+' di ')+t+' eserciz'+(t==1?'io':'i'):t+' eserciz'+(t==1?'io':'i')}
+function mobRunHtml(k,list,min){var dn=mokGet(k),n=list.filter(function(x){return dn[nk(x.n)]}).length;
+ return {n:n,all:list.length>0&&n==list.length,cnt:'<span data-mcnt data-min="'+min+'">'+mobCntTxt(n,list.length)+' · circa '+min+' min</span>',
+  h:'<ul class="mrl">'+list.map(function(x){var ok=dn[nk(x.n)],hs=mobHold(x.d);
+   return '<li class="mrun'+(ok?' ok':'')+'"><label class="mck"><input type="checkbox" data-mok="'+esc(k)+'" value="'+esc(x.n)+'"'+(ok?' checked':'')+'><span><b>'+esc(x.n)+'</b> <span class="tg">'+esc([x.d,x.a].filter(Boolean).join(' · '))+'</span>'
+    +(x.per&&x.per.length?'<small class="tg">Per '+esc(x.per.join(', '))+'</small>':'')+'</span></label>'
+    +(hs?'<button class="btns mtm" type="button" data-mtm="'+hs+'" aria-label="Timer di '+hs+' secondi: '+esc(x.n)+'">▶ '+hs+' s</button>':'')+mobHow(x)+'</li>'}).join('')+'</ul>'}}
+document.addEventListener('change',function(ev){var c=ev.target;if(!c.matches||!c.matches('[data-mok]'))return;
+ mokSet(c.getAttribute('data-mok'),c.value,c.checked);var li=c.closest('.mrun');if(li)li.classList.toggle('ok',c.checked);
+ var bx=c.closest('[data-mbox]');if(!bx)return;var all=bx.querySelectorAll('[data-mok]'),n=0;all.forEach(function(x){if(x.checked)n++});
+ var sp=bx.querySelector('[data-mcnt]');if(sp)sp.textContent=mobCntTxt(n,all.length)+' · circa '+sp.getAttribute('data-min')+' min';
+ bx.classList.toggle('done',n==all.length);if(n==all.length&&bx.hasAttribute('data-auto'))setTimeout(function(){bx.open=false},600)});
+/* timer delle tenute: uno alla volta, un secondo tocco lo ferma; alla fine suona e vibra */
+var MTM={b:null,end:0,t:0,s:0};
+function mtmStop(){if(MTM.t)clearInterval(MTM.t);MTM.t=0;if(MTM.b){MTM.b.textContent='▶ '+MTM.s+' s';MTM.b.classList.remove('on')}MTM.b=null}
+function mtmTick(){var b=MTM.b;if(!b||!document.body.contains(b)){mtmStop();return}var l=(MTM.end-Date.now())/1000;
+ if(l<=0){mtmStop();try{beep()}catch(e){}try{if(navigator.vibrate)navigator.vibrate(200)}catch(e){}return}b.textContent='■ '+fmtS(l)}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-mtm]');if(!b)return;ev.preventDefault();
+ var same=MTM.b==b;mtmStop();if(same)return;MTM.b=b;MTM.s=+b.getAttribute('data-mtm');MTM.end=Date.now()+MTM.s*1000;b.classList.add('on');MTM.t=setInterval(mtmTick,250);mtmTick();
+ try{var C=window.AudioContext||window.webkitAudioContext;if(C&&!beep.c)beep.c=new C();if(beep.c&&beep.c.state=='suspended')beep.c.resume()}catch(e){}});
+/* in Oggi: «Prima: mobilità» sopra gli esercizi e «Dopo: defaticamento» (facoltativo) sotto */
+function mobToday(){var a=$('gMob'),c=$('gCool');if(!a||!c)return;a.innerHTML='';c.innerHTML='';
+ if(editId)return;var p=prog(cur.plan),s=p&&p.sessions[cur.idx];if(!s||!s.ex.length)return;
+ var k=cur.plan+':'+cur.idx+':';
+ if(mobOn(s)){var d=mobDay(s);if(d.length){var r=mobRunHtml(k+'pre',d,mobMinL(d));
+  a.innerHTML='<details class="mbox'+(r.all?' done':'')+'" data-mbox="1" data-auto="1"'+(r.all?'':' open')+'><summary><span><b>Prima: mobilità</b> <span class="tg">'+r.cnt+'</span></span></summary>'
+   +r.h+'<p class="tg"><button class="linkb" type="button" data-mobs="'+cur.idx+'">Cambia esercizi</button></p></details>'}}
+ var cl=mobCool(s);if(cl.length){var r2=mobRunHtml(k+'post',cl,mobMinL(cl));
+  c.innerHTML='<details class="mbox'+(r2.all?' done':'')+'" data-mbox="1"><summary><span><b>Dopo: defaticamento</b> <span class="tg">facoltativo · '+r2.cnt+'</span></span></summary>'
+   +'<p class="tg">Allungamenti lenti a fine seduta: respira con calma e resta dove senti un allungamento leggero, senza dolore.</p>'+r2.h+'</details>'}}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#pgBody [data-mobs]');if(!b)return;ev.preventDefault();mobDayForm(+b.getAttribute('data-mobs'),cur.plan)});
+
 function mobDaysHtml(){
  var p=prog(ACT);if(!p||!p.sessions.length)return '';var h='';
- p.sessions.forEach(function(s,i){var d=mobDay(s);
-  h+='<li class="mi"><div class="mt"><b>'+esc(s.label)+'</b><span class="tg">'+(!s.mob?'Senza mobilità':(d.length?esc(d.map(function(x){return x.n}).join(' · '))+' · circa '+mobMinN(d.length)+' min':'Nessun esercizio scelto'))+(s.mob&&!Array.isArray(s.mobi)?' <i>(consigliati in automatico)</i>':'')+'</span></div>'
-   +'<span class="ma"><button class="btns" type="button" data-mobs="'+i+'">'+(s.mob?'Scegli esercizi':'Aggiungi mobilità')+'</button></span></li>'});
- return '<h2>Mobilità di ogni giorno</h2><p class="tg">Esercizi consigliati per ogni giorno della scheda.</p><ol class="mlist">'+h+'</ol><h2>I tuoi esercizi di mobilità</h2><p class="tg">I tuoi esercizi, con dosi e note.</p>';
+ p.sessions.forEach(function(s,i){var on=mobOn(s),d=mobDay(s);
+  h+='<li class="mi"><div class="mt"><b>'+esc(s.label)+'</b><span class="tg">'+(!on?'Senza mobilità':(d.length?esc(d.map(function(x){return x.n}).join(' · '))+' · circa '+mobMinL(d)+' min':'Nessun esercizio scelto'))+(on&&!Array.isArray(s.mobi)&&d.length?' <i>(consigliati in automatico)</i>':'')+'</span></div>'
+   +'<span class="ma"><button class="btns" type="button" data-mobs="'+i+'">'+(on?'Scegli esercizi':'Attiva')+'</button></span></li>'});
+ return '<h2>Mobilità di ogni giorno</h2><p class="tg">Prima di ogni allenamento, in base agli esercizi del giorno. La trovi in Oggi sopra gli esercizi, da spuntare.</p><ol class="mlist">'+h+'</ol>';
 }
 function renderMob(){
- var host=$('mobBody');if(!host)return;var g=MOBG,a=MOBX[g],h=mobDaysHtml();
- h+='<div class="sub"><button type="button" data-mg="U"'+(g=='U'?' class="on"':'')+'>Mobilità Upper</button><button type="button" data-mg="L"'+(g=='L'?' class="on"':'')+'>Mobilità Lower</button></div>';
- h+='<div class="mhead"><span class="tg">'+(g=='U'?'Per le sedute di parte alta':'Per le sedute di gambe')+' · '+a.length+' eserciz'+(a.length==1?'io':'i')+'</span></div>';
+ var host=$('mobBody');if(!host)return;var a=MOBX.U,h=mobDaysHtml();
+ if(MOBR.length){h+='<h2>Routine da fare quando vuoi</h2><p class="tg">Per i giorni di riposo, al mattino o in una pausa: si fanno da sole, fuori dalla scheda.</p><ol class="mlist">'
+  +MOBR.map(function(r,i){var l=r.esercizi.map(mobFind);return '<li class="mi"><div class="mt"><b>'+esc(r.nome)+'</b><span class="tg">'+l.length+' esercizi · circa '+mobMinL(l)+' min</span><div class="tg">'+esc(r.descrizione)+'</div></div><span class="ma"><button class="btns" type="button" data-mfree="'+i+'">Inizia</button></span></li>'}).join('')+'</ol>'}
+ h+='<h2>I tuoi esercizi</h2><p class="tg">Hanno la precedenza nei consigli di ogni giorno, con le tue dosi e note · '+a.length+' eserciz'+(a.length==1?'io':'i')+'</p>';
  if(MMSG){h+='<div class="msg" role="status">'+esc(MMSG)+'</div>';MMSG=''}
- if(!a.length)h+='<p class="tg">Nessun esercizio in questa routine: aggiungine uno qui sotto.</p>';
- h+='<ol class="mlist">'+a.map(function(x,i){return '<li class="mi"><span class="mn" aria-hidden="true">'+(i+1)+'</span><div class="mt"><b>'+esc(x.n)+'</b><span class="tg">'+esc([x.d,x.a].filter(Boolean).join(' · '))+'</span>'+(x.h?'<div class="tg">'+esc(x.h)+'</div>':'')+mobQa(x.n)+'</div><span class="ma">'
+ if(!a.length)h+='<p class="tg">Nessun esercizio tuo: i consigli usano il database. Aggiungine uno qui sotto.</p>';
+ h+='<ol class="mlist">'+a.map(function(x,i){return '<li class="mi"><span class="mn" aria-hidden="true">'+(i+1)+'</span><div class="mt"><b>'+esc(x.n)+'</b><span class="tg">'+esc([x.d,x.a,mobTipo(x)=='dopo'?'meglio a fine seduta':''].filter(Boolean).join(' · '))+'</span>'+(x.h?'<div class="tg">'+esc(x.h)+'</div>':'')+mobHow(x)+'</div><span class="ma">'
   +'<button class="btns" type="button" data-mup="'+i+'" aria-label="Sposta su: '+esc(x.n)+'"'+(i?'':' disabled')+'>↑</button><button class="btns" type="button" data-mdn="'+i+'" aria-label="Sposta giù: '+esc(x.n)+'"'+(i<a.length-1?'':' disabled')+'>↓</button>'
   +'<button class="btns" type="button" data-med="'+i+'">Modifica</button><button class="btns" type="button" data-mrm="'+i+'">Togli</button></span></li>'}).join('')+'</ol>';
- h+='<div class="mfoot"><button class="btnp" type="button" data-mnew="1">＋ Aggiungi esercizio</button>'+(MOBR.length?'<button class="btns" type="button" data-mrt="1">Routine pronte</button>':'')+(MOBX.t?'<button class="btns" type="button" data-mres="1">Ripristina la routine di base</button>':'')+'</div>';
- if(g=='L')h+='<p class="tg">Se hai fastidio ai lombari, aggiungi 1x8 di cat-camel prima di stacchi e iperestensioni.</p>';
- h+='<p class="tg">Usa mobilità attiva e movimenti dinamici, senza stretching statico lungo prima dei carichi. Dopo la mobilità fai 2-3 serie di riscaldamento progressive sul primo esercizio.</p>';
+ h+='<div class="mfoot"><button class="btnp" type="button" data-mnew="1">＋ Aggiungi esercizio</button>'+(MOBR.length?'<button class="btns" type="button" data-mrt="1">Aggiungi da una routine</button>':'')+(MOBX.t?'<button class="btns" type="button" data-mres="1">Ripristina gli esercizi di base</button>':'')+'</div>';
+ h+='<p class="tg">Prima dei carichi usa mobilità attiva e movimenti dinamici; gli allungamenti statici lunghi lasciali al defaticamento. Dopo la mobilità fai 2-3 serie di riscaldamento progressive sul primo esercizio. Se hai fastidio ai lombari, aggiungi 1x8 di cat-camel prima di stacchi e iperestensioni.</p>';
  host.innerHTML=h;
 }
 function mobForm(g,i,err,v){
- var x=v||(i>=0?MOBX[g][i]:{n:'',d:'',h:'',a:''});
+ var x=v||(i>=0?MOBX.U[i]:{n:'',d:'',h:'',a:''});
  cfmOpen(i>=0?'Modifica esercizio':'Nuovo esercizio di mobilità',(err?'<p class="warn">'+esc(err)+'</p>':'')
   +'<label class="cfl">Nome<input id="mfN" list="mfL" autocomplete="off" maxlength="80" value="'+esc(x.n)+'"></label><datalist id="mfL">'+MOBDB.map(function(m){return '<option value="'+esc(m[0])+'">'}).join('')+'</datalist>'
   +'<label class="cfl">Serie × ripetizioni o durata<input id="mfD" autocomplete="off" maxlength="40" placeholder="es. 1x10, 2x30s, 1 min per lato" value="'+esc(x.d)+'"></label>'
   +'<label class="cfl">Note<input id="mfH" autocomplete="off" maxlength="160" placeholder="Come si esegue, a cosa fare attenzione" value="'+esc(x.h)+'"></label>'
   +'<label class="cfl">Area<select id="mfA"><option value="">Non indicata</option>'+MAREE.map(function(a){return '<option'+(a==x.a?' selected':'')+'>'+esc(a)+'</option>'}).join('')+'</select></label>'
-  +'<label class="cfl">Routine<select id="mfG"><option value="U"'+(g=='U'?' selected':'')+'>Mobilità Upper</option><option value="L"'+(g=='L'?' selected':'')+'>Mobilità Lower</option></select></label>',
-  function(){var o={n:$('mfN').value.trim(),d:$('mfD').value.trim(),h:$('mfH').value.trim(),a:$('mfA').value},ng=$('mfG').value;
+  +'<p class="tg">Una durata in secondi (es. 2x30s) lo rende un allungamento da fine seduta, a meno che sia un esercizio del database.</p>',
+  function(){var o={n:$('mfN').value.trim(),d:$('mfD').value.trim(),h:$('mfH').value.trim(),a:$('mfA').value};
    if(!o.n){setTimeout(function(){mobForm(g,i,'Scrivi il nome dell’esercizio.',o)},320);return}
-   if(i>=0){var it=MOBX[g][i];if(!it)return;it.n=o.n;it.d=o.d;it.h=o.h;it.a=o.a;if(ng!=g){MOBX[g].splice(i,1);MOBX[ng].push(it)}}
-   else MOBX[ng].push({id:newId('m'),n:o.n,a:o.a,d:o.d,h:o.h});
-   MOBG=ng;MMSG=(i>=0?'Salvato «':'Aggiunto «')+o.n+'»'+(ng!=g||i<0?' nella mobilità '+(ng=='U'?'Upper':'Lower'):'')+'.';saveMobx();mobChanged()});
+   if(i>=0){var it=MOBX.U[i];if(!it)return;it.n=o.n;it.d=o.d;it.h=o.h;it.a=o.a}
+   else MOBX.U.push({id:newId('m'),n:o.n,a:o.a,d:o.d,h:o.h});
+   MMSG=(i>=0?'Salvato «':'Aggiunto «')+o.n+'».';saveMobx();mobChanged()});
  $('cfmOk').textContent=i>=0?'Salva':'Aggiungi';
  var nn=$('mfN');
  nn.addEventListener('change',function(){var m=mobDb(nn.value);if(!m)return;if(!$('mfD').value)$('mfD').value=m[3];if(!$('mfH').value)$('mfH').value=m[4];if(!$('mfA').value)$('mfA').value=m[1]});
  if(i<0)setTimeout(function(){nn.focus()},350);
 }
-function renderMobSug(){
- var host=$('mobSug');if(!host)return;
- var p=prog(ACT)||PROGS[0]||{name:'',sessions:[]},sc={};
- weekly(p).forEach(function(x){(AREAMAP[grp(x.m)]||[]).forEach(function(a){sc[a]=(sc[a]||0)+x.sets})});
- var auto=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]}).slice(0,3),areas=MOBA=='auto'?(auto.length?auto:MAREE):[MOBA],have=mobHave();
- var list=MOBDB.filter(function(m){return areas.indexOf(m[1])>=0&&!have[nk(m[0])]});
- var h='<div class="fld"><label>Cosa vuoi mobilizzare<select data-mba="1"><option value="auto"'+(MOBA=='auto'?' selected':'')+'>In base alla mia scheda</option>'+MAREE.map(function(a){return '<option'+(a==MOBA?' selected':'')+'>'+esc(a)+'</option>'}).join('')+'</select></label></div>';
- if(MOBA=='auto')h+='<p class="tg">'+(auto.length?'Aree più sollecitate dalla scheda «'+esc(p.name)+'»: '+esc(auto.join(', '))+'.':'Non hai ancora un programma: ecco esercizi per tutte le aree.')+'</p>';
- if(!list.length)h+='<p class="tg">Nessun altro esercizio da suggerire per questa scelta: hai già tutto in routine.</p>';
- list.forEach(function(m){var i=MOBDB.indexOf(m);
-  h+='<div class="dbi"><div><b>'+esc(m[0])+'</b> <small class="tg">'+esc(m[1])+' · '+esc(m[3])+'</small><div class="tg">'+esc(m[4])+'</div>'+mobQa(m[0])+'</div><span class="mb">'
-   +(m[2].indexOf('U')>=0?'<button class="btns" type="button" data-mxadd="U:'+i+'">＋ Upper</button>':'')
-   +(m[2].indexOf('L')>=0?'<button class="btns" type="button" data-mxadd="L:'+i+'">＋ Lower</button>':'')+'</span></div>'});
- host.innerHTML='<details class="dbx msug"'+(MSG2.open?' open':'')+'><summary><b>Esercizi di mobilità consigliati</b> <span class="tg">· '+list.length+' suggerimenti</span></summary>'+h+'<p class="tg">Gli esercizi aggiunti vanno in fondo alla routine scelta: poi puoi spostarli e modificarli.</p></details>';
-}
-function doMobAdd(g,i){
- var m=MOBDB[i];MOBX[g].push(mobItem(m[0],m[3],m[4],m[1]));MOBG=g;MMSG='Aggiunto «'+m[0]+'» alla mobilità '+(g=='U'?'Upper':'Lower')+'.';saveMobx();mobChanged();
- var mb=$('mobBody');if(mb)mb.scrollIntoView({behavior:'smooth',block:'start'});
-}
-function askMob(g,i){
- var m=MOBDB[i];
- cfmOpen('Aggiungere alla mobilità?','<p><b>'+esc(m[0])+'</b> <small class="tg">'+esc(m[1])+' · '+esc(m[3])+'</small></p><p class="tg">'+esc(m[4])+'</p>'
-  +'<label class="cfl">Aggiungi a<select id="cfmT"><option value="U"'+(g=='U'?' selected':'')+'>Mobilità Upper</option><option value="L"'+(g=='L'?' selected':'')+'>Mobilità Lower</option></select></label><p class="tg">Va in fondo alla routine scelta e conta nella nota prima delle sedute.</p>',
-  function(){doMobAdd($('cfmT').value,i)});
-}
-/* routine pronte: si sceglie una routine e la si mette nella mobilità Upper o Lower, in fondo o al posto di quella attuale */
+/* il vecchio riquadro «Esercizi di mobilità consigliati» non c'è più: i consigli sono nella mobilità di ogni giorno */
+function renderMobSug(){var host=$('mobSug');if(host)host.innerHTML=''}
+/* routine pronte: aggiunge i loro esercizi ai tuoi, in fondo o al posto di quelli attuali */
 function mobRoutines(){
- var h='<p class="tg">Routine già composte con gli esercizi del database: puoi aggiungerle in fondo alla tua mobilità o usarle al posto di quella attuale.</p>';
- MOBR.forEach(function(r,i){var n=r.esercizi.length;
-  h+='<div class="dbi"><div><b>'+esc(r.nome)+'</b> <small class="tg">'+n+' esercizi · circa '+mobMinN(n)+' min</small><div class="tg">'+esc(r.descrizione)+'</div><div class="tg">'+esc(r.esercizi.join(' · '))+'</div></div><span class="mb"><button class="btns" type="button" data-mrp="'+i+'">Usa</button></span></div>'});
- cfmOpen('Routine pronte',h,function(){});$('cfmOk').textContent='Chiudi';$('cfmNo').style.display='none'}
+ var h='<p class="tg">Routine già composte con gli esercizi del database: aggiungi i loro esercizi ai tuoi, o usali al posto di quelli attuali.</p>';
+ MOBR.forEach(function(r,i){var l=r.esercizi.map(mobFind);
+  h+='<div class="dbi"><div><b>'+esc(r.nome)+'</b> <small class="tg">'+l.length+' esercizi · circa '+mobMinL(l)+' min</small><div class="tg">'+esc(r.descrizione)+'</div><div class="tg">'+esc(r.esercizi.join(' · '))+'</div></div><span class="mb"><button class="btns" type="button" data-mrp="'+i+'">Usa</button></span></div>'});
+ cfmOpen('Aggiungi da una routine',h,function(){});$('cfmOk').textContent='Chiudi';$('cfmNo').style.display='none'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#cfm [data-mrp]');if(!b)return;var i=+b.getAttribute('data-mrp');cfmClose();mobUseRoutine(i)});
-function mobUseRoutine(i){var r=MOBR[i];if(!r)return;var g0=r.gruppo=='L'?'L':(r.gruppo=='U'?'U':MOBG);
+function mobUseRoutine(i){var r=MOBR[i];if(!r)return;
  setTimeout(function(){cfmOpen('Usare «'+r.nome+'»?','<p class="tg">'+esc(r.esercizi.join(' · '))+'</p>'
-  +'<label class="cfl">Nella mobilità<select id="mrG"><option value="U"'+(g0=='U'?' selected':'')+'>Mobilità Upper</option><option value="L"'+(g0=='L'?' selected':'')+'>Mobilità Lower</option></select></label>'
-  +'<label class="cfl">Come<select id="mrM"><option value="add">Aggiungi in fondo (salta quelli già presenti)</option><option value="rep">Sostituisci la routine attuale</option></select></label>',
-  function(){var g=$('mrG').value,rp=$('mrM').value=='rep',have={},n=0;if(rp)MOBX[g]=[];MOBX[g].forEach(function(x){have[nk(x.n)]=1});
-   r.esercizi.forEach(function(nm){if(have[nk(nm)])return;var m=mobDb(nm);MOBX[g].push(mobItem(nm,m?m[3]:'',m?m[4]:'',m?m[1]:''));have[nk(nm)]=1;n++});
-   MOBG=g;MMSG=(rp?'Mobilità '+(g=='U'?'Upper':'Lower')+' sostituita con «'+r.nome+'».':'Aggiunti '+n+' esercizi da «'+r.nome+'».');saveMobx();mobChanged()});
+  +'<label class="cfl">Come<select id="mrM"><option value="add">Aggiungi in fondo (salta quelli già presenti)</option><option value="rep">Al posto dei tuoi esercizi</option></select></label>',
+  function(){var rp=$('mrM').value=='rep',have={},n=0;if(rp)MOBX.U=[];MOBX.L=[];MOBX.U.forEach(function(x){have[nk(x.n)]=1});
+   r.esercizi.forEach(function(nm){if(have[nk(nm)])return;var m=mobDb(nm);MOBX.U.push(mobItem(nm,m?m[3]:'',m?m[4]:'',m?m[1]:''));have[nk(nm)]=1;n++});
+   MMSG=(rp?'I tuoi esercizi ora sono quelli di «'+r.nome+'».':'Aggiunti '+n+' esercizi da «'+r.nome+'».');saveMobx();mobChanged()});
   $('cfmOk').textContent='Usa'},340)}
+/* routine da fare quando vuoi: si apre la lista guidata, con spunte e timer */
+function mobFree(i){var r=MOBR[i];if(!r)return;var l=r.esercizi.map(mobFind),x=mobRunHtml('r:'+r.nome,l,mobMinL(l));
+ cfmOpen(r.nome,'<div data-mbox="1"><p class="tg">'+esc(r.descrizione)+' · '+x.cnt+'</p>'+x.h+'</div>',function(){});$('cfmOk').textContent='Chiudi';$('cfmNo').style.display='none'}
 function onMob(ev){
- var t=ev.target,b,a=MOBX[MOBG];
+ var t=ev.target,b,a=MOBX.U;
  if(t.closest('[data-mrt]')){mobRoutines();return}
+ if(b=t.closest('[data-mfree]')){mobFree(+b.getAttribute('data-mfree'));return}
  if(b=t.closest('[data-mobs]')){mobDayForm(+b.getAttribute('data-mobs'));return}
- if(b=t.closest('[data-mg]')){MOBG=b.getAttribute('data-mg');renderMob();return}
- if(b=t.closest('[data-mxadd]')){var q=b.getAttribute('data-mxadd').split(':');askMob(q[0],+q[1]);return}
- if(b=t.closest('[data-mnew]')){mobForm(MOBG,-1);return}
- if(b=t.closest('[data-med]')){mobForm(MOBG,+b.getAttribute('data-med'));return}
+ if(b=t.closest('[data-mnew]')){mobForm('U',-1);return}
+ if(b=t.closest('[data-med]')){mobForm('U',+b.getAttribute('data-med'));return}
  if(b=t.closest('[data-mup]')||t.closest('[data-mdn]')){var up=b.hasAttribute('data-mup'),i=+b.getAttribute(up?'data-mup':'data-mdn'),j=up?i-1:i+1;if(j<0||j>=a.length)return;
   var x=a[i];a[i]=a[j];a[j]=x;saveMobx();mobChanged();var nb=document.querySelector('#mobBody [data-'+(up?'mup':'mdn')+'="'+j+'"]');if(nb&&!nb.disabled)nb.focus();return}
  if(b=t.closest('[data-mrm]')){var k=+b.getAttribute('data-mrm'),it=a[k];if(!it)return;armed(b,'Conferma',function(){a.splice(k,1);MMSG='Tolto «'+it.n+'».';saveMobx();mobChanged()});return}
- if(b=t.closest('[data-mres]')){armed(b,'Conferma: torna alla base',function(){var d=mobDefault();MOBX.U=d.U;MOBX.L=d.L;MMSG='Mobilità Upper e Lower riportate alla routine di base.';saveMobx();delete MOBX.t;try{localStorage.setItem(MKEY,JSON.stringify(MOBX))}catch(e){}mobChanged()});return}
+ if(b=t.closest('[data-mres]')){armed(b,'Conferma: torna alla base',function(){var d=mobDefault();MOBX.U=d.U;MOBX.L=[];MMSG='Esercizi riportati a quelli di base.';saveMobx();delete MOBX.t;try{localStorage.setItem(MKEY,JSON.stringify(MOBX))}catch(e){}mobChanged()});return}
 }
-function onMobChange(ev){var el=ev.target;if(el.getAttribute&&el.getAttribute('data-mba')){MOBA=el.value;renderMobSug()}}
+function onMobChange(){}
 
 /* ---------- riepiloghi automatici: serie per muscolo e durata ---------- */
 function weekly(p){
@@ -1293,7 +1339,7 @@ function weekly(p){
  return MUSCOLI.filter(function(m){return M[m]}).map(function(m){return {m:m,sets:M[m].sets,sec:M[m].sec,ses:Object.keys(M[m].ses).length}});
 }
 function sessMin(s){
- var t=s.mob?mobMinN(mobDay(s).length):0;
+ var t=mobOn(s)?mobMinL(mobDay(s)):0;
  s.ex.forEach(function(e){
   var n=slots(e.sr),fm=String(e.sr).match(/x\s*(\d+)/i),first=fm?parseInt(fm[1],10):10,nm=e.name.toLowerCase(),mu=e.mu||'',
    big=/deadlift|stacco|hack|squat|leg press/.test(nm),uni=/singolo|single|serratus/.test(nm),
@@ -1311,9 +1357,9 @@ function daysLine(p){
  return a.length?'Giorni consigliati: '+a.map(function(x){return x.t}).join(', ')+'.':'';
 }
 function mobNote(s,si){
- if(!s.mob)return '';
+ if(!mobOn(s))return '';
  var d=mobDay(s),n=d.length;
- return '<a class="mlink mrow" href="#pm" data-mobs="'+si+'"><span>Prima: mobilità · '+(n?n+' eserciz'+(n==1?'io':'i')+', circa '+mobMinN(n)+' min':'nessun esercizio scelto')+(n?'<small>'+esc(d.map(function(x){return x.n}).join(' · '))+'</small>':'')+'</span><span aria-hidden="true">›</span></a>';
+ return '<a class="mlink mrow" href="#pm" data-mobs="'+si+'"><span>Prima: mobilità · '+(n?n+' eserciz'+(n==1?'io':'i')+', circa '+mobMinL(d)+' min':'nessun esercizio scelto')+(n?'<small>'+esc(d.map(function(x){return x.n}).join(' · '))+'</small>':'')+'</span><span aria-hidden="true">›</span></a>';
 }
 /* ordine dei giorni: in modifica cambia la bozza (si salva con «Salva modifiche»), fuori dalla modifica si salva subito */
 var ORD=null;
@@ -1334,33 +1380,35 @@ function ordOpen(){
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-ordup],[data-orddn]');if(!b||!b.closest('#cfmBody')||!ORD)return;
  var up=b.hasAttribute('data-ordup'),k=+b.getAttribute(up?'data-ordup':'data-orddn'),j=up?k-1:k+1;if(j<0||j>=ORD.length)return;
  var x=ORD[k];ORD[k]=ORD[j];ORD[j]=x;$('cfmBody').innerHTML=ordHtml();var nb=document.querySelector('#cfmBody [data-'+(up?'ordup':'orddn')+'="'+j+'"]');if(nb&&!nb.disabled)nb.focus()});
-function mobCk(x,on){return '<label class="mck"><input type="checkbox" data-mid="'+esc(x.n)+'"'+(on?' checked':'')+'><span><b>'+esc(x.n)+'</b> <span class="tg">'+esc([x.d,x.a].filter(Boolean).join(' · '))+'</span>'+(x.h?'<small class="tg">'+esc(x.h)+'</small>':'')+mobQa(x.n)+'</span></label>'}
-function mobDayForm(si){
- var p=prog(ACT),s=p&&p.sessions[si];if(!s)return;
- var rk=mobRank(s),sel={};(s.mob?mobDay(s):rk.top.slice(0,MOBAUTO)).forEach(function(x){sel[nk(x.n)]=1});
+function mobCk(x,on){return '<div class="mckw"><label class="mck"><input type="checkbox" data-mid="'+esc(x.n)+'"'+(on?' checked':'')+'><span><b>'+esc(x.n)+'</b> <span class="tg">'+esc([x.d,x.a].filter(Boolean).join(' · '))+'</span>'+(x.per&&x.per.length?'<small class="tg">Per '+esc(x.per.join(', '))+'</small>':(x.h?'<small class="tg">'+esc(x.h)+'</small>':''))+'</span></label>'+mobHow(x)+'</div>'}
+function mobDayForm(si,pid){
+ pid=pid||ACT;var p=prog(pid),s=p&&p.sessions[si];if(!s)return;
+ var rk=mobRank(s),sel={};(mobOn(s)?mobDay(s):rk.top.slice(0,MOBAUTO)).forEach(function(x){sel[nk(x.n)]=1});
  var extra=Array.isArray(s.mobi)?s.mobi.filter(function(n){return !rk.top.concat(rk.rest).some(function(x){return nk(x.n)==nk(n)})}):[];
  var restSel=rk.rest.filter(function(x){return sel[nk(x.n)]}).length+extra.length;
- var h='<p class="tg">'+(rk.areas.length?'Muscoli di questo giorno → aree da mobilizzare: <b>'+esc(rk.areas.slice(0,3).join(', '))+'</b>.':'Questo giorno non ha ancora esercizi: ecco alcuni esercizi generali.')+' Scegline 2 o 3, oppure quanti vuoi.</p>'
+ var h='<p class="tg">'+(rk.areas.length?'Esercizi di questo giorno → aree da mobilizzare: <b>'+esc(rk.areas.slice(0,3).join(', '))+'</b>.':'Questo giorno non ha ancora esercizi: ecco alcuni esercizi generali.')+' Scegline 2 o 3, oppure quanti vuoi. Qui ci sono solo esercizi dinamici: gli allungamenti sono nel defaticamento, a fine seduta.</p>'
   +'<p class="mdh"><span class="tg" id="mobCnt"></span> <button class="linkb" type="button" data-mall="0">Nessuno</button>'+(Array.isArray(s.mobi)?' · <button class="linkb" type="button" data-mauto="1">Torna ai consigliati</button>':'')+'</p>'
   +'<p class="mdh"><b>Consigliati per questo giorno</b></p>'+(rk.top.length?rk.top.map(function(x){return mobCk(x,sel[nk(x.n)])}).join(''):'<p class="tg">Nessun consiglio: apri «Altri esercizi».</p>')
-  +'<details class="mox"'+(restSel||!rk.top.length?' open':'')+'><summary>Altri esercizi ('+(rk.rest.length+extra.length)+')</summary>'+extra.map(function(n){return mobCk({n:n,a:'',d:'',h:''},1)}).join('')+rk.rest.map(function(x){return mobCk(x,sel[nk(x.n)])}).join('')+'</details>'
-  +'<p class="tg"><button class="linkb" type="button" data-mgo="U">Aggiungi un esercizio tuo o cambia dosi e note</button></p>';
+  +'<details class="mox"'+(restSel||!rk.top.length?' open':'')+'><summary>Altri esercizi ('+(rk.rest.length+extra.length)+')</summary>'+extra.map(function(n){return mobCk(mobFind(n),1)}).join('')+rk.rest.map(function(x){return mobCk(x,sel[nk(x.n)])}).join('')+'</details>'
+  +'<p class="tg"><button class="linkb" type="button" data-mgo="U">Aggiungi un esercizio tuo o cambia dosi e note</button>'+(mobOn(s)?' · <button class="linkb" type="button" data-moff="'+si+'">Togli la mobilità da questo giorno</button>':'')+'</p>';
+ MOBDF={si:si,pid:pid};
  cfmOpen('Mobilità di «'+s.label+'»',h,function(){
-  var q=prog(ACT),t=q&&q.sessions[si];if(!t)return;
-  if(MOBAUTOSET){delete t.mobi}else{var ch=[];document.querySelectorAll('#cfmBody [data-mid]').forEach(function(c){if(c.checked)ch.push(c.getAttribute('data-mid'))});t.mobi=ch}
-  if(!t.mob&&(MOBAUTOSET||t.mobi.length))t.mob='UL';
-  delete t.moff;MOBAUTOSET=0;
-  var n=mobDay(t).length;PMSG='Mobilità di «'+t.label+'»: '+(n?n+' eserciz'+(n==1?'io':'i'):'nessun esercizio')+'.';savePlans();afterPlanChange();renderMob()});
- MOBAUTOSET=0;$('cfmOk').textContent='Salva';mobCount();
+  var q=prog(pid),t=q&&q.sessions[si];if(!t)return;
+  if(MOBAUTOSET){delete t.mobi;delete t.moff}else{var ch=[];document.querySelectorAll('#cfmBody [data-mid]').forEach(function(c){if(c.checked)ch.push(c.getAttribute('data-mid'))});
+   if(ch.length){t.mobi=ch;delete t.moff}else{delete t.mobi;t.moff='1'}}
+  if(!t.mob)t.mob='UL';MOBAUTOSET=0;
+  var n=mobDay(t).length;PMSG='Mobilità di «'+t.label+'»: '+(t.moff?'tolta':n+' eserciz'+(n==1?'io':'i'))+'.';savePlans();afterPlanChange();renderMob();mobToday()});
+ MOBAUTOSET=Array.isArray(s.mobi)?0:1;$('cfmOk').textContent='Salva';mobCount();
 }
-var MOBAUTOSET=0;
-function mobCount(){var c=$('mobCnt');if(!c)return;var n=document.querySelectorAll('#cfmBody [data-mid]:checked').length;c.textContent='Scelti: '+n+(n?' · circa '+mobMinN(n)+' min':'')+' ·'}
+var MOBAUTOSET=0,MOBDF=null;
+function mobCount(){var c=$('mobCnt');if(!c)return;var l=[];document.querySelectorAll('#cfmBody [data-mid]:checked').forEach(function(x){l.push(mobFind(x.getAttribute('data-mid')))});var n=l.length;c.textContent='Scelti: '+n+(n?' · circa '+mobMinL(l)+' min':'')+' ·'}
 document.addEventListener('change',function(ev){if(ev.target.closest&&ev.target.closest('#cfmBody [data-mid]')){MOBAUTOSET=0;mobCount()}});
-document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-mall],[data-mgo],[data-mauto]');if(!b||!b.closest('#cfmBody'))return;
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-mall],[data-mgo],[data-mauto],[data-moff]');if(!b||!b.closest('#cfmBody'))return;
  if(b.hasAttribute('data-mall')){document.querySelectorAll('#cfmBody [data-mid]').forEach(function(c){c.checked=false});MOBAUTOSET=0;mobCount();return}
  if(b.hasAttribute('data-mauto')){MOBAUTOSET=1;var bx=[].slice.call(document.querySelectorAll('#cfmBody [data-mid]')),k=0;bx.forEach(function(c){c.checked=false});
-  bx.forEach(function(c){if(!c.closest('details')&&k<MOBAUTO){c.checked=true;k++}});mobCount();return}
- cfmClose();mobShow(b.getAttribute('data-mgo'));if(window.showTab)window.showTab('pm')});
+  bx.forEach(function(c){if(!c.closest('.mox')&&k<MOBAUTO){c.checked=true;k++}});mobCount();return}
+ if(b.hasAttribute('data-moff')){var q=MOBDF&&prog(MOBDF.pid),t=q&&q.sessions[MOBDF.si];cfmClose();if(!t)return;t.moff='1';delete t.mobi;PMSG='Mobilità di «'+t.label+'»: tolta.';savePlans();afterPlanChange();renderMob();mobToday();return}
+ cfmClose();renderMob();if(window.showTab)window.showTab('pm')});
 function notesHtml(t){
  var h='',ul=false;
  t.split('\n').forEach(function(l){l=l.trim();if(!l)return;
@@ -1400,7 +1448,7 @@ function renderProg(){
    h+='<section class="dcard"><p class="dnum">Giorno '+(i+1)+' di '+p.sessions.length+'</p><div class="shd" data-si="'+i+'"><input class="nm" data-sf="label" value="'+esc(s.label)+'" aria-label="Nome del giorno">'
     +'<select data-sf="day" aria-label="Giorno consigliato"><option value="-1">Nessun giorno</option>'+GIORNI.map(function(g,k){return '<option value="'+k+'"'+(s.day==k?' selected':'')+'>'+g+'</option>'}).join('')+'</select>'
     +'<span class="tmw'+(s.time?'':' empty')+'"><input type="time" data-sf="time" value="'+esc(s.time||'')+'" aria-label="Orario medio"></span>'
-    +'<select data-sf="mob" aria-label="Mobilità"><option value="UL"'+(s.mob?' selected':'')+'>Con mobilità</option><option value=""'+(s.mob?'':' selected')+'>Senza mobilità</option></select>'
+    +'<select data-sf="moff" aria-label="Mobilità"><option value=""'+(s.moff?'':' selected')+'>Con mobilità</option><option value="1"'+(s.moff?' selected':'')+'>Senza mobilità</option></select>'
     +'</div>';
   }else return;
   h+=ptable(p,i);
@@ -1775,10 +1823,10 @@ function tempiHtml(list,one){var h='';
   var tot=0;
   h+=(one?'':'<h2>'+esc(p.name)+'</h2>')+'<div class="tw"><table><thead><tr><th>Seduta</th><th>Esercizi</th><th>Serie</th><th>Durata stimata</th></tr></thead><tbody>';
   p.sessions.forEach(function(s){var m=sessMin(s),n=0;s.ex.forEach(function(e){n+=slots(e.sr)});tot+=m;
-   h+='<tr><td>'+esc(s.label)+(s.mob?' <small class="tg">+ mobilità</small>':'')+'</td><td>'+s.ex.length+'</td><td>'+n+'</td><td>'+range(m)+'</td></tr>'});
+   h+='<tr><td>'+esc(s.label)+(mobOn(s)?' <small class="tg">+ mobilità</small>':'')+'</td><td>'+s.ex.length+'</td><td>'+n+'</td><td>'+range(m)+'</td></tr>'});
   h+='<tr><td><b>Totale settimana</b></td><td></td><td></td><td><b>'+Math.round(tot/60*10)/10+' ore circa</b></td></tr></tbody></table></div>';
  });
- h+='<p class="tg">Stima calcolata dalle serie della scheda: circa 45 secondi di lavoro per serie, più il recupero (3 minuti per hack squat e stacchi, 2 minuti per i multiarticolari e le serie fino a 6 ripetizioni, 1-1,25 minuti per gli isolamenti), più la mobilità quando prevista (circa 1,3 minuti per esercizio della tua routine). Gli esercizi a braccio singolo contano entrambe le braccia.</p>';
+ h+='<p class="tg">Stima calcolata dalle serie della scheda: circa 45 secondi di lavoro per serie, più il recupero (3 minuti per hack squat e stacchi, 2 minuti per i multiarticolari e le serie fino a 6 ripetizioni, 1-1,25 minuti per gli isolamenti), più la mobilità quando prevista (calcolata dalle dosi degli esercizi scelti). Gli esercizi a braccio singolo contano entrambe le braccia.</p>';
  return h;
 }
 
@@ -1801,7 +1849,7 @@ function lastFor(k,exId,date){
 function buildUI(){
  $('pgBody').innerHTML='<div id="presQ"></div><div id="startB"></div><div class="wtop"><label class="wpl" id="gPlanL">Programma<select id="gPlan"></select></label>'
   +'<label>Seduta<select id="gDay"></select></label><label>Data<input type="date" id="gDate"></label></div>'
-  +'<div class="msg" id="gNote"></div><div id="gForm"></div><button class="btns xtadd" id="gExtra" type="button">+ Aggiungi esercizio extra</button>'
+  +'<div class="msg" id="gNote"></div><div id="gMob"></div><div id="gForm"></div><button class="btns xtadd" id="gExtra" type="button">+ Aggiungi esercizio extra</button><div id="gCool"></div>'
   +'<div class="dock"><div class="msg" id="gMsg" role="status"></div><div class="rest" id="rest" role="timer" aria-live="off"><div class="rh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M12 2v3"/></svg><span id="restL">Recupero</span><button type="button" class="rav" data-rest="a" id="restA" aria-label="Avviso a fine recupero"></button></div><b id="restT">0:00</b><div class="rbar" aria-hidden="true"><i id="restBar"></i></div><div class="rc2"><button type="button" data-rest="-15" aria-label="Togli 15 secondi">−15</button><button type="button" data-rest="p" id="restP" aria-label="Pausa"><span class="rpa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></span><span class="rpl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></button><button type="button" data-rest="r" aria-label="Ricomincia il recupero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button><button type="button" data-rest="15" aria-label="Aggiungi 15 secondi">+15</button><button type="button" data-rest="0">Fine</button></div></div>'
   +'</div><button class="btnp gsave" id="gSave" type="button">Salva allenamento</button>'
   +'<div id="presB"></div>'
@@ -2125,7 +2173,7 @@ function buildForm(){
  $('gForm').innerHTML=h||(PROGS.length?'<p class="tg">Nessun esercizio in questa seduta: aggiungili dalla sezione Scheda.</p>':'<p>Per iniziare crea il tuo primo programma nella sezione <b>Scheda</b>: qui troverai gli esercizi già pronti da compilare.</p>');
  ITEMS.forEach(function(it,i){updSum(i);updMu(i)});
  $('gSave').style.display=ITEMS.length?'':'none';
- setEditUI(!!editId);renderPres();
+ setEditUI(!!editId);renderPres();mobToday();
  if(fromAw&&AW.rest>Date.now()&&!REST.t){REST.end=AW.rest;REST.tot=Math.round((AW.rest-Date.now())/1000);$('restL').textContent='Recupero';$('rest').className='rest show';REST.t=setInterval(restTick,250);restTick()}
  awBar();
 }
@@ -3326,6 +3374,13 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Scheda raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
+ {v:'2026-12-c',d:'2026-12-06',it:[
+  ['🤸','Mobilità da spuntare in Oggi','Sopra gli esercizi trovi la mobilità del giorno: spunta quelli fatti e usa il timer per le tenute.'],
+  ['🎯','Consigli dagli esercizi','La mobilità parte dagli esercizi della scheda (squat → caviglie e anche, lento avanti → spalle) ed è accesa per ogni giorno.'],
+  ['🧘','Defaticamento a fine seduta','Sotto gli esercizi, facoltativo: gli allungamenti si fanno dopo, non più prima dei carichi.'],
+  ['📖','Come si fa','Tocca «Come si fa» sotto ogni esercizio di mobilità per leggere come eseguirlo.'],
+  ['🌅','Routine quando vuoi','In Mobilità: routine per i giorni di riposo, il mattino o la scrivania, con spunte e timer.'],
+  ['📋','Un solo elenco','In Mobilità «I tuoi esercizi» prende il posto di Upper e Lower; la durata si calcola dalle dosi.']]},
  {v:'2026-12-b',d:'2026-12-05',it:[
   ['💪','Mappa dei muscoli a due livelli','Tocca un gruppo nella mappa per vedere i suoi capi e sotto-muscoli (bicipiti, petto, schiena, gambe…) e quante serie fa ognuno.'],
   ['🧬','Muscoli rivisti con le ricerche','Muscolo principale e secondari rivisti sugli studi scientifici; i secondari contano mezza serie.'],
@@ -3499,7 +3554,7 @@ var KEY='nu_tutorial_v1',ST=[
  {tab:'pg',t:'#pgBody [data-start],#pgBody',h:'Avvia e registra',p:['«Avvia allenamento» segna l’ora di inizio.','Tocca ✓ alla fine di ogni serie: parte il recupero. Le caselle grigie sono i valori della volta scorsa; per togliere una serie scorrila verso sinistra.','Quando salvi vedi subito i muscoli che hai lavorato.']},
  {tab:'pg',t:'#pg h1 .hlp',h:'Serve un promemoria?',p:['Il tasto «?» riassume come funziona la pagina. Lo trovi anche in Mobilità.']},
  {tab:'pr',t:'#calBox',h:'Progressi',p:['Il calendario segna i giorni di allenamento e di riposo.','Più sotto trovi l’andamento del mese e i miglioramenti di ogni esercizio.']},
- {tab:'pm',t:'#mobBody',h:'Mobilità',p:['La routine da fare prima di allenarti: aggiungi, modifica e riordina gli esercizi.']},
+ {tab:'pm',t:'#mobBody',h:'Mobilità',p:['La mobilità di ogni giorno, scelta in base agli esercizi della scheda: in Oggi la spunti, con il timer per le tenute.']},
  {tab:'pi',t:'.colseg',h:'Il tuo colore',p:['Scegli il colore dell’app: verde, blu, arancio, viola o grigio.','Sopra passi dal tema scuro a quello chiaro.']},
  {tab:'pi',t:'#tutRow',h:'Opzioni',p:['Qui importi le schede, fai i backup e gestisci l’account.','Da «Guida» puoi rivedere questo tutorial quando vuoi.']},
  {c:1,h:'Tutto pronto',p:['Buon allenamento!'],last:1}];
