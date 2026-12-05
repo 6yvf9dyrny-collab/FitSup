@@ -578,6 +578,12 @@ html[data-theme=light] #rest.show{box-shadow:0 10px 30px rgba(0,0,0,.15),0 0 0 1
 
 
 .bmap .mpre{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:var(--s2)}.bmap .mpre::-webkit-scrollbar{display:none}.bmap .mpre button{flex:none}
+.mzh{display:flex;align-items:center;gap:var(--s2);margin:0 0 var(--s2)}.mzh b{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:26px;letter-spacing:.6px;flex:1}.mzh .btns{min-height:40px;padding:0 var(--s3)}
+.mzw{max-width:340px}.mzw .m3 .ml{aspect-ratio:600/840}
+.mzl{list-style:none;padding:0;margin:var(--s3) 0 0;display:flex;flex-direction:column;gap:6px}
+.mzl li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);cursor:pointer}
+.mzl li>i{width:12px;height:12px;border-radius:3px;background:#D9D7D5;flex:none}.mzl li>i.mu1{background:var(--mu1)}.mzl li>i.mu2{background:var(--map)}
+.mzl li span{flex:1;display:flex;flex-direction:column}.mzl li small{font-size:12px;color:var(--mute)}.mzl li>b{font-variant-numeric:tabular-nums}.mzl li.sel{border-color:var(--acc);background:var(--acc-soft)}
 .msel{list-style:none;padding:0;margin:0 0 var(--s3);display:flex;flex-direction:column;gap:6px}
 .msel li{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"i n e" "i s e";column-gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
 .msel li i{grid-area:i;width:12px;height:12px;border-radius:3px;background:#D9D7D5}.msel li i.mu1{background:var(--mu1)}.msel li i.mu2{background:var(--map)}
@@ -1393,7 +1399,37 @@ function renderProg(){
 /* Scheda «a libro»: un giorno per pagina; si cambia con le frecce grandi, scorrendo col dito o con ← → */
 var BOOK={pid:'',i:-1,dir:0},PDET=false,PPDIR=0;
 /* ---------- mappa dei muscoli: modello umano (fronte e retro) con i muscoli allenati dalla scheda ---------- */
-var MAPV=false,MAPD=-1,MAPS=[];
+var MAPV=false,MAPD=-1,MAPS=[],MAPZ='',MAPH=[];
+/* mappa a due livelli: un macro-gruppo si apre nella vista isolata con i suoi capi (per ora solo i Bicipiti) */
+var MZ={'Bicipiti':{img:'bicipiti',cap:'Braccio destro, visto di fronte',heads:[
+ {k:'capo-lungo',l:'Capo lungo',lat:'Biceps brachii caput longum',mu:'Bicipiti (capo lungo)'},
+ {k:'capo-breve',l:'Capo breve',lat:'Biceps brachii caput breve',mu:'Bicipiti (capo breve)'},
+ {k:'brachiale',l:'Brachiale',lat:'Brachialis',mu:'Brachiale'}],
+ note:'Nella maggior parte dei curl i due capi del bicipite lavorano insieme: le serie di «Bicipiti» contano per entrambi. Il brachiale lavora in ogni flessione del gomito (½ serie), di più con la presa a martello.'}};
+/* serie di un capo: piene se l'esercizio è proprio per quel capo (o per tutto il bicipite, ai due capi), mezze se lo allena di riflesso */
+function mzRole(e,h){var m=muFix(e.mu||''),g=grp(m);
+ if(m==h.mu)return 1;
+ if(h.k!='brachiale'){if(m=='Bicipiti')return 1;if(m=='Brachiale'||g=='Bicipiti')return SECW}
+ else if(g=='Bicipiti')return SECW;
+ return exSec(e).indexOf('Bicipiti')>=0?SECW:0}
+function mzSets(p,z){var o={},ss=MAPD>=0&&p.sessions[MAPD]?[p.sessions[MAPD]]:p.sessions;
+ z.heads.forEach(function(h){o[h.k]=0});ss.forEach(function(s){s.ex.forEach(function(e){var n=slots(e.sr);z.heads.forEach(function(h){o[h.k]+=n*mzRole(e,h)})})});return o}
+function mzHtml(p,g){var z=MZ[g],o=mzSets(p,z),t=mapTarget(g),fa=function(n){return n?.25+.75*Math.min(1,n/t[0]):0},sel=function(k){return MAPH.indexOf(k)>=0};
+ var h='<div class="mzh"><button class="btns" type="button" data-mzback="1">‹ Indietro</button><b>'+esc(g)+'</b><span class="tg">Tocca un capo</span></div>'
+  +'<div class="m3wrap mzw'+(MAPH.length?' hassel':'')+'"><figure class="m3 mzf" data-z="'+z.img+'"><img src="corpo/'+z.img+'.png" alt="'+esc(g)+': '+z.heads.map(function(x){return x.l}).join(', ')+'" width="600" height="840">'
+  +z.heads.map(function(x,k){var n=o[x.k];return '<i class="ml lv'+(n?2:0)+(sel(x.k)?' sel':'')+'" style="--m:url(corpo/'+z.img+'-'+x.k+'.png);--a:'+fa(n).toFixed(2)+';--i:'+k+'" aria-hidden="true"></i>'}).join('')
+  +'<figcaption>'+esc(z.cap)+'</figcaption></figure></div>'
+  +'<ul class="mzl">'+z.heads.map(function(x){var n=o[x.k];return '<li data-mzh="'+x.k+'" role="checkbox" aria-checked="'+sel(x.k)+'"'+(sel(x.k)?' class="sel"':'')+'><i class="mu'+(n?(n>=t[0]?2:1):0)+'"></i><span><b>'+esc(x.l)+'</b><small><i>'+esc(x.lat)+'</i></small></span><b>'+nS(n)+'</b></li>'}).join('')+'</ul>'
+  +'<p class="minfo">Serie'+(MAPD<0?' a settimana':' in questo giorno')+' per capo. '+esc(z.note)+'</p>';
+ if(MAPH.length){var ex=[],seen={};
+  (MAPD>=0&&p.sessions[MAPD]?[[p.sessions[MAPD],MAPD]]:p.sessions.map(function(x,i){return [x,i]})).forEach(function(si){si[0].ex.forEach(function(e){
+   var hs=z.heads.filter(function(x){return sel(x.k)}).map(function(x){return [x,mzRole(e,x)]}).filter(function(y){return y[1]>0});if(!hs.length)return;
+   var k=norm(e.name)+'|'+si[1];if(seen[k])return;seen[k]=1;ex.push({n:e.name,sr:e.sr,d:si[0].label,full:hs.some(function(y){return y[1]==1}),hs:hs})})});
+  ex.sort(function(a,b){return b.full-a.full});
+  h+='<h3 class="mexh">Esercizi della scheda per '+(MAPH.length==1?'questo capo':'questi capi')+'</h3>'+(ex.length?'<ul class="mex">'+ex.map(function(x){return '<li><span><b>'+esc(x.n)+'</b><small class="tg">'+x.hs.map(function(y){return esc(y[0].l)+(y[1]<1?' (½ serie)':'')}).join(' · ')+' · '+esc(x.d)+'</small></span><b class="srb">'+esc(x.sr)+'</b></li>'}).join('')+'</ul>':'<p class="tg">Nessun esercizio della scheda allena '+(MAPH.length==1?'questo capo':'questi capi')+(MAPD<0?'':' in questo giorno')+'.</p>')}
+ return h}
+function mzAt(fig,x,y){var z=MZ[MAPZ];if(!z)return '';var hit='';z.heads.forEach(function(hd){var c=MCANV['z'+z.img+hd.k];if(!c)return;var px=Math.floor(x*c.width),py=Math.floor(y*c.height);if(px<0||py<0||px>=c.width||py>=c.height)return;if(c.ctx.getImageData(px,py,1,1).data[3]>100)hit=hd.k});return hit}
+function mzPreload(g){var z=MZ[g];if(!z)return;z.heads.forEach(function(hd){var key='z'+z.img+hd.k;if(MCANV[key])return;var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.ctx=c.getContext('2d',{willReadFrequently:true});c.ctx.drawImage(im,0,0);MCANV[key]=c};im.src='corpo/'+z.img+'-'+hd.k+'.png'})}
 /* gruppi pronti per scegliere più muscoli insieme */
 var MAPPRE=[['Parte alta',['Petto','Deltoidi anteriori','Deltoidi laterali','Deltoidi posteriori','Trapezio','Schiena','Bicipiti','Tricipiti','Avambracci']],
  ['Parte bassa',['Glutei','Quadricipiti','Femorali','Adduttori','Polpacci']],
@@ -1404,7 +1440,7 @@ var MAPPRE=[['Parte alta',['Petto','Deltoidi anteriori','Deltoidi laterali','Del
 function mapSel(g){return MAPS.indexOf(g)>=0}
 /* ridisegna la mappa tenendo fermo sullo schermo l'elemento toccato (la pagina non scende né sale) */
 function mapRerender(el){var key=null,top=0;
- if(el){top=el.getBoundingClientRect().top;key=el.closest('.m3')?'.m3[data-v="'+el.closest('.m3').getAttribute('data-v')+'"]':el.hasAttribute('data-mpre')?'[data-mpre="'+el.getAttribute('data-mpre')+'"]':el.hasAttribute('data-mapd')?'[data-mapd="'+el.getAttribute('data-mapd')+'"]':el.hasAttribute('data-mu')?'.mlist2 [data-mu="'+el.getAttribute('data-mu')+'"]':null}
+ if(el){top=el.getBoundingClientRect().top;key=el.closest('.m3')?'.m3[data-v="'+el.closest('.m3').getAttribute('data-v')+'"]':el.hasAttribute('data-mpre')?'[data-mpre="'+el.getAttribute('data-mpre')+'"]':el.hasAttribute('data-mapd')?'[data-mapd="'+el.getAttribute('data-mapd')+'"]':el.hasAttribute('data-mu')?'.mlist2 [data-mu="'+el.getAttribute('data-mu')+'"]':el.hasAttribute('data-mzh')?'[data-mzh="'+el.getAttribute('data-mzh')+'"]':null}
  renderProg();
  if(key){var n=document.querySelector('#bmap '+key)||document.querySelector('#bmap .mpre');if(n){var d=n.getBoundingClientRect().top-top;if(d)window.scrollBy(0,d)}}}
 function mapToggle(g){var i=MAPS.indexOf(g);if(i>=0)MAPS.splice(i,1);else MAPS.push(g)}
@@ -1452,8 +1488,9 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
 function mapHtml(p){
  var o=mapSets(p),on=MAPG.filter(function(g){return o[g]}).length;
  var h='<section class="bmap" id="bmap"><div class="chips mapd">'
-  +p.sessions.map(function(s,i){return '<button type="button" data-mapd="'+i+'" aria-pressed="'+(MAPD==i)+'"'+(MAPD==i?' class="on"':'')+'>'+esc(s.label)+'</button>'}).join('')+'</div>'
-  +map3d(o);
+  +p.sessions.map(function(s,i){return '<button type="button" data-mapd="'+i+'" aria-pressed="'+(MAPD==i)+'"'+(MAPD==i?' class="on"':'')+'>'+esc(s.label)+'</button>'}).join('')+'</div>';
+ if(MAPZ&&MZ[MAPZ])return h+mzHtml(p,MAPZ)+'</section>';
+ h+=map3d(o);
  var per=MAPD<0?' a settimana':' in questo giorno',info;
  if(MAPS.length){var tot=0,ok=0;MAPS.forEach(function(g){tot+=o[g]||0;if(mapLevel(o[g]||0,g)==2)ok++});
   info='<b>'+MAPS.length+(MAPS.length==1?' muscolo scelto':' muscoli scelti')+'</b> · '+nS(tot)+' serie'+per+' · '+ok+' su '+MAPS.length+' al minimo consigliato'}
@@ -1541,10 +1578,13 @@ function onProgClick(ev){
   me._open=true;renderProg();return}
  if(b=t.closest('[data-mobs]')){ev.preventDefault();if(!EDITP)mobDayForm(+b.getAttribute('data-mobs'));return}
  if(!EDITP&&(b=t.closest('[data-mugo]'))){muOpen([b.getAttribute('data-mugo')]);return}
- if(t.closest('[data-pmap]')){MAPV=!MAPV;MAPS=[];if(MAPV)mapPreload();renderProg();return}
+ if(t.closest('[data-pmap]')){MAPV=!MAPV;MAPS=[];MAPZ='';MAPH=[];if(MAPV)mapPreload();renderProg();return}
  if(b=t.closest('[data-mpre]')){var pk=b.getAttribute('data-mpre');if(pk=='x')MAPS=[];else{var pr=MAPPRE[+pk][1];MAPS=b.classList.contains('on')?[]:pr.slice()}mapRerender(b);return}
  if(b=t.closest('[data-mapd]')){var md=+b.getAttribute('data-mapd');MAPD=MAPD==md?-1:md;mapRerender(b);return}
- if(b=t.closest('#bmap .m3')){var r=b.getBoundingClientRect(),gg=muAt(b,(ev.clientX-r.left)/r.width,(ev.clientY-r.top)/r.height);if(gg){mapToggle(gg);mapRerender(b)}return}
+ if(t.closest('[data-mzback]')){var bz=MAPZ;MAPZ='';if(MAPH.length&&!mapSel(bz))MAPS.push(bz);MAPH=[];renderProg();var bm=$('bmap');if(bm)bm.scrollIntoView({block:'start'});return}
+ if(b=t.closest('#bmap .mzf')){var rz=b.getBoundingClientRect(),hk=mzAt(b,(ev.clientX-rz.left)/rz.width,(ev.clientY-rz.top)/rz.height);if(hk){var ih=MAPH.indexOf(hk);if(ih>=0)MAPH.splice(ih,1);else MAPH.push(hk);mapRerender(b)}return}
+ if(b=t.closest('#bmap [data-mzh]')){var hk2=b.getAttribute('data-mzh'),ih2=MAPH.indexOf(hk2);if(ih2>=0)MAPH.splice(ih2,1);else MAPH.push(hk2);mapRerender(b);return}
+ if(b=t.closest('#bmap .m3')){var r=b.getBoundingClientRect(),gg=muAt(b,(ev.clientX-r.left)/r.width,(ev.clientY-r.top)/r.height);if(gg&&MZ[gg]){MAPZ=gg;MAPH=[];mzPreload(gg);renderProg();var bm2=$('bmap');if(bm2)bm2.scrollIntoView({block:'start'});return}if(gg){mapToggle(gg);mapRerender(b)}return}
  if(b=t.closest('#bmap [data-mu]')){mapToggle(b.getAttribute('data-mu'));mapRerender(b);return}
  if(b=t.closest('[data-ppg]')){if(EDITP)return;var pk=PROGS.findIndex(function(x){return x.id==ACT})+(+b.getAttribute('data-ppg'));if(pk<0||pk>=PROGS.length)return;PPDIR=+b.getAttribute('data-ppg');ACT=PROGS[pk].id;renderProg();renderMobSug();return}
  if(b=t.closest('[data-pgo]')){if(EDITP)return;var nid=b.getAttribute('data-pgo');PPDIR=PROGS.findIndex(function(x){return x.id==nid})>PROGS.findIndex(function(x){return x.id==ACT})?1:-1;ACT=nid;renderProg();renderMobSug();return}
