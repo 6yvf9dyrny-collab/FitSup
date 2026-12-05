@@ -2730,7 +2730,7 @@ function monthHtml(y,m,T,st0,td,mini){
  for(var d=1;d<=days;d++)h+=cellHtml(y+'-'+pad(m+1)+'-'+pad(d),T,st0,td,mini);
  if(!mini){var tail=(7-(lead+days)%7)%7;for(var k=1;k<=tail;k++)h+=cellHtml(dStr(new Date(y,m+1,k)),T,st0,td,false,1)}
  return h+'</div>'}
-function calStats(a,b,T,st0,td){var si=0,no=0,d=a;while(d<=b&&d<=td){var s=dayStatus(d,T,st0,td);if(s=='si')si++;else if(s=='no')no++;d=addD(d,1)}
+function calStats(a,b,T,st0,td){var si=0,no=0,d=a;while(d<=b&&d<=td){var s=dayStatus(d,T,st0,td),r=PRES.d[d];if(s=='si')si++;else if(s=='no'&&!(r&&r.rec&&T[r.rec]))no++;d=addD(d,1)}
  var pc=si+no?Math.round(si/(si+no)*100):null;
  return '<div class="cstat"><span><b>'+si+'</b> allenamenti</span><span><b>'+no+'</b> saltati</span>'+(pc!==null?'<span><b>'+pc+'%</b> costanza</span>':'')+'</div>'}
 function renderCal(){
@@ -2766,7 +2766,12 @@ function dayOpen(ds){
  Object.keys(SESS).forEach(function(k){if(SESS[k].date==ds)ws.push(SESS[k].label||'Allenamento')});
  var lab={si:'Allenato',no:'Saltato',plan:'Previsto',rest:'Riposo'}[st]+(PRES.d[ds]&&PRES.d[ds].time?' alle '+PRES.d[ds].time:''),h='<p><b>'+esc(lab)+'</b>'+(pl?' · in programma: '+esc(pl.label)+(pl.time?' alle '+esc(pl.time):'')+(pl.from?' (recupero di '+esc(dNice(pl.from))+')':''):'')+'</p>';
  if(ws.length)h+='<p class="tg">Registrato: '+esc(ws.join(', '))+'. Per toglierlo elimina l’allenamento in Progressi, vista Per data.</p>';
- var r=PRES.d[ds];if(r&&r.rec)h+='<p class="tg">Recupero previsto '+esc(dNice(r.rec))+'.</p>';
+ var r=PRES.d[ds],td=today();if(r&&r.rec)h+='<p class="tg">'+(T[r.rec]?'Recuperato ':'Recupero previsto ')+esc(dNice(r.rec))+'.</p>';
+ /* giorno libero (oggi o nei prossimi giorni): si può usare per recuperare un allenamento saltato */
+ if(st=='rest'&&!pl&&ds>=td&&!T[ds]){var rc=recCands();if(rc.length)h+='<p class="tg">Giorno di riposo: puoi usarlo per recuperare un allenamento saltato.</p><div class="pqb">'+rc.slice(0,4).map(function(c){return '<button class="btns" type="button" data-prx="'+c.d+'|'+ds+'">Recupera '+esc(c.label)+' di '+esc(dNice(c.d))+'</button>'}).join('')+'</div>'}
+ if(pl&&pl.from&&ds>=td&&!T[ds])h+='<p><button class="linkb" type="button" data-prxu="'+ds+'">Annulla il recupero</button></p>';
+ /* giorno saltato: scegli in quale giorno di riposo recuperarlo */
+ if(st=='no'&&pl&&!(r&&r.rec&&(r.rec>=td||T[r.rec]))&&ds>=addD(td,-14)){var rd=restCands();if(rd.length)h+='<p class="tg">Recuperalo in un giorno di riposo:</p><div class="pqb">'+rd.slice(0,4).map(function(d){return '<button class="btns" type="button" data-prx="'+ds+'|'+d+'">'+(d==td?'Oggi':esc(dNice(d)))+'</button>'}).join('')+'</div>'}
  if(ds<=today())h+='<div class="pqb"><button class="btns" type="button" data-pset="si" data-d="'+ds+'">Allenato</button><button class="btns" type="button" data-pset="no" data-d="'+ds+'">Saltato</button><button class="btns" type="button" data-pset="riposo" data-d="'+ds+'">Riposo</button></div>'+(r?'<p><button class="linkb" type="button" data-pset="x" data-d="'+ds+'">Togli il segno</button></p>':'');
  else h+='<p class="tg">Giorno futuro: puoi già segnarlo come riposo.</p><div class="pqb"><button class="btns" type="button" data-pset="riposo" data-d="'+ds+'">Riposo</button></div>'+(r?'<p><button class="linkb" type="button" data-pset="x" data-d="'+ds+'">Togli il segno</button></p>':'');
  cfmOpen(dNice(ds),h,null);
@@ -2786,6 +2791,24 @@ function presSet(ds,st,rec){
  else{PRES.d[ds]={st:st};if(rec)PRES.d[ds].rec=rec}
  presSave();renderCal();renderPres();
 }
+/* giorno di recupero: un giorno di riposo usato per fare un allenamento saltato.
+   recCands(): saltati degli ultimi 14 giorni ancora da recuperare; restCands(): giorni liberi da oggi ai prossimi 7 */
+function recCands(){var T=trainedSet(),st0=startDay(),td=today(),out=[];
+ for(var k=1;k<=14;k++){var d=addD(td,-k);if(d<st0)break;if(dayStatus(d,T,st0,td)!='no')continue;
+  var r=PRES.d[d];if(r&&r.rec&&(r.rec>=td||T[r.rec]))continue;var pl=plannedOn(d);if(pl)out.push({d:d,label:pl.label})}
+ return out}
+function restCands(){var T=trainedSet(),td=today(),out=[];for(var k=0;k<=7;k++){var d=addD(td,k);if(!plannedOn(d)&&!T[d]&&!(PRES.d[d]&&PRES.d[d].st!='riposo'))out.push(d)}return out}
+function recOggi(to){if(!editId&&!dirty&&!AW&&cur.date==to&&$('gDay')){suggest();$('gDay').value=cur.idx;buildForm()}}
+function recSet(from,to){var pl=plannedOn(from);if(!pl)return;var o=PRES.d[from];
+ if(o&&o.rec&&PRES.x[o.rec]&&PRES.x[o.rec].from==from)delete PRES.x[o.rec];
+ PRES.x[to]={label:pl.label,time:pl.time||'',from:from};if(PRES.d[to]&&PRES.d[to].st=='riposo')delete PRES.d[to];
+ PRES.d[from]={st:'no',rec:to};presSave();renderCal();renderPres();recOggi(to);
+ msg('Recupero di '+pl.label+' segnato per '+(to==today()?'oggi':dNice(to))+'.')}
+function recUndo(to){var x=PRES.x[to];if(!x)return;delete PRES.x[to];var o=PRES.d[x.from];if(o&&o.rec==to)delete o.rec;
+ presSave();renderCal();renderPres();recOggi(to);msg('Recupero tolto: '+dNice(to)+' torna un giorno di riposo.')}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-prx],[data-prxu]');if(!b)return;
+ if(b.closest('#cfmBody'))cfmClose();if(b.hasAttribute('data-prxu')){recUndo(b.getAttribute('data-prxu'));return}
+ var v=b.getAttribute('data-prx').split('|');recSet(v[0],v[1])});
 /* domanda in Oggi: «ci sei andato?» e, se no, quando recuperi */
 function pendingDay(){
  /* la domanda compare solo oggi, dall'orario scritto nella scheda in poi; senza orario non si chiede (c'è il bottone) */
@@ -2805,7 +2828,9 @@ function renderPres(){
   h='<div class="pq"><b>Oggi · '+esc(p.label)+' alle '+esc(p.time)+(p.from?' (recupero)':'')+'</b><p>Ci sei andato?</p><div class="pqb">'
    +'<button class="btnp" type="button" data-pans="si">Sì</button><button class="btns" type="button" data-pans="no">No</button></div><p class="tg">Ci sei andato a un altro orario? Usa «Sono andato in palestra» sotto «Salva allenamento».</p></div>';
  }else{var pt=plannedOn(td);
-  if(pt&&!T[td]&&!PRES.d[td])h='<p class="pinfo">Oggi: <b>'+esc(pt.label)+'</b>'+(pt.time?' alle '+esc(pt.time):'')+(pt.from?' · recupero':'')+'</p>';}
+  if(pt&&!T[td]&&!PRES.d[td])h='<p class="pinfo">Oggi: <b>'+esc(pt.label)+'</b>'+(pt.time?' alle '+esc(pt.time):'')+(pt.from?' · recupero':'')+'</p>';
+  /* oggi è riposo e c'è un allenamento saltato da recuperare: lo si propone */
+  else if(!pt&&!T[td]&&!(PRES.d[td]&&PRES.d[td].st!='riposo')&&!AW){var rc=recCands();if(rc.length)h='<p class="pinfo">Oggi è un giorno di riposo. <button class="linkb" type="button" data-prx="'+rc[0].d+'|'+td+'">Recupera '+esc(rc[0].label)+' di '+esc(dNice(rc[0].d))+'</button></p>'}}
  host.innerHTML=h;renderPresB();renderStart();
 }
 /* se l'app resta aperta, la domanda compare appena arriva l'orario */
