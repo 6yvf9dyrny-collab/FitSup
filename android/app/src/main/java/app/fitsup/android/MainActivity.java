@@ -19,6 +19,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 
 import androidx.core.content.FileProvider;
 import androidx.webkit.WebViewCompat;
@@ -106,15 +107,20 @@ public class MainActivity extends Activity {
         });
         web.setDownloadListener((url, ua, cd, mime, len) -> openOutside(Uri.parse(url)));
 
-        // Barre di sistema e tastiera: la pagina non ci finisce sotto.
-        web.setOnApplyWindowInsetsListener((v, ins) -> {
+        // Barre di sistema, notch e tastiera: la WebView sta dentro un contenitore che riceve il padding,
+        // così si RIMPICCIOLISCE davvero (il padding messo sulla WebView stessa non ridimensiona la pagina).
+        // Effetti: i tasti ai bordi non finiscono sotto le barre e la pagina si accorge di tastiera aperta/chiusa.
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(0xFF0B120A);
+        root.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        root.setOnApplyWindowInsetsListener((v, ins) -> {
             Insets b = Build.VERSION.SDK_INT >= 30
-                ? ins.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.ime())
+                ? ins.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime())
                 : Insets.of(ins.getSystemWindowInsetLeft(), ins.getSystemWindowInsetTop(), ins.getSystemWindowInsetRight(), ins.getSystemWindowInsetBottom());
             v.setPadding(b.left, b.top, b.right, b.bottom);
             return WindowInsets.CONSUMED;
         });
-        setContentView(web);
+        setContentView(root);
 
         if (saved != null) web.restoreState(saved); else web.loadUrl(SITE);
         askNotifications(); // subito all'apertura: se lo chiediamo al primo recupero, quel timer si perde
@@ -171,6 +177,12 @@ public class MainActivity extends Activity {
                     }
                     case "restCancel":
                         Notify.cancelRest(MainActivity.this);
+                        break;
+                    case "restEnd":
+                        // recupero finito con l'app aperta: avviso subito, senza aspettare l'allarme programmato
+                        Notify.cancelRest(MainActivity.this);
+                        Notify.showEnd(MainActivity.this, o.optString("title", "Recupero finito"),
+                            o.optString("body", "Vai con la prossima serie."), o.optString("alert", ""));
                         break;
                     case "schedule": {
                         boolean on = o.optBoolean("enabled", false);

@@ -1638,7 +1638,9 @@ function stopRest(){if(REST.t)clearInterval(REST.t);REST.t=0;REST.pz=0;restNotif
 function restBar(left){var b=$('restBar');if(b)b.style.width=Math.max(0,Math.min(100,REST.tot?left/REST.tot*100:0))+'%'}
 function restTick(){
  var el=$('rest');if(!el)return;var left=(REST.end-Date.now())/1000;
- if(left<=0){if(REST.t)clearInterval(REST.t);REST.t=0;var andApp=isNative()&&/Android/i.test(navigator.userAgent);if(!document.hidden&&!andApp)restNotify();$('restT').textContent='0:00';$('restL').textContent='Recupero finito';el.className='rest show end';
+ if(left<=0){if(REST.t)clearInterval(REST.t);REST.t=0;var andApp=isNative()&&/Android/i.test(navigator.userAgent);if(!document.hidden&&!andApp)restNotify();
+  /* app Android aperta: l'avviso (suono/vibrazione col tasto dell'app) lo dà subito l'app, senza aspettare l'allarme programmato */
+  if(andApp&&!document.hidden){try{webkit.messageHandlers.fitsup.postMessage({type:'restEnd',title:'Recupero finito',body:'Vai con la prossima serie.',alert:avGet()})}catch(e){}}$('restT').textContent='0:00';$('restL').textContent='Recupero finito';el.className='rest show end';
   var av=avGet();if(!andApp&&av!='muto'){try{if(navigator.vibrate)navigator.vibrate([200,100,200,100,200])}catch(e){}if(av=='suono'&&!document.hidden)beep()}
   setTimeout(function(){if(!REST.t&&el.className.indexOf('end')>=0)el.className='rest'},6000);return}
  $('restT').textContent=fmtS(left);restBar(left);
