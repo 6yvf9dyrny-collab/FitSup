@@ -123,6 +123,12 @@ textarea.nt,#impT{width:100%;min-height:110px;padding:var(--s2)}
 .exc{margin:0 0 var(--s3);overflow:hidden}
 .exc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s3);min-height:56px}
 .exc>summary::-webkit-details-marker{display:none}
+/* maniglia per trascinare gli esercizi (Oggi e Scheda in modifica) */
+.drg{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:44px;margin:-10px -4px -10px -10px;color:var(--mute);touch-action:none;cursor:grab;border-radius:8px;-webkit-tap-highlight-color:transparent}
+.drg svg{width:18px;height:18px;fill:currentColor}.drg:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.exc>summary .drg+span{flex:1;min-width:0}
+.drag{position:relative;z-index:5;box-shadow:0 12px 30px rgba(0,0,0,.35),0 0 0 2px var(--acc)!important}
+html.dragging,html.dragging *{-webkit-user-select:none;user-select:none;cursor:grabbing!important}
 .exn{font-weight:700;font-size:var(--t-l);line-height:1.25}
 .cnt{flex:none;font-size:var(--t-s);color:var(--mute);font-weight:600;padding:2px var(--s2);border-radius:999px;background:var(--head)}
 .exc.fin .cnt{background:var(--acc-soft);color:var(--acc)}
@@ -232,9 +238,10 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .mfoot{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
 .cfl input{width:100%}
 /* ---------- allenamento in corso ---------- */
-.awbar{position:sticky;top:0;z-index:30;display:none;align-items:center;justify-content:space-between;gap:var(--s2);background:var(--acc);color:#fff;padding:var(--s2) var(--s3);border-radius:0 0 var(--r) var(--r);margin:0 0 var(--s2);font-size:var(--t-s)}
+.awbar{position:sticky;top:0;z-index:30;display:none;align-items:center;justify-content:space-between;gap:var(--s2);background:var(--acc);color:var(--acc-ink);padding:var(--s2) var(--s3);border-radius:0 0 var(--r) var(--r);margin:0 0 var(--s2);font-size:var(--t-s)}
 .awbar.show{display:flex}.awbar b{font-size:var(--t-m)}
-.awbar button{flex:none;min-height:40px;border-radius:var(--r);border:0;background:#fff;color:var(--acc);font-weight:700;padding:0 var(--s3);cursor:pointer}
+.awbar button{flex:none;min-height:40px;border-radius:var(--r);border:0;background:var(--acc-ink);color:var(--acc);font-weight:700;padding:0 var(--s3);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.awbar button:hover,.awbar button:focus,.awbar button:active{background:var(--acc-ink);color:var(--acc)}.awbar button:active{transform:translateY(1px);opacity:.85}.awbar button:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
 /* ---------- report trimestrali ---------- */
 .qr{margin:var(--s2) 0}.qr summary{cursor:pointer;padding:var(--s2) var(--s3)}
 .qr .qb{padding:0 var(--s3) var(--s3)}
@@ -332,7 +339,7 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .cstat{display:flex;gap:var(--s4);flex-wrap:wrap;font-size:var(--t-s);color:var(--mute);margin:var(--s3) 0 0}.cstat b{color:var(--ink);font-size:var(--t-l)}
 .cleg{display:flex;gap:var(--s3);flex-wrap:wrap;font-size:var(--t-s);color:var(--mute);margin:var(--s2) 0 0}
 .lg{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;background:var(--head)}
-.lg.rest{background:#3A3D42;box-shadow:inset 0 0 0 1.5px #5A5F66}.lg.si{background:var(--acc)}.lg.no{background:transparent;box-shadow:inset 0 0 0 2px var(--bad)}.lg.plan{background:transparent;box-shadow:inset 0 0 0 2px var(--acc)}
+.lg.rest{padding:0;background:#3A3D42;box-shadow:inset 0 0 0 1.5px #5A5F66}.lg.si{background:var(--acc)}.lg.no{background:transparent;box-shadow:inset 0 0 0 2px var(--bad)}.lg.plan{background:transparent;box-shadow:inset 0 0 0 2px var(--acc)}
 .pq{background:var(--acc-soft);border:1px solid var(--acc);border-radius:var(--r-card);padding:var(--s3);margin:0 0 var(--s4)}
 .pq p{margin:var(--s1) 0 var(--s3)}
 .pqb{display:flex;flex-wrap:wrap;gap:var(--s2)}.pqb button{flex:1 1 30%}
@@ -581,7 +588,7 @@ html[data-color=arancio]:not([data-theme=light]){--bg:#140E09;--card:#0C0704;--i
 html[data-color=arancio][data-theme=light]{--bg:#F8F4F0;--card:#FFFFFF;--ink:#1A120B;--mute:#6B5A4B;--line:#E5D6C8;--head:#F6EDE4;--acc:#D96500;--ok:#D96500;--acc-soft:#FCE7D3;--floor:#EFE6DD;--stage:#F4EEE8;--map:#F07A12;--mu1:#FBDDC0}
 html[data-color=arancio]:not(.locked) body::before{filter:hue-rotate(-80deg) saturate(1.2)}
 html[data-color=viola]:not([data-theme=light]){--bg:#100B16;--card:#09050E;--ink:#FFFFFF;--mute:#D6C8E3;--line:#4E2E6E;--head:#170C24;--acc:#B266FF;--ok:#B266FF;--acc-soft:#2A0F45;--floor:#1A0F2A;--stage:#120A1C;--map:#9A4DF0;--mu1:#E4D2FB}
-html[data-color=viola][data-theme=light]{--bg:#F5F2F8;--card:#FFFFFF;--ink:#150F1C;--mute:#5F5470;--line:#DDD2E8;--head:#EFE8F6;--acc:#8A3FE0;--ok:#8A3FE0;--acc-soft:#EDE0FB;--floor:#E9E3F0;--stage:#F1ECF6;--map:#9A4DF0;--mu1:#E4D2FB}
+html[data-color=viola][data-theme=light]{--acc-ink:#FFFFFF;--bg:#F5F2F8;--card:#FFFFFF;--ink:#150F1C;--mute:#5F5470;--line:#DDD2E8;--head:#EFE8F6;--acc:#8A3FE0;--ok:#8A3FE0;--acc-soft:#EDE0FB;--floor:#E9E3F0;--stage:#F1ECF6;--map:#9A4DF0;--mu1:#E4D2FB}
 html[data-color=viola]:not(.locked) body::before{filter:hue-rotate(160deg)}
 html[data-color=grigio]:not([data-theme=light]){--bg:#0E0E0E;--card:#070707;--ink:#FFFFFF;--mute:#CFCFCF;--line:#4A4A4A;--head:#161616;--acc:#F2F2F2;--ok:#F2F2F2;--acc-soft:#2A2A2A;--floor:#181818;--stage:#101010;--map:#4F86B8;--mu1:#CBD9E6}
 html[data-color=grigio][data-theme=light]{--bg:#F3F3F3;--card:#FFFFFF;--ink:#111111;--mute:#5C5C5C;--line:#D6D6D6;--head:#ECECEC;--acc:#2B2B2B;--ok:#2B2B2B;--acc-soft:#E4E4E4;--floor:#E7E7E7;--stage:#EFEFEF;--acc-ink:#FFFFFF;--map:#4F86B8;--mu1:#CBD9E6}
@@ -1359,7 +1366,7 @@ function ptable(p,i){
  var s=p.sessions[i];
  if(!EDITP)return '<ul class="exl">'+s.ex.map(function(e){var nv=(e.vars||[]).length;return '<li'+(e.ss?' class="ssg"':'')+'><div>'+(e.ss?'<span class="ssb">Superserie '+esc(e.ss)+'</span>':'')+'<b>'+esc(e.name)+'</b><div class="tg exm">'+muLink(e.mu)+'<span class="r2">'+[nv?nv+(nv==1?' variante':' varianti'):'',e.mod?esc(e.mod):'',e.uni?'unilaterale'+(e.um=='fine'?' (recupero dopo entrambi i lati)':''):'','recupero '+recTxt(recOf(e))].filter(Boolean).join(' · ')+'</span></div>'+(e.note?'<div class="tg">'+esc(e.note)+'</div>':'')+'</div>'+(function(){var lw=e.kg?null:lastW(e.name);return '<span class="srw">'+(e.kg?'<span class="wtb" title="Peso previsto dalla scheda">'+esc(wTxt(e.kg,e.u))+'</span>':(lw?'<span class="wtb wlast" title="Nessun peso nella scheda: peso usato l’ultima volta, '+dL(lw.date)+'">'+esc(lw.w)+' kg</span>':''))+'<span class="srb">'+esc(e.sr)+'</span></span>'})()+'</li>'}).join('')+'</ul>';
  return '<div class="exed">'+s.ex.map(function(e,j){
-  return '<details class="exe" data-i="'+i+'" data-j="'+j+'"'+(e._open?' open':'')+'><summary><span class="exs"><b>'+esc(e.name||'Nuovo esercizio')+'</b><span class="tg">'+esc(e.mu||'')+'</span></span><span class="srw">'+(e.kg?'<span class="wtb">'+esc(wTxt(e.kg,e.u))+'</span>':'')+'<span class="srb">'+esc(e.sr||'–')+'</span></span></summary>'
+  return '<details class="exe" data-i="'+i+'" data-j="'+j+'"'+(e._open?' open':'')+'><summary>'+'<span class="drg" role="button" tabindex="0" aria-label="Trascina per spostare l’esercizio (o usa le frecce)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>'+'<span class="exs"><b>'+esc(e.name||'Nuovo esercizio')+'</b><span class="tg">'+esc(e.mu||'')+'</span></span><span class="srw">'+(e.kg?'<span class="wtb">'+esc(wTxt(e.kg,e.u))+'</span>':'')+'<span class="srb">'+esc(e.sr||'–')+'</span></span></summary>'
    +'<div class="exf"><label class="fw">Esercizio<input data-f="name" value="'+esc(e.name)+'" placeholder="Scrivi o scegli: es. femorali" autocomplete="off"></label><button class="btns exdb" type="button" data-exdb="1">Scegli dal database esercizi</button><div class="exsug" hidden></div>'
    +'<div class="row2"><label>Serie<input data-f="sr" value="'+esc(e.sr)+'" placeholder="4x8"></label><label>Muscolo'+muSel(e.mu,'data-f="mu"')+'</label></div>'
    +'<div class="row2"><label>Peso<span class="wun"><input data-f="kg" inputmode="text" autocomplete="off" value="'+esc(e.kg||'')+'" placeholder="es. 60 oppure 45-40"><button class="btns wto" type="button" data-wto="1" aria-label="Aggiungi freccia">→</button><select data-f="u" aria-label="Unità"><option value="">kg</option><option value="lb"'+(e.u=='lb'?' selected':'')+'>lb</option></select></span></label><label>Recupero'+recSel(e)+'</label></div>'
@@ -1749,7 +1756,7 @@ function cardHtml(i,open){
  it.vars.forEach(function(v){if(v.l==it.vr)has=true;opts+='<option value="'+esc(v.l)+'"'+(v.l==it.vr?' selected':'')+'>'+esc(v.l)+'</option>'});
  if(!has)opts+='<option value="'+esc(it.vr)+'" selected>'+esc(it.vr)+'</option>';
  var lh=lastHtml(i),ls=LASTV[i]||[];
- var sg=ssOf(it);h+='<details class="exc'+(sg?' ssg':'')+'" data-i="'+i+'"'+(open?' open':'')+'><summary><span>'+(sg?'<span class="ssb">Superserie '+esc(sg)+'</span>':'')+'<span class="exn">'+esc(it.base)+'</span><br><span class="tg" id="vsub'+i+'"></span>'+(function(){var pe=planExIn(cur.plan,it.bk)||planEx(it.bk)||{};return pe.note?'<span class="exnote">'+esc(pe.note)+'</span>':''})()+'</span><span class="cnt" id="cnt'+i+'">0/'+n+'</span></summary><div class="exb">'
+ var sg=ssOf(it);h+='<details class="exc'+(sg?' ssg':'')+'" data-i="'+i+'"'+(open?' open':'')+'><summary>'+'<span class="drg" role="button" tabindex="0" aria-label="Trascina per spostare l’esercizio (o usa le frecce)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>'+'<span>'+(sg?'<span class="ssb">Superserie '+esc(sg)+'</span>':'')+'<span class="exn">'+esc(it.base)+'</span><br><span class="tg" id="vsub'+i+'"></span>'+(function(){var pe=planExIn(cur.plan,it.bk)||planEx(it.bk)||{};return pe.note?'<span class="exnote">'+esc(pe.note)+'</span>':''})()+'</span><span class="cnt" id="cnt'+i+'">0/'+n+'</span></summary><div class="exb">'
   +((it.vars.length||it.vr)?'<div class="vrow"><label>Variante <select data-vr="'+i+'">'+opts+'</select></label></div>':'')
   +'<div class="last">'+lh+'</div><div class="slots">';
  var pk=(planExIn(cur.plan,it.bk)||planEx(it.bk)||{}).kg||'';
@@ -1887,6 +1894,41 @@ window.fitsupWatch=function(m){m=m||{};
  else if(m.type=='restStop'){stopRest()}
  else if(m.type=='open'){var c2=document.querySelector('#gForm .exc[data-i="'+m.i+'"]');if(c2){[].forEach.call($('gForm').querySelectorAll('.exc[open]'),function(x){x.open=false});c2.open=true}}
  wSend()};
+/* trascina per riordinare: tieni premuta la maniglia ⠿ e sposta l'esercizio (frecce su/giù da tastiera).
+   In Oggi l'ordine nuovo vale per l'allenamento in corso (come le vecchie frecce ↑ ↓), in Scheda per la bozza da salvare. */
+function drgDone(it){
+ if(it.matches('#gForm .exc')){dirty=true;MANORD=true;awSoon();return}
+ if(it.matches('#progBody .exe')&&EDITP&&DRAFT){var i=+it.getAttribute('data-i'),arr=DRAFT.sessions[i].ex,nw=[];
+  [].forEach.call(it.parentNode.querySelectorAll(':scope>.exe'),function(x){nw.push(arr[+x.getAttribute('data-j')])});
+  DRAFT.sessions[i].ex=nw;renderProg();var c=document.querySelector('#progBody .exe[data-i="'+i+'"][data-j="'+nw.indexOf(arr[+it.getAttribute('data-j')])+'"] .drg');if(c&&drgDone.kb)c.focus()}}
+(function(){var SEL='#gForm .exc,#progBody .exe';
+ function card(h){var it=h.closest('.exc,.exe');return it&&it.matches(SEL)?it:null}
+ function sibs(it){return [].filter.call(it.parentNode.children,function(x){return x.matches(SEL)})}
+ function prevOf(it){var x=it.previousElementSibling;while(x&&!x.matches(SEL))x=x.previousElementSibling;return x}
+ function nextOf(it){var x=it.nextElementSibling;while(x&&!x.matches(SEL))x=x.nextElementSibling;return x}
+ document.addEventListener('pointerdown',function(ev){var hd=ev.target.closest&&ev.target.closest('.drg');if(!hd||ev.button>0)return;var it=card(hd);if(!it)return;
+  ev.preventDefault();var par=it.parentNode,from=sibs(it).indexOf(it),y=ev.clientY,raf=0,moved=false;
+  try{hd.setPointerCapture(ev.pointerId)}catch(e){}
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  it.classList.add('drag');document.documentElement.classList.add('dragging');try{if(navigator.vibrate)navigator.vibrate(15)}catch(e){}
+  function place(){for(var k=0;k<50;k++){var p=prevOf(it),n=nextOf(it),r;
+    if(p&&(r=p.getBoundingClientRect())&&y<r.top+Math.min(r.height/2,40)){par.insertBefore(it,p);moved=true;continue}
+    if(n&&(r=n.getBoundingClientRect())&&y>r.bottom-Math.min(r.height/2,40)){par.insertBefore(n,it);moved=true;continue}
+    break}}
+  function mv(e){y=e.clientY;place()}
+  function tick(){var h=innerHeight,d=y<90?-(90-y)/5:y>h-130?(y-(h-130))/5:0;if(d){scrollBy(0,d);place()}raf=requestAnimationFrame(tick)}
+  raf=requestAnimationFrame(tick);
+  function up(){cancelAnimationFrame(raf);hd.removeEventListener('pointermove',mv);hd.removeEventListener('pointerup',up);hd.removeEventListener('pointercancel',up);
+   it.classList.remove('drag');document.documentElement.classList.remove('dragging');if(moved&&sibs(it).indexOf(it)!=from){drgDone.kb=false;drgDone(it)}}
+  hd.addEventListener('pointermove',mv);hd.addEventListener('pointerup',up);hd.addEventListener('pointercancel',up)});
+ /* la maniglia sta dentro <summary>: toccarla non deve aprire o chiudere l'esercizio */
+ document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('.drg'))ev.preventDefault()},true);
+ document.addEventListener('keydown',function(ev){var hd=ev.target.closest&&ev.target.closest('.drg');if(!hd)return;var it=card(hd);if(!it)return;
+  if(ev.key=='Enter'||ev.key==' '){ev.preventDefault();return}
+  if(ev.key!='ArrowUp'&&ev.key!='ArrowDown')return;ev.preventDefault();
+  var o=ev.key=='ArrowUp'?prevOf(it):nextOf(it);if(!o)return;
+  if(ev.key=='ArrowUp')it.parentNode.insertBefore(it,o);else it.parentNode.insertBefore(o,it);
+  hd.focus();it.scrollIntoView({block:'nearest'});drgDone.kb=true;drgDone(it)})})();
 function awBar(){if(typeof renderStart=='function')renderStart();wSend();
  var el=$('awBar');if(!el)return;
  var show=!!AW&&(TABNOW!='pg'||!!editId);
