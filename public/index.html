@@ -1461,7 +1461,17 @@ var MZ={'Bicipiti':{img:'bicipiti',cap:'Braccio destro, visto di fronte',heads:[
  mzH('brachioradiale','Brachioradiale','Brachioradialis',['brachioradiale'],'avambracci','Avambracci'),
  mzH('flessori','Flessori di polso e dita','Flexores carpi et digitorum',['flessori_polso'],'avambracci','Avambracci'),
  mzH('estensori','Estensori di polso e dita','Extensores carpi et digitorum',['estensori_polso'],'avambracci','Avambracci')],
- note:'Il brachioradiale lavora nei curl a presa neutra o prona; i flessori nelle prese e nei curl di polso; gli estensori nei reverse curl e nelle estensioni di polso.'}};
+ note:'Il brachioradiale lavora nei curl a presa neutra o prona; i flessori nelle prese e nei curl di polso; gli estensori nei reverse curl e nelle estensioni di polso.'},
+ 'Dentato':{w:['muscolo','muscoli'],img:'dentato',cap:'Torace destro, visto di fronte e di lato',heads:[
+ mzH('dentato-anteriore','Dentato anteriore','Serratus anterior',['dentato_ant'],'dentato','Dentato')],
+ note:'Il dentato anteriore porta la scapola in avanti e la ruota verso l\'alto: lavora nelle spinte, soprattutto quando le scapole si allontanano alla fine del movimento (push-up plus), e nelle spinte sopra la testa. Le differenze tra esercizi vengono da studi EMG.'},
+ 'Adduttori':{w:['muscolo','muscoli'],img:'adduttori',cap:'Coscia destra, lato interno',sib:1,heads:[
+ mzH('grande-adduttore','Grande adduttore','Adductor magnus',['grande_adduttore'],'adduttori','Adduttori','In gran parte dietro gli altri adduttori'),
+ mzH('adduttore-lungo','Adduttore lungo','Adductor longus',['adduttore_lungo'],'adduttori','Adduttori'),
+ mzH('adduttore-breve','Adduttore breve','Adductor brevis',['adduttore_lungo'],'adduttori','Adduttori','Sotto l\'adduttore lungo e il pettineo'),
+ mzH('pettineo','Pettineo','Pectineus',['adduttore_lungo'],'adduttori','Adduttori'),
+ mzH('gracile','Gracile','Gracilis',['adduttore_lungo'],'adduttori','Adduttori')],
+ note:'Il grande adduttore estende anche l\'anca: lavora molto in squat profondi, affondi e stacchi, e cresce con lo squat (risonanza). Gli altri adduttori lavorano soprattutto nelle adduzioni alla macchina o ai cavi e contano insieme: gli studi non li separano.'}};
 /* gruppi della mappa completa che aprono una vista condivisa */
 var MZK={'Deltoidi anteriori':'Deltoidi','Deltoidi laterali':'Deltoidi','Deltoidi posteriori':'Deltoidi','Trapezio':'Schiena','Lombari':'Schiena'};
 function mzKey(g){return MZ[g]?g:MZK[g]||''}
