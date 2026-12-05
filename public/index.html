@@ -269,7 +269,7 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .sheet.open .sheet-bg{opacity:1}
 .sheet-box{position:absolute;left:0;right:0;bottom:0;max-height:86%;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--card);color:var(--ink);border-radius:var(--r-card) var(--r-card) 0 0;padding:var(--s4) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-width:720px;margin:0 auto}
 .sheet.open .sheet-box{transform:translateY(0)}
-.sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--s2)}.shb{display:flex;gap:var(--s2);flex:none}#cfmOk2{display:none}.oktop #cfmOk2{display:inline-block}.oktop .cfb{display:none}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--s2)}.shb{display:flex;gap:var(--s2);flex:none}.sheet-h{gap:var(--s3)}#cfmT0{min-width:0;overflow-wrap:anywhere}#cfmT0 small{display:block;font-size:var(--t-s);font-weight:400;color:var(--mute);margin-bottom:2px}#cfmOk2{display:none}.oktop #cfmOk2{display:inline-block}.oktop .cfb{display:none}
 #mdBtn{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* Scheda */
@@ -1398,7 +1398,7 @@ function mobDayForm(si,pid){
    if(ch.length){t.mobi=ch;delete t.moff}else{delete t.mobi;t.moff='1'}}
   if(!t.mob)t.mob='UL';MOBAUTOSET=0;
   var n=mobDay(t).length;PMSG='Mobilità di «'+t.label+'»: '+(t.moff?'tolta':n+' eserciz'+(n==1?'io':'i'))+'.';savePlans();afterPlanChange();renderMob();mobToday()});
- MOBAUTOSET=Array.isArray(s.mobi)?0:1;$('cfmOk').textContent='Salva';$('cfmBox').classList.add('oktop');mobCount();
+ MOBAUTOSET=Array.isArray(s.mobi)?0:1;$('cfmOk').textContent='Salva';$('cfmBox').classList.add('oktop');$('cfmT0').innerHTML='<small>Mobilità del giorno</small>'+esc(s.label);mobCount();
 }
 var MOBAUTOSET=0,MOBDF=null;
 function mobCount(){var c=$('mobCnt');if(!c)return;var l=[];document.querySelectorAll('#cfmBody [data-mid]:checked').forEach(function(x){l.push(mobFind(x.getAttribute('data-mid')))});var n=l.length;c.textContent='Scelti: '+n+(n?' · circa '+mobMinL(l)+' min':'')+' ·'}
