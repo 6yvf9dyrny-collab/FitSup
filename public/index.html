@@ -844,6 +844,22 @@ function exMatches(v){var f=fold(v);if(f.length<2)return [];var w=f.split(' ');
    Le parole generiche (attrezzi, preposizioni) non bastano da sole a collegare due esercizi */
 var FZP={con:1,a:1,al:1,alla:1,ai:1,agli:1,allo:1,un:1,una:1,su:1,di:1,da:1,in:1,e:1,il:1,la:1,le:1,lo:1,per:1,the:1,with:1},
  FZG={manubri:1,manubrio:1,cavi:1,cavo:1,bilanciere:1,macchina:1,machine:1,elastico:1,kettlebell:1,smith:1,panca:1,presa:1,corpo:1,libero:1,singolo:1,braccio:1,press:1};
+/* sinonimi italiano/inglese dei nomi più comuni: contano come nomi alternativi dell'esercizio del database */
+var FZA={'Chest manubri':['panca manubri','panca piana manubri','distensioni manubri','dumbbell bench press'],
+ 'Chest manubri 45°':['panca inclinata manubri','distensioni inclinate manubri','incline dumbbell press'],
+ 'Panca piana bilanciere':['bench press','panca piana','distensioni bilanciere'],'Panca inclinata bilanciere':['incline bench press','panca inclinata'],
+ 'Lat machine':['lat pulldown','pulldown','tirata al petto'],'Pulley basso':['seated row','rematore ai cavi','pulley'],
+ 'Lento avanti manubri':['shoulder press manubri','military press manubri','spinte manubri'],'Military press':['lento avanti bilanciere','overhead press','lento in piedi'],
+ 'Lateral raises':['alzate laterali','alzate laterali manubri'],'Alzate frontali':['front raise'],'Reverse fly':['alzate posteriori','croci inverse'],
+ 'Squat bilanciere':['squat','back squat'],'Leg press':['pressa','pressa gambe'],'Romanian deadlift':['stacco rumeno','rdl'],
+ 'Seated leg curl':['leg curl seduto','leg curl'],'Lying leg curl':['leg curl sdraiato','leg curl prono'],'Calf in piedi':['calf raise','polpacci in piedi'],
+ 'Sitting calf':['calf seduto','polpacci seduto'],'Bulgarian split squat':['squat bulgaro','affondi bulgari'],'Affondi camminati':['affondi','lunges'],
+ 'Hammer curl':['curl a martello','curl martello'],'Curl bilanciere EZ':['curl bilanciere','curl ez'],'Pushdown alla corda':['push down','pushdown','tricipiti ai cavi'],
+ 'Skull breaker':['skull crusher','french press bilanciere'],'Overhead extension':['estensioni sopra la testa','french press ai cavi'],
+ 'Trazioni alla sbarra':['trazioni','pull up','pull-up'],'Dip alle parallele':['dip','dips'],'Push-up':['piegamenti','flessioni'],
+ 'Rematore con bilanciere':['rematore bilanciere','barbell row'],'Rematore manubrio a un braccio':['rematore manubrio','one arm row'],
+ 'Shrugs con manubri':['scrollate','scrollate manubri'],'Cable crunch':['crunch ai cavi','crunch al cavo'],'Leg raises':['alzate gambe','sollevamento gambe'],
+ 'Hip thrust':['ponte glutei bilanciere'],'Glute bridge':['ponte glutei'],'Stacco da terra':['stacco','deadlift'],'Hack squat':['hack']};
 function fzW(w){return FZP[w]?0:FZG[w]?.5:1}
 function fzTok(v){return fold(v).replace(/[^a-z0-9°]+/g,' ').trim().split(' ').filter(Boolean)}
 function fzLev(a,b){if(Math.abs(a.length-b.length)>1)return 2;var d=[],i,j;for(i=0;i<=b.length;i++)d[i]=i;
@@ -851,12 +867,18 @@ function fzLev(a,b){if(Math.abs(a.length-b.length)>1)return 2;var d=[],i,j;for(i
 function fzEq(x,y){return x==y||(x.length>=4&&y.indexOf(x)==0)||(x.length>=4&&y.length>=4&&fzLev(x,y)<=1)}
 /* {i, same}: esercizio del database più vicino al nome scritto (same = stesse parole), oppure null */
 function fzFind(v){var it=fzTok(v);if(!it.length)return null;var so=it.slice().sort().join(' '),best=null,
- wi=it.reduce(function(t,w){return t+fzW(w)},0);if(!wi)return null;
- for(var i=0;i<DBX.length;i++){var dt=fzTok(DBX[i][0]);if(dt.join(' ')==it.join(' '))return {i:i,same:true,exact:true};if(dt.length==it.length&&(dt.slice().sort().join(' ')==so||dt.every(function(w){return it.some(function(x){return fzEq(x,w)})})&&it.every(function(x){return dt.some(function(w){return fzEq(x,w)})})))return {i:i,same:true};
-  var wd=0,md=0,sg=0,ms=0,ex=0;dt.forEach(function(w){var k=fzW(w),hit=it.some(function(x){return fzEq(x,w)});wd+=k;if(hit)md+=k;if(k==1){sg++;if(hit){ms++;if(it.some(function(x){return x==w||(x.length>=4&&w.indexOf(x)==0)}))ex++}}});
-  if(!ex||ms/sg<.5||!wd)continue;
-  var mi=it.reduce(function(t,x){return t+(dt.some(function(w){return fzEq(x,w)})?fzW(x):0)},0),P=md/wd,R=mi/wi,sc=2*P*R/(P+R);
-  if(sc>=.4&&(!best||sc>best.sc))best={i:i,sc:sc}}
+ wi=it.reduce(function(t,w){return t+fzW(w)},0),gen=it.length>1&&it.every(function(w){return fzW(w)<1});if(!wi)return null;
+ for(var i=0;i<DBX.length;i++){var nm=[DBX[i][0]].concat(FZA[DBX[i][0]]||[]);
+  for(var q=0;q<nm.length;q++){var dt=fzTok(nm[q]);
+   if(dt.join(' ')==it.join(' '))return q?{i:i,same:true}:{i:i,same:true,exact:true};
+   if(dt.length==it.length&&(dt.slice().sort().join(' ')==so||dt.every(function(w){return it.some(function(x){return fzEq(x,w)})})&&it.every(function(x){return dt.some(function(w){return fzEq(x,w)})})))return {i:i,same:true};
+   if(q)continue;/* i sinonimi valgono solo come nome intero */
+   var wd=0,md=0,sg=0,ms=0,ex=0;dt.forEach(function(w){var k=fzW(w),hit=it.some(function(x){return fzEq(x,w)});wd+=k;if(hit)md+=k;if(k==1){sg++;if(hit){ms++;if(it.some(function(x){return x==w||(x.length>=4&&w.indexOf(x)==0)}))ex++}}});
+   /* nome fatto solo di parole generiche (es. «panca manubri»): basta che tutte compaiano */
+   if(gen){if(!wd||!it.every(function(x){return dt.some(function(w){return fzEq(x,w)})}))continue}
+   else if(!ex||ms/sg<.5||!wd)continue;
+   var mi=it.reduce(function(t,x){return t+(dt.some(function(w){return fzEq(x,w)})?fzW(x):0)},0),P=md/wd,R=mi/wi,sc=2*P*R/(P+R);
+   if(sc>=.4&&(!best||sc>best.sc))best={i:i,sc:sc}}}
  return best?{i:best.i,same:false}:null}
 var FZ=null;
 function fzCheck(tr){if(!EDITP||!DRAFT)return;var e=DRAFT.sessions[+tr.getAttribute('data-i')].ex[+tr.getAttribute('data-j')],v=(e.name||'').trim();
