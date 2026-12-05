@@ -577,6 +577,8 @@ html[data-theme=light] #rest.show{box-shadow:0 10px 30px rgba(0,0,0,.15),0 0 0 1
 .mex li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line)}.mex li:last-child{border-bottom:0}
 .mex li span{display:flex;flex-direction:column}.mex li small{font-size:12px}
 .mlist2 li.sel{border-color:var(--acc);background:var(--acc-soft)}
+.avlb{display:block;font-size:var(--t-s)}.avin{display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 10px;font:inherit;font-size:16px}
+.avl{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s2) 0 var(--s3)}
 .fzb{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}.fzv{margin:var(--s1) 0 var(--s2)}.fzv .linkb{margin-left:4px}
 .mrev{list-style:none;padding:0;margin:var(--s3) 0 0}.mrev li{padding:var(--s2) 0;border-top:1px solid var(--line)}.mrev .chips{padding:var(--s1) 0 0}.mrall{margin-top:var(--s2)}
 
@@ -889,11 +891,16 @@ function fzCheck(tr){if(!EDITP||!DRAFT)return;var e=DRAFT.sessions[+tr.getAttrib
   :'<p>Abbiamo trovato <b>«'+esc(d[0])+'»</b> nel database. Vuoi collegare «'+esc(v)+'» come sua variante o crearlo come nuovo esercizio?</p>'
    +'<p class="tg">Come variante, statistiche e serie per muscolo vanno su «'+esc(d[0])+'» e il nome che hai scritto resta come etichetta.</p>'
    +'<div class="fzb"><button class="btnp" type="button" data-fz="link">Collega come variante</button><button class="btns" type="button" data-fz="new">Crea nuovo esercizio</button></div>',null)}
+/* variante predefinita: quella con cui l'esercizio parte in Oggi (senza: l'ultima usata) */
+function vrSel(e){var vs=parseVars(e._vt!==undefined?e._vt:varsToText(e.vars),e);if(e.vr&&!vs.some(function(v){return v.l==e.vr}))delete e.vr;
+ return '<select data-fvr="1"><option value="">'+(vs.length?'Nessuna: l’ultima usata':'Nessuna (aggiungi le varianti qui sotto)')+'</option>'+vs.map(function(v){return '<option'+(v.l==e.vr?' selected':'')+'>'+esc(v.l)+'</option>'}).join('')+'</select>'}
+document.addEventListener('change',function(ev){var el=ev.target;if(!el.matches||!el.matches('#progBody .exe select[data-fvr]')||!EDITP)return;var tr=el.closest('.exe'),e=DRAFT.sessions[+tr.getAttribute('data-i')].ex[+tr.getAttribute('data-j')];
+ if(el.value)e.vr=el.value;else delete e.vr;delete e.lk;var fv=tr.querySelector('.fzv');if(fv)fv.remove();var sm=tr.querySelector('.exs b');if(sm)sm.textContent=(e.name||'Nuovo esercizio')+(e.vr?' · '+e.vr:'')});
 function fzApply(k){var x=FZ;FZ=null;cfmClose();if(!x||!DRAFT)return;var S=DRAFT.sessions[x.i],e=S&&S.ex[x.j];if(!e||(e.name||'').trim()!=x.v)return;var d=DBX[x.d];
  if(k=='new'){e._fz=fold(x.v);return}
  var lbl=x.v.charAt(0).toUpperCase()+x.v.slice(1);e.name=d[0];e.mu=MUSCOLI.indexOf(d[1])>=0?d[1]:guess(d[0]);e.auto=0;if(!e.sr||e.sr=='3x10')e.sr=d[3];if(!e.note)e.note=d[4];if(d[5]&&!e.uni)e.uni=1;
  var vs=e._vcustom?parseVars(e._vt,e):catVars(d[0]);
- if(k=='link'){var g=guess(lbl);if(!vs.some(function(y){return fold(y.l)==fold(lbl)}))vs.push({l:lbl,mu:g!='Altro'&&grp(g)!=grp(e.mu)?g:e.mu});e.vr=lbl}
+ if(k=='link'){var g=guess(lbl);if(!vs.some(function(y){return fold(y.l)==fold(lbl)}))vs.push({l:lbl,mu:g!='Altro'&&grp(g)!=grp(e.mu)?g:e.mu});e.vr=lbl;e.lk=1}
  e._vt=varsToText(vs);e._vcustom=1;e._open=true;renderProg()}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#cfmBody [data-fz]');if(b)fzApply(b.getAttribute('data-fz'))});
 document.addEventListener('change',function(ev){var el=ev.target;if(!el.matches||!el.matches('#progBody .exe input[data-f=name]'))return;var tr=el.closest('.exe');setTimeout(function(){fzCheck(tr)},120)});
@@ -1475,13 +1482,14 @@ function ptable(p,i){
  if(!EDITP)return '<ul class="exl">'+s.ex.map(function(e){var nv=(e.vars||[]).length;return '<li'+(e.ss?' class="ssg"':'')+'><div>'+(e.ss?'<span class="ssb">Superserie '+esc(e.ss)+'</span>':'')+'<b>'+esc(e.name)+'</b>'+(e.vr?' <span class="tg">· '+esc(e.vr)+'</span>':'')+'<div class="tg exm">'+muLink(e.mu)+'<span class="r2">'+[nv?nv+(nv==1?' variante':' varianti'):'',e.mod?esc(e.mod):'',e.uni?'unilaterale'+(e.um=='fine'?' (recupero dopo entrambi i lati)':''):'','recupero '+recTxt(recOf(e))].filter(Boolean).join(' · ')+'</span></div>'+(e.note?'<div class="tg">'+esc(e.note)+'</div>':'')+'</div>'+(function(){var lw=e.kg?null:lastW(e.name);return '<span class="srw">'+(e.kg?'<span class="wtb" title="Peso previsto dalla scheda">'+esc(wTxt(e.kg,e.u))+'</span>':(lw?'<span class="wtb wlast" title="Nessun peso nella scheda: peso usato l’ultima volta, '+dL(lw.date)+'">'+esc(lw.w)+' kg</span>':''))+'<span class="srb">'+esc(e.sr)+'</span></span>'})()+'</li>'}).join('')+'</ul>';
  return '<div class="exed">'+s.ex.map(function(e,j){
   return '<details class="exe" data-i="'+i+'" data-j="'+j+'"'+(e._open?' open':'')+'><summary>'+'<span class="drg" role="button" tabindex="0" aria-label="Trascina per spostare l’esercizio (o usa le frecce)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>'+'<span class="exs"><b>'+esc((e.name||'Nuovo esercizio')+(e.vr?' · '+e.vr:''))+'</b><span class="tg">'+esc(e.mu||'')+'</span></span><span class="srw">'+(e.kg?'<span class="wtb">'+esc(wTxt(e.kg,e.u))+'</span>':'')+'<span class="srb">'+esc(e.sr||'–')+'</span></span></summary>'
-   +'<div class="exf"><label class="fw">Esercizio<input data-f="name" value="'+esc(e.name)+'" placeholder="Scrivi o scegli: es. femorali" autocomplete="off"></label>'+(e.vr?'<p class="tg fzv">Variante «'+esc(e.vr)+'» collegata a «'+esc(e.name)+'»: statistiche e serie vanno su «'+esc(e.name)+'». <button class="linkb" type="button" data-fzun="1">Scollega</button></p>':'')+'<button class="btns exdb" type="button" data-exdb="1">Scegli dal database esercizi</button><div class="exsug" hidden></div>'
+   +'<div class="exf"><label class="fw">Esercizio<input data-f="name" value="'+esc(e.name)+'" placeholder="Scrivi o scegli: es. femorali" autocomplete="off"></label>'+(e.vr&&e.lk?'<p class="tg fzv">Variante «'+esc(e.vr)+'» collegata a «'+esc(e.name)+'»: statistiche e serie vanno su «'+esc(e.name)+'». <button class="linkb" type="button" data-fzun="1">Scollega</button></p>':'')+'<button class="btns exdb" type="button" data-exdb="1">Scegli dal database esercizi</button><div class="exsug" hidden></div>'
    +'<div class="row2"><label>Serie<input data-f="sr" value="'+esc(e.sr)+'" placeholder="4x8"></label><label>Muscolo'+muSel(e.mu,'data-f="mu"')+'</label></div>'
    +'<div class="row2"><label>Peso<span class="wun"><input data-f="kg" inputmode="text" autocomplete="off" value="'+esc(e.kg||'')+'" placeholder="es. 60 oppure 45-40"><button class="btns wto" type="button" data-wto="1" aria-label="Aggiungi freccia">→</button><select data-f="u" aria-label="Unità"><option value="">kg</option><option value="lb"'+(e.u=='lb'?' selected':'')+'>lb</option></select></span></label><label>Recupero'+recSel(e)+'</label></div>'
    +uniEd(e)
    +'<label class="fw">Modalità<select data-f="mod">'+MODS.map(function(m){return '<option value="'+(m=='Normale'?'':m)+'"'+(modOf(e)==m?' selected':'')+'>'+m+'</option>'}).join('')+'</select></label>'
    +(modOf(e)=='Superserie'?ssPick(s,j):'')
    +'<label class="fw">Note<input data-f="note" value="'+esc(e.note)+'" placeholder="es. RIR 1, ultima serie a cedimento"></label>'
+   +'<label class="fw">Variante predefinita<span class="vrsel">'+vrSel(e)+'</span></label>'
    +'<details class="vdet"><summary>Varianti</summary><label class="fw"><span class="tg">Nome=muscolo, separate da punto e virgola</span><input data-f="vars" value="'+esc(e._vt!==undefined?e._vt:varsToText(e.vars))+'" placeholder="Piedi alti=Glutei; Piedi bassi=Quadricipiti"></label></details>'
    +'<div class="rc"><button type="button" data-mv="-1" aria-label="Sposta su">↑</button><button type="button" data-mv="1" aria-label="Sposta giù">↓</button><button type="button" data-rm="1" aria-label="Togli esercizio">Togli</button></div></div></details>'}).join('')
   +'</div><button class="btns" type="button" data-addex="'+i+'">+ Aggiungi esercizio</button>';
@@ -1542,10 +1550,10 @@ function onProgClick(ev){
  if(t.closest('[data-pedit]')){EDITP=true;DRAFT=clone(prog(ACT));renderProg();return}
  if(t.closest('[data-pcancel]')){EDITP=false;DRAFT=null;
   if(NEWP&&NEWP==ACT){PROGS=PROGS.filter(function(x){return x.id!=NEWP});ACT=f0()}NEWP='';renderProg();return}
- if(t.closest('[data-fzun]')&&EDITP){var tz=t.closest('.exe'),ez=DRAFT.sessions[+tz.getAttribute('data-i')].ex[+tz.getAttribute('data-j')];if(ez.vr){var lb=ez.vr,vs2=parseVars(ez._vt!==undefined?ez._vt:varsToText(ez.vars),ez).filter(function(v){return v.l!=lb});ez.name=lb;delete ez.vr;ez._vt=varsToText(vs2);ez._vcustom=1;ez._fz=fold(lb);ez.mu=guess(lb)!='Altro'?guess(lb):ez.mu;ez._open=true;renderProg()}return}
+ if(t.closest('[data-fzun]')&&EDITP){var tz=t.closest('.exe'),ez=DRAFT.sessions[+tz.getAttribute('data-i')].ex[+tz.getAttribute('data-j')];if(ez.vr){var lb=ez.vr,vs2=parseVars(ez._vt!==undefined?ez._vt:varsToText(ez.vars),ez).filter(function(v){return v.l!=lb});ez.name=lb;delete ez.vr;delete ez.lk;ez._vt=varsToText(vs2);ez._vcustom=1;ez._fz=fold(lb);ez.mu=guess(lb)!='Altro'?guess(lb):ez.mu;ez._open=true;renderProg()}return}
  if(t.closest('[data-psave]')){
   DRAFT.name=(DRAFT.name||'').trim()||'Programma';
-  DRAFT.sessions.forEach(function(s,i){s.label=(s.label||'').trim()||'Giorno '+(i+1);s.ex=s.ex.filter(function(e){return e.name.trim()});ssClean(s);s.ex.forEach(function(e){e.name=e.name.trim();e.sr=(e.sr||'').trim()||'3x10';e.note=(e.note||'').trim();if(e.kg)e.kg=kgList(e.kg).join('→');delete e._ssq;if(!e.ss)delete e.ss;if(!e.mod)delete e.mod;if(!e.rir)delete e.rir;delete e._ssown;if(!e.mu)e.mu=guess(e.name);if(e._vt!==undefined)e.vars=parseVars(e._vt,e);delete e._vt;delete e._vcustom;delete e.auto;delete e._open;delete e._fz;if(!e.vars)e.vars=[];if(e.vr&&!e.vars.some(function(v){return v.l==e.vr}))delete e.vr})});
+  DRAFT.sessions.forEach(function(s,i){s.label=(s.label||'').trim()||'Giorno '+(i+1);s.ex=s.ex.filter(function(e){return e.name.trim()});ssClean(s);s.ex.forEach(function(e){e.name=e.name.trim();e.sr=(e.sr||'').trim()||'3x10';e.note=(e.note||'').trim();if(e.kg)e.kg=kgList(e.kg).join('→');delete e._ssq;if(!e.ss)delete e.ss;if(!e.mod)delete e.mod;if(!e.rir)delete e.rir;delete e._ssown;if(!e.mu)e.mu=guess(e.name);if(e._vt!==undefined)e.vars=parseVars(e._vt,e);delete e._vt;delete e._vcustom;delete e.auto;delete e._open;delete e._fz;if(!e.vars)e.vars=[];if(e.vr&&!e.vars.some(function(v){return v.l==e.vr}))delete e.vr;if(!e.vr)delete e.lk})});
   for(var k=0;k<PROGS.length;k++)if(PROGS[k].id==DRAFT.id)PROGS[k]=clone(DRAFT);
   EDITP=false;DRAFT=null;NEWP='';savePlans();PMSG='Programma salvato.';afterPlanChange();return}
  if(!EDITP)return;
@@ -1585,9 +1593,9 @@ function onProgInput(ev){
   if(v=='Superserie'){delete e2.mod;if(!e2.ss)e2.ss=ssFree(S2)}else{var g=e2.ss;delete e2.ss;if(v)e2.mod=v;else delete e2.mod;if(g){S2.ex.forEach(function(x){if(x.ss==g)x._g=1});var cnt=S2.ex.filter(function(x){return x.ss==g}).length;if(cnt<2)S2.ex.forEach(function(x){if(x.ss==g)delete x.ss});S2.ex.forEach(function(x){delete x._g})}}
   e2._open=true;renderProg();return}
  if(tr&&el.hasAttribute('data-f')){var e=DRAFT.sessions[+tr.getAttribute('data-i')].ex[+tr.getAttribute('data-j')],ff=el.getAttribute('data-f');e[ff]=el.value;
-  if(ff=='name'){if(e.vr&&ev.type!='change'){delete e.vr;var vl=tr.querySelector('.fzv');if(vl)vl.remove()}exSug(tr,el.value);var mm=muExact(el.value);if(mm){e.mu=mm;e.auto=1;var s0=tr.querySelector('select[data-f=mu]');if(s0)s0.value=mm}}
+  if(ff=='name'){if(e.vr&&e.lk&&ev.type!='change'){delete e.vr;delete e.lk;var vl=tr.querySelector('.fzv');if(vl)vl.remove()}exSug(tr,el.value);var mm=muExact(el.value);if(mm){e.mu=mm;e.auto=1;var s0=tr.querySelector('select[data-f=mu]');if(s0)s0.value=mm}}
   if(ff=='name'&&!muExact(el.value)){var g=guess(el.value),sel=tr.querySelector('select[data-f=mu]');if(sel&&(e.mu=='Altro'||e.auto)){e.mu=g;e.auto=1;sel.value=g}}
-  if(ff=='vars'){e._vt=el.value;e._vcustom=1}
+  if(ff=='vars'){e._vt=el.value;e._vcustom=1;var vq=tr.querySelector('.vrsel');if(vq)vq.innerHTML=vrSel(e)}
   if(ff=='u'&&!e.u)delete e.u;if(ff=='kg'||ff=='sr'||ff=='u'){var sw=tr.querySelector('summary .srw');if(sw)sw.innerHTML=(e.kg?'<span class="wtb">'+esc(wTxt(e.kg,e.u))+'</span>':'')+'<span class="srb">'+esc(e.sr||'–')+'</span>'}
   if(ff=='name'&&!e._vcustom){var vt=varsToText(catVars(el.value)),vi=tr.querySelector('input[data-f=vars]');e._vt=vt;if(vi)vi.value=vt}
   if(ff=='mu')e.auto=0;
@@ -1803,16 +1811,7 @@ function onFormClick(ev){
    if(nx){nx.open=true;setTimeout(function(){nx.scrollIntoView({block:'start',behavior:'smooth'})},60)}}
   return}
  if(b=t.closest('[data-addvar]')){
-  var i4=+b.getAttribute('data-addvar'),src=ITEMS[i4],used={};
-  ITEMS.forEach(function(x,j){if(x.bk==src.bk&&document.querySelector('.exc[data-i="'+j+'"]'))used[x.vr]=1});
-  var nv=null;src.vars.forEach(function(v){if(nv===null&&!used[v.l])nv=v.l});
-  if(nv===null&&!used['']){nv=''}
-  if(nv===null){msg('Hai già aggiunto tutte le varianti di questo esercizio.');return}
-  ITEMS.push({base:src.base,bk:src.bk,sr:src.sr,vr:nv,vars:src.vars,mu:src.mu,sets:[],dup:true});
-  var idx=ITEMS.length-1,after=document.querySelector('.exc[data-i="'+i4+'"]');
-  [].forEach.call($('gForm').querySelectorAll('.exc'),function(c){if(ITEMS[+c.getAttribute('data-i')].bk==src.bk)after=c});
-  after.insertAdjacentHTML('afterend',cardHtml(idx,true));updSum(idx);updMu(idx);dirty=true;msg('');
-  document.querySelector('.exc[data-i="'+idx+'"]').scrollIntoView({block:'nearest',behavior:'smooth'});return}
+  avOpen(+b.getAttribute('data-addvar'));return}
  if(b=t.closest('[data-rmcard]')){var c5=document.querySelector('.exc[data-i="'+b.getAttribute('data-rmcard')+'"]');if(c5)c5.parentNode.removeChild(c5);dirty=true;msg('');return}
  if(b=t.closest('[data-copy]')){var i=+b.getAttribute('data-copy');copyLast(i);dirty=true;msg('Valori dell’ultima volta copiati: tocca ✓ a ogni serie fatta.');return}
  if(t.closest('[data-ordreset]')){awSave();MANORD=false;if(AW){AW.man=0;awStore()}buildForm();msg('Ordine della scheda ripristinato.');return}
@@ -1845,6 +1844,28 @@ function ssNext(c){var it=ITEMS[+c.getAttribute('data-i')],g=ssOf(it);if(!g)retu
 /* primo esercizio del blocco ancora da finire: dopo il recupero si ricomincia il giro da lì */
 function ssFirst(c){var it=ITEMS[+c.getAttribute('data-i')],g=ssOf(it);if(!g)return null;var f=c,pv=c.previousElementSibling;while(pv&&pv.classList.contains('exc')&&ssOf(ITEMS[+pv.getAttribute('data-i')])==g){f=pv;pv=pv.previousElementSibling}
  while(f&&f.classList.contains('exc')&&ssOf(ITEMS[+f.getAttribute('data-i')])==g){if(!f.classList.contains('fin'))return f;f=f.nextElementSibling}return null}
+/* «+ Variante» in Oggi: un blocco nuovo sotto l'esercizio, con una variante del database o scritta al momento (solo per oggi) */
+var AVSRC=-1;
+function avUsed(src){var u={};ITEMS.forEach(function(x,j){if(x.bk==src.bk&&document.querySelector('.exc[data-i="'+j+'"]'))u[x.vr]=1});return u}
+function avOpen(i){var src=ITEMS[i];if(!src)return;AVSRC=i;var u=avUsed(src),l=src.vars.filter(function(v){return !u[v.l]});
+ cfmOpen('Aggiungi una variante','<p class="tg">Si aggiunge un blocco nuovo sotto «'+esc(src.base)+'»: quello che hai già fatto resta com’è.</p>'
+  +(l.length||!u['']?'<div class="avl">'+(u['']?'':'<button class="btns" type="button" data-avp="">Senza variante</button>')+l.map(function(v){return '<button class="btns" type="button" data-avp="'+esc(v.l)+'">'+esc(v.l)+' <span class="tg">'+esc(v.mu)+'</span></button>'}).join('')+'</div>':'<p class="tg">Le varianti salvate sono già tutte in questo allenamento.</p>')
+  +'<label class="avlb">Oppure scrivi una variante per oggi<input id="avTxt" class="avin" placeholder="es. presa larga, al multipower" autocomplete="off"></label>'
+  +'<div class="pqb"><button class="btnp" type="button" data-avc="1">Aggiungi</button></div>',null)}
+function avAdd(i4,nv,mu){var src=ITEMS[i4],vars=src.vars.slice();if(nv&&!vars.some(function(v){return v.l==nv}))vars.push({l:nv,mu:mu||src.mu});
+ if(avUsed(src)[nv]){msg('Questa variante è già nell’allenamento.');return}
+ ITEMS.push({base:src.base,bk:src.bk,sr:src.sr,vr:nv,vars:vars,mu:src.mu,sets:[],dup:true});
+ var idx=ITEMS.length-1,after=document.querySelector('.exc[data-i="'+i4+'"]');
+ [].forEach.call($('gForm').querySelectorAll('.exc'),function(c){if(ITEMS[+c.getAttribute('data-i')].bk==src.bk)after=c});
+ after.insertAdjacentHTML('afterend',cardHtml(idx,true));updSum(idx);updMu(idx);dirty=true;msg('');
+ document.querySelector('.exc[data-i="'+idx+'"]').scrollIntoView({block:'nearest',behavior:'smooth'})}
+document.addEventListener('click',function(ev){var t=ev.target;if(!t.closest||!t.closest('#cfmBody'))return;var b;
+ if(b=t.closest('[data-avp]')){var lb2=b.getAttribute('data-avp'),s4=ITEMS[AVSRC];cfmClose();if(s4)avAdd(AVSRC,lb2,'');return}
+ if(t.closest('[data-avc]')){var tx=$('avTxt'),v4=tx?tx.value.trim():'';if(!v4){if(tx)tx.focus();return}
+  v4=v4.charAt(0).toUpperCase()+v4.slice(1);
+  var s5=ITEMS[AVSRC];cfmClose();if(!s5)return;var ex5=s5.vars.filter(function(v){return fold(v.l)==fold(v4)})[0];avAdd(AVSRC,ex5?ex5.l:v4,ex5?'':(guess(v4)!='Altro'?guess(v4):s5.mu));return}
+});
+document.addEventListener('keydown',function(ev){if(ev.key=='Enter'&&ev.target&&ev.target.id=='avTxt'){ev.preventDefault();var b=document.querySelector('#cfmBody [data-avc]');if(b)b.click()}});
 function curMu(it){if(it.vr)for(var i=0;i<it.vars.length;i++)if(it.vars[i].l==it.vr)return it.vars[i].mu;return it.mu}
 function buildItems(){
  var s=sessionsOf(cur.plan)[cur.idx],items=[],saved=editId?SESS[editId]:null,seen={};
@@ -1873,7 +1894,7 @@ function cardHtml(i,open){
  var pk=(planExIn(cur.plan,it.bk)||planEx(it.bk)||{}).kg||'';
  var un=unitOf(it),uu=uniOf(it);for(var j=0;j<n;j++)h+=slotHtml(j,it.sets[j]||{w:'',r:''},ls[j],kgAt(pk,j,n),0,un,uu);
  h+='</div><div class="addrow"><button class="btns" type="button" data-add="'+i+'">+ Serie</button>'
-  +(it.vars.length?'<button class="btns" type="button" data-addvar="'+i+'">+ Variante</button>':'')
+  +'<button class="btns" type="button" data-addvar="'+i+'">+ Variante</button>'
   +(it.dup?'<button class="btns" type="button" data-rmcard="'+i+'">Togli variante</button>':'')
   
   +'</div><div class="sum" id="sum'+i+'"></div></div></details>';
