@@ -1405,12 +1405,13 @@ var MZ={'Bicipiti':{img:'bicipiti',cap:'Braccio destro, visto di fronte',heads:[
  {k:'capo-lungo',l:'Capo lungo',lat:'Biceps brachii caput longum',mu:'Bicipiti (capo lungo)'},
  {k:'capo-breve',l:'Capo breve',lat:'Biceps brachii caput breve',mu:'Bicipiti (capo breve)'},
  {k:'brachiale',l:'Brachiale',lat:'Brachialis',mu:'Brachiale'}],
- note:'Nella maggior parte dei curl i due capi del bicipite lavorano insieme: le serie di «Bicipiti» contano per entrambi. Il brachiale lavora in ogni flessione del gomito (½ serie), di più con la presa a martello.'}};
-/* serie di un capo: piene se l'esercizio è proprio per quel capo (o per tutto il bicipite, ai due capi), mezze se lo allena di riflesso */
+ note:'Nel curl normale i due capi del bicipite lavorano insieme: le serie di «Bicipiti» contano per entrambi. Con il braccio dietro il busto (panca inclinata, Bayesian, drag) si dà enfasi al capo lungo, con il braccio davanti (Scott, spider) al capo breve: le prove sono deboli, quindi l\'altro capo conta comunque ½ serie. Il brachiale lavora in ogni flessione del gomito (½ serie); conta una serie piena nella presa a martello e con il braccio davanti, dove cresce di più.'}};
+/* serie di un capo: piene se l'esercizio è per quel capo (enfasi) o per tutto il bicipite, mezze se lo allena di riflesso.
+   Braccio davanti (curl per il capo breve): serie piena anche al brachiale (cresce di più, risonanza). */
 function mzRole(e,h){var m=muFix(e.mu||''),g=grp(m);
  if(m==h.mu)return 1;
  if(h.k!='brachiale'){if(m=='Bicipiti')return 1;if(m=='Brachiale'||g=='Bicipiti')return SECW}
- else if(g=='Bicipiti')return SECW;
+ else if(m=='Bicipiti (capo breve)')return 1;else if(g=='Bicipiti')return SECW;
  return exSec(e).indexOf('Bicipiti')>=0?SECW:0}
 function mzSets(p,z){var o={},ss=MAPD>=0&&p.sessions[MAPD]?[p.sessions[MAPD]]:p.sessions;
  z.heads.forEach(function(h){o[h.k]=0});ss.forEach(function(s){s.ex.forEach(function(e){var n=slots(e.sr);z.heads.forEach(function(h){o[h.k]+=n*mzRole(e,h)})})});return o}
@@ -1424,9 +1425,9 @@ function mzHtml(p,g){var z=MZ[g],o=mzSets(p,z),t=mapTarget(g),fa=function(n){ret
  if(MAPH.length){var ex=[],seen={};
   (MAPD>=0&&p.sessions[MAPD]?[[p.sessions[MAPD],MAPD]]:p.sessions.map(function(x,i){return [x,i]})).forEach(function(si){si[0].ex.forEach(function(e){
    var hs=z.heads.filter(function(x){return sel(x.k)}).map(function(x){return [x,mzRole(e,x)]}).filter(function(y){return y[1]>0});if(!hs.length)return;
-   var k=norm(e.name)+'|'+si[1];if(seen[k])return;seen[k]=1;ex.push({n:e.name,sr:e.sr,d:si[0].label,full:hs.some(function(y){return y[1]==1}),hs:hs})})});
+   var k=norm(e.name)+'|'+si[1];if(seen[k])return;seen[k]=1;ex.push({n:e.name,sr:e.sr,d:si[0].label,full:hs.some(function(y){return y[1]==1}),hs:hs,mu:muFix(e.mu||'')})})});
   ex.sort(function(a,b){return b.full-a.full});
-  h+='<h3 class="mexh">Esercizi della scheda per '+(MAPH.length==1?'questo capo':'questi capi')+'</h3>'+(ex.length?'<ul class="mex">'+ex.map(function(x){return '<li><span><b>'+esc(x.n)+'</b><small class="tg">'+x.hs.map(function(y){return esc(y[0].l)+(y[1]<1?' (½ serie)':'')}).join(' · ')+' · '+esc(x.d)+'</small></span><b class="srb">'+esc(x.sr)+'</b></li>'}).join('')+'</ul>':'<p class="tg">Nessun esercizio della scheda allena '+(MAPH.length==1?'questo capo':'questi capi')+(MAPD<0?'':' in questo giorno')+'.</p>')}
+  h+='<h3 class="mexh">Esercizi della scheda per '+(MAPH.length==1?'questo capo':'questi capi')+'</h3>'+(ex.length?'<ul class="mex">'+ex.map(function(x){return '<li><span><b>'+esc(x.n)+'</b><small class="tg">'+x.hs.map(function(y){return esc(y[0].l)+(y[1]<1?' (½ serie)':x.mu==y[0].mu&&y[0].k!='brachiale'?' (enfasi)':'')}).join(' · ')+' · '+esc(x.d)+'</small></span><b class="srb">'+esc(x.sr)+'</b></li>'}).join('')+'</ul>':'<p class="tg">Nessun esercizio della scheda allena '+(MAPH.length==1?'questo capo':'questi capi')+(MAPD<0?'':' in questo giorno')+'.</p>')}
  return h}
 function mzAt(fig,x,y){var z=MZ[MAPZ];if(!z)return '';var hit='';z.heads.forEach(function(hd){var c=MCANV['z'+z.img+hd.k];if(!c)return;var px=Math.floor(x*c.width),py=Math.floor(y*c.height);if(px<0||py<0||px>=c.width||py>=c.height)return;if(c.ctx.getImageData(px,py,1,1).data[3]>100)hit=hd.k});return hit}
 function mzPreload(g){var z=MZ[g];if(!z)return;z.heads.forEach(function(hd){var key='z'+z.img+hd.k;if(MCANV[key])return;var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.ctx=c.getContext('2d',{willReadFrequently:true});c.ctx.drawImage(im,0,0);MCANV[key]=c};im.src='corpo/'+z.img+'-'+hd.k+'.png'})}

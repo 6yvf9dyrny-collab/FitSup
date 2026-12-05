@@ -381,49 +381,39 @@
   },
   {
    "nome": "Curl su panca inclinata",
-   "muscolo": "Bicipiti",
+   "muscolo": "Bicipiti (capo lungo)",
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Braccia dietro il busto: massimo allungamento.",
-   "rec": 90,
-   "prima": "Bicipiti (capo lungo)",
-   "sec": [
-    "Avambracci"
-   ]
+   "rec": 90
   },
   {
    "nome": "Bayesian curl ai cavi",
-   "muscolo": "Bicipiti",
+   "muscolo": "Bicipiti (capo lungo)",
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Di spalle al cavo, braccio dietro il corpo.",
    "rec": 90,
-   "uni": 1,
-   "prima": "Bicipiti (capo lungo)",
-   "sec": [
-    "Avambracci"
-   ]
+   "uni": 1
   },
   {
    "nome": "Spider curl",
-   "muscolo": "Bicipiti",
+   "muscolo": "Bicipiti (capo breve)",
    "attrezzo": "Manubri",
    "serie": "3x8",
    "descrizione": "Petto sulla panca inclinata, braccia davanti al busto.",
    "rec": 90,
-   "prima": "Bicipiti (capo breve)",
    "sec": [
     "Avambracci"
    ]
   },
   {
    "nome": "Curl alla Scott",
-   "muscolo": "Bicipiti",
+   "muscolo": "Bicipiti (capo breve)",
    "attrezzo": "Bilanciere",
    "serie": "3x8",
    "descrizione": "Gomiti poggiati, non estendere del tutto in basso.",
    "rec": 90,
-   "prima": "Bicipiti (capo breve)",
    "sec": [
     "Avambracci"
    ]
@@ -1787,25 +1777,20 @@
   },
   {
    "nome": "Drag curl",
-   "muscolo": "Bicipiti",
+   "muscolo": "Bicipiti (capo lungo)",
    "attrezzo": "Bilanciere",
    "serie": "3x10",
    "descrizione": "Il bilanciere sale strisciando sul busto, gomiti indietro.",
-   "rec": 90,
-   "prima": "Bicipiti (capo lungo)",
-   "sec": [
-    "Avambracci"
-   ]
+   "rec": 90
   },
   {
    "nome": "Curl concentrato al cavo",
-   "muscolo": "Bicipiti",
+   "muscolo": "Bicipiti (capo breve)",
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Seduto, gomito sulla coscia, maniglia al cavo basso.",
    "rec": 90,
    "uni": 1,
-   "prima": "Bicipiti (capo breve)",
    "sec": [
     "Avambracci"
    ]
