@@ -674,6 +674,12 @@ html[data-color=grigio]:not([data-theme=light]) .tabs a[data-p=pg].on svg{backgr
 .ntl summary span{flex:none;width:22px;text-align:center;font-size:17px}
 .ntl summary b{flex:1;font-size:15px;font-weight:600}
 .ntl p{margin:0 12px 10px 42px!important;font-size:14px!important;color:var(--mute)}
+.ntg{border:1px solid var(--line);border-radius:var(--r,12px);padding:0 10px;margin-top:8px}.ntg:first-child{margin-top:4px}
+.ntg[open]{padding-bottom:10px}
+.ntf+.novf{margin-top:12px!important}
+.ntg>summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none}.ntg>summary::-webkit-details-marker{display:none}
+.ntg>summary h4{flex:1;margin:0!important}
+.ntg>summary small{flex:none;min-width:24px;height:22px;padding:0 7px;border-radius:11px;background:var(--acc-soft,rgba(57,255,42,.15));color:var(--acc-ink,var(--acc));font:600 12px/22px system-ui,sans-serif;text-align:center;box-sizing:border-box}
 .ntf h4{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.4px}.ntf h4:first-of-type{margin-top:4px}.ntf h4 .nnew{color:var(--acc-ink,var(--acc));margin-left:6px}
 .novl b{display:block;font-size:15px}.novl p{margin:2px 0 0!important;font-size:14px!important;color:var(--mute)}
 .novf{font-size:13px!important;color:var(--mute)}
@@ -3364,7 +3370,7 @@ window.novShow=novShow;
 var MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 function novDate(d){var p=d.split('-');return (+p[2])+' '+MESI[+p[1]-1]+' '+p[0]}
 function bellOpen(){if(nroot||root)return;var l=novLive(),last=novLast();
- var h='<h3>Notifiche</h3><div class="ntf">'+(l.length?l.map(function(x){return '<h4>Novità del '+novDate(x.d)+(x.v>last?'<span class="nnew">· nuova</span>':'')+'</h4>'+novItemsC(x.it)}).join(''):'<p class="tg">Nessuna notifica nell’ultimo mese.</p>')+'</div><p class="novf">Le notifiche si cancellano da sole dopo un mese.</p>';
+ var h='<h3>Notifiche</h3><div class="ntf">'+(l.length?l.map(function(x,i){return '<details class="ntg"'+(i==0||x.v>last?' open':'')+'><summary><h4>Novità del '+novDate(x.d)+(x.v>last?'<span class="nnew">· nuova</span>':'')+'</h4><small>'+x.it.length+'</small></summary>'+novItemsC(x.it)+'</details>'}).join(''):'<p class="tg">Nessuna notifica nell’ultimo mese.</p>')+'</div><p class="novf">Le notifiche si cancellano da sole dopo un mese.</p>';
  novDlg('Notifiche',h,'<button type="button" class="btnp" data-nov="ok">Chiudi</button>');novRead()}
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#bell'))bellOpen()});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)bellPaint()});
