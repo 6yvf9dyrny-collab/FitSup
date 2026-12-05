@@ -372,8 +372,52 @@ ROUTINE = [
  ['Chin tucks','Stretching elevatore della scapola','Rotazioni del busto seduto','Pec stretch al muro','Stretching flessori dell’anca','Wall slides']),
 ]
 
+# ---------------------------------------------------------------- muscoli secondari (proposta HyperResearch)
+# tools/tassonomia-muscoli.json: per ogni esercizio i muscoli secondari e i cambi di muscolo principale.
+# Nell'app ogni secondario vale mezza serie sulla zona della mappa a cui appartiene.
+ZONA_GRUPPO = {'petto': 'Petto', 'dorsali': 'Schiena', 'trapezio': 'Trapezio', 'dentato': 'Dentato',
+ 'bicipiti': 'Bicipiti', 'tricipiti': 'Tricipiti', 'avambracci': 'Avambracci', 'addome': 'Addome',
+ 'lombari': 'Lombari', 'glutei': 'Glutei', 'quadricipiti': 'Quadricipiti', 'femorali': 'Femorali',
+ 'adduttori': 'Adduttori', 'polpacci': 'Polpacci'}
+# spalle: un capo per zona; la cuffia dei rotatori va sulla zona più vicina (deltoide posteriore).
+# tibiali e flessori dell'anca non hanno ancora una zona sulla figura: non si contano.
+ZONA_SOTTO = {'delt_ant': 'Deltoidi anteriori', 'delt_lat': 'Deltoidi laterali', 'delt_post': 'Deltoidi posteriori',
+ 'cuffia': 'Deltoidi posteriori'}
+
+def carica_tassonomia():
+    t = json.load(open(os.path.join(ROOT, 'tools', 'tassonomia-muscoli.json'), encoding='utf-8'))
+    zona = dict(ZONA_GRUPPO)
+    for g in t['gruppi']:
+        for s in g['sotto_muscoli']:
+            zona[s['id']] = ZONA_SOTTO.get(s['id'], ZONA_GRUPPO.get(g['id']))
+    # cambi di muscolo principale: «Gruppo › Capo» della proposta → etichetta dell'app
+    princ = {}
+    for c in t['cambi']:
+        a = c['a']
+        if a in MUSCOLI: princ[c['nome']] = a; continue
+        g, _, sm = a.partition(' › ')
+        cand = [k for k, v in t['mappa_vecchie_etichette'].items() if v == a] or \
+               [k for k, v in t['mappa_vecchie_etichette'].items() if v == g]
+        if cand: princ[c['nome']] = cand[0]
+        elif sm == 'Cuffia dei rotatori': princ[c['nome']] = 'Deltoidi posteriori'
+        elif g in ('Spalle', 'Dorsali', 'Addome', 'Glutei', 'Quadricipiti'):
+            princ[c['nome']] = {'Spalle': 'Deltoidi ' + ('laterali' if 'laterale' in sm else 'anteriori'),
+                                'Dorsali': 'Schiena'}.get(g, g)
+    sec = {}
+    for e in t['esercizi']:
+        z = []
+        for i in e.get('secondari', []):
+            v = zona.get(i)
+            if v and v not in z: z.append(v)
+        sec[e['nome']] = z
+    return princ, sec
+
 def main():
-    ex = [*STORICI, *NUOVI]
+    princ, sec = carica_tassonomia()
+    ex = [(e[0], princ.get(e[0], e[1]), *e[2:]) for e in [*STORICI, *NUOVI]]
+    # muscolo che aveva prima del cambio: l'app chiede se tenerlo negli esercizi delle schede già create
+    vecchio = {e[0]: e[1] for e in [*STORICI, *NUOVI] if princ.get(e[0], e[1]) != e[1]}
+    grp = lambda m: 'Petto' if m.startswith('Petto') else 'Bicipiti' if m.startswith(('Bicipiti', 'Brachiale')) else 'Tricipiti' if m.startswith('Tricipiti') else m
     err = []
     names = collections.Counter(nk(e[0]) for e in ex)
     for n, c in names.items():
@@ -396,9 +440,11 @@ def main():
         print('\n'.join(err)); sys.exit(1)
     out = {
         'versione': 1,
-        'nota': 'Database di FitSup. rec = recupero consigliato in secondi; uni = 1 se si esegue un lato alla volta. Generato da tools/db_build.py.',
+        'nota': 'Database di FitSup. rec = recupero consigliato in secondi; uni = 1 se si esegue un lato alla volta; sec = muscoli secondari (mezza serie ciascuno sulla mappa); prima = muscolo principale prima della revisione. Generato da tools/db_build.py.',
         'esercizi': [{'nome': e[0], 'muscolo': e[1], 'attrezzo': e[2], 'serie': e[3], 'descrizione': e[4],
-                      'rec': REC[e[5]], **({'uni': 1} if e[6] else {})} for e in ex],
+                      'rec': REC[e[5]], **({'uni': 1} if e[6] else {}),
+                      **({'prima': o} if (o := vecchio.get(e[0])) else {}),
+                      **({'sec': z} if (z := [m for m in sec.get(e[0], []) if m != grp(e[1])]) else {})} for e in ex],
         'mobilita': [{'nome': m[0], 'zona': m[1], 'gruppo': m[2], 'dose': m[3], 'descrizione': m[4]} for m in mob],
         'routine': [{'nome': r[0], 'descrizione': r[1], 'gruppo': r[2], 'esercizi': r[3]} for r in ROUTINE],
     }
@@ -409,6 +455,7 @@ def main():
     print('esercizi', len(ex), '· mobilità', len(mob), '· routine', len(ROUTINE), '·', os.path.getsize(path), 'byte')
     print('per attrezzo', collections.Counter(e[2] for e in ex).most_common())
     print('unilaterali', sum(1 for e in ex if e[6]))
+    print('cambi muscolo principale', princ)
 
 def nk(s):
     return re.sub(r'\s+', ' ', s.lower().replace('’', '').replace("'", '')).strip()

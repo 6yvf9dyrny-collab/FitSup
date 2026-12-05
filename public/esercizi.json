@@ -1,6 +1,6 @@
 {
  "versione": 1,
- "nota": "Database di FitSup. rec = recupero consigliato in secondi; uni = 1 se si esegue un lato alla volta. Generato da tools/db_build.py.",
+ "nota": "Database di FitSup. rec = recupero consigliato in secondi; uni = 1 se si esegue un lato alla volta; sec = muscoli secondari (mezza serie ciascuno sulla mappa); prima = muscolo principale prima della revisione. Generato da tools/db_build.py.",
  "esercizi": [
   {
    "nome": "Chest manubri",
@@ -8,7 +8,11 @@
    "attrezzo": "Manubri",
    "serie": "4x8",
    "descrizione": "Spinta su panca piana, scapole addotte e gomiti a 45°.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Deltoidi anteriori",
+    "Tricipiti"
+   ]
   },
   {
    "nome": "Panca piana bilanciere",
@@ -16,7 +20,11 @@
    "attrezzo": "Bilanciere",
    "serie": "4x6",
    "descrizione": "Esercizio base di forza per il petto.",
-   "rec": 180
+   "rec": 180,
+   "sec": [
+    "Deltoidi anteriori",
+    "Tricipiti"
+   ]
   },
   {
    "nome": "Chest press macchina",
@@ -24,7 +32,11 @@
    "attrezzo": "Macchina",
    "serie": "3x10",
    "descrizione": "Comoda per spingere vicino al cedimento in sicurezza.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Deltoidi anteriori",
+    "Tricipiti"
+   ]
   },
   {
    "nome": "Chest manubri 45°",
@@ -32,7 +44,11 @@
    "attrezzo": "Manubri",
    "serie": "3x8-10",
    "descrizione": "Panca inclinata a 30-45° per la parte alta.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Deltoidi anteriori",
+    "Tricipiti"
+   ]
   },
   {
    "nome": "Croci cavo alto",
@@ -40,7 +56,10 @@
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Dall’alto verso il basso: parte bassa del petto.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Croci cavi bassi",
@@ -48,7 +67,10 @@
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Dal basso verso l’alto: parte alta del petto.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Croci pec deck",
@@ -56,7 +78,10 @@
    "attrezzo": "Macchina",
    "serie": "3x12",
    "descrizione": "Isolamento con tensione costante.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Dip alle parallele",
@@ -64,7 +89,11 @@
    "attrezzo": "Corpo libero",
    "serie": "3x8",
    "descrizione": "Busto inclinato in avanti per coinvolgere il petto.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Tricipiti",
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Push-up",
@@ -72,7 +101,13 @@
    "attrezzo": "Corpo libero",
    "serie": "3xMAX",
    "descrizione": "Corpo in linea, petto fino a terra.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Tricipiti",
+    "Deltoidi anteriori",
+    "Dentato",
+    "Addome"
+   ]
   },
   {
    "nome": "Lat machine",
@@ -80,7 +115,12 @@
    "attrezzo": "Cavi",
    "serie": "4x8",
    "descrizione": "Porta i gomiti verso le tasche, non tirare con le braccia.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Trapezio",
+    "Bicipiti",
+    "Deltoidi posteriori"
+   ]
   },
   {
    "nome": "Pulldown cavo singolo",
@@ -89,7 +129,11 @@
    "serie": "3x10",
    "descrizione": "Un braccio alla volta, più allungamento del dorsale.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Trapezio",
+    "Bicipiti"
+   ]
   },
   {
    "nome": "Trazioni alla sbarra",
@@ -97,7 +141,12 @@
    "attrezzo": "Sbarra",
    "serie": "3xMAX",
    "descrizione": "Presa prona, scapole verso il basso prima di tirare.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Trapezio",
+    "Bicipiti",
+    "Avambracci"
+   ]
   },
   {
    "nome": "Rematore con bilanciere",
@@ -105,7 +154,13 @@
    "attrezzo": "Bilanciere",
    "serie": "3x8",
    "descrizione": "Busto a 45°, schiena neutra.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Trapezio",
+    "Deltoidi posteriori",
+    "Bicipiti",
+    "Lombari"
+   ]
   },
   {
    "nome": "Rematore manubrio a un braccio",
@@ -114,7 +169,12 @@
    "serie": "3x10",
    "descrizione": "Appoggio su panca, tira il gomito verso l’anca.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Trapezio",
+    "Deltoidi posteriori",
+    "Bicipiti"
+   ]
   },
   {
    "nome": "Low row 45°",
@@ -122,7 +182,12 @@
    "attrezzo": "Cavi",
    "serie": "3x10",
    "descrizione": "Spessore della schiena, gomiti vicini al busto.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Trapezio",
+    "Deltoidi posteriori",
+    "Bicipiti"
+   ]
   },
   {
    "nome": "Pulley basso",
@@ -130,7 +195,12 @@
    "attrezzo": "Cavi",
    "serie": "3x10",
    "descrizione": "Presa neutra, pausa di un secondo in contrazione.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Trapezio",
+    "Deltoidi posteriori",
+    "Bicipiti"
+   ]
   },
   {
    "nome": "T-bar row",
@@ -138,7 +208,13 @@
    "attrezzo": "Bilanciere",
    "serie": "3x8",
    "descrizione": "Carico alto, busto stabile.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Trapezio",
+    "Deltoidi posteriori",
+    "Bicipiti",
+    "Lombari"
+   ]
   },
   {
    "nome": "Pullover ai cavi",
@@ -146,7 +222,11 @@
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Braccia quasi tese, isola il dorsale.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Tricipiti",
+    "Petto"
+   ]
   },
   {
    "nome": "Shrugs con manubri",
@@ -154,7 +234,10 @@
    "attrezzo": "Manubri",
    "serie": "3x12",
    "descrizione": "Spalle verso le orecchie, senza ruotarle.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Avambracci"
+   ]
   },
   {
    "nome": "Lento avanti manubri",
@@ -162,7 +245,13 @@
    "attrezzo": "Manubri",
    "serie": "3x8",
    "descrizione": "Seduto con schienale, gomiti leggermente avanti.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Deltoidi laterali",
+    "Tricipiti",
+    "Trapezio",
+    "Dentato"
+   ]
   },
   {
    "nome": "Military press",
@@ -170,7 +259,14 @@
    "attrezzo": "Bilanciere",
    "serie": "4x6",
    "descrizione": "In piedi, addome contratto.",
-   "rec": 180
+   "rec": 180,
+   "sec": [
+    "Deltoidi laterali",
+    "Tricipiti",
+    "Trapezio",
+    "Dentato",
+    "Addome"
+   ]
   },
   {
    "nome": "Alzate frontali",
@@ -178,7 +274,13 @@
    "attrezzo": "Manubri",
    "serie": "3x12",
    "descrizione": "Fino all’altezza degli occhi.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Petto",
+    "Deltoidi laterali",
+    "Trapezio",
+    "Dentato"
+   ]
   },
   {
    "nome": "Lateral raises",
@@ -186,7 +288,13 @@
    "attrezzo": "Manubri",
    "serie": "3x12",
    "descrizione": "Gomiti leggermente piegati, senza slancio.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Deltoidi anteriori",
+    "Trapezio",
+    "Deltoidi posteriori",
+    "Dentato"
+   ]
   },
   {
    "nome": "Alzate laterali ai cavi",
@@ -195,7 +303,12 @@
    "serie": "3x12",
    "descrizione": "Tensione costante anche in basso.",
    "rec": 90,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Deltoidi anteriori",
+    "Trapezio",
+    "Deltoidi posteriori"
+   ]
   },
   {
    "nome": "Lateral machine",
@@ -203,7 +316,11 @@
    "attrezzo": "Macchina",
    "serie": "3x12",
    "descrizione": "Isolamento stabile dei deltoidi laterali.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Trapezio",
+    "Deltoidi posteriori"
+   ]
   },
   {
    "nome": "Reverse fly",
@@ -211,7 +328,11 @@
    "attrezzo": "Manubri",
    "serie": "3x12",
    "descrizione": "Busto inclinato, apri le braccia senza slanciare.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Deltoidi laterali",
+    "Trapezio"
+   ]
   },
   {
    "nome": "Face pull",
@@ -219,7 +340,10 @@
    "attrezzo": "Cavi",
    "serie": "3x15",
    "descrizione": "Corda all’altezza del viso, gomiti alti.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Trapezio"
+   ]
   },
   {
    "nome": "Reverse pec deck",
@@ -227,7 +351,10 @@
    "attrezzo": "Macchina",
    "serie": "3x12",
    "descrizione": "Isola i deltoidi posteriori.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Trapezio"
+   ]
   },
   {
    "nome": "Curl bilanciere EZ",
@@ -235,7 +362,11 @@
    "attrezzo": "Bilanciere",
    "serie": "3x8",
    "descrizione": "Gomiti fermi lungo i fianchi.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Avambracci",
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Curl manubri alternato",
@@ -243,40 +374,59 @@
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Supina il polso durante la salita.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Avambracci"
+   ]
   },
   {
    "nome": "Curl su panca inclinata",
-   "muscolo": "Bicipiti (capo lungo)",
+   "muscolo": "Bicipiti",
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Braccia dietro il busto: massimo allungamento.",
-   "rec": 90
+   "rec": 90,
+   "prima": "Bicipiti (capo lungo)",
+   "sec": [
+    "Avambracci"
+   ]
   },
   {
    "nome": "Bayesian curl ai cavi",
-   "muscolo": "Bicipiti (capo lungo)",
+   "muscolo": "Bicipiti",
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Di spalle al cavo, braccio dietro il corpo.",
    "rec": 90,
-   "uni": 1
+   "uni": 1,
+   "prima": "Bicipiti (capo lungo)",
+   "sec": [
+    "Avambracci"
+   ]
   },
   {
    "nome": "Spider curl",
-   "muscolo": "Bicipiti (capo breve)",
+   "muscolo": "Bicipiti",
    "attrezzo": "Manubri",
    "serie": "3x8",
    "descrizione": "Petto sulla panca inclinata, braccia davanti al busto.",
-   "rec": 90
+   "rec": 90,
+   "prima": "Bicipiti (capo breve)",
+   "sec": [
+    "Avambracci"
+   ]
   },
   {
    "nome": "Curl alla Scott",
-   "muscolo": "Bicipiti (capo breve)",
+   "muscolo": "Bicipiti",
    "attrezzo": "Bilanciere",
    "serie": "3x8",
    "descrizione": "Gomiti poggiati, non estendere del tutto in basso.",
-   "rec": 90
+   "rec": 90,
+   "prima": "Bicipiti (capo breve)",
+   "sec": [
+    "Avambracci"
+   ]
   },
   {
    "nome": "Hammer curl",
@@ -284,7 +434,10 @@
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Presa neutra: brachiale e avambraccio.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Avambracci"
+   ]
   },
   {
    "nome": "Curl concentrato",
@@ -293,15 +446,24 @@
    "serie": "3x12",
    "descrizione": "Gomito sulla coscia, picco di contrazione.",
    "rec": 90,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Avambracci"
+   ]
   },
   {
    "nome": "Chin-up",
-   "muscolo": "Bicipiti",
+   "muscolo": "Schiena",
    "attrezzo": "Sbarra",
    "serie": "3xMAX",
    "descrizione": "Presa supina, lavorano anche i dorsali.",
-   "rec": 120
+   "rec": 120,
+   "prima": "Bicipiti",
+   "sec": [
+    "Bicipiti",
+    "Petto",
+    "Trapezio"
+   ]
   },
   {
    "nome": "Skull breaker",
@@ -350,7 +512,11 @@
    "attrezzo": "Corpo libero",
    "serie": "3x8",
    "descrizione": "Busto dritto, gomiti indietro.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Petto",
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Kickback ai cavi",
@@ -359,7 +525,10 @@
    "serie": "3x12",
    "descrizione": "Estensione completa del gomito.",
    "rec": 90,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Deltoidi posteriori"
+   ]
   },
   {
    "nome": "Panca presa stretta",
@@ -367,7 +536,11 @@
    "attrezzo": "Bilanciere",
    "serie": "3x8",
    "descrizione": "Mani a larghezza spalle.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Petto",
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Wrist curl",
@@ -391,7 +564,10 @@
    "attrezzo": "Bilanciere",
    "serie": "3x10",
    "descrizione": "Presa prona: brachioradiale.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Bicipiti"
+   ]
   },
   {
    "nome": "Farmer walk",
@@ -399,7 +575,13 @@
    "attrezzo": "Manubri",
    "serie": "3x30s",
    "descrizione": "Cammina con carico pesante e presa salda.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Trapezio",
+    "Addome",
+    "Lombari",
+    "Glutei"
+   ]
   },
   {
    "nome": "Serratus punch",
@@ -407,7 +589,11 @@
    "attrezzo": "Manubri",
    "serie": "3x12",
    "descrizione": "Da sdraiato, spingi il manubrio verso il soffitto.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Deltoidi anteriori",
+    "Petto"
+   ]
   },
   {
    "nome": "Push-up plus",
@@ -415,7 +601,12 @@
    "attrezzo": "Corpo libero",
    "serie": "3x12",
    "descrizione": "Allarga le scapole in alto.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Petto",
+    "Tricipiti",
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Cable crunch",
@@ -431,7 +622,10 @@
    "attrezzo": "Corpo libero",
    "serie": "3x12",
    "descrizione": "Bacino inclinato a fine movimento.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Quadricipiti"
+   ]
   },
   {
    "nome": "Dragon flag",
@@ -439,7 +633,10 @@
    "attrezzo": "Corpo libero",
    "serie": "3xMAX",
    "descrizione": "Molto intenso: parti dalla sola fase eccentrica.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Schiena"
+   ]
   },
   {
    "nome": "Plank",
@@ -447,7 +644,11 @@
    "attrezzo": "Corpo libero",
    "serie": "3x45s",
    "descrizione": "Corpo in linea, glutei contratti.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Glutei",
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Ab wheel",
@@ -455,7 +656,11 @@
    "attrezzo": "Corpo libero",
    "serie": "3x10",
    "descrizione": "Schiena neutra, non cedere in lombare.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Schiena",
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Pallof press",
@@ -464,7 +669,10 @@
    "serie": "3x12",
    "descrizione": "Anti-rotazione: resisti alla trazione del cavo.",
    "rec": 60,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Glutei"
+   ]
   },
   {
    "nome": "Hyperext",
@@ -472,15 +680,25 @@
    "attrezzo": "Corpo libero",
    "serie": "3x12",
    "descrizione": "Sali fino alla linea, senza iperestendere.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Femorali",
+    "Glutei"
+   ]
   },
   {
    "nome": "Good morning",
-   "muscolo": "Lombari",
+   "muscolo": "Femorali",
    "attrezzo": "Bilanciere",
    "serie": "3x10",
    "descrizione": "Cerniera dell’anca con schiena neutra.",
-   "rec": 120
+   "rec": 120,
+   "prima": "Lombari",
+   "sec": [
+    "Lombari",
+    "Glutei",
+    "Adduttori"
+   ]
   },
   {
    "nome": "Superman",
@@ -488,7 +706,12 @@
    "attrezzo": "Corpo libero",
    "serie": "3x12",
    "descrizione": "Pausa di un secondo in alto.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Glutei",
+    "Trapezio",
+    "Deltoidi posteriori"
+   ]
   },
   {
    "nome": "Hack squat",
@@ -496,7 +719,11 @@
    "attrezzo": "Macchina",
    "serie": "4x8",
    "descrizione": "La posizione dei piedi cambia il muscolo colpito.",
-   "rec": 180
+   "rec": 180,
+   "sec": [
+    "Glutei",
+    "Adduttori"
+   ]
   },
   {
    "nome": "Squat bilanciere",
@@ -504,7 +731,13 @@
    "attrezzo": "Bilanciere",
    "serie": "4x6",
    "descrizione": "Esercizio base per le gambe.",
-   "rec": 180
+   "rec": 180,
+   "sec": [
+    "Glutei",
+    "Adduttori",
+    "Polpacci",
+    "Lombari"
+   ]
   },
   {
    "nome": "Front squat",
@@ -512,7 +745,14 @@
    "attrezzo": "Bilanciere",
    "serie": "4x6",
    "descrizione": "Busto più verticale, più quadricipiti.",
-   "rec": 180
+   "rec": 180,
+   "sec": [
+    "Glutei",
+    "Adduttori",
+    "Polpacci",
+    "Lombari",
+    "Addome"
+   ]
   },
   {
    "nome": "Leg press",
@@ -520,7 +760,11 @@
    "attrezzo": "Macchina",
    "serie": "4x10",
    "descrizione": "Piedi bassi: quadricipiti; alti: glutei.",
-   "rec": 180
+   "rec": 180,
+   "sec": [
+    "Glutei",
+    "Adduttori"
+   ]
   },
   {
    "nome": "Leg extension",
@@ -536,7 +780,11 @@
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Passo lungo per coinvolgere di più i glutei.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Glutei",
+    "Adduttori"
+   ]
   },
   {
    "nome": "Bulgarian split squat",
@@ -545,7 +793,11 @@
    "serie": "3x8",
    "descrizione": "Piede dietro appoggiato su una panca.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Glutei",
+    "Adduttori"
+   ]
   },
   {
    "nome": "Sissy squat",
@@ -561,7 +813,10 @@
    "attrezzo": "Macchina",
    "serie": "3x10",
    "descrizione": "Da seduti i femorali sono più allungati.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Polpacci"
+   ]
   },
   {
    "nome": "Lying leg curl",
@@ -569,7 +824,10 @@
    "attrezzo": "Macchina",
    "serie": "3x10",
    "descrizione": "Bacino ben aderente alla panca.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Polpacci"
+   ]
   },
   {
    "nome": "Romanian deadlift",
@@ -577,7 +835,12 @@
    "attrezzo": "Bilanciere",
    "serie": "4x6",
    "descrizione": "Cerniera dell’anca, bilanciere vicino alle gambe.",
-   "rec": 180
+   "rec": 180,
+   "sec": [
+    "Glutei",
+    "Adduttori",
+    "Lombari"
+   ]
   },
   {
    "nome": "Stacco a gambe tese",
@@ -585,7 +848,12 @@
    "attrezzo": "Manubri",
    "serie": "3x8",
    "descrizione": "Gambe quasi tese, più femorali.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Glutei",
+    "Adduttori",
+    "Lombari"
+   ]
   },
   {
    "nome": "Nordic curl",
@@ -593,7 +861,10 @@
    "attrezzo": "Corpo libero",
    "serie": "3xMAX",
    "descrizione": "Scendi lentamente, aiutati con le mani.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Polpacci"
+   ]
   },
   {
    "nome": "Hip thrust",
@@ -601,7 +872,12 @@
    "attrezzo": "Bilanciere",
    "serie": "4x8",
    "descrizione": "Pausa in alto, mento verso il petto.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Femorali",
+    "Adduttori",
+    "Quadricipiti"
+   ]
   },
   {
    "nome": "Abductor machine",
@@ -618,7 +894,11 @@
    "serie": "3x10",
    "descrizione": "Busto leggermente in avanti.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Quadricipiti",
+    "Adduttori"
+   ]
   },
   {
    "nome": "Glute bridge",
@@ -626,7 +906,10 @@
    "attrezzo": "Corpo libero",
    "serie": "3x12",
    "descrizione": "Spingi sui talloni, contrai in alto.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Femorali"
+   ]
   },
   {
    "nome": "Cable kickback glutei",
@@ -635,7 +918,10 @@
    "serie": "3x12",
    "descrizione": "Non inarcare la schiena.",
    "rec": 90,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Femorali"
+   ]
   },
   {
    "nome": "Step-up",
@@ -644,7 +930,11 @@
    "serie": "3x10",
    "descrizione": "Panca alta, spingi con il tallone.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Quadricipiti",
+    "Adduttori"
+   ]
   },
   {
    "nome": "Adductor machine",
@@ -652,7 +942,10 @@
    "attrezzo": "Macchina",
    "serie": "3x12",
    "descrizione": "Chiudi lentamente e controlla l’apertura.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Glutei"
+   ]
   },
   {
    "nome": "Copenhagen plank",
@@ -661,15 +954,24 @@
    "serie": "3x20s",
    "descrizione": "Gamba superiore appoggiata su una panca.",
    "rec": 60,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Addome",
+    "Glutei"
+   ]
   },
   {
    "nome": "Squat sumo",
-   "muscolo": "Adduttori",
+   "muscolo": "Quadricipiti",
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Piedi larghi, punte in fuori.",
-   "rec": 120
+   "rec": 120,
+   "prima": "Adduttori",
+   "sec": [
+    "Adduttori",
+    "Glutei"
+   ]
   },
   {
    "nome": "Calf in piedi",
@@ -709,15 +1011,23 @@
    "attrezzo": "Bilanciere",
    "serie": "4x6-8",
    "descrizione": "Panca a 30°, bilanciere verso la parte alta del petto.",
-   "rec": 180
+   "rec": 180,
+   "sec": [
+    "Deltoidi anteriori",
+    "Tricipiti"
+   ]
   },
   {
    "nome": "Panca declinata bilanciere",
-   "muscolo": "Petto basso",
+   "muscolo": "Petto",
    "attrezzo": "Bilanciere",
    "serie": "3x8",
    "descrizione": "Panca declinata, scendi sulla parte bassa dello sterno.",
-   "rec": 120
+   "rec": 120,
+   "prima": "Petto basso",
+   "sec": [
+    "Tricipiti"
+   ]
   },
   {
    "nome": "Panca piana Smith",
@@ -725,7 +1035,11 @@
    "attrezzo": "Smith machine",
    "serie": "3x8",
    "descrizione": "Guida fissa: utile per spingere forte senza assistente.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Deltoidi anteriori",
+    "Tricipiti"
+   ]
   },
   {
    "nome": "Panca inclinata Smith",
@@ -733,7 +1047,11 @@
    "attrezzo": "Smith machine",
    "serie": "3x8",
    "descrizione": "Panca a 30° sotto il bilanciere guidato.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Deltoidi anteriori",
+    "Tricipiti"
+   ]
   },
   {
    "nome": "Chest press inclinata macchina",
@@ -741,7 +1059,11 @@
    "attrezzo": "Macchina",
    "serie": "3x10",
    "descrizione": "Spingi in alto e in avanti, scapole ferme.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Deltoidi anteriori",
+    "Tricipiti"
+   ]
   },
   {
    "nome": "Chest press a un braccio",
@@ -750,7 +1072,12 @@
    "serie": "3x10",
    "descrizione": "Un braccio alla volta, busto fermo sul sedile.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Deltoidi anteriori",
+    "Tricipiti",
+    "Addome"
+   ]
   },
   {
    "nome": "Croci manubri panca piana",
@@ -758,7 +1085,11 @@
    "attrezzo": "Manubri",
    "serie": "3x12",
    "descrizione": "Gomiti morbidi, apri finché senti l’allungamento.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Deltoidi anteriori",
+    "Bicipiti"
+   ]
   },
   {
    "nome": "Croci manubri panca inclinata",
@@ -766,7 +1097,10 @@
    "attrezzo": "Manubri",
    "serie": "3x12",
    "descrizione": "Panca a 30°, apri e chiudi ad arco.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Croci ai cavi a metà altezza",
@@ -774,7 +1108,10 @@
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Cavi all’altezza delle spalle, mani che si incontrano davanti.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Croce al cavo singolo",
@@ -783,7 +1120,10 @@
    "serie": "3x12",
    "descrizione": "Un braccio alla volta, porta la mano oltre la linea del corpo.",
    "rec": 90,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Svend press",
@@ -791,7 +1131,10 @@
    "attrezzo": "Manubri",
    "serie": "3x12",
    "descrizione": "Disco o manubrio stretto tra i palmi, spingi avanti.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Push-up declinati",
@@ -799,7 +1142,12 @@
    "attrezzo": "Corpo libero",
    "serie": "3xMAX",
    "descrizione": "Piedi rialzati: più lavoro per la parte alta.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Deltoidi anteriori",
+    "Tricipiti",
+    "Dentato"
+   ]
   },
   {
    "nome": "Push-up inclinati",
@@ -807,7 +1155,11 @@
    "attrezzo": "Corpo libero",
    "serie": "3xMAX",
    "descrizione": "Mani su una panca: più facile, utile per iniziare.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Tricipiti",
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Push-up presa larga",
@@ -815,7 +1167,11 @@
    "attrezzo": "Corpo libero",
    "serie": "3xMAX",
    "descrizione": "Mani più larghe delle spalle, petto fino a terra.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Deltoidi anteriori",
+    "Tricipiti"
+   ]
   },
   {
    "nome": "Floor press manubri",
@@ -823,7 +1179,11 @@
    "attrezzo": "Manubri",
    "serie": "3x8",
    "descrizione": "Da terra: i gomiti si fermano sul pavimento.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Tricipiti",
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Pullover manubrio",
@@ -831,7 +1191,12 @@
    "attrezzo": "Manubri",
    "serie": "3x12",
    "descrizione": "Sdraiato sulla panca, porta il manubrio dietro la testa e torna.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Schiena",
+    "Tricipiti",
+    "Dentato"
+   ]
   },
   {
    "nome": "Chest press con elastico",
@@ -839,7 +1204,12 @@
    "attrezzo": "Elastico",
    "serie": "3x15",
    "descrizione": "Elastico dietro la schiena, spingi in avanti.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Deltoidi anteriori",
+    "Tricipiti",
+    "Dentato"
+   ]
   },
   {
    "nome": "Lat machine presa stretta",
@@ -847,7 +1217,11 @@
    "attrezzo": "Cavi",
    "serie": "3x10",
    "descrizione": "Triangolo o presa neutra, tira verso lo sterno.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Trapezio",
+    "Bicipiti"
+   ]
   },
   {
    "nome": "Lat machine presa inversa",
@@ -855,7 +1229,11 @@
    "attrezzo": "Cavi",
    "serie": "3x10",
    "descrizione": "Presa supina, gomiti vicini al corpo.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Bicipiti",
+    "Trapezio"
+   ]
   },
   {
    "nome": "Pulldown a braccia tese",
@@ -863,7 +1241,12 @@
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Braccia quasi tese, spingi la barra verso le cosce.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Tricipiti",
+    "Deltoidi posteriori",
+    "Petto"
+   ]
   },
   {
    "nome": "Trazioni presa neutra",
@@ -871,7 +1254,12 @@
    "attrezzo": "Sbarra",
    "serie": "3xMAX",
    "descrizione": "Palmi uno verso l’altro, petto verso la sbarra.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Trapezio",
+    "Bicipiti",
+    "Avambracci"
+   ]
   },
   {
    "nome": "Trazioni assistite",
@@ -879,7 +1267,11 @@
    "attrezzo": "Macchina",
    "serie": "3x8",
    "descrizione": "Con la macchina o un elastico che aiuta a salire.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Trapezio",
+    "Bicipiti"
+   ]
   },
   {
    "nome": "Trazioni negative",
@@ -887,7 +1279,11 @@
    "attrezzo": "Sbarra",
    "serie": "3x5",
    "descrizione": "Parti in alto e scendi in 4-5 secondi.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Trapezio",
+    "Bicipiti"
+   ]
   },
   {
    "nome": "Rematore Pendlay",
@@ -895,7 +1291,13 @@
    "attrezzo": "Bilanciere",
    "serie": "4x6",
    "descrizione": "Bilanciere che riparte da terra a ogni ripetizione.",
-   "rec": 180
+   "rec": 180,
+   "sec": [
+    "Trapezio",
+    "Deltoidi posteriori",
+    "Bicipiti",
+    "Lombari"
+   ]
   },
   {
    "nome": "Rematore Yates",
@@ -903,7 +1305,12 @@
    "attrezzo": "Bilanciere",
    "serie": "3x8",
    "descrizione": "Busto più alto, presa supina, tira verso l’ombelico.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Bicipiti",
+    "Trapezio",
+    "Lombari"
+   ]
   },
   {
    "nome": "Rematore manubri su panca inclinata",
@@ -911,7 +1318,12 @@
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Petto sulla panca: niente slancio, schiena protetta.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Trapezio",
+    "Deltoidi posteriori",
+    "Bicipiti"
+   ]
   },
   {
    "nome": "Rematore al cavo a un braccio",
@@ -920,7 +1332,12 @@
    "serie": "3x12",
    "descrizione": "Cavo basso, tira il gomito verso l’anca.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Trapezio",
+    "Deltoidi posteriori",
+    "Bicipiti"
+   ]
   },
   {
    "nome": "Rematore macchina",
@@ -928,7 +1345,12 @@
    "attrezzo": "Macchina",
    "serie": "3x10",
    "descrizione": "Petto sul cuscino, tira i gomiti indietro.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Trapezio",
+    "Deltoidi posteriori",
+    "Bicipiti"
+   ]
   },
   {
    "nome": "Rematore macchina a un braccio",
@@ -937,7 +1359,12 @@
    "serie": "3x10",
    "descrizione": "Un lato alla volta, ruota leggermente il busto.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Trapezio",
+    "Deltoidi posteriori",
+    "Bicipiti"
+   ]
   },
   {
    "nome": "Seal row",
@@ -945,7 +1372,12 @@
    "attrezzo": "Bilanciere",
    "serie": "3x8",
    "descrizione": "Sdraiato prono su panca alta, tira senza aiutarti con le gambe.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Trapezio",
+    "Deltoidi posteriori",
+    "Bicipiti"
+   ]
   },
   {
    "nome": "Rematore inverso",
@@ -953,7 +1385,13 @@
    "attrezzo": "Corpo libero",
    "serie": "3xMAX",
    "descrizione": "Sotto una sbarra bassa, corpo rigido, tira il petto alla sbarra.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Trapezio",
+    "Deltoidi posteriori",
+    "Bicipiti",
+    "Addome"
+   ]
   },
   {
    "nome": "Meadows row",
@@ -962,7 +1400,12 @@
    "serie": "3x10",
    "descrizione": "Bilanciere in un angolo, un braccio alla volta.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Trapezio",
+    "Deltoidi posteriori",
+    "Bicipiti"
+   ]
   },
   {
    "nome": "Rematore con elastico",
@@ -970,23 +1413,44 @@
    "attrezzo": "Elastico",
    "serie": "3x15",
    "descrizione": "Elastico ai piedi o a un appoggio, tira i gomiti indietro.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Trapezio",
+    "Deltoidi posteriori",
+    "Bicipiti"
+   ]
   },
   {
    "nome": "Stacco da terra",
-   "muscolo": "Schiena",
+   "muscolo": "Glutei",
    "attrezzo": "Bilanciere",
    "serie": "3x5",
    "descrizione": "Bilanciere vicino alle tibie, spingi il pavimento con le gambe.",
-   "rec": 180
+   "rec": 180,
+   "prima": "Schiena",
+   "sec": [
+    "Lombari",
+    "Femorali",
+    "Quadricipiti",
+    "Adduttori",
+    "Trapezio",
+    "Avambracci"
+   ]
   },
   {
    "nome": "Rack pull",
-   "muscolo": "Schiena",
+   "muscolo": "Glutei",
    "attrezzo": "Bilanciere",
    "serie": "3x5",
    "descrizione": "Stacco parziale dai fermi all’altezza delle ginocchia.",
-   "rec": 180
+   "rec": 180,
+   "prima": "Schiena",
+   "sec": [
+    "Lombari",
+    "Trapezio",
+    "Femorali",
+    "Avambracci"
+   ]
   },
   {
    "nome": "Pullover macchina",
@@ -994,7 +1458,11 @@
    "attrezzo": "Macchina",
    "serie": "3x12",
    "descrizione": "Gomiti sui cuscinetti, porta le braccia verso il basso.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Tricipiti",
+    "Petto"
+   ]
   },
   {
    "nome": "Shrugs con bilanciere",
@@ -1002,7 +1470,10 @@
    "attrezzo": "Bilanciere",
    "serie": "3x10",
    "descrizione": "Solleva le spalle, pausa in alto.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Avambracci"
+   ]
   },
   {
    "nome": "Shrugs alla macchina",
@@ -1018,15 +1489,24 @@
    "attrezzo": "Manubri",
    "serie": "3x12",
    "descrizione": "Petto sulla panca inclinata, stringi le scapole indietro.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Deltoidi posteriori"
+   ]
   },
   {
    "nome": "Tirata al mento con cavo",
-   "muscolo": "Trapezio",
+   "muscolo": "Deltoidi laterali",
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Barra larga, porta i gomiti in alto e in fuori.",
-   "rec": 90
+   "rec": 90,
+   "prima": "Trapezio",
+   "sec": [
+    "Trapezio",
+    "Deltoidi anteriori",
+    "Bicipiti"
+   ]
   },
   {
    "nome": "Arnold press",
@@ -1034,7 +1514,12 @@
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Parti con i palmi verso di te e ruota salendo.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Deltoidi laterali",
+    "Tricipiti",
+    "Trapezio"
+   ]
   },
   {
    "nome": "Shoulder press macchina",
@@ -1042,7 +1527,11 @@
    "attrezzo": "Macchina",
    "serie": "3x10",
    "descrizione": "Spingi sopra la testa senza staccare la schiena.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Deltoidi laterali",
+    "Tricipiti"
+   ]
   },
   {
    "nome": "Lento avanti Smith",
@@ -1050,7 +1539,12 @@
    "attrezzo": "Smith machine",
    "serie": "3x8",
    "descrizione": "Da seduto, bilanciere guidato davanti al viso.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Deltoidi laterali",
+    "Tricipiti",
+    "Trapezio"
+   ]
   },
   {
    "nome": "Landmine press",
@@ -1059,7 +1553,12 @@
    "serie": "3x10",
    "descrizione": "Bilanciere in un angolo, spingi in alto e in avanti.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Petto",
+    "Tricipiti",
+    "Dentato"
+   ]
   },
   {
    "nome": "Push press",
@@ -1067,7 +1566,14 @@
    "attrezzo": "Bilanciere",
    "serie": "4x5",
    "descrizione": "Piccola spinta delle gambe per sollevare più peso.",
-   "rec": 180
+   "rec": 180,
+   "sec": [
+    "Tricipiti",
+    "Deltoidi laterali",
+    "Trapezio",
+    "Quadricipiti",
+    "Glutei"
+   ]
   },
   {
    "nome": "Alzate frontali ai cavi",
@@ -1075,7 +1581,11 @@
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Cavo basso tra le gambe, sali fino alle spalle.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Petto",
+    "Deltoidi laterali"
+   ]
   },
   {
    "nome": "Pike push-up",
@@ -1083,7 +1593,13 @@
    "attrezzo": "Corpo libero",
    "serie": "3xMAX",
    "descrizione": "Bacino in alto, testa verso terra tra le mani.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Tricipiti",
+    "Petto",
+    "Trapezio",
+    "Dentato"
+   ]
   },
   {
    "nome": "Alzate laterali sedute",
@@ -1091,7 +1607,12 @@
    "attrezzo": "Manubri",
    "serie": "3x12",
    "descrizione": "Da seduto per togliere lo slancio.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Deltoidi anteriori",
+    "Trapezio",
+    "Deltoidi posteriori"
+   ]
   },
   {
    "nome": "Alzate laterali su panca inclinata",
@@ -1100,7 +1621,11 @@
    "serie": "3x12",
    "descrizione": "Sdraiato su un fianco sulla panca inclinata, un braccio alla volta.",
    "rec": 90,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Deltoidi posteriori",
+    "Trapezio"
+   ]
   },
   {
    "nome": "Alzate laterali con elastico",
@@ -1108,7 +1633,12 @@
    "attrezzo": "Elastico",
    "serie": "3x15",
    "descrizione": "Elastico sotto i piedi, sali fino alle spalle.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Deltoidi anteriori",
+    "Trapezio",
+    "Deltoidi posteriori"
+   ]
   },
   {
    "nome": "Tirata al mento manubri",
@@ -1116,7 +1646,12 @@
    "attrezzo": "Manubri",
    "serie": "3x12",
    "descrizione": "Presa larga, gomiti più alti delle mani.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Trapezio",
+    "Deltoidi anteriori",
+    "Bicipiti"
+   ]
   },
   {
    "nome": "Y raise ai cavi",
@@ -1124,7 +1659,11 @@
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Cavi incrociati dal basso, braccia a Y sopra la testa.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Trapezio",
+    "Deltoidi posteriori"
+   ]
   },
   {
    "nome": "Reverse fly ai cavi",
@@ -1132,7 +1671,10 @@
    "attrezzo": "Cavi",
    "serie": "3x15",
    "descrizione": "Cavi incrociati all’altezza delle spalle, apri le braccia.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Trapezio"
+   ]
   },
   {
    "nome": "Reverse fly su panca inclinata",
@@ -1140,7 +1682,10 @@
    "attrezzo": "Manubri",
    "serie": "3x12",
    "descrizione": "Petto sulla panca, apri le braccia verso l’esterno.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Trapezio"
+   ]
   },
   {
    "nome": "Rematore alto al cavo",
@@ -1148,7 +1693,10 @@
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Corda al viso, gomiti alti e larghi.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Trapezio"
+   ]
   },
   {
    "nome": "Face pull con elastico",
@@ -1156,7 +1704,10 @@
    "attrezzo": "Elastico",
    "serie": "3x15",
    "descrizione": "Elastico all’altezza del viso, tira verso la fronte.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Trapezio"
+   ]
   },
   {
    "nome": "Extrarotazione ai cavi",
@@ -1173,7 +1724,10 @@
    "attrezzo": "Bilanciere",
    "serie": "3x8",
    "descrizione": "Gomiti fermi, scendi del tutto.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Avambracci"
+   ]
   },
   {
    "nome": "Curl manubri simultaneo",
@@ -1181,7 +1735,10 @@
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Due braccia insieme, palmi in alto.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Avambracci"
+   ]
   },
   {
    "nome": "Curl ai cavi",
@@ -1189,7 +1746,10 @@
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Barra al cavo basso, gomiti fermi.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Avambracci"
+   ]
   },
   {
    "nome": "Curl al cavo singolo",
@@ -1198,7 +1758,10 @@
    "serie": "3x12",
    "descrizione": "Un braccio alla volta con la maniglia.",
    "rec": 90,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Avambracci"
+   ]
   },
   {
    "nome": "Curl alla macchina",
@@ -1206,7 +1769,10 @@
    "attrezzo": "Macchina",
    "serie": "3x12",
    "descrizione": "Braccia sul cuscino, sali e scendi lento.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Avambracci"
+   ]
   },
   {
    "nome": "Curl con elastico",
@@ -1214,32 +1780,47 @@
    "attrezzo": "Elastico",
    "serie": "3x15",
    "descrizione": "Elastico sotto i piedi, gomiti fermi.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Avambracci"
+   ]
   },
   {
    "nome": "Drag curl",
-   "muscolo": "Bicipiti (capo lungo)",
+   "muscolo": "Bicipiti",
    "attrezzo": "Bilanciere",
    "serie": "3x10",
    "descrizione": "Il bilanciere sale strisciando sul busto, gomiti indietro.",
-   "rec": 90
+   "rec": 90,
+   "prima": "Bicipiti (capo lungo)",
+   "sec": [
+    "Avambracci"
+   ]
   },
   {
    "nome": "Curl concentrato al cavo",
-   "muscolo": "Bicipiti (capo breve)",
+   "muscolo": "Bicipiti",
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Seduto, gomito sulla coscia, maniglia al cavo basso.",
    "rec": 90,
-   "uni": 1
+   "uni": 1,
+   "prima": "Bicipiti (capo breve)",
+   "sec": [
+    "Avambracci"
+   ]
   },
   {
    "nome": "Curl Zottman",
-   "muscolo": "Brachiale",
+   "muscolo": "Bicipiti",
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Sali con i palmi in alto, scendi con i palmi in basso.",
-   "rec": 90
+   "rec": 90,
+   "prima": "Brachiale",
+   "sec": [
+    "Avambracci"
+   ]
   },
   {
    "nome": "Hammer curl alla corda",
@@ -1247,7 +1828,10 @@
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Corda al cavo basso, presa neutra.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Avambracci"
+   ]
   },
   {
    "nome": "Cross body hammer curl",
@@ -1255,7 +1839,10 @@
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Porta il manubrio verso la spalla opposta.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Avambracci"
+   ]
   },
   {
    "nome": "Pushdown barra dritta",
@@ -1304,7 +1891,11 @@
    "attrezzo": "Bilanciere",
    "serie": "3x8",
    "descrizione": "A metà tra panca stretta e skull breaker.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Petto",
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Kickback manubrio",
@@ -1313,7 +1904,10 @@
    "serie": "3x12",
    "descrizione": "Busto inclinato, braccio parallelo al busto, distendi.",
    "rec": 90,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Deltoidi posteriori"
+   ]
   },
   {
    "nome": "Dip alla panca",
@@ -1321,7 +1915,10 @@
    "attrezzo": "Corpo libero",
    "serie": "3xMAX",
    "descrizione": "Mani sulla panca dietro di te, scendi piegando i gomiti.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Dip alla macchina",
@@ -1329,7 +1926,11 @@
    "attrezzo": "Macchina",
    "serie": "3x10",
    "descrizione": "Busto dritto, spingi fino a distendere le braccia.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Petto",
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Push-up presa stretta",
@@ -1337,7 +1938,12 @@
    "attrezzo": "Corpo libero",
    "serie": "3xMAX",
    "descrizione": "Mani sotto il petto, gomiti stretti al corpo.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Petto",
+    "Deltoidi anteriori",
+    "Dentato"
+   ]
   },
   {
    "nome": "Tricipiti alla macchina",
@@ -1361,7 +1967,10 @@
    "attrezzo": "Altro",
    "serie": "3x2",
    "descrizione": "Arrotola e srotola la corda con il peso.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Appeso alla sbarra",
@@ -1369,7 +1978,11 @@
    "attrezzo": "Sbarra",
    "serie": "3x30s",
    "descrizione": "Appeso a braccia tese, presa salda.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Schiena",
+    "Trapezio"
+   ]
   },
   {
    "nome": "Pinch grip con dischi",
@@ -1381,12 +1994,19 @@
   },
   {
    "nome": "Suitcase carry",
-   "muscolo": "Avambracci",
+   "muscolo": "Addome",
    "attrezzo": "Manubri",
    "serie": "3x30s per lato",
    "descrizione": "Un manubrio solo, cammina senza piegarti di lato.",
    "rec": 60,
-   "uni": 1
+   "uni": 1,
+   "prima": "Avambracci",
+   "sec": [
+    "Lombari",
+    "Avambracci",
+    "Trapezio",
+    "Glutei"
+   ]
   },
   {
    "nome": "Serratus al cavo",
@@ -1395,7 +2015,11 @@
    "serie": "3x12",
    "descrizione": "Spingi il cavo in avanti allontanando la scapola.",
    "rec": 60,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Deltoidi anteriori",
+    "Petto"
+   ]
   },
   {
    "nome": "Wall slide con foam roller",
@@ -1403,7 +2027,10 @@
    "attrezzo": "Corpo libero",
    "serie": "3x10",
    "descrizione": "Avambracci sul rullo contro il muro, sali allontanando le scapole.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Trapezio"
+   ]
   },
   {
    "nome": "Crunch",
@@ -1435,7 +2062,11 @@
    "attrezzo": "Sbarra",
    "serie": "3x12",
    "descrizione": "Appeso alla sbarra, porta le ginocchia al petto.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Quadricipiti",
+    "Avambracci"
+   ]
   },
   {
    "nome": "Toes to bar",
@@ -1443,7 +2074,11 @@
    "attrezzo": "Sbarra",
    "serie": "3xMAX",
    "descrizione": "Appeso, porta le punte dei piedi alla sbarra.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Schiena",
+    "Avambracci"
+   ]
   },
   {
    "nome": "Leg raises alla sedia romana",
@@ -1468,7 +2103,10 @@
    "serie": "3x12",
    "descrizione": "Dall’alto verso il basso in diagonale, ruota il busto.",
    "rec": 60,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Plank laterale",
@@ -1477,7 +2115,11 @@
    "serie": "3x30s per lato",
    "descrizione": "Gomito sotto la spalla, bacino alto.",
    "rec": 60,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Lombari",
+    "Glutei"
+   ]
   },
   {
    "nome": "Hollow hold",
@@ -1501,7 +2143,10 @@
    "attrezzo": "Corpo libero",
    "serie": "3x30s",
    "descrizione": "In plank, porta le ginocchia al petto alternando.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Deltoidi anteriori"
+   ]
   },
   {
    "nome": "Ab wheel in ginocchio",
@@ -1509,7 +2154,10 @@
    "attrezzo": "Altro",
    "serie": "3x10",
    "descrizione": "Rotola in avanti senza inarcare la schiena.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Schiena"
+   ]
   },
   {
    "nome": "Bicicletta",
@@ -1525,15 +2173,24 @@
    "attrezzo": "Corpo libero",
    "serie": "3x20",
    "descrizione": "In plank alto, tocca la spalla opposta senza ruotare il bacino.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Deltoidi anteriori",
+    "Glutei"
+   ]
   },
   {
    "nome": "Iperestensioni inverse",
-   "muscolo": "Lombari",
+   "muscolo": "Glutei",
    "attrezzo": "Macchina",
    "serie": "3x12",
    "descrizione": "Busto fermo sulla panca, sollevi le gambe.",
-   "rec": 90
+   "rec": 90,
+   "prima": "Lombari",
+   "sec": [
+    "Femorali",
+    "Lombari"
+   ]
   },
   {
    "nome": "Bird dog con peso",
@@ -1541,7 +2198,12 @@
    "attrezzo": "Corpo libero",
    "serie": "3x8 per lato",
    "descrizione": "In quadrupedia, allunga braccio e gamba opposti.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Glutei",
+    "Addome",
+    "Deltoidi posteriori"
+   ]
   },
   {
    "nome": "Back extension 45° con peso",
@@ -1549,7 +2211,11 @@
    "attrezzo": "Corpo libero",
    "serie": "3x12",
    "descrizione": "Disco al petto, sali fino all’allineamento.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Femorali",
+    "Glutei"
+   ]
   },
   {
    "nome": "Squat Smith",
@@ -1557,7 +2223,12 @@
    "attrezzo": "Smith machine",
    "serie": "4x8",
    "descrizione": "Piedi leggermente avanti, scendi controllato.",
-   "rec": 180
+   "rec": 180,
+   "sec": [
+    "Glutei",
+    "Adduttori",
+    "Polpacci"
+   ]
   },
   {
    "nome": "Goblet squat",
@@ -1565,7 +2236,13 @@
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Manubrio al petto, gomiti tra le ginocchia.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Glutei",
+    "Adduttori",
+    "Polpacci",
+    "Lombari"
+   ]
   },
   {
    "nome": "Squat con kettlebell",
@@ -1573,7 +2250,13 @@
    "attrezzo": "Kettlebell",
    "serie": "3x12",
    "descrizione": "Kettlebell al petto, busto dritto.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Glutei",
+    "Adduttori",
+    "Polpacci",
+    "Lombari"
+   ]
   },
   {
    "nome": "Pendulum squat",
@@ -1581,7 +2264,11 @@
    "attrezzo": "Macchina",
    "serie": "3x10",
    "descrizione": "Scendi profondo, spingi con tutto il piede.",
-   "rec": 180
+   "rec": 180,
+   "sec": [
+    "Glutei",
+    "Adduttori"
+   ]
   },
   {
    "nome": "Belt squat",
@@ -1589,7 +2276,11 @@
    "attrezzo": "Macchina",
    "serie": "3x10",
    "descrizione": "Carico alla cintura: gambe senza peso sulla schiena.",
-   "rec": 180
+   "rec": 180,
+   "sec": [
+    "Glutei",
+    "Adduttori"
+   ]
   },
   {
    "nome": "Leg press a un piede",
@@ -1598,7 +2289,10 @@
    "serie": "3x10",
    "descrizione": "Un piede al centro della pedana.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Glutei"
+   ]
   },
   {
    "nome": "Leg extension a una gamba",
@@ -1616,7 +2310,11 @@
    "serie": "3x10",
    "descrizione": "Passo avanti, torna spingendo con il tallone.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Glutei",
+    "Adduttori"
+   ]
   },
   {
    "nome": "Affondi statici",
@@ -1625,7 +2323,11 @@
    "serie": "3x10",
    "descrizione": "Piedi fermi, scendi e sali sul posto.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Glutei",
+    "Adduttori"
+   ]
   },
   {
    "nome": "Affondi al Smith",
@@ -1634,7 +2336,11 @@
    "serie": "3x10",
    "descrizione": "Bilanciere guidato, passo lungo.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Glutei",
+    "Adduttori"
+   ]
   },
   {
    "nome": "Squat a corpo libero",
@@ -1642,7 +2348,12 @@
    "attrezzo": "Corpo libero",
    "serie": "3x15",
    "descrizione": "Scendi profondo, talloni a terra.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Glutei",
+    "Adduttori",
+    "Polpacci"
+   ]
   },
   {
    "nome": "Pistol squat",
@@ -1651,7 +2362,11 @@
    "serie": "3xMAX",
    "descrizione": "Squat su una gamba, l’altra tesa in avanti.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Glutei",
+    "Adduttori"
+   ]
   },
   {
    "nome": "Wall sit",
@@ -1668,7 +2383,10 @@
    "serie": "3x10",
    "descrizione": "Gradino alto, spingi con la gamba davanti.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Glutei"
+   ]
   },
   {
    "nome": "Spanish squat con elastico",
@@ -1684,7 +2402,12 @@
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Anche indietro, manubri vicini alle gambe.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Glutei",
+    "Adduttori",
+    "Lombari"
+   ]
   },
   {
    "nome": "Stacco rumeno a una gamba",
@@ -1693,7 +2416,10 @@
    "serie": "3x8",
    "descrizione": "Una gamba a terra, l’altra va indietro in linea con il busto.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Glutei"
+   ]
   },
   {
    "nome": "Leg curl in piedi",
@@ -1702,7 +2428,10 @@
    "serie": "3x12",
    "descrizione": "Una gamba alla volta, bacino fermo.",
    "rec": 90,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Polpacci"
+   ]
   },
   {
    "nome": "Leg curl con fitball",
@@ -1710,7 +2439,11 @@
    "attrezzo": "Altro",
    "serie": "3x12",
    "descrizione": "Talloni sulla palla, bacino alto, porta la palla verso di te.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Glutei",
+    "Polpacci"
+   ]
   },
   {
    "nome": "Glute ham raise",
@@ -1718,7 +2451,11 @@
    "attrezzo": "Macchina",
    "serie": "3x8",
    "descrizione": "Alla panca GHR, scendi e risali con i femorali.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Polpacci",
+    "Glutei"
+   ]
   },
   {
    "nome": "Kettlebell swing",
@@ -1726,15 +2463,27 @@
    "attrezzo": "Kettlebell",
    "serie": "3x15",
    "descrizione": "Spinta delle anche, braccia rilassate.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Glutei",
+    "Lombari"
+   ]
   },
   {
    "nome": "Stacco con trap bar",
-   "muscolo": "Femorali",
+   "muscolo": "Quadricipiti",
    "attrezzo": "Bilanciere",
    "serie": "3x6",
    "descrizione": "Bilanciere esagonale, maniglie ai fianchi.",
-   "rec": 180
+   "rec": 180,
+   "prima": "Femorali",
+   "sec": [
+    "Glutei",
+    "Femorali",
+    "Lombari",
+    "Trapezio",
+    "Avambracci"
+   ]
   },
   {
    "nome": "Leg curl con elastico",
@@ -1742,7 +2491,10 @@
    "attrezzo": "Elastico",
    "serie": "3x15",
    "descrizione": "Da prono, elastico alle caviglie, porta i talloni ai glutei.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Polpacci"
+   ]
   },
   {
    "nome": "Hip thrust macchina",
@@ -1750,7 +2502,12 @@
    "attrezzo": "Macchina",
    "serie": "3x10",
    "descrizione": "Spingi con i talloni, pausa in alto.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Femorali",
+    "Adduttori",
+    "Quadricipiti"
+   ]
   },
   {
    "nome": "Hip thrust Smith",
@@ -1758,7 +2515,12 @@
    "attrezzo": "Smith machine",
    "serie": "3x10",
    "descrizione": "Bilanciere guidato sul bacino.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Femorali",
+    "Adduttori",
+    "Quadricipiti"
+   ]
   },
   {
    "nome": "Hip thrust a una gamba",
@@ -1767,7 +2529,10 @@
    "serie": "3x12",
    "descrizione": "Schiena sulla panca, spingi con una gamba sola.",
    "rec": 90,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Femorali"
+   ]
   },
   {
    "nome": "Glute bridge con bilanciere",
@@ -1775,7 +2540,11 @@
    "attrezzo": "Bilanciere",
    "serie": "3x10",
    "descrizione": "Da terra, bilanciere sul bacino.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Femorali",
+    "Adduttori"
+   ]
   },
   {
    "nome": "Pull-through al cavo",
@@ -1783,7 +2552,11 @@
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Di spalle al cavo basso, porta le anche avanti.",
-   "rec": 90
+   "rec": 90,
+   "sec": [
+    "Femorali",
+    "Lombari"
+   ]
   },
   {
    "nome": "Kickback alla macchina",
@@ -1792,7 +2565,10 @@
    "serie": "3x12",
    "descrizione": "Spingi la gamba indietro senza inarcare la schiena.",
    "rec": 90,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Femorali"
+   ]
   },
   {
    "nome": "Abduzioni ai cavi",
@@ -1826,7 +2602,11 @@
    "serie": "3x10",
    "descrizione": "Passo di lato, siediti sull’anca della gamba piegata.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Quadricipiti",
+    "Adduttori"
+   ]
   },
   {
    "nome": "Curtsy lunge",
@@ -1835,7 +2615,11 @@
    "serie": "3x10",
    "descrizione": "Passo indietro e incrociato, come un inchino.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Quadricipiti",
+    "Adduttori"
+   ]
   },
   {
    "nome": "Monster walk",
@@ -1852,7 +2636,11 @@
    "serie": "3x12",
    "descrizione": "Busto inclinato, porta la gamba tesa indietro.",
    "rec": 90,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Femorali",
+    "Lombari"
+   ]
   },
   {
    "nome": "Adduzioni ai cavi",
@@ -1878,7 +2666,11 @@
    "attrezzo": "Kettlebell",
    "serie": "3x8 per lato",
    "descrizione": "Peso al petto, scendi su un lato tenendo l’altra gamba tesa.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Quadricipiti",
+    "Glutei"
+   ]
   },
   {
    "nome": "Adduzioni a terra",
@@ -1944,66 +2736,122 @@
    "attrezzo": "Corpo libero",
    "serie": "3x30s",
    "descrizione": "Salti piccoli e veloci sulle punte.",
-   "rec": 60
+   "rec": 60,
+   "sec": [
+    "Quadricipiti",
+    "Glutei"
+   ]
   },
   {
    "nome": "Turkish get-up",
-   "muscolo": "Altro",
+   "muscolo": "Deltoidi anteriori",
    "attrezzo": "Kettlebell",
    "serie": "3x2 per lato",
    "descrizione": "Da sdraiato ad in piedi tenendo la kettlebell sopra la testa.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "prima": "Altro",
+   "sec": [
+    "Deltoidi posteriori",
+    "Addome",
+    "Glutei",
+    "Tricipiti",
+    "Trapezio"
+   ]
   },
   {
    "nome": "Kettlebell clean",
-   "muscolo": "Altro",
+   "muscolo": "Glutei",
    "attrezzo": "Kettlebell",
    "serie": "3x8",
    "descrizione": "Porta la kettlebell alla spalla con la spinta delle anche.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "prima": "Altro",
+   "sec": [
+    "Femorali",
+    "Trapezio",
+    "Lombari",
+    "Avambracci"
+   ]
   },
   {
    "nome": "Kettlebell snatch",
-   "muscolo": "Altro",
+   "muscolo": "Glutei",
    "attrezzo": "Kettlebell",
    "serie": "3x8",
    "descrizione": "Dalla spinta delle anche fino sopra la testa in un solo movimento.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "prima": "Altro",
+   "sec": [
+    "Femorali",
+    "Deltoidi anteriori",
+    "Trapezio",
+    "Lombari"
+   ]
   },
   {
    "nome": "Thruster",
-   "muscolo": "Altro",
+   "muscolo": "Quadricipiti",
    "attrezzo": "Bilanciere",
    "serie": "3x10",
    "descrizione": "Front squat che termina con la spinta sopra la testa.",
-   "rec": 180
+   "rec": 180,
+   "prima": "Altro",
+   "sec": [
+    "Deltoidi anteriori",
+    "Tricipiti",
+    "Glutei",
+    "Trapezio"
+   ]
   },
   {
    "nome": "Burpee",
-   "muscolo": "Altro",
+   "muscolo": "Quadricipiti",
    "attrezzo": "Corpo libero",
    "serie": "3x12",
    "descrizione": "Piegamento, salto con i piedi alle mani e salto in alto.",
-   "rec": 90
+   "rec": 90,
+   "prima": "Altro",
+   "sec": [
+    "Petto",
+    "Tricipiti",
+    "Deltoidi anteriori",
+    "Glutei",
+    "Polpacci"
+   ]
   },
   {
    "nome": "Sled push",
-   "muscolo": "Altro",
+   "muscolo": "Quadricipiti",
    "attrezzo": "Altro",
    "serie": "4x20m",
    "descrizione": "Spingi la slitta con passi corti e busto inclinato.",
-   "rec": 120
+   "rec": 120,
+   "prima": "Altro",
+   "sec": [
+    "Glutei",
+    "Polpacci",
+    "Deltoidi anteriori",
+    "Tricipiti"
+   ]
   },
   {
    "nome": "Battle rope",
-   "muscolo": "Altro",
+   "muscolo": "Deltoidi anteriori",
    "attrezzo": "Altro",
    "serie": "4x30s",
    "descrizione": "Onde alternate con le corde, ginocchia morbide.",
-   "rec": 90
+   "rec": 90,
+   "prima": "Altro",
+   "sec": [
+    "Deltoidi laterali",
+    "Bicipiti",
+    "Tricipiti",
+    "Addome",
+    "Avambracci"
+   ]
   },
   {
    "nome": "Box jump",
@@ -2011,15 +2859,27 @@
    "attrezzo": "Corpo libero",
    "serie": "4x5",
    "descrizione": "Salta sul box e atterra morbido, scendi camminando.",
-   "rec": 120
+   "rec": 120,
+   "sec": [
+    "Glutei",
+    "Polpacci"
+   ]
   },
   {
    "nome": "Clean con bilanciere",
-   "muscolo": "Altro",
+   "muscolo": "Glutei",
    "attrezzo": "Bilanciere",
    "serie": "5x3",
    "descrizione": "Dal pavimento alle spalle con un’esplosione delle anche.",
-   "rec": 180
+   "rec": 180,
+   "prima": "Altro",
+   "sec": [
+    "Femorali",
+    "Quadricipiti",
+    "Trapezio",
+    "Lombari",
+    "Polpacci"
+   ]
   },
   {
    "nome": "Kettlebell goblet lunge",
@@ -2028,7 +2888,11 @@
    "serie": "3x10",
    "descrizione": "Kettlebell al petto, passo indietro alternato.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Glutei",
+    "Adduttori"
+   ]
   },
   {
    "nome": "Kettlebell rematore",
@@ -2037,7 +2901,12 @@
    "serie": "3x10",
    "descrizione": "Busto inclinato, tira la kettlebell verso l’anca.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Trapezio",
+    "Deltoidi posteriori",
+    "Bicipiti"
+   ]
   },
   {
    "nome": "Kettlebell press",
@@ -2046,7 +2915,13 @@
    "serie": "3x8",
    "descrizione": "Dalla spalla sopra la testa, polso dritto.",
    "rec": 120,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Deltoidi laterali",
+    "Tricipiti",
+    "Trapezio",
+    "Dentato"
+   ]
   },
   {
    "nome": "Windmill con kettlebell",
@@ -2055,7 +2930,13 @@
    "serie": "3x6 per lato",
    "descrizione": "Kettlebell sopra la testa, piegati di lato verso il piede opposto.",
    "rec": 60,
-   "uni": 1
+   "uni": 1,
+   "sec": [
+    "Glutei",
+    "Femorali",
+    "Lombari",
+    "Deltoidi posteriori"
+   ]
   }
  ],
  "mobilita": [
