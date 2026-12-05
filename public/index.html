@@ -736,7 +736,7 @@ textarea.parin{min-height:84px;resize:vertical}
 <main>
 <section class="panel on" id="ps"><div class="phd"><h1>Scheda</h1><button type="button" class="bell" id="bell" aria-label="Notifiche" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><i aria-hidden="true"></i></button></div><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="progBody"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
 <section class="panel" id="pt"><h2>Durata stimata delle sedute</h2><div id="tempiBody"></div></section>
-<section class="panel" id="pm"><h1>Mobilità<button class="hlp" type="button" aria-expanded="false" aria-controls="pmHelp" aria-label="Come funziona">?</button></h1><div class="hlpt" id="pmHelp" hidden><p>Ogni giorno della scheda ha la sua mobilità, consigliata in base agli esercizi che fai (squat → caviglie e anche, lento avanti → spalle…). La trovi in Oggi sopra gli esercizi: spunta quelli fatti e usa il timer per le tenute. Scegli quali fare con «Scegli esercizi».</p><p>Prima dell’allenamento ci sono solo esercizi dinamici; gli allungamenti sono nel defaticamento facoltativo, sotto gli esercizi.</p><p>Le routine «quando vuoi» sono per i giorni di riposo o una pausa. I tuoi esercizi, con dosi e note, hanno la precedenza nei consigli.</p></div><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="mobBody"></div><div id="mobSug"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
+<section class="panel" id="pm"><h1>Mobilità<button class="hlp" type="button" aria-expanded="false" aria-controls="pmHelp" aria-label="Come funziona">?</button></h1><div class="hlpt" id="pmHelp" hidden><p>Ogni giorno della scheda ha la sua mobilità, consigliata in base agli esercizi che fai (squat → caviglie e anche, lento avanti → spalle…). La trovi in Oggi sopra gli esercizi: spunta quelli fatti e usa il timer per le tenute. Scegli quali fare con «Scegli esercizi».</p><p>Prima dell’allenamento ci sono solo esercizi dinamici; gli allungamenti sono nel defaticamento facoltativo, sotto gli esercizi.</p><p>Le routine «quando vuoi» sono per i giorni di riposo o una pausa. In «Le tue dosi e i tuoi esercizi» cambi dose e note degli esercizi o ne aggiungi di nuovi.</p></div><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="mobBody"></div><div id="mobSug"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
 <section class="panel" id="pg"><h1>Allenamento<button class="hlp" type="button" aria-expanded="false" aria-controls="pgHelp" aria-label="Come funziona">?</button></h1><div class="hlpt" id="pgHelp" hidden><p>Tocca ✓ alla fine di ogni serie: parte il recupero. Le caselle grigie sono i valori della volta scorsa.</p><p>Per togliere una serie scorrila verso sinistra.</p><p>«Avvia allenamento» segna data e ora di inizio: finiscono nel registro quando salvi l’allenamento.</p><p>«Sono andato in palestra» segna la presenza di oggi e l’orario, anche senza registrare le serie.</p></div><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="pgBody"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
 <section class="panel" id="pi"><h1>Impostazioni</h1><div id="setBody"></div><div id="accBox"></div></section>
 <section class="panel" id="pr"><h1>Progressi</h1><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="prBody"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
@@ -1168,14 +1168,16 @@ var MOBDEF={U:[['Open book','1x8 per lato','Da sdraiato su un fianco'],['Cat-cam
 var MOBG='U';
 function mobDb(n){var k=nk(n);for(var i=0;i<MOBDB.length;i++)if(nk(MOBDB[i][0])==k)return MOBDB[i];return null}
 function mobItem(n,d,h,a){var m=mobDb(n);return {id:newId('m'),n:n,a:a||(m?m[1]:''),d:d||'',h:h||''}}
-/* id fissi per la routine di base: restano uguali a ogni avvio e su ogni dispositivo */
-function mobDefault(){var o={v:3,U:[],L:[]};['U','L'].forEach(function(g){MOBDEF[g].forEach(function(x,i){var it=mobItem(x[0],x[1],x[2]);it.id='mb'+g+i;o.U.push(it)})});return o}
+function mobDefault(){return {v:3,U:[],L:[]}}
+/* i 13 esercizi della vecchia routine di base sono già nel database: se non li hai cambiati non restano nell'elenco */
+function mobIsBase(x){var m=/^mb([UL])(\d+)$/.exec(x.id||''),b=m&&MOBDEF[m[1]][+m[2]];return !!b&&nk(b[0])==nk(x.n)&&b[1]==(x.d||'')&&b[2]==(x.h||'')}
 /* formati vecchi: base fissa + «aggiunti da te» (v1), poi Upper e Lower separati (v2): diventano un solo elenco */
 function mobNorm(o){
  if(!o||!Array.isArray(o.U)||!Array.isArray(o.L))return mobDefault();
  if(o.v!==2&&o.v!==3){var d=mobDefault();['U','L'].forEach(function(g){o[g].forEach(function(x){if(x&&x.n)d.U.push(x)})});if(o.U.length||o.L.length)d.t=Date.now();o=d}
+ /* la vecchia routine di base non serve più: restano solo gli esercizi aggiunti o cambiati da te */
  var r={v:3,U:[],L:[]},seen={};if(o.t)r.t=o.t;
- o.U.concat(o.L).forEach(function(x){if(!x||!x.n)return;var k=nk(x.n);if(seen[k])return;seen[k]=1;
+ o.U.concat(o.L).forEach(function(x){if(!x||!x.n||mobIsBase(x))return;var k=nk(x.n);if(seen[k])return;seen[k]=1;
   r.U.push({id:x.id||newId('m'),n:String(x.n).slice(0,80),a:String(x.a||'').slice(0,40),d:String(x.d||'').slice(0,40),h:String(x.h||'').slice(0,160)})});
  return r}
 /* «Come si fa»: descrizione e indicazioni dal database; la ricerca immagini resta come link secondario */
@@ -1295,12 +1297,13 @@ function renderMob(){
  if(MOBR.length)h+='<h2>Quando vuoi</h2><p class="tg">Per i giorni di riposo, al mattino o in una pausa.</p><div class="mrt">'
   +MOBR.map(function(r,i){var l=r.esercizi.map(mobFind);return '<button class="mrc" type="button" data-mfree="'+i+'"><i aria-hidden="true">'+mobRtIco(r.nome)+'</i><b>'+esc(r.nome)+'</b><small>'+l.length+' esercizi · '+mobMinL(l)+' min</small></button>'}).join('')+'</div>';
  var msg='';if(MMSG){msg='<div class="msg" role="status">'+esc(MMSG)+'</div>';MMSG='';MOBOWN=true}
- h+='<details class="mown"'+(MOBOWN?' open':'')+'><summary><span><b>I tuoi esercizi</b><small class="tg">'+a.length+' eserciz'+(a.length==1?'io':'i')+' · hanno la precedenza nei consigli, con le tue dosi e note</small></span></summary>'+msg;
- if(!a.length)h+='<p class="tg">Nessun esercizio tuo: i consigli usano il database. Aggiungine uno qui sotto.</p>';
+ h+='<details class="mown"'+(MOBOWN?' open':'')+'><summary><span><b>Le tue dosi e i tuoi esercizi</b><small class="tg">'+(a.length?a.length+' eserciz'+(a.length==1?'io':'i')+' · ':'')+'cambia dosi e note, o aggiungi esercizi che non ci sono</small></span></summary>'+msg
+  +'<p class="tg">Gli esercizi che metti qui valgono ovunque con la tua dose e la tua nota: nei consigli del giorno, nella lista da spuntare e nei tempi. Per cambiare la dose di un esercizio dell’app, aggiungilo con lo stesso nome.</p>';
+ if(!a.length)h+='<p class="tg">Per ora nessuno: l’app usa dosi e note del suo database.</p>';
  h+='<ol class="mlist">'+a.map(function(x,i){return '<li class="mi"><span class="mn" aria-hidden="true">'+(i+1)+'</span><div class="mt"><b>'+esc(x.n)+'</b><span class="tg">'+esc([x.d,x.a,mobTipo(x)=='dopo'?'meglio a fine seduta':''].filter(Boolean).join(' · '))+'</span>'+(x.h?'<div class="tg">'+esc(x.h)+'</div>':'')+mobHow(x)+'</div><span class="ma">'
   +'<button class="btns" type="button" data-mup="'+i+'" aria-label="Sposta su: '+esc(x.n)+'"'+(i?'':' disabled')+'>↑</button><button class="btns" type="button" data-mdn="'+i+'" aria-label="Sposta giù: '+esc(x.n)+'"'+(i<a.length-1?'':' disabled')+'>↓</button>'
   +'<button class="btns" type="button" data-med="'+i+'">Modifica</button><button class="btns" type="button" data-mrm="'+i+'">Togli</button></span></li>'}).join('')+'</ol>';
- h+='<div class="mfoot"><button class="btnp" type="button" data-mnew="1">＋ Aggiungi esercizio</button>'+(MOBR.length?'<button class="btns" type="button" data-mrt="1">Aggiungi da una routine</button>':'')+(MOBX.t?'<button class="btns" type="button" data-mres="1">Ripristina gli esercizi di base</button>':'')+'</div></details>';
+ h+='<div class="mfoot"><button class="btnp" type="button" data-mnew="1">＋ Aggiungi esercizio</button>'+(MOBR.length?'<button class="btns" type="button" data-mrt="1">Aggiungi da una routine</button>':'')+'</div></details>';
  h+='<details class="mown mtips"><summary><span><b>Consigli</b></span></summary><p class="tg">Prima dei carichi usa mobilità attiva e movimenti dinamici; gli allungamenti statici lunghi lasciali al defaticamento. Dopo la mobilità fai 2-3 serie di riscaldamento progressive sul primo esercizio. Se hai fastidio ai lombari, aggiungi 1x8 di cat-camel prima di stacchi e iperestensioni.</p></details>';
  host.innerHTML=h;
 }
@@ -1333,7 +1336,7 @@ function mobRoutines(){
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#cfm [data-mrp]');if(!b)return;var i=+b.getAttribute('data-mrp');cfmClose();mobUseRoutine(i)});
 function mobUseRoutine(i){var r=MOBR[i];if(!r)return;
  setTimeout(function(){cfmOpen('Usare «'+r.nome+'»?','<p class="tg">'+esc(r.esercizi.join(' · '))+'</p>'
-  +'<label class="cfl">Come<select id="mrM"><option value="add">Aggiungi in fondo (salta quelli già presenti)</option><option value="rep">Al posto dei tuoi esercizi</option></select></label>',
+  +'<label class="cfl">Come<select id="mrM"><option value="add">Aggiungi in fondo (salta quelli già presenti)</option><option value="rep">Al posto di quelli che hai</option></select></label>',
   function(){var rp=$('mrM').value=='rep',have={},n=0;if(rp)MOBX.U=[];MOBX.L=[];MOBX.U.forEach(function(x){have[nk(x.n)]=1});
    r.esercizi.forEach(function(nm){if(have[nk(nm)])return;var m=mobDb(nm);MOBX.U.push(mobItem(nm,m?m[3]:'',m?m[4]:'',m?m[1]:''));have[nk(nm)]=1;n++});
    MMSG=(rp?'I tuoi esercizi ora sono quelli di «'+r.nome+'».':'Aggiunti '+n+' esercizi da «'+r.nome+'».');saveMobx();mobChanged()});
@@ -3406,7 +3409,7 @@ var NKEY='nu_novita_v1',NDAYS=30,NOV=[
   ['🧘','Defaticamento a fine seduta','In Oggi sotto gli esercizi, facoltativo: gli allungamenti si fanno dopo, non più prima dei carichi.'],
   ['📖','Come si fa','Tocca «Come si fa» sotto ogni esercizio di mobilità per leggere come eseguirlo.'],
   ['🌅','Routine quando vuoi','In Mobilità: routine per i giorni di riposo, il mattino o la scrivania, con spunte e timer.'],
-  ['📋','Mobilità rinnovata','La pagina Mobilità ha la mobilità di oggi in cima e un solo elenco «I tuoi esercizi» al posto di Upper e Lower; la durata si calcola dalle dosi.']]},
+  ['📋','Mobilità rinnovata','La pagina Mobilità ha la mobilità di oggi in cima; Upper e Lower lasciano il posto a «Le tue dosi e i tuoi esercizi». La durata si calcola dalle dosi.']]},
  {v:'2026-12-b',d:'2026-12-05',it:[
   ['💪','Mappa dei muscoli a due livelli','Tocca un gruppo nella mappa per vedere i suoi capi e sotto-muscoli (bicipiti, petto, schiena, gambe…) e quante serie fa ognuno.'],
   ['🧬','Muscoli rivisti con le ricerche','Muscolo principale e secondari rivisti sugli studi scientifici; i secondari contano mezza serie.'],
