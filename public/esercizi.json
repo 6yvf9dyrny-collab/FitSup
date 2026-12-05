@@ -1,6 +1,6 @@
 {
  "versione": 1,
- "nota": "Database di FitSup. rec = recupero consigliato in secondi; uni = 1 se si esegue un lato alla volta; sec = muscoli secondari (mezza serie ciascuno sulla mappa); prima = muscolo principale prima della revisione. Generato da tools/db_build.py.",
+ "nota": "Database di FitSup. rec = recupero consigliato in secondi; uni = 1 se si esegue un lato alla volta; sec = muscoli secondari (mezza serie ciascuno sulla mappa); prima = muscolo principale prima della revisione; cap = [principale, co-principali, secondari] con gli id dei sotto-muscoli di tools/tassonomia-muscoli.json (vista di dettaglio della mappa). Generato da tools/db_build.py.",
  "esercizi": [
   {
    "nome": "Chest manubri",
@@ -12,6 +12,14 @@
    "sec": [
     "Deltoidi anteriori",
     "Tricipiti"
+   ],
+   "cap": [
+    "petto_medio",
+    [],
+    [
+     "delt_ant",
+     "tricipiti"
+    ]
    ]
   },
   {
@@ -24,6 +32,14 @@
    "sec": [
     "Deltoidi anteriori",
     "Tricipiti"
+   ],
+   "cap": [
+    "petto_medio",
+    [],
+    [
+     "delt_ant",
+     "tricipiti"
+    ]
    ]
   },
   {
@@ -36,6 +52,14 @@
    "sec": [
     "Deltoidi anteriori",
     "Tricipiti"
+   ],
+   "cap": [
+    "petto_medio",
+    [],
+    [
+     "delt_ant",
+     "tricipiti"
+    ]
    ]
   },
   {
@@ -48,6 +72,15 @@
    "sec": [
     "Deltoidi anteriori",
     "Tricipiti"
+   ],
+   "cap": [
+    "petto_alto",
+    [],
+    [
+     "delt_ant",
+     "tricipiti",
+     "petto_medio"
+    ]
    ]
   },
   {
@@ -59,6 +92,14 @@
    "rec": 90,
    "sec": [
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "petto_basso",
+    [],
+    [
+     "petto_medio",
+     "delt_ant"
+    ]
    ]
   },
   {
@@ -70,6 +111,14 @@
    "rec": 90,
    "sec": [
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "petto_alto",
+    [],
+    [
+     "delt_ant",
+     "petto_medio"
+    ]
    ]
   },
   {
@@ -81,6 +130,13 @@
    "rec": 90,
    "sec": [
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "petto",
+    [],
+    [
+     "delt_ant"
+    ]
    ]
   },
   {
@@ -93,6 +149,14 @@
    "sec": [
     "Tricipiti",
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "petto_basso",
+    [],
+    [
+     "tricipiti",
+     "delt_ant"
+    ]
    ]
   },
   {
@@ -107,6 +171,16 @@
     "Deltoidi anteriori",
     "Dentato",
     "Addome"
+   ],
+   "cap": [
+    "petto_medio",
+    [],
+    [
+     "tricipiti",
+     "delt_ant",
+     "dentato_ant",
+     "retto_addome"
+    ]
    ]
   },
   {
@@ -120,6 +194,18 @@
     "Trapezio",
     "Bicipiti",
     "Deltoidi posteriori"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "grande_rotondo",
+     "trap_inf",
+     "romboidi",
+     "bicipiti",
+     "brachiale",
+     "delt_post"
+    ]
    ]
   },
   {
@@ -133,6 +219,15 @@
    "sec": [
     "Trapezio",
     "Bicipiti"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "grande_rotondo",
+     "trap_inf",
+     "bicipiti"
+    ]
    ]
   },
   {
@@ -146,6 +241,18 @@
     "Trapezio",
     "Bicipiti",
     "Avambracci"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "grande_rotondo",
+     "trap_inf",
+     "romboidi",
+     "bicipiti",
+     "brachiale",
+     "brachioradiale"
+    ]
    ]
   },
   {
@@ -160,6 +267,17 @@
     "Deltoidi posteriori",
     "Bicipiti",
     "Lombari"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "trap_medio",
+     "romboidi",
+     "delt_post",
+     "bicipiti",
+     "erettori"
+    ]
    ]
   },
   {
@@ -174,6 +292,16 @@
     "Trapezio",
     "Deltoidi posteriori",
     "Bicipiti"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "trap_medio",
+     "romboidi",
+     "delt_post",
+     "bicipiti"
+    ]
    ]
   },
   {
@@ -187,6 +315,16 @@
     "Trapezio",
     "Deltoidi posteriori",
     "Bicipiti"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "trap_medio",
+     "romboidi",
+     "delt_post",
+     "bicipiti"
+    ]
    ]
   },
   {
@@ -200,6 +338,16 @@
     "Trapezio",
     "Deltoidi posteriori",
     "Bicipiti"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "trap_medio",
+     "romboidi",
+     "delt_post",
+     "bicipiti"
+    ]
    ]
   },
   {
@@ -214,6 +362,17 @@
     "Deltoidi posteriori",
     "Bicipiti",
     "Lombari"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "trap_medio",
+     "romboidi",
+     "delt_post",
+     "bicipiti",
+     "erettori"
+    ]
    ]
   },
   {
@@ -226,6 +385,15 @@
    "sec": [
     "Tricipiti",
     "Petto"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "grande_rotondo",
+     "tri_lungo",
+     "petto_medio"
+    ]
    ]
   },
   {
@@ -237,6 +405,14 @@
    "rec": 60,
    "sec": [
     "Avambracci"
+   ],
+   "cap": [
+    "trap_sup",
+    [],
+    [
+     "flessori_polso",
+     "trap_medio"
+    ]
    ]
   },
   {
@@ -251,6 +427,16 @@
     "Tricipiti",
     "Trapezio",
     "Dentato"
+   ],
+   "cap": [
+    "delt_ant",
+    [],
+    [
+     "delt_lat",
+     "tricipiti",
+     "trap_sup",
+     "dentato_ant"
+    ]
    ]
   },
   {
@@ -266,6 +452,17 @@
     "Trapezio",
     "Dentato",
     "Addome"
+   ],
+   "cap": [
+    "delt_ant",
+    [],
+    [
+     "delt_lat",
+     "tricipiti",
+     "trap_sup",
+     "dentato_ant",
+     "retto_addome"
+    ]
    ]
   },
   {
@@ -280,6 +477,16 @@
     "Deltoidi laterali",
     "Trapezio",
     "Dentato"
+   ],
+   "cap": [
+    "delt_ant",
+    [],
+    [
+     "petto_alto",
+     "delt_lat",
+     "trap_sup",
+     "dentato_ant"
+    ]
    ]
   },
   {
@@ -294,6 +501,16 @@
     "Trapezio",
     "Deltoidi posteriori",
     "Dentato"
+   ],
+   "cap": [
+    "delt_lat",
+    [],
+    [
+     "delt_ant",
+     "trap_sup",
+     "cuffia",
+     "dentato_ant"
+    ]
    ]
   },
   {
@@ -308,6 +525,15 @@
     "Deltoidi anteriori",
     "Trapezio",
     "Deltoidi posteriori"
+   ],
+   "cap": [
+    "delt_lat",
+    [],
+    [
+     "delt_ant",
+     "trap_sup",
+     "cuffia"
+    ]
    ]
   },
   {
@@ -320,6 +546,14 @@
    "sec": [
     "Trapezio",
     "Deltoidi posteriori"
+   ],
+   "cap": [
+    "delt_lat",
+    [],
+    [
+     "trap_sup",
+     "cuffia"
+    ]
    ]
   },
   {
@@ -332,6 +566,16 @@
    "sec": [
     "Deltoidi laterali",
     "Trapezio"
+   ],
+   "cap": [
+    "delt_post",
+    [],
+    [
+     "delt_lat",
+     "trap_medio",
+     "romboidi",
+     "cuffia"
+    ]
    ]
   },
   {
@@ -343,6 +587,16 @@
    "rec": 90,
    "sec": [
     "Trapezio"
+   ],
+   "cap": [
+    "delt_post",
+    [],
+    [
+     "trap_medio",
+     "trap_inf",
+     "romboidi",
+     "cuffia"
+    ]
    ]
   },
   {
@@ -354,6 +608,14 @@
    "rec": 90,
    "sec": [
     "Trapezio"
+   ],
+   "cap": [
+    "delt_post",
+    [],
+    [
+     "trap_medio",
+     "romboidi"
+    ]
    ]
   },
   {
@@ -366,6 +628,15 @@
    "sec": [
     "Avambracci",
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "bicipiti",
+    [],
+    [
+     "brachiale",
+     "brachioradiale",
+     "delt_ant"
+    ]
    ]
   },
   {
@@ -377,55 +648,87 @@
    "rec": 90,
    "sec": [
     "Avambracci"
+   ],
+   "cap": [
+    "bicipiti",
+    [],
+    [
+     "brachiale",
+     "brachioradiale"
+    ]
    ]
   },
   {
    "nome": "Curl su panca inclinata",
-   "muscolo": "Bicipiti",
+   "muscolo": "Bicipiti (capo lungo)",
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Braccia dietro il busto: massimo allungamento.",
    "rec": 90,
-   "prima": "Bicipiti (capo lungo)",
-   "sec": [
-    "Avambracci"
+   "cap": [
+    "bic_lungo",
+    [],
+    [
+     "bic_breve",
+     "brachiale"
+    ]
    ]
   },
   {
    "nome": "Bayesian curl ai cavi",
-   "muscolo": "Bicipiti",
+   "muscolo": "Bicipiti (capo lungo)",
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Di spalle al cavo, braccio dietro il corpo.",
    "rec": 90,
    "uni": 1,
-   "prima": "Bicipiti (capo lungo)",
-   "sec": [
-    "Avambracci"
+   "cap": [
+    "bic_lungo",
+    [],
+    [
+     "bic_breve",
+     "brachiale"
+    ]
    ]
   },
   {
    "nome": "Spider curl",
-   "muscolo": "Bicipiti",
+   "muscolo": "Bicipiti (capo breve)",
    "attrezzo": "Manubri",
    "serie": "3x8",
    "descrizione": "Petto sulla panca inclinata, braccia davanti al busto.",
    "rec": 90,
-   "prima": "Bicipiti (capo breve)",
    "sec": [
     "Avambracci"
+   ],
+   "cap": [
+    "bic_breve",
+    [],
+    [
+     "bic_lungo",
+     "brachiale",
+     "brachioradiale"
+    ]
    ]
   },
   {
    "nome": "Curl alla Scott",
-   "muscolo": "Bicipiti",
+   "muscolo": "Bicipiti (capo breve)",
    "attrezzo": "Bilanciere",
    "serie": "3x8",
    "descrizione": "Gomiti poggiati, non estendere del tutto in basso.",
    "rec": 90,
-   "prima": "Bicipiti (capo breve)",
    "sec": [
     "Avambracci"
+   ],
+   "cap": [
+    "bic_breve",
+    [],
+    [
+     "bic_lungo",
+     "brachiale",
+     "brachioradiale"
+    ]
    ]
   },
   {
@@ -437,6 +740,14 @@
    "rec": 90,
    "sec": [
     "Avambracci"
+   ],
+   "cap": [
+    "brachiale",
+    [],
+    [
+     "brachioradiale",
+     "bicipiti"
+    ]
    ]
   },
   {
@@ -449,6 +760,14 @@
    "uni": 1,
    "sec": [
     "Avambracci"
+   ],
+   "cap": [
+    "bicipiti",
+    [],
+    [
+     "brachiale",
+     "brachioradiale"
+    ]
    ]
   },
   {
@@ -463,6 +782,16 @@
     "Bicipiti",
     "Petto",
     "Trapezio"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "bicipiti",
+     "brachiale",
+     "petto_basso",
+     "trap_inf"
+    ]
    ]
   },
   {
@@ -471,7 +800,12 @@
    "attrezzo": "Bilanciere",
    "serie": "3x8",
    "descrizione": "Bilanciere verso la fronte o oltre la testa.",
-   "rec": 90
+   "rec": 90,
+   "cap": [
+    "tricipiti",
+    [],
+    []
+   ]
   },
   {
    "nome": "Pushdown alla corda",
@@ -479,7 +813,12 @@
    "attrezzo": "Cavi",
    "serie": "3x10",
    "descrizione": "Gomiti fermi, apri la corda in basso.",
-   "rec": 90
+   "rec": 90,
+   "cap": [
+    "tricipiti",
+    [],
+    []
+   ]
   },
   {
    "nome": "Single pushdown",
@@ -488,7 +827,12 @@
    "serie": "3x10",
    "descrizione": "Un braccio alla volta, più controllo.",
    "rec": 90,
-   "uni": 1
+   "uni": 1,
+   "cap": [
+    "tricipiti",
+    [],
+    []
+   ]
   },
   {
    "nome": "Overhead extension",
@@ -496,7 +840,15 @@
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Braccia sopra la testa: allunga il capo lungo.",
-   "rec": 90
+   "rec": 90,
+   "cap": [
+    "tri_lungo",
+    [],
+    [
+     "tri_laterale",
+     "tri_mediale"
+    ]
+   ]
   },
   {
    "nome": "French press manubrio",
@@ -504,7 +856,15 @@
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Da seduto, gomiti stretti.",
-   "rec": 90
+   "rec": 90,
+   "cap": [
+    "tri_lungo",
+    [],
+    [
+     "tri_laterale",
+     "tri_mediale"
+    ]
+   ]
   },
   {
    "nome": "Dip alle parallele (tricipiti)",
@@ -516,6 +876,14 @@
    "sec": [
     "Petto",
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "tricipiti",
+    [],
+    [
+     "petto_basso",
+     "delt_ant"
+    ]
    ]
   },
   {
@@ -528,6 +896,13 @@
    "uni": 1,
    "sec": [
     "Deltoidi posteriori"
+   ],
+   "cap": [
+    "tricipiti",
+    [],
+    [
+     "delt_post"
+    ]
    ]
   },
   {
@@ -540,6 +915,14 @@
    "sec": [
     "Petto",
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "tricipiti",
+    [],
+    [
+     "petto_medio",
+     "delt_ant"
+    ]
    ]
   },
   {
@@ -548,7 +931,12 @@
    "attrezzo": "Manubri",
    "serie": "3x15",
    "descrizione": "Avambracci poggiati, escursione completa.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "flessori_polso",
+    [],
+    []
+   ]
   },
   {
    "nome": "Reverse wrist curl",
@@ -556,7 +944,12 @@
    "attrezzo": "Manubri",
    "serie": "3x15",
    "descrizione": "Palmi in basso, carico leggero.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "estensori_polso",
+    [],
+    []
+   ]
   },
   {
    "nome": "Reverse curl",
@@ -567,6 +960,15 @@
    "rec": 60,
    "sec": [
     "Bicipiti"
+   ],
+   "cap": [
+    "brachioradiale",
+    [],
+    [
+     "brachiale",
+     "estensori_polso",
+     "bicipiti"
+    ]
    ]
   },
   {
@@ -581,6 +983,16 @@
     "Addome",
     "Lombari",
     "Glutei"
+   ],
+   "cap": [
+    "flessori_polso",
+    [],
+    [
+     "trap_sup",
+     "obliqui",
+     "quadrato_lombi",
+     "gluteo_medio"
+    ]
    ]
   },
   {
@@ -593,6 +1005,14 @@
    "sec": [
     "Deltoidi anteriori",
     "Petto"
+   ],
+   "cap": [
+    "dentato_ant",
+    [],
+    [
+     "delt_ant",
+     "petto_medio"
+    ]
    ]
   },
   {
@@ -606,6 +1026,15 @@
     "Petto",
     "Tricipiti",
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "dentato_ant",
+    [],
+    [
+     "petto_medio",
+     "tricipiti",
+     "delt_ant"
+    ]
    ]
   },
   {
@@ -614,7 +1043,14 @@
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Fletti la colonna, non solo le anche.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "retto_addome",
+    [],
+    [
+     "obliqui"
+    ]
+   ]
   },
   {
    "nome": "Leg raises",
@@ -625,6 +1061,17 @@
    "rec": 60,
    "sec": [
     "Quadricipiti"
+   ],
+   "cap": [
+    "retto_addome",
+    [
+     "ileopsoas"
+    ],
+    [
+     "ileopsoas",
+     "retto_femorale",
+     "obliqui"
+    ]
    ]
   },
   {
@@ -636,6 +1083,15 @@
    "rec": 60,
    "sec": [
     "Schiena"
+   ],
+   "cap": [
+    "retto_addome",
+    [],
+    [
+     "obliqui",
+     "gran_dorsale",
+     "ileopsoas"
+    ]
    ]
   },
   {
@@ -648,6 +1104,15 @@
    "sec": [
     "Glutei",
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "addome",
+    [],
+    [
+     "trasverso",
+     "gluteo_grande",
+     "delt_ant"
+    ]
    ]
   },
   {
@@ -660,6 +1125,16 @@
    "sec": [
     "Schiena",
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "retto_addome",
+    [],
+    [
+     "obliqui",
+     "trasverso",
+     "gran_dorsale",
+     "delt_ant"
+    ]
    ]
   },
   {
@@ -672,6 +1147,15 @@
    "uni": 1,
    "sec": [
     "Glutei"
+   ],
+   "cap": [
+    "obliqui",
+    [],
+    [
+     "trasverso",
+     "retto_addome",
+     "gluteo_medio"
+    ]
    ]
   },
   {
@@ -684,6 +1168,14 @@
    "sec": [
     "Femorali",
     "Glutei"
+   ],
+   "cap": [
+    "erettori",
+    [],
+    [
+     "femorali",
+     "gluteo_grande"
+    ]
    ]
   },
   {
@@ -698,6 +1190,15 @@
     "Lombari",
     "Glutei",
     "Adduttori"
+   ],
+   "cap": [
+    "femorali",
+    [],
+    [
+     "erettori",
+     "gluteo_grande",
+     "grande_adduttore"
+    ]
    ]
   },
   {
@@ -711,6 +1212,15 @@
     "Glutei",
     "Trapezio",
     "Deltoidi posteriori"
+   ],
+   "cap": [
+    "erettori",
+    [],
+    [
+     "gluteo_grande",
+     "trap_inf",
+     "delt_post"
+    ]
    ]
   },
   {
@@ -723,6 +1233,15 @@
    "sec": [
     "Glutei",
     "Adduttori"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "grande_adduttore",
+     "retto_femorale"
+    ]
    ]
   },
   {
@@ -737,6 +1256,16 @@
     "Adduttori",
     "Polpacci",
     "Lombari"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "grande_adduttore",
+     "soleo",
+     "erettori"
+    ]
    ]
   },
   {
@@ -752,6 +1281,17 @@
     "Polpacci",
     "Lombari",
     "Addome"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "grande_adduttore",
+     "soleo",
+     "erettori",
+     "retto_addome"
+    ]
    ]
   },
   {
@@ -764,6 +1304,15 @@
    "sec": [
     "Glutei",
     "Adduttori"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "retto_femorale",
+     "gluteo_grande",
+     "grande_adduttore"
+    ]
    ]
   },
   {
@@ -772,7 +1321,14 @@
    "attrezzo": "Macchina",
    "serie": "3x12",
    "descrizione": "Isolamento del quadricipite.",
-   "rec": 90
+   "rec": 90,
+   "cap": [
+    "retto_femorale",
+    [],
+    [
+     "vasti"
+    ]
+   ]
   },
   {
    "nome": "Affondi camminati",
@@ -784,6 +1340,15 @@
    "sec": [
     "Glutei",
     "Adduttori"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "grande_adduttore",
+     "gluteo_medio"
+    ]
    ]
   },
   {
@@ -797,6 +1362,15 @@
    "sec": [
     "Glutei",
     "Adduttori"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "grande_adduttore",
+     "gluteo_medio"
+    ]
    ]
   },
   {
@@ -805,7 +1379,14 @@
    "attrezzo": "Corpo libero",
    "serie": "3x10",
    "descrizione": "Allunga il retto femorale.",
-   "rec": 90
+   "rec": 90,
+   "cap": [
+    "retto_femorale",
+    [],
+    [
+     "vasti"
+    ]
+   ]
   },
   {
    "nome": "Seated leg curl",
@@ -816,6 +1397,15 @@
    "rec": 90,
    "sec": [
     "Polpacci"
+   ],
+   "cap": [
+    "semitendinoso",
+    [],
+    [
+     "bic_femorale",
+     "semimembranoso",
+     "gastrocnemio"
+    ]
    ]
   },
   {
@@ -827,6 +1417,15 @@
    "rec": 90,
    "sec": [
     "Polpacci"
+   ],
+   "cap": [
+    "semitendinoso",
+    [],
+    [
+     "bic_femorale",
+     "semimembranoso",
+     "gastrocnemio"
+    ]
    ]
   },
   {
@@ -840,6 +1439,15 @@
     "Glutei",
     "Adduttori",
     "Lombari"
+   ],
+   "cap": [
+    "femorali",
+    [],
+    [
+     "gluteo_grande",
+     "grande_adduttore",
+     "erettori"
+    ]
    ]
   },
   {
@@ -853,6 +1461,15 @@
     "Glutei",
     "Adduttori",
     "Lombari"
+   ],
+   "cap": [
+    "femorali",
+    [],
+    [
+     "gluteo_grande",
+     "grande_adduttore",
+     "erettori"
+    ]
    ]
   },
   {
@@ -864,6 +1481,14 @@
    "rec": 90,
    "sec": [
     "Polpacci"
+   ],
+   "cap": [
+    "semitendinoso",
+    [],
+    [
+     "bic_femorale",
+     "gastrocnemio"
+    ]
    ]
   },
   {
@@ -877,6 +1502,15 @@
     "Femorali",
     "Adduttori",
     "Quadricipiti"
+   ],
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "femorali",
+     "grande_adduttore",
+     "vasti"
+    ]
    ]
   },
   {
@@ -885,7 +1519,16 @@
    "attrezzo": "Macchina",
    "serie": "3x15",
    "descrizione": "Lavora il medio gluteo.",
-   "rec": 90
+   "rec": 90,
+   "cap": [
+    "gluteo_medio",
+    [],
+    [
+     "gluteo_piccolo",
+     "gluteo_grande",
+     "tfl"
+    ]
+   ]
   },
   {
    "nome": "Affondi indietro",
@@ -898,6 +1541,15 @@
    "sec": [
     "Quadricipiti",
     "Adduttori"
+   ],
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "vasti",
+     "grande_adduttore",
+     "gluteo_medio"
+    ]
    ]
   },
   {
@@ -909,6 +1561,13 @@
    "rec": 90,
    "sec": [
     "Femorali"
+   ],
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "femorali"
+    ]
    ]
   },
   {
@@ -921,6 +1580,14 @@
    "uni": 1,
    "sec": [
     "Femorali"
+   ],
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "femorali",
+     "gluteo_medio"
+    ]
    ]
   },
   {
@@ -934,6 +1601,15 @@
    "sec": [
     "Quadricipiti",
     "Adduttori"
+   ],
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "vasti",
+     "gluteo_medio",
+     "grande_adduttore"
+    ]
    ]
   },
   {
@@ -945,6 +1621,13 @@
    "rec": 90,
    "sec": [
     "Glutei"
+   ],
+   "cap": [
+    "adduttori",
+    [],
+    [
+     "gluteo_grande"
+    ]
    ]
   },
   {
@@ -958,6 +1641,14 @@
    "sec": [
     "Addome",
     "Glutei"
+   ],
+   "cap": [
+    "adduttore_lungo",
+    [],
+    [
+     "obliqui",
+     "gluteo_medio"
+    ]
    ]
   },
   {
@@ -971,6 +1662,15 @@
    "sec": [
     "Adduttori",
     "Glutei"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "grande_adduttore",
+     "adduttore_lungo",
+     "gluteo_grande"
+    ]
    ]
   },
   {
@@ -979,7 +1679,14 @@
    "attrezzo": "Macchina",
    "serie": "3x12",
    "descrizione": "Gastrocnemio: ginocchia tese, pausa in basso.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "gastrocnemio",
+    [],
+    [
+     "soleo"
+    ]
+   ]
   },
   {
    "nome": "Sitting calf",
@@ -987,7 +1694,14 @@
    "attrezzo": "Macchina",
    "serie": "3x15",
    "descrizione": "Soleo: ginocchia piegate.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "soleo",
+    [],
+    [
+     "gastrocnemio"
+    ]
+   ]
   },
   {
    "nome": "Calf alla leg press",
@@ -995,7 +1709,14 @@
    "attrezzo": "Macchina",
    "serie": "3x15",
    "descrizione": "Spingi sulle punte con escursione completa.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "gastrocnemio",
+    [],
+    [
+     "soleo"
+    ]
+   ]
   },
   {
    "nome": "Tibialis raise",
@@ -1003,7 +1724,12 @@
    "attrezzo": "Corpo libero",
    "serie": "3x15",
    "descrizione": "Per i tibiali, utile anche per le caviglie.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "tibiale_ant",
+    [],
+    []
+   ]
   },
   {
    "nome": "Panca inclinata bilanciere",
@@ -1015,6 +1741,15 @@
    "sec": [
     "Deltoidi anteriori",
     "Tricipiti"
+   ],
+   "cap": [
+    "petto_alto",
+    [],
+    [
+     "petto_medio",
+     "delt_ant",
+     "tricipiti"
+    ]
    ]
   },
   {
@@ -1027,6 +1762,14 @@
    "prima": "Petto basso",
    "sec": [
     "Tricipiti"
+   ],
+   "cap": [
+    "petto_medio",
+    [],
+    [
+     "petto_basso",
+     "tricipiti"
+    ]
    ]
   },
   {
@@ -1039,6 +1782,14 @@
    "sec": [
     "Deltoidi anteriori",
     "Tricipiti"
+   ],
+   "cap": [
+    "petto_medio",
+    [],
+    [
+     "delt_ant",
+     "tricipiti"
+    ]
    ]
   },
   {
@@ -1051,6 +1802,15 @@
    "sec": [
     "Deltoidi anteriori",
     "Tricipiti"
+   ],
+   "cap": [
+    "petto_alto",
+    [],
+    [
+     "petto_medio",
+     "delt_ant",
+     "tricipiti"
+    ]
    ]
   },
   {
@@ -1063,6 +1823,14 @@
    "sec": [
     "Deltoidi anteriori",
     "Tricipiti"
+   ],
+   "cap": [
+    "petto_alto",
+    [],
+    [
+     "delt_ant",
+     "tricipiti"
+    ]
    ]
   },
   {
@@ -1077,6 +1845,15 @@
     "Deltoidi anteriori",
     "Tricipiti",
     "Addome"
+   ],
+   "cap": [
+    "petto_medio",
+    [],
+    [
+     "delt_ant",
+     "tricipiti",
+     "obliqui"
+    ]
    ]
   },
   {
@@ -1089,6 +1866,14 @@
    "sec": [
     "Deltoidi anteriori",
     "Bicipiti"
+   ],
+   "cap": [
+    "petto_medio",
+    [],
+    [
+     "delt_ant",
+     "bicipiti"
+    ]
    ]
   },
   {
@@ -1100,6 +1885,14 @@
    "rec": 90,
    "sec": [
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "petto_alto",
+    [],
+    [
+     "delt_ant",
+     "petto_medio"
+    ]
    ]
   },
   {
@@ -1111,6 +1904,13 @@
    "rec": 90,
    "sec": [
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "petto_medio",
+    [],
+    [
+     "delt_ant"
+    ]
    ]
   },
   {
@@ -1123,6 +1923,13 @@
    "uni": 1,
    "sec": [
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "petto_medio",
+    [],
+    [
+     "delt_ant"
+    ]
    ]
   },
   {
@@ -1134,6 +1941,14 @@
    "rec": 90,
    "sec": [
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "petto_medio",
+    [],
+    [
+     "petto_alto",
+     "delt_ant"
+    ]
    ]
   },
   {
@@ -1147,6 +1962,15 @@
     "Deltoidi anteriori",
     "Tricipiti",
     "Dentato"
+   ],
+   "cap": [
+    "petto_alto",
+    [],
+    [
+     "delt_ant",
+     "tricipiti",
+     "dentato_ant"
+    ]
    ]
   },
   {
@@ -1159,6 +1983,14 @@
    "sec": [
     "Tricipiti",
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "petto_basso",
+    [],
+    [
+     "tricipiti",
+     "delt_ant"
+    ]
    ]
   },
   {
@@ -1171,6 +2003,14 @@
    "sec": [
     "Deltoidi anteriori",
     "Tricipiti"
+   ],
+   "cap": [
+    "petto_medio",
+    [],
+    [
+     "delt_ant",
+     "tricipiti"
+    ]
    ]
   },
   {
@@ -1183,6 +2023,14 @@
    "sec": [
     "Tricipiti",
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "petto_medio",
+    [],
+    [
+     "tricipiti",
+     "delt_ant"
+    ]
    ]
   },
   {
@@ -1196,6 +2044,18 @@
     "Schiena",
     "Tricipiti",
     "Dentato"
+   ],
+   "cap": [
+    "petto_medio",
+    [
+     "gran_dorsale"
+    ],
+    [
+     "gran_dorsale",
+     "tri_lungo",
+     "grande_rotondo",
+     "dentato_ant"
+    ]
    ]
   },
   {
@@ -1209,6 +2069,15 @@
     "Deltoidi anteriori",
     "Tricipiti",
     "Dentato"
+   ],
+   "cap": [
+    "petto_medio",
+    [],
+    [
+     "delt_ant",
+     "tricipiti",
+     "dentato_ant"
+    ]
    ]
   },
   {
@@ -1221,6 +2090,16 @@
    "sec": [
     "Trapezio",
     "Bicipiti"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "romboidi",
+     "trap_medio",
+     "bicipiti",
+     "grande_rotondo"
+    ]
    ]
   },
   {
@@ -1233,6 +2112,15 @@
    "sec": [
     "Bicipiti",
     "Trapezio"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "bicipiti",
+     "brachiale",
+     "trap_inf"
+    ]
    ]
   },
   {
@@ -1246,6 +2134,16 @@
     "Tricipiti",
     "Deltoidi posteriori",
     "Petto"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "grande_rotondo",
+     "tri_lungo",
+     "delt_post",
+     "petto_basso"
+    ]
    ]
   },
   {
@@ -1259,6 +2157,18 @@
     "Trapezio",
     "Bicipiti",
     "Avambracci"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "grande_rotondo",
+     "trap_inf",
+     "romboidi",
+     "bicipiti",
+     "brachiale",
+     "brachioradiale"
+    ]
    ]
   },
   {
@@ -1271,6 +2181,17 @@
    "sec": [
     "Trapezio",
     "Bicipiti"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "grande_rotondo",
+     "trap_inf",
+     "romboidi",
+     "bicipiti",
+     "brachiale"
+    ]
    ]
   },
   {
@@ -1283,6 +2204,17 @@
    "sec": [
     "Trapezio",
     "Bicipiti"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "grande_rotondo",
+     "trap_inf",
+     "romboidi",
+     "bicipiti",
+     "brachiale"
+    ]
    ]
   },
   {
@@ -1297,6 +2229,17 @@
     "Deltoidi posteriori",
     "Bicipiti",
     "Lombari"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "trap_medio",
+     "romboidi",
+     "delt_post",
+     "bicipiti",
+     "erettori"
+    ]
    ]
   },
   {
@@ -1310,6 +2253,16 @@
     "Bicipiti",
     "Trapezio",
     "Lombari"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "bicipiti",
+     "trap_medio",
+     "romboidi",
+     "erettori"
+    ]
    ]
   },
   {
@@ -1323,6 +2276,16 @@
     "Trapezio",
     "Deltoidi posteriori",
     "Bicipiti"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "trap_medio",
+     "romboidi",
+     "delt_post",
+     "bicipiti"
+    ]
    ]
   },
   {
@@ -1337,6 +2300,16 @@
     "Trapezio",
     "Deltoidi posteriori",
     "Bicipiti"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "trap_medio",
+     "romboidi",
+     "delt_post",
+     "bicipiti"
+    ]
    ]
   },
   {
@@ -1350,6 +2323,16 @@
     "Trapezio",
     "Deltoidi posteriori",
     "Bicipiti"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "trap_medio",
+     "romboidi",
+     "delt_post",
+     "bicipiti"
+    ]
    ]
   },
   {
@@ -1364,6 +2347,16 @@
     "Trapezio",
     "Deltoidi posteriori",
     "Bicipiti"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "trap_medio",
+     "romboidi",
+     "delt_post",
+     "bicipiti"
+    ]
    ]
   },
   {
@@ -1377,6 +2370,16 @@
     "Trapezio",
     "Deltoidi posteriori",
     "Bicipiti"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "trap_medio",
+     "romboidi",
+     "delt_post",
+     "bicipiti"
+    ]
    ]
   },
   {
@@ -1391,6 +2394,17 @@
     "Deltoidi posteriori",
     "Bicipiti",
     "Addome"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "trap_medio",
+     "romboidi",
+     "delt_post",
+     "bicipiti",
+     "retto_addome"
+    ]
    ]
   },
   {
@@ -1405,6 +2419,16 @@
     "Trapezio",
     "Deltoidi posteriori",
     "Bicipiti"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "trap_medio",
+     "romboidi",
+     "delt_post",
+     "bicipiti"
+    ]
    ]
   },
   {
@@ -1418,6 +2442,16 @@
     "Trapezio",
     "Deltoidi posteriori",
     "Bicipiti"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "trap_medio",
+     "romboidi",
+     "delt_post",
+     "bicipiti"
+    ]
    ]
   },
   {
@@ -1435,6 +2469,18 @@
     "Adduttori",
     "Trapezio",
     "Avambracci"
+   ],
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "erettori",
+     "femorali",
+     "vasti",
+     "grande_adduttore",
+     "trap_sup",
+     "flessori_polso"
+    ]
    ]
   },
   {
@@ -1450,6 +2496,16 @@
     "Trapezio",
     "Femorali",
     "Avambracci"
+   ],
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "erettori",
+     "trap_sup",
+     "femorali",
+     "flessori_polso"
+    ]
    ]
   },
   {
@@ -1462,6 +2518,15 @@
    "sec": [
     "Tricipiti",
     "Petto"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "grande_rotondo",
+     "tri_lungo",
+     "petto_basso"
+    ]
    ]
   },
   {
@@ -1473,6 +2538,14 @@
    "rec": 60,
    "sec": [
     "Avambracci"
+   ],
+   "cap": [
+    "trap_sup",
+    [],
+    [
+     "flessori_polso",
+     "trap_medio"
+    ]
    ]
   },
   {
@@ -1481,7 +2554,14 @@
    "attrezzo": "Macchina",
    "serie": "3x12",
    "descrizione": "Alla Smith o alla macchina, spalle verso le orecchie.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "trap_sup",
+    [],
+    [
+     "trap_medio"
+    ]
+   ]
   },
   {
    "nome": "Kelso shrug",
@@ -1492,6 +2572,15 @@
    "rec": 60,
    "sec": [
     "Deltoidi posteriori"
+   ],
+   "cap": [
+    "trap_medio",
+    [],
+    [
+     "romboidi",
+     "trap_inf",
+     "delt_post"
+    ]
    ]
   },
   {
@@ -1506,6 +2595,15 @@
     "Trapezio",
     "Deltoidi anteriori",
     "Bicipiti"
+   ],
+   "cap": [
+    "delt_lat",
+    [],
+    [
+     "trap_sup",
+     "delt_ant",
+     "bicipiti"
+    ]
    ]
   },
   {
@@ -1519,6 +2617,15 @@
     "Deltoidi laterali",
     "Tricipiti",
     "Trapezio"
+   ],
+   "cap": [
+    "delt_ant",
+    [],
+    [
+     "delt_lat",
+     "tricipiti",
+     "trap_sup"
+    ]
    ]
   },
   {
@@ -1531,6 +2638,14 @@
    "sec": [
     "Deltoidi laterali",
     "Tricipiti"
+   ],
+   "cap": [
+    "delt_ant",
+    [],
+    [
+     "delt_lat",
+     "tricipiti"
+    ]
    ]
   },
   {
@@ -1544,6 +2659,15 @@
     "Deltoidi laterali",
     "Tricipiti",
     "Trapezio"
+   ],
+   "cap": [
+    "delt_ant",
+    [],
+    [
+     "delt_lat",
+     "tricipiti",
+     "trap_sup"
+    ]
    ]
   },
   {
@@ -1558,6 +2682,15 @@
     "Petto",
     "Tricipiti",
     "Dentato"
+   ],
+   "cap": [
+    "delt_ant",
+    [],
+    [
+     "petto_alto",
+     "tricipiti",
+     "dentato_ant"
+    ]
    ]
   },
   {
@@ -1573,6 +2706,17 @@
     "Trapezio",
     "Quadricipiti",
     "Glutei"
+   ],
+   "cap": [
+    "delt_ant",
+    [],
+    [
+     "tricipiti",
+     "delt_lat",
+     "trap_sup",
+     "vasti",
+     "gluteo_grande"
+    ]
    ]
   },
   {
@@ -1585,6 +2729,14 @@
    "sec": [
     "Petto",
     "Deltoidi laterali"
+   ],
+   "cap": [
+    "delt_ant",
+    [],
+    [
+     "petto_alto",
+     "delt_lat"
+    ]
    ]
   },
   {
@@ -1599,6 +2751,16 @@
     "Petto",
     "Trapezio",
     "Dentato"
+   ],
+   "cap": [
+    "delt_ant",
+    [],
+    [
+     "tricipiti",
+     "petto_alto",
+     "trap_sup",
+     "dentato_ant"
+    ]
    ]
   },
   {
@@ -1612,6 +2774,15 @@
     "Deltoidi anteriori",
     "Trapezio",
     "Deltoidi posteriori"
+   ],
+   "cap": [
+    "delt_lat",
+    [],
+    [
+     "delt_ant",
+     "trap_sup",
+     "cuffia"
+    ]
    ]
   },
   {
@@ -1625,6 +2796,14 @@
    "sec": [
     "Deltoidi posteriori",
     "Trapezio"
+   ],
+   "cap": [
+    "delt_lat",
+    [],
+    [
+     "cuffia",
+     "trap_sup"
+    ]
    ]
   },
   {
@@ -1638,6 +2817,15 @@
     "Deltoidi anteriori",
     "Trapezio",
     "Deltoidi posteriori"
+   ],
+   "cap": [
+    "delt_lat",
+    [],
+    [
+     "delt_ant",
+     "trap_sup",
+     "cuffia"
+    ]
    ]
   },
   {
@@ -1651,6 +2839,15 @@
     "Trapezio",
     "Deltoidi anteriori",
     "Bicipiti"
+   ],
+   "cap": [
+    "delt_lat",
+    [],
+    [
+     "trap_sup",
+     "delt_ant",
+     "bicipiti"
+    ]
    ]
   },
   {
@@ -1663,6 +2860,14 @@
    "sec": [
     "Trapezio",
     "Deltoidi posteriori"
+   ],
+   "cap": [
+    "delt_lat",
+    [],
+    [
+     "trap_inf",
+     "delt_post"
+    ]
    ]
   },
   {
@@ -1674,6 +2879,15 @@
    "rec": 90,
    "sec": [
     "Trapezio"
+   ],
+   "cap": [
+    "delt_post",
+    [],
+    [
+     "trap_medio",
+     "romboidi",
+     "cuffia"
+    ]
    ]
   },
   {
@@ -1685,6 +2899,15 @@
    "rec": 90,
    "sec": [
     "Trapezio"
+   ],
+   "cap": [
+    "delt_post",
+    [],
+    [
+     "trap_medio",
+     "romboidi",
+     "cuffia"
+    ]
    ]
   },
   {
@@ -1696,6 +2919,16 @@
    "rec": 90,
    "sec": [
     "Trapezio"
+   ],
+   "cap": [
+    "delt_post",
+    [],
+    [
+     "trap_medio",
+     "trap_inf",
+     "romboidi",
+     "cuffia"
+    ]
    ]
   },
   {
@@ -1707,6 +2940,16 @@
    "rec": 90,
    "sec": [
     "Trapezio"
+   ],
+   "cap": [
+    "delt_post",
+    [],
+    [
+     "trap_medio",
+     "trap_inf",
+     "romboidi",
+     "cuffia"
+    ]
    ]
   },
   {
@@ -1716,7 +2959,14 @@
    "serie": "3x15",
    "descrizione": "Gomito al fianco a 90°, ruota l’avambraccio all’esterno.",
    "rec": 60,
-   "uni": 1
+   "uni": 1,
+   "cap": [
+    "cuffia",
+    [],
+    [
+     "delt_post"
+    ]
+   ]
   },
   {
    "nome": "Curl bilanciere dritto",
@@ -1727,6 +2977,14 @@
    "rec": 90,
    "sec": [
     "Avambracci"
+   ],
+   "cap": [
+    "bicipiti",
+    [],
+    [
+     "brachiale",
+     "brachioradiale"
+    ]
    ]
   },
   {
@@ -1738,6 +2996,14 @@
    "rec": 90,
    "sec": [
     "Avambracci"
+   ],
+   "cap": [
+    "bicipiti",
+    [],
+    [
+     "brachiale",
+     "brachioradiale"
+    ]
    ]
   },
   {
@@ -1749,6 +3015,14 @@
    "rec": 90,
    "sec": [
     "Avambracci"
+   ],
+   "cap": [
+    "bicipiti",
+    [],
+    [
+     "brachiale",
+     "brachioradiale"
+    ]
    ]
   },
   {
@@ -1761,6 +3035,14 @@
    "uni": 1,
    "sec": [
     "Avambracci"
+   ],
+   "cap": [
+    "bicipiti",
+    [],
+    [
+     "brachiale",
+     "brachioradiale"
+    ]
    ]
   },
   {
@@ -1772,6 +3054,14 @@
    "rec": 90,
    "sec": [
     "Avambracci"
+   ],
+   "cap": [
+    "bicipiti",
+    [],
+    [
+     "brachiale",
+     "brachioradiale"
+    ]
    ]
   },
   {
@@ -1783,31 +3073,51 @@
    "rec": 90,
    "sec": [
     "Avambracci"
+   ],
+   "cap": [
+    "bicipiti",
+    [],
+    [
+     "brachiale",
+     "brachioradiale"
+    ]
    ]
   },
   {
    "nome": "Drag curl",
-   "muscolo": "Bicipiti",
+   "muscolo": "Bicipiti (capo lungo)",
    "attrezzo": "Bilanciere",
    "serie": "3x10",
    "descrizione": "Il bilanciere sale strisciando sul busto, gomiti indietro.",
    "rec": 90,
-   "prima": "Bicipiti (capo lungo)",
-   "sec": [
-    "Avambracci"
+   "cap": [
+    "bic_lungo",
+    [],
+    [
+     "bic_breve",
+     "brachiale"
+    ]
    ]
   },
   {
    "nome": "Curl concentrato al cavo",
-   "muscolo": "Bicipiti",
+   "muscolo": "Bicipiti (capo breve)",
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Seduto, gomito sulla coscia, maniglia al cavo basso.",
    "rec": 90,
    "uni": 1,
-   "prima": "Bicipiti (capo breve)",
    "sec": [
     "Avambracci"
+   ],
+   "cap": [
+    "bic_breve",
+    [],
+    [
+     "bic_lungo",
+     "brachiale",
+     "brachioradiale"
+    ]
    ]
   },
   {
@@ -1820,6 +3130,15 @@
    "prima": "Brachiale",
    "sec": [
     "Avambracci"
+   ],
+   "cap": [
+    "bicipiti",
+    [],
+    [
+     "brachioradiale",
+     "brachiale",
+     "estensori_polso"
+    ]
    ]
   },
   {
@@ -1831,6 +3150,14 @@
    "rec": 90,
    "sec": [
     "Avambracci"
+   ],
+   "cap": [
+    "brachiale",
+    [],
+    [
+     "brachioradiale",
+     "bicipiti"
+    ]
    ]
   },
   {
@@ -1842,6 +3169,14 @@
    "rec": 90,
    "sec": [
     "Avambracci"
+   ],
+   "cap": [
+    "brachiale",
+    [],
+    [
+     "brachioradiale",
+     "bicipiti"
+    ]
    ]
   },
   {
@@ -1850,7 +3185,12 @@
    "attrezzo": "Cavi",
    "serie": "3x10",
    "descrizione": "Barra al cavo alto, gomiti fermi ai fianchi.",
-   "rec": 90
+   "rec": 90,
+   "cap": [
+    "tricipiti",
+    [],
+    []
+   ]
   },
   {
    "nome": "Pushdown presa inversa",
@@ -1858,7 +3198,12 @@
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Presa supina, distendi fino in fondo.",
-   "rec": 90
+   "rec": 90,
+   "cap": [
+    "tricipiti",
+    [],
+    []
+   ]
   },
   {
    "nome": "Overhead extension manubrio a un braccio",
@@ -1867,7 +3212,15 @@
    "serie": "3x10",
    "descrizione": "Gomito verso il soffitto, scendi dietro la testa.",
    "rec": 90,
-   "uni": 1
+   "uni": 1,
+   "cap": [
+    "tri_lungo",
+    [],
+    [
+     "tri_laterale",
+     "tri_mediale"
+    ]
+   ]
   },
   {
    "nome": "Overhead extension con elastico",
@@ -1875,7 +3228,15 @@
    "attrezzo": "Elastico",
    "serie": "3x15",
    "descrizione": "Elastico dietro la schiena, distendi sopra la testa.",
-   "rec": 90
+   "rec": 90,
+   "cap": [
+    "tri_lungo",
+    [],
+    [
+     "tri_laterale",
+     "tri_mediale"
+    ]
+   ]
   },
   {
    "nome": "Skull breaker manubri",
@@ -1883,7 +3244,12 @@
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Presa neutra, scendi ai lati della testa.",
-   "rec": 90
+   "rec": 90,
+   "cap": [
+    "tricipiti",
+    [],
+    []
+   ]
   },
   {
    "nome": "JM press",
@@ -1895,6 +3261,14 @@
    "sec": [
     "Petto",
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "tricipiti",
+    [],
+    [
+     "petto_medio",
+     "delt_ant"
+    ]
    ]
   },
   {
@@ -1907,6 +3281,13 @@
    "uni": 1,
    "sec": [
     "Deltoidi posteriori"
+   ],
+   "cap": [
+    "tricipiti",
+    [],
+    [
+     "delt_post"
+    ]
    ]
   },
   {
@@ -1918,6 +3299,13 @@
    "rec": 90,
    "sec": [
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "tricipiti",
+    [],
+    [
+     "delt_ant"
+    ]
    ]
   },
   {
@@ -1930,6 +3318,14 @@
    "sec": [
     "Petto",
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "tricipiti",
+    [],
+    [
+     "petto_basso",
+     "delt_ant"
+    ]
    ]
   },
   {
@@ -1943,6 +3339,15 @@
     "Petto",
     "Deltoidi anteriori",
     "Dentato"
+   ],
+   "cap": [
+    "tricipiti",
+    [],
+    [
+     "petto_medio",
+     "delt_ant",
+     "dentato_ant"
+    ]
    ]
   },
   {
@@ -1951,7 +3356,12 @@
    "attrezzo": "Macchina",
    "serie": "3x12",
    "descrizione": "Gomiti sul cuscino, distendi fino in fondo.",
-   "rec": 90
+   "rec": 90,
+   "cap": [
+    "tricipiti",
+    [],
+    []
+   ]
   },
   {
    "nome": "Wrist curl dietro la schiena",
@@ -1959,7 +3369,12 @@
    "attrezzo": "Bilanciere",
    "serie": "3x15",
    "descrizione": "Bilanciere dietro di te, chiudi i polsi verso l’alto.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "flessori_polso",
+    [],
+    []
+   ]
   },
   {
    "nome": "Wrist roller",
@@ -1970,6 +3385,14 @@
    "rec": 60,
    "sec": [
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "flessori_polso",
+    [],
+    [
+     "estensori_polso",
+     "delt_ant"
+    ]
    ]
   },
   {
@@ -1982,6 +3405,14 @@
    "sec": [
     "Schiena",
     "Trapezio"
+   ],
+   "cap": [
+    "flessori_polso",
+    [],
+    [
+     "gran_dorsale",
+     "trap_inf"
+    ]
    ]
   },
   {
@@ -1990,7 +3421,12 @@
    "attrezzo": "Altro",
    "serie": "3x30s",
    "descrizione": "Stringi due dischi lisci tra pollice e dita.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "flessori_polso",
+    [],
+    []
+   ]
   },
   {
    "nome": "Suitcase carry",
@@ -2006,6 +3442,16 @@
     "Avambracci",
     "Trapezio",
     "Glutei"
+   ],
+   "cap": [
+    "obliqui",
+    [],
+    [
+     "quadrato_lombi",
+     "flessori_polso",
+     "trap_sup",
+     "gluteo_medio"
+    ]
    ]
   },
   {
@@ -2019,6 +3465,14 @@
    "sec": [
     "Deltoidi anteriori",
     "Petto"
+   ],
+   "cap": [
+    "dentato_ant",
+    [],
+    [
+     "delt_ant",
+     "petto_medio"
+    ]
    ]
   },
   {
@@ -2030,6 +3484,14 @@
    "rec": 60,
    "sec": [
     "Trapezio"
+   ],
+   "cap": [
+    "dentato_ant",
+    [],
+    [
+     "trap_inf",
+     "trap_sup"
+    ]
    ]
   },
   {
@@ -2038,7 +3500,14 @@
    "attrezzo": "Corpo libero",
    "serie": "3x15",
    "descrizione": "Solleva le spalle arrotolando la schiena.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "retto_addome",
+    [],
+    [
+     "obliqui"
+    ]
+   ]
   },
   {
    "nome": "Crunch inverso",
@@ -2046,7 +3515,15 @@
    "attrezzo": "Corpo libero",
    "serie": "3x12",
    "descrizione": "Porta le ginocchia al petto staccando il bacino.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "retto_addome",
+    [],
+    [
+     "obliqui",
+     "ileopsoas"
+    ]
+   ]
   },
   {
    "nome": "Crunch alla macchina",
@@ -2054,7 +3531,14 @@
    "attrezzo": "Macchina",
    "serie": "3x12",
    "descrizione": "Arrotola la schiena contro la resistenza.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "retto_addome",
+    [],
+    [
+     "obliqui"
+    ]
+   ]
   },
   {
    "nome": "Hanging knee raise",
@@ -2066,6 +3550,18 @@
    "sec": [
     "Quadricipiti",
     "Avambracci"
+   ],
+   "cap": [
+    "retto_addome",
+    [
+     "ileopsoas"
+    ],
+    [
+     "ileopsoas",
+     "obliqui",
+     "retto_femorale",
+     "flessori_polso"
+    ]
    ]
   },
   {
@@ -2078,6 +3574,18 @@
    "sec": [
     "Schiena",
     "Avambracci"
+   ],
+   "cap": [
+    "retto_addome",
+    [
+     "ileopsoas"
+    ],
+    [
+     "ileopsoas",
+     "obliqui",
+     "gran_dorsale",
+     "flessori_polso"
+    ]
    ]
   },
   {
@@ -2086,7 +3594,17 @@
    "attrezzo": "Corpo libero",
    "serie": "3x12",
    "descrizione": "Avambracci sui cuscini, sali con le gambe.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "retto_addome",
+    [
+     "ileopsoas"
+    ],
+    [
+     "ileopsoas",
+     "obliqui"
+    ]
+   ]
   },
   {
    "nome": "Russian twist",
@@ -2094,7 +3612,15 @@
    "attrezzo": "Corpo libero",
    "serie": "3x20",
    "descrizione": "Seduto, busto inclinato, ruota da un lato all’altro.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "obliqui",
+    [],
+    [
+     "retto_addome",
+     "ileopsoas"
+    ]
+   ]
   },
   {
    "nome": "Woodchopper ai cavi",
@@ -2106,6 +3632,15 @@
    "uni": 1,
    "sec": [
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "obliqui",
+    [],
+    [
+     "retto_addome",
+     "trasverso",
+     "delt_ant"
+    ]
    ]
   },
   {
@@ -2119,6 +3654,16 @@
    "sec": [
     "Lombari",
     "Glutei"
+   ],
+   "cap": [
+    "obliqui",
+    [],
+    [
+     "quadrato_lombi",
+     "trasverso",
+     "gluteo_medio",
+     "retto_addome"
+    ]
    ]
   },
   {
@@ -2127,7 +3672,16 @@
    "attrezzo": "Corpo libero",
    "serie": "3x30s",
    "descrizione": "Schiena a terra, gambe e spalle sollevate.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "retto_addome",
+    [],
+    [
+     "obliqui",
+     "trasverso",
+     "ileopsoas"
+    ]
+   ]
   },
   {
    "nome": "Dead bug con peso",
@@ -2135,7 +3689,15 @@
    "attrezzo": "Manubri",
    "serie": "3x8 per lato",
    "descrizione": "Schiena a terra, allunga braccio e gamba opposti.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "retto_addome",
+    [],
+    [
+     "obliqui",
+     "trasverso"
+    ]
+   ]
   },
   {
    "nome": "Mountain climber",
@@ -2146,6 +3708,15 @@
    "rec": 60,
    "sec": [
     "Deltoidi anteriori"
+   ],
+   "cap": [
+    "retto_addome",
+    [],
+    [
+     "ileopsoas",
+     "delt_ant",
+     "obliqui"
+    ]
    ]
   },
   {
@@ -2157,6 +3728,15 @@
    "rec": 60,
    "sec": [
     "Schiena"
+   ],
+   "cap": [
+    "retto_addome",
+    [],
+    [
+     "obliqui",
+     "trasverso",
+     "gran_dorsale"
+    ]
    ]
   },
   {
@@ -2165,7 +3745,15 @@
    "attrezzo": "Corpo libero",
    "serie": "3x20",
    "descrizione": "Gomito verso il ginocchio opposto, alternando.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "obliqui",
+    [],
+    [
+     "retto_addome",
+     "ileopsoas"
+    ]
+   ]
   },
   {
    "nome": "Plank con tocco della spalla",
@@ -2177,6 +3765,16 @@
    "sec": [
     "Deltoidi anteriori",
     "Glutei"
+   ],
+   "cap": [
+    "obliqui",
+    [],
+    [
+     "trasverso",
+     "retto_addome",
+     "delt_ant",
+     "gluteo_medio"
+    ]
    ]
   },
   {
@@ -2190,6 +3788,14 @@
    "sec": [
     "Femorali",
     "Lombari"
+   ],
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "femorali",
+     "erettori"
+    ]
    ]
   },
   {
@@ -2203,6 +3809,16 @@
     "Glutei",
     "Addome",
     "Deltoidi posteriori"
+   ],
+   "cap": [
+    "erettori",
+    [],
+    [
+     "gluteo_grande",
+     "gluteo_medio",
+     "obliqui",
+     "delt_post"
+    ]
    ]
   },
   {
@@ -2215,6 +3831,14 @@
    "sec": [
     "Femorali",
     "Glutei"
+   ],
+   "cap": [
+    "erettori",
+    [],
+    [
+     "femorali",
+     "gluteo_grande"
+    ]
    ]
   },
   {
@@ -2228,6 +3852,15 @@
     "Glutei",
     "Adduttori",
     "Polpacci"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "grande_adduttore",
+     "soleo"
+    ]
    ]
   },
   {
@@ -2242,6 +3875,16 @@
     "Adduttori",
     "Polpacci",
     "Lombari"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "grande_adduttore",
+     "soleo",
+     "erettori"
+    ]
    ]
   },
   {
@@ -2256,6 +3899,16 @@
     "Adduttori",
     "Polpacci",
     "Lombari"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "grande_adduttore",
+     "soleo",
+     "erettori"
+    ]
    ]
   },
   {
@@ -2268,6 +3921,14 @@
    "sec": [
     "Glutei",
     "Adduttori"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "grande_adduttore"
+    ]
    ]
   },
   {
@@ -2280,6 +3941,14 @@
    "sec": [
     "Glutei",
     "Adduttori"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "grande_adduttore"
+    ]
    ]
   },
   {
@@ -2292,6 +3961,15 @@
    "uni": 1,
    "sec": [
     "Glutei"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "retto_femorale",
+     "gluteo_grande",
+     "gluteo_medio"
+    ]
    ]
   },
   {
@@ -2301,7 +3979,14 @@
    "serie": "3x12",
    "descrizione": "Una gamba alla volta, pausa in alto.",
    "rec": 90,
-   "uni": 1
+   "uni": 1,
+   "cap": [
+    "retto_femorale",
+    [],
+    [
+     "vasti"
+    ]
+   ]
   },
   {
    "nome": "Affondi in avanti",
@@ -2314,6 +3999,15 @@
    "sec": [
     "Glutei",
     "Adduttori"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "grande_adduttore",
+     "gluteo_medio"
+    ]
    ]
   },
   {
@@ -2327,6 +4021,15 @@
    "sec": [
     "Glutei",
     "Adduttori"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "grande_adduttore",
+     "gluteo_medio"
+    ]
    ]
   },
   {
@@ -2340,6 +4043,14 @@
    "sec": [
     "Glutei",
     "Adduttori"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "grande_adduttore"
+    ]
    ]
   },
   {
@@ -2353,6 +4064,15 @@
     "Glutei",
     "Adduttori",
     "Polpacci"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "grande_adduttore",
+     "soleo"
+    ]
    ]
   },
   {
@@ -2366,6 +4086,15 @@
    "sec": [
     "Glutei",
     "Adduttori"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "gluteo_medio",
+     "grande_adduttore"
+    ]
    ]
   },
   {
@@ -2374,7 +4103,14 @@
    "attrezzo": "Corpo libero",
    "serie": "3x45s",
    "descrizione": "Schiena al muro, cosce parallele a terra.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "vasti",
+    [],
+    [
+     "retto_femorale"
+    ]
+   ]
   },
   {
    "nome": "Step-up frontale alto",
@@ -2386,6 +4122,14 @@
    "uni": 1,
    "sec": [
     "Glutei"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "gluteo_medio"
+    ]
    ]
   },
   {
@@ -2394,7 +4138,14 @@
    "attrezzo": "Elastico",
    "serie": "3x15",
    "descrizione": "Elastico dietro le ginocchia, busto dritto, scendi.",
-   "rec": 90
+   "rec": 90,
+   "cap": [
+    "vasti",
+    [],
+    [
+     "retto_femorale"
+    ]
+   ]
   },
   {
    "nome": "Stacco rumeno manubri",
@@ -2407,6 +4158,15 @@
     "Glutei",
     "Adduttori",
     "Lombari"
+   ],
+   "cap": [
+    "femorali",
+    [],
+    [
+     "gluteo_grande",
+     "grande_adduttore",
+     "erettori"
+    ]
    ]
   },
   {
@@ -2419,6 +4179,14 @@
    "uni": 1,
    "sec": [
     "Glutei"
+   ],
+   "cap": [
+    "femorali",
+    [],
+    [
+     "gluteo_grande",
+     "gluteo_medio"
+    ]
    ]
   },
   {
@@ -2431,6 +4199,14 @@
    "uni": 1,
    "sec": [
     "Polpacci"
+   ],
+   "cap": [
+    "semitendinoso",
+    [],
+    [
+     "bic_femorale",
+     "gastrocnemio"
+    ]
    ]
   },
   {
@@ -2443,6 +4219,15 @@
    "sec": [
     "Glutei",
     "Polpacci"
+   ],
+   "cap": [
+    "semitendinoso",
+    [],
+    [
+     "bic_femorale",
+     "gluteo_grande",
+     "gastrocnemio"
+    ]
    ]
   },
   {
@@ -2455,6 +4240,15 @@
    "sec": [
     "Polpacci",
     "Glutei"
+   ],
+   "cap": [
+    "semitendinoso",
+    [],
+    [
+     "bic_femorale",
+     "gastrocnemio",
+     "gluteo_grande"
+    ]
    ]
   },
   {
@@ -2467,6 +4261,14 @@
    "sec": [
     "Glutei",
     "Lombari"
+   ],
+   "cap": [
+    "femorali",
+    [],
+    [
+     "gluteo_grande",
+     "erettori"
+    ]
    ]
   },
   {
@@ -2483,6 +4285,17 @@
     "Lombari",
     "Trapezio",
     "Avambracci"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "femorali",
+     "erettori",
+     "trap_sup",
+     "flessori_polso"
+    ]
    ]
   },
   {
@@ -2494,6 +4307,14 @@
    "rec": 90,
    "sec": [
     "Polpacci"
+   ],
+   "cap": [
+    "semitendinoso",
+    [],
+    [
+     "bic_femorale",
+     "gastrocnemio"
+    ]
    ]
   },
   {
@@ -2507,6 +4328,15 @@
     "Femorali",
     "Adduttori",
     "Quadricipiti"
+   ],
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "femorali",
+     "grande_adduttore",
+     "vasti"
+    ]
    ]
   },
   {
@@ -2520,6 +4350,15 @@
     "Femorali",
     "Adduttori",
     "Quadricipiti"
+   ],
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "femorali",
+     "grande_adduttore",
+     "vasti"
+    ]
    ]
   },
   {
@@ -2532,6 +4371,14 @@
    "uni": 1,
    "sec": [
     "Femorali"
+   ],
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "gluteo_medio",
+     "femorali"
+    ]
    ]
   },
   {
@@ -2544,6 +4391,14 @@
    "sec": [
     "Femorali",
     "Adduttori"
+   ],
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "femorali",
+     "grande_adduttore"
+    ]
    ]
   },
   {
@@ -2556,6 +4411,14 @@
    "sec": [
     "Femorali",
     "Lombari"
+   ],
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "femorali",
+     "erettori"
+    ]
    ]
   },
   {
@@ -2568,6 +4431,14 @@
    "uni": 1,
    "sec": [
     "Femorali"
+   ],
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "femorali",
+     "gluteo_medio"
+    ]
    ]
   },
   {
@@ -2577,7 +4448,16 @@
    "serie": "3x15",
    "descrizione": "Cavigliera al cavo basso, porta la gamba di lato.",
    "rec": 90,
-   "uni": 1
+   "uni": 1,
+   "cap": [
+    "gluteo_medio",
+    [],
+    [
+     "gluteo_piccolo",
+     "gluteo_grande",
+     "tfl"
+    ]
+   ]
   },
   {
    "nome": "Abduzioni con elastico",
@@ -2585,7 +4465,15 @@
    "attrezzo": "Elastico",
    "serie": "3x20",
    "descrizione": "Elastico sopra le ginocchia, apri da seduto.",
-   "rec": 90
+   "rec": 90,
+   "cap": [
+    "gluteo_medio",
+    [],
+    [
+     "gluteo_grande",
+     "gluteo_piccolo"
+    ]
+   ]
   },
   {
    "nome": "Frog pump",
@@ -2593,7 +4481,14 @@
    "attrezzo": "Corpo libero",
    "serie": "3x20",
    "descrizione": "Piante dei piedi unite, ginocchia aperte, solleva il bacino.",
-   "rec": 90
+   "rec": 90,
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "gluteo_medio"
+    ]
+   ]
   },
   {
    "nome": "Affondi laterali",
@@ -2606,6 +4501,14 @@
    "sec": [
     "Quadricipiti",
     "Adduttori"
+   ],
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "vasti",
+     "adduttori"
+    ]
    ]
   },
   {
@@ -2619,6 +4522,15 @@
    "sec": [
     "Quadricipiti",
     "Adduttori"
+   ],
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "gluteo_medio",
+     "vasti",
+     "adduttori"
+    ]
    ]
   },
   {
@@ -2627,7 +4539,16 @@
    "attrezzo": "Elastico",
    "serie": "3x12 passi",
    "descrizione": "Elastico alle caviglie, passi larghi in avanti.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "gluteo_medio",
+    [],
+    [
+     "gluteo_piccolo",
+     "tfl",
+     "gluteo_grande"
+    ]
+   ]
   },
   {
    "nome": "Reverse hyper ai cavi",
@@ -2640,6 +4561,14 @@
    "sec": [
     "Femorali",
     "Lombari"
+   ],
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "femorali",
+     "erettori"
+    ]
    ]
   },
   {
@@ -2649,7 +4578,14 @@
    "serie": "3x15",
    "descrizione": "Cavigliera al cavo basso, porta la gamba verso l’interno.",
    "rec": 90,
-   "uni": 1
+   "uni": 1,
+   "cap": [
+    "adduttore_lungo",
+    [],
+    [
+     "grande_adduttore"
+    ]
+   ]
   },
   {
    "nome": "Adduzioni con elastico",
@@ -2658,7 +4594,14 @@
    "serie": "3x20",
    "descrizione": "Elastico alla caviglia, gamba verso l’interno.",
    "rec": 90,
-   "uni": 1
+   "uni": 1,
+   "cap": [
+    "adduttore_lungo",
+    [],
+    [
+     "grande_adduttore"
+    ]
+   ]
   },
   {
    "nome": "Cossack squat con peso",
@@ -2670,6 +4613,15 @@
    "sec": [
     "Quadricipiti",
     "Glutei"
+   ],
+   "cap": [
+    "grande_adduttore",
+    [],
+    [
+     "vasti",
+     "gluteo_grande",
+     "adduttore_lungo"
+    ]
    ]
   },
   {
@@ -2679,7 +4631,14 @@
    "serie": "3x15",
    "descrizione": "Sdraiato su un fianco, solleva la gamba sotto.",
    "rec": 60,
-   "uni": 1
+   "uni": 1,
+   "cap": [
+    "adduttore_lungo",
+    [],
+    [
+     "grande_adduttore"
+    ]
+   ]
   },
   {
    "nome": "Squeeze con pallone",
@@ -2687,7 +4646,14 @@
    "attrezzo": "Altro",
    "serie": "3x20s",
    "descrizione": "Sdraiato, ginocchia piegate, stringi un pallone tra le ginocchia.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "adduttore_lungo",
+    [],
+    [
+     "grande_adduttore"
+    ]
+   ]
   },
   {
    "nome": "Calf al Smith",
@@ -2695,7 +4661,14 @@
    "attrezzo": "Smith machine",
    "serie": "3x12",
    "descrizione": "Punte su un rialzo, sali del tutto.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "gastrocnemio",
+    [],
+    [
+     "soleo"
+    ]
+   ]
   },
   {
    "nome": "Calf su gradino a una gamba",
@@ -2704,7 +4677,14 @@
    "serie": "3x15",
    "descrizione": "Un piede sul gradino, scendi e sali del tutto.",
    "rec": 60,
-   "uni": 1
+   "uni": 1,
+   "cap": [
+    "gastrocnemio",
+    [],
+    [
+     "soleo"
+    ]
+   ]
   },
   {
    "nome": "Calf con manubri",
@@ -2712,7 +4692,14 @@
    "attrezzo": "Manubri",
    "serie": "3x15",
    "descrizione": "Manubri in mano, punte su un rialzo.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "gastrocnemio",
+    [],
+    [
+     "soleo"
+    ]
+   ]
   },
   {
    "nome": "Donkey calf",
@@ -2720,7 +4707,14 @@
    "attrezzo": "Macchina",
    "serie": "3x15",
    "descrizione": "Busto in avanti, ginocchia tese.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "gastrocnemio",
+    [],
+    [
+     "soleo"
+    ]
+   ]
   },
   {
    "nome": "Calf seduto con manubri",
@@ -2728,7 +4722,14 @@
    "attrezzo": "Manubri",
    "serie": "3x20",
    "descrizione": "Manubri sulle ginocchia, punte su un rialzo.",
-   "rec": 60
+   "rec": 60,
+   "cap": [
+    "soleo",
+    [],
+    [
+     "gastrocnemio"
+    ]
+   ]
   },
   {
    "nome": "Saltelli sul posto",
@@ -2740,6 +4741,14 @@
    "sec": [
     "Quadricipiti",
     "Glutei"
+   ],
+   "cap": [
+    "polpacci",
+    [],
+    [
+     "vasti",
+     "gluteo_grande"
+    ]
    ]
   },
   {
@@ -2757,6 +4766,17 @@
     "Glutei",
     "Tricipiti",
     "Trapezio"
+   ],
+   "cap": [
+    "delt_ant",
+    [],
+    [
+     "cuffia",
+     "obliqui",
+     "gluteo_grande",
+     "tricipiti",
+     "trap_sup"
+    ]
    ]
   },
   {
@@ -2773,6 +4793,16 @@
     "Trapezio",
     "Lombari",
     "Avambracci"
+   ],
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "femorali",
+     "trap_sup",
+     "erettori",
+     "flessori_polso"
+    ]
    ]
   },
   {
@@ -2789,6 +4819,16 @@
     "Deltoidi anteriori",
     "Trapezio",
     "Lombari"
+   ],
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "femorali",
+     "delt_ant",
+     "trap_sup",
+     "erettori"
+    ]
    ]
   },
   {
@@ -2804,6 +4844,16 @@
     "Tricipiti",
     "Glutei",
     "Trapezio"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "delt_ant",
+     "tricipiti",
+     "gluteo_grande",
+     "trap_sup"
+    ]
    ]
   },
   {
@@ -2820,6 +4870,17 @@
     "Deltoidi anteriori",
     "Glutei",
     "Polpacci"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "petto_medio",
+     "tricipiti",
+     "delt_ant",
+     "gluteo_grande",
+     "polpacci"
+    ]
    ]
   },
   {
@@ -2835,6 +4896,16 @@
     "Polpacci",
     "Deltoidi anteriori",
     "Tricipiti"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "gastrocnemio",
+     "delt_ant",
+     "tricipiti"
+    ]
    ]
   },
   {
@@ -2851,6 +4922,17 @@
     "Tricipiti",
     "Addome",
     "Avambracci"
+   ],
+   "cap": [
+    "delt_ant",
+    [],
+    [
+     "delt_lat",
+     "bicipiti",
+     "tricipiti",
+     "obliqui",
+     "avambracci"
+    ]
    ]
   },
   {
@@ -2863,6 +4945,15 @@
    "sec": [
     "Glutei",
     "Polpacci"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "gastrocnemio",
+     "soleo"
+    ]
    ]
   },
   {
@@ -2879,6 +4970,17 @@
     "Trapezio",
     "Lombari",
     "Polpacci"
+   ],
+   "cap": [
+    "gluteo_grande",
+    [],
+    [
+     "femorali",
+     "vasti",
+     "trap_sup",
+     "erettori",
+     "gastrocnemio"
+    ]
    ]
   },
   {
@@ -2892,6 +4994,15 @@
    "sec": [
     "Glutei",
     "Adduttori"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "grande_adduttore",
+     "gluteo_medio"
+    ]
    ]
   },
   {
@@ -2906,6 +5017,16 @@
     "Trapezio",
     "Deltoidi posteriori",
     "Bicipiti"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "trap_medio",
+     "romboidi",
+     "delt_post",
+     "bicipiti"
+    ]
    ]
   },
   {
@@ -2921,6 +5042,16 @@
     "Tricipiti",
     "Trapezio",
     "Dentato"
+   ],
+   "cap": [
+    "delt_ant",
+    [],
+    [
+     "delt_lat",
+     "tricipiti",
+     "trap_sup",
+     "dentato_ant"
+    ]
    ]
   },
   {
@@ -2936,6 +5067,16 @@
     "Femorali",
     "Lombari",
     "Deltoidi posteriori"
+   ],
+   "cap": [
+    "obliqui",
+    [],
+    [
+     "gluteo_medio",
+     "femorali",
+     "quadrato_lombi",
+     "cuffia"
+    ]
    ]
   }
  ],

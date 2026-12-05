@@ -402,6 +402,8 @@ M_ = {
 # Regola: l'EMG misura il coinvolgimento, non la crescita; EMG da sola = al massimo
 # «moderata»; il sotto-muscolo si indica solo se le prove distinguono le porzioni.
 N_BIC_WHOLE = "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+N_ENF_LUNGO = "Enfasi sul capo lungo, prove deboli. Con il braccio dietro il busto il capo lungo lavora più allungato (modello biomeccanico 2026) e il curl su panca inclinata fa crescere il bicipite più del curl alla Scott (Kobayashi 2026, risonanza). Però la risonanza non separa i due capi e gli studi con ecografia non trovano differenze tra le zone del braccio (Zabaleta-Korta 2023, studio 2025)."
+N_ENF_BREVE = "Enfasi sul capo breve, prove deboli. Con il braccio davanti al busto il capo lungo è accorciato, quindi si presume più lavoro del capo breve, ma nessuno studio misura i due capi separatamente. Documentato invece: con il braccio davanti cresce di più il brachiale (Kobayashi 2026, risonanza)."
 N_TRI_WHOLE = "Con spalla neutra o estesa il capo lungo è accorciato, ma nessuno studio dimostra che il capo laterale o mediale prevalga: tricipite intero."
 N_HINGE_REV = "Femorali senza un capo prevalente: un'analisi indica il semitendinoso, l'EMG ad alta densità non vede differenze, e l'unico studio di crescita (Bourne 2017, risonanza) riguarda l'estensione d'anca a 45° e favorisce il capo lungo del bicipite femorale. Glutei e grande adduttore lavorano molto."
 N_DEAD = "Muscolo principale = quello che produce il movimento (momento all'anca). Gli erettori spinali hanno l'EMG più alta nelle revisioni, ma lavorano in isometria per tenere la colonna: sono stabilizzatori. Mancano studi di crescita."
@@ -414,15 +416,16 @@ REV = {
     87: dict(p="petto_medio", sec=["petto_basso", "tricipiti"], ev=X, nota="Alcuni studi EMG vedono più fascio basso, altri nessuna differenza dalla panca piana; il deltoide anteriore lavora meno."),
     # spalle
     26: dict(ev=D),
-    # bicipiti: capi -> intero
-    30: dict(p="bicipiti", sec=["brachiale", "brachioradiale"], ev=X, nota=N_BIC_WHOLE),
-    31: dict(p="bicipiti", sec=["brachiale", "brachioradiale"], ev=D, nota=N_BIC_WHOLE),
-    32: dict(p="bicipiti", sec=["brachiale", "brachioradiale"], ev=D, nota=N_BIC_WHOLE),
-    33: dict(p="bicipiti", sec=["brachiale", "brachioradiale"], ev=X, nota=N_BIC_WHOLE),
+    # bicipiti: i capi restano come «enfasi» con prove deboli o discordanti
+    # (revisione dicembre 2026, vedi N_ENF_LUNGO / N_ENF_BREVE)
+    30: dict(p="bic_lungo", sec=["bic_breve", "brachiale"], ev=X, nota=N_ENF_LUNGO),
+    31: dict(p="bic_lungo", sec=["bic_breve", "brachiale"], ev=D, nota=N_ENF_LUNGO),
+    149: dict(p="bic_lungo", sec=["bic_breve", "brachiale"], ev=D, nota=N_ENF_LUNGO),
+    32: dict(p="bic_breve", sec=["bic_lungo", "brachiale", "brachioradiale"], ev=D, nota=N_ENF_BREVE),
+    33: dict(p="bic_breve", sec=["bic_lungo", "brachiale", "brachioradiale"], ev=X, nota=N_ENF_BREVE),
+    150: dict(p="bic_breve", sec=["bic_lungo", "brachiale", "brachioradiale"], ev=D, nota=N_ENF_BREVE),
     35: dict(p="bicipiti", sec=["brachiale", "brachioradiale"], ev=D, nota=N_BIC_WHOLE),
     147: dict(p="bicipiti", sec=["brachiale", "brachioradiale"], ev=D, nota=N_BIC_WHOLE),
-    149: dict(p="bicipiti", sec=["brachiale", "brachioradiale"], ev=D, nota=N_BIC_WHOLE),
-    150: dict(p="bicipiti", sec=["brachiale", "brachioradiale"], ev=D, nota=N_BIC_WHOLE),
     # tricipiti: laterale/mediale -> intero
     37: dict(p="tricipiti", nota="Con il bilanciere oltre la testa il capo lungo è più allungato, ma senza dati diretti."),
     158: dict(p="tricipiti"),
@@ -517,7 +520,7 @@ def main():
             grp_of(s)  # valida gli id
         sub = p if p not in GRP else None
         rec = {
-            "nome": e["nome"], "muscolo_attuale": e["muscolo"],
+            "nome": e["nome"], "muscolo_attuale": e.get("prima", e["muscolo"]),
             "gruppo": g, "sotto_muscolo": sub, "secondari": sec,
             "evidenza": ev,
             "tipo_evidenza": "imaging" if i in IMAGING else {F: "emg", M: "emg", D: "anatomia/biomeccanica", X: "misto"}[ev],
@@ -531,12 +534,13 @@ def main():
         if nota:
             rec["nota"] = nota
         out.append(rec)
-        og, osub = VECCHIO[e["muscolo"]]
+        orig = e.get("prima", e["muscolo"])  # etichetta originale, prima dei cambi già applicati
+        og, osub = VECCHIO[orig]
         nuovo = labels[g] + (" › " + sublabels[sub] if sub else "")
         if og != g:
-            cambi.append({"nome": e["nome"], "tipo": "gruppo", "da": e["muscolo"], "a": nuovo, "evidenza": ev, "motivo": nota})
+            cambi.append({"nome": e["nome"], "tipo": "gruppo", "da": orig, "a": nuovo, "evidenza": ev, "motivo": nota})
         elif osub and osub != sub:
-            cambi.append({"nome": e["nome"], "tipo": "sotto_muscolo", "da": e["muscolo"], "a": nuovo, "evidenza": ev, "motivo": nota})
+            cambi.append({"nome": e["nome"], "tipo": "sotto_muscolo", "da": orig, "a": nuovo, "evidenza": ev, "motivo": nota})
     tax = [{"id": g, "nome": l, "sotto_muscoli": [{"id": s, "nome": n, "anatomia": a} for s, n, a in subs]} for g, l, subs in GRUPPI]
     res = {
         "versione": 1,

@@ -410,10 +410,12 @@ def carica_tassonomia():
             v = zona.get(i)
             if v and v not in z: z.append(v)
         sec[e['nome']] = z
-    return princ, sec
+    # capi per la vista di dettaglio della mappa: [principale (sotto-muscolo o gruppo), co-principali, secondari]
+    cap = {e['nome']: [e['sotto_muscolo'] or e['gruppo'], e.get('co_principale', []), e.get('secondari', [])] for e in t['esercizi']}
+    return princ, sec, cap
 
 def main():
-    princ, sec = carica_tassonomia()
+    princ, sec, cap = carica_tassonomia()
     ex = [(e[0], princ.get(e[0], e[1]), *e[2:]) for e in [*STORICI, *NUOVI]]
     # muscolo che aveva prima del cambio: l'app chiede se tenerlo negli esercizi delle schede già create
     vecchio = {e[0]: e[1] for e in [*STORICI, *NUOVI] if princ.get(e[0], e[1]) != e[1]}
@@ -440,11 +442,12 @@ def main():
         print('\n'.join(err)); sys.exit(1)
     out = {
         'versione': 1,
-        'nota': 'Database di FitSup. rec = recupero consigliato in secondi; uni = 1 se si esegue un lato alla volta; sec = muscoli secondari (mezza serie ciascuno sulla mappa); prima = muscolo principale prima della revisione. Generato da tools/db_build.py.',
+        'nota': 'Database di FitSup. rec = recupero consigliato in secondi; uni = 1 se si esegue un lato alla volta; sec = muscoli secondari (mezza serie ciascuno sulla mappa); prima = muscolo principale prima della revisione; cap = [principale, co-principali, secondari] con gli id dei sotto-muscoli di tools/tassonomia-muscoli.json (vista di dettaglio della mappa). Generato da tools/db_build.py.',
         'esercizi': [{'nome': e[0], 'muscolo': e[1], 'attrezzo': e[2], 'serie': e[3], 'descrizione': e[4],
                       'rec': REC[e[5]], **({'uni': 1} if e[6] else {}),
                       **({'prima': o} if (o := vecchio.get(e[0])) else {}),
-                      **({'sec': z} if (z := [m for m in sec.get(e[0], []) if m != grp(e[1])]) else {})} for e in ex],
+                      **({'sec': z} if (z := [m for m in sec.get(e[0], []) if m != grp(e[1])]) else {}),
+                      **({'cap': c} if (c := cap.get(e[0])) else {})} for e in ex],
         'mobilita': [{'nome': m[0], 'zona': m[1], 'gruppo': m[2], 'dose': m[3], 'descrizione': m[4]} for m in mob],
         'routine': [{'nome': r[0], 'descrizione': r[1], 'gruppo': r[2], 'esercizi': r[3]} for r in ROUTINE],
     }

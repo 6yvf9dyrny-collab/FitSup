@@ -765,53 +765,55 @@
    "nome": "Curl su panca inclinata",
    "muscolo_attuale": "Bicipiti (capo lungo)",
    "gruppo": "bicipiti",
-   "sotto_muscolo": null,
+   "sotto_muscolo": "bic_lungo",
    "secondari": [
-    "brachiale",
-    "brachioradiale"
+    "bic_breve",
+    "brachiale"
    ],
    "evidenza": "discordante",
    "tipo_evidenza": "imaging",
-   "nota": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+   "nota": "Enfasi sul capo lungo, prove deboli. Con il braccio dietro il busto il capo lungo lavora più allungato (modello biomeccanico 2026) e il curl su panca inclinata fa crescere il bicipite più del curl alla Scott (Kobayashi 2026, risonanza). Però la risonanza non separa i due capi e gli studi con ecografia non trovano differenze tra le zone del braccio (Zabaleta-Korta 2023, studio 2025)."
   },
   {
    "nome": "Bayesian curl ai cavi",
    "muscolo_attuale": "Bicipiti (capo lungo)",
    "gruppo": "bicipiti",
-   "sotto_muscolo": null,
+   "sotto_muscolo": "bic_lungo",
    "secondari": [
-    "brachiale",
-    "brachioradiale"
+    "bic_breve",
+    "brachiale"
    ],
    "evidenza": "debole",
    "tipo_evidenza": "anatomia/biomeccanica",
-   "nota": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+   "nota": "Enfasi sul capo lungo, prove deboli. Con il braccio dietro il busto il capo lungo lavora più allungato (modello biomeccanico 2026) e il curl su panca inclinata fa crescere il bicipite più del curl alla Scott (Kobayashi 2026, risonanza). Però la risonanza non separa i due capi e gli studi con ecografia non trovano differenze tra le zone del braccio (Zabaleta-Korta 2023, studio 2025)."
   },
   {
    "nome": "Spider curl",
    "muscolo_attuale": "Bicipiti (capo breve)",
    "gruppo": "bicipiti",
-   "sotto_muscolo": null,
+   "sotto_muscolo": "bic_breve",
    "secondari": [
+    "bic_lungo",
     "brachiale",
     "brachioradiale"
    ],
    "evidenza": "debole",
    "tipo_evidenza": "anatomia/biomeccanica",
-   "nota": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+   "nota": "Enfasi sul capo breve, prove deboli. Con il braccio davanti al busto il capo lungo è accorciato, quindi si presume più lavoro del capo breve, ma nessuno studio misura i due capi separatamente. Documentato invece: con il braccio davanti cresce di più il brachiale (Kobayashi 2026, risonanza)."
   },
   {
    "nome": "Curl alla Scott",
    "muscolo_attuale": "Bicipiti (capo breve)",
    "gruppo": "bicipiti",
-   "sotto_muscolo": null,
+   "sotto_muscolo": "bic_breve",
    "secondari": [
+    "bic_lungo",
     "brachiale",
     "brachioradiale"
    ],
    "evidenza": "discordante",
    "tipo_evidenza": "imaging",
-   "nota": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+   "nota": "Enfasi sul capo breve, prove deboli. Con il braccio davanti al busto il capo lungo è accorciato, quindi si presume più lavoro del capo breve, ma nessuno studio misura i due capi separatamente. Documentato invece: con il braccio davanti cresce di più il brachiale (Kobayashi 2026, risonanza)."
   },
   {
    "nome": "Hammer curl",
@@ -2339,27 +2341,28 @@
    "nome": "Drag curl",
    "muscolo_attuale": "Bicipiti (capo lungo)",
    "gruppo": "bicipiti",
-   "sotto_muscolo": null,
+   "sotto_muscolo": "bic_lungo",
    "secondari": [
-    "brachiale",
-    "brachioradiale"
+    "bic_breve",
+    "brachiale"
    ],
    "evidenza": "debole",
    "tipo_evidenza": "anatomia/biomeccanica",
-   "nota": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+   "nota": "Enfasi sul capo lungo, prove deboli. Con il braccio dietro il busto il capo lungo lavora più allungato (modello biomeccanico 2026) e il curl su panca inclinata fa crescere il bicipite più del curl alla Scott (Kobayashi 2026, risonanza). Però la risonanza non separa i due capi e gli studi con ecografia non trovano differenze tra le zone del braccio (Zabaleta-Korta 2023, studio 2025)."
   },
   {
    "nome": "Curl concentrato al cavo",
    "muscolo_attuale": "Bicipiti (capo breve)",
    "gruppo": "bicipiti",
-   "sotto_muscolo": null,
+   "sotto_muscolo": "bic_breve",
    "secondari": [
+    "bic_lungo",
     "brachiale",
     "brachioradiale"
    ],
    "evidenza": "debole",
    "tipo_evidenza": "anatomia/biomeccanica",
-   "nota": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
+   "nota": "Enfasi sul capo breve, prove deboli. Con il braccio davanti al busto il capo lungo è accorciato, quindi si presume più lavoro del capo breve, ma nessuno studio misura i due capi separatamente. Documentato invece: con il braccio davanti cresce di più il brachiale (Kobayashi 2026, risonanza)."
   },
   {
    "nome": "Curl Zottman",
@@ -3638,38 +3641,6 @@
  ],
  "cambi": [
   {
-   "nome": "Curl su panca inclinata",
-   "tipo": "sotto_muscolo",
-   "da": "Bicipiti (capo lungo)",
-   "a": "Bicipiti",
-   "evidenza": "discordante",
-   "motivo": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
-  },
-  {
-   "nome": "Bayesian curl ai cavi",
-   "tipo": "sotto_muscolo",
-   "da": "Bicipiti (capo lungo)",
-   "a": "Bicipiti",
-   "evidenza": "debole",
-   "motivo": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
-  },
-  {
-   "nome": "Spider curl",
-   "tipo": "sotto_muscolo",
-   "da": "Bicipiti (capo breve)",
-   "a": "Bicipiti",
-   "evidenza": "debole",
-   "motivo": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
-  },
-  {
-   "nome": "Curl alla Scott",
-   "tipo": "sotto_muscolo",
-   "da": "Bicipiti (capo breve)",
-   "a": "Bicipiti",
-   "evidenza": "discordante",
-   "motivo": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
-  },
-  {
    "nome": "Chin-up",
    "tipo": "gruppo",
    "da": "Bicipiti",
@@ -3740,22 +3711,6 @@
    "a": "Spalle › Cuffia dei rotatori",
    "evidenza": "moderata",
    "motivo": "Rotazione esterna a gomito al fianco: lavorano soprattutto infraspinato e piccolo rotondo (EMG riabilitativo)."
-  },
-  {
-   "nome": "Drag curl",
-   "tipo": "sotto_muscolo",
-   "da": "Bicipiti (capo lungo)",
-   "a": "Bicipiti",
-   "evidenza": "debole",
-   "motivo": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
-  },
-  {
-   "nome": "Curl concentrato al cavo",
-   "tipo": "sotto_muscolo",
-   "da": "Bicipiti (capo breve)",
-   "a": "Bicipiti",
-   "evidenza": "debole",
-   "motivo": "Nessun capo del bicipite prevale in modo dimostrato: gli studi con ecografia non trovano differenze regionali tra gli esercizi (Zabaleta-Korta 2023, studio 2025). La differenza documentata è un'altra: con braccio davanti (Scott, spider) lavorano di più brachiale e brachioradiale (Kobayashi 2026)."
   },
   {
    "nome": "Curl Zottman",
