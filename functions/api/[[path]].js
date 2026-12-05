@@ -47,7 +47,7 @@ const LIMITS = {
   push_u:   [20_000, 864e5],      // documenti salvati per utente al giorno
   req_u:    [600, 3600e3],        // richieste di sincronizzazione per utente all'ora
 };
-const KINDS = new Set(['w', 'plan', 'mobx', 'pres', 'bk', 'qr']);  // bk = backup della scheda (max 2, nel documento), qr = report trimestrale
+const KINDS = new Set(['w', 'plan', 'mobx', 'pres', 'bk', 'qr', 'ui']);  // bk = backup della scheda (max 2, nel documento), qr = report trimestrale, ui = popup già visti (tutorial, novità, questionario, revisione muscoli)
 const GOOGLE_ISS = new Set(['accounts.google.com', 'https://accounts.google.com']);
 
 export async function onRequest({ request, env }) {
