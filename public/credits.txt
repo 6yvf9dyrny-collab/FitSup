@@ -1,0 +1,56 @@
+FitSup: crediti e licenze
+=========================
+
+Questo file raccoglie le attribuzioni degli autori e le licenze dei materiali di terze parti usati in FitSup (sito, app Android e app iPhone).
+
+
+1. Mappa anatomica dei muscoli
+------------------------------
+
+Immagini: fronte.png, retro.png e le maschere dei singoli muscoli nella cartella «corpo».
+
+Ricavate in Blender dal modello anatomico:
+  Z-Anatomy – The libre 3D atlas of anatomy
+  https://github.com/Z-Anatomy/Models-of-human-anatomy
+  Licenza: Creative Commons Attribuzione – Condividi allo stesso modo 4.0 (CC BY-SA 4.0)
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+Z-Anatomy deriva a sua volta da:
+  BodyParts3D, © The Database Center for Life Science (DBCLS)
+  https://lifesciencedb.jp/bp3d/
+  Licenza: Creative Commons Attribuzione – Condividi allo stesso modo 2.1 Giappone (CC BY-SA 2.1 JP)
+  https://creativecommons.org/licenses/by-sa/2.1/jp/
+
+Modifiche di FitSup: inquadratura di fronte e retro, rendering, colori e una maschera per ogni gruppo muscolare. Le immagini della mappa sono distribuite con la stessa licenza: CC BY-SA 4.0.
+
+
+2. Font
+-------
+
+Bebas Neue, © 2010 Dharma Type (https://dharmatype.com)
+  Licenza: SIL Open Font License, versione 1.1
+  https://openfontlicense.org
+  File preso da Google Fonts (https://fonts.google.com/specimen/Bebas+Neue), sottoinsieme latino.
+
+
+3. Librerie dell'app Android
+----------------------------
+
+AndroidX Core e AndroidX WebKit, © The Android Open Source Project
+  Licenza: Apache License 2.0
+  https://www.apache.org/licenses/LICENSE-2.0
+
+
+4. Strumenti
+------------
+
+Blender (https://www.blender.org), usato per preparare le immagini della mappa. Le immagini prodotte con Blender non sono soggette alla sua licenza.
+
+
+5. Database degli esercizi
+--------------------------
+
+Il database degli esercizi e l'attribuzione dei muscoli sono compilati da FitSup a partire dalla letteratura scientifica (studi di elettromiografia, risonanza magnetica ed ecografia, testi di anatomia). Non riproducono database di terze parti.
+
+
+Tutto il resto dell'app (codice, testi, logo e icone) è di FitSup.

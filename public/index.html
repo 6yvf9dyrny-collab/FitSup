@@ -591,6 +591,7 @@ html[data-theme=light] #rest.show{box-shadow:0 10px 30px rgba(0,0,0,.15),0 0 0 1
 .mlist2 li.sel{border-color:var(--acc);background:var(--acc-soft)}
 .avlb{display:block;font-size:var(--t-s)}.avin{display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 10px;font:inherit;font-size:16px}
 .xtadd{display:block;width:100%;margin:var(--s3) 0}.xtsug{margin-top:6px}.xtb{display:inline-block;font-size:var(--t-xs,11px);font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:1px 7px;border-radius:999px;background:var(--acc,#7dff5a);color:#0b1407;margin-right:6px;vertical-align:middle}
+.crtx{font-size:var(--t-s);line-height:1.45;margin:0 0 var(--s3);max-height:60vh;overflow:auto;overflow-wrap:anywhere}.crtx h3{font-size:var(--t-m);margin:var(--s3) 0 4px;color:var(--acc)}.crtx .crt{display:none}.crtx p{margin:0 0 6px}.crtx .cri{margin:-4px 0 6px 12px;color:var(--mut,#b7c2b7)}.crtx a{color:var(--acc)}
 .avl{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s2) 0 var(--s3)}
 .fzb{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}.fzv{margin:var(--s1) 0 var(--s2)}.fzv .linkb{margin-left:4px}
 .mrev{list-style:none;padding:0;margin:var(--s3) 0 0}.mrev li{padding:var(--s2) 0;border-top:1px solid var(--line)}.mrev .chips{padding:var(--s1) 0 0}.mrall{margin-top:var(--s2)}
@@ -1879,6 +1880,17 @@ document.addEventListener('click',function(ev){var t=ev.target;if(!t.closest||!t
   var s5=ITEMS[AVSRC];cfmClose();if(!s5)return;var ex5=s5.vars.filter(function(v){return fold(v.l)==fold(v4)})[0];avAdd(AVSRC,ex5?ex5.l:v4,ex5?'':(guess(v4)!='Altro'?guess(v4):s5.mu));return}
 });
 document.addEventListener('keydown',function(ev){if(ev.key=='Enter'&&ev.target&&ev.target.id=='avTxt'){ev.preventDefault();var b=document.querySelector('#cfmBody [data-avc]');if(b)b.click()}});
+/* «Crediti e licenze» (Opzioni): mostra public/credits.txt, salvato anche per l'uso offline */
+function crOpen(){cfmOpen('Crediti e licenze','<p class="tg">Caricamento…</p>',null);
+ fetch('credits.txt').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var b=$('cfmBody');if(b)b.innerHTML='<div class="crtx">'+crHtml(t)+'</div><p><a class="linkb" href="credits.txt" target="_blank" rel="noopener">Apri il file credits.txt</a></p>'})
+ .catch(function(){var b=$('cfmBody');if(b)b.innerHTML='<p>Non riesco ad aprire i crediti adesso. Riprova con la connessione attiva.</p>'})}
+document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('[data-credits]'))crOpen()});
+/* testo semplice → titoli (riga sottolineata da === o ---), righe rientrate e link cliccabili */
+function crHtml(t){var L=t.replace(/\r/g,'').split('\n'),h='';
+ for(var i=0;i<L.length;i++){var l=L[i],nx=L[i+1]||'';if(/^[=-]{3,}$/.test(l))continue;
+  var x=esc(l.trim()).replace(/(https?:\/\/[^\s)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+  if(!l.trim())continue;if(/^[=-]{3,}$/.test(nx))h+=(i?'<h3>':'<h3 class="crt">')+x+'</h3>';else h+='<p'+(/^\s/.test(l)?' class="cri"':'')+'>'+x+'</p>'}
+ return h}
 /* «+ Aggiungi esercizio extra»: vale solo per oggi, la scheda non cambia. Parte con una serie vuota; serie x ripetizioni si ricavano da quelle fatte */
 function srCalc(sets){var r=[];(sets||[]).forEach(function(x){var n=parseInt(x.r,10);if(!x.skip&&n>0)r.push(n)});if(!r.length)return '';
  var lo=Math.min.apply(null,r),hi=Math.max.apply(null,r);return r.length+'x'+(lo==hi?lo:lo+'-'+hi)}
@@ -2872,7 +2884,7 @@ function renderSettings(){
   +'<p class="tg">'+(isNative()?'Sei nell’app FitSup: i promemoria arrivano anche con l’app chiusa.':'Nel browser i promemoria arrivano solo con l’app aperta. Per riceverli sempre usa il calendario del telefono o l’app FitSup per iPhone o Android.')+'</p>'
   +'<p class="msg" id="ntM"></p>'
   +(isNative()?'':'<p><button class="btns btnw" type="button" data-ics="1">Aggiungi i promemoria al calendario del telefono</button></p><p class="msg" id="icsM"></p>')
-  +'<h2>Crediti</h2><p class="tg">Mappa dei muscoli: modello anatomico <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (CC BY-SA 4.0), derivato da BodyParts3D © The Database Center for Life Science (CC BY-SA 2.1 JP). Le immagini della mappa sono distribuite con licenza CC BY-SA 4.0. Font dei titoli: Bebas Neue © Dharma Type (SIL Open Font License 1.1).</p>'
+  +'<h2>Crediti e licenze</h2><p class="tg">Autori e licenze dei materiali di terze parti: mappa anatomica Z-Anatomy, font, librerie.</p><div class="ptool"><button class="btns" type="button" data-credits="1">Crediti e licenze</button></div>'
   +'<h2>Account</h2>';
  var f=$('impFileIn');if(f)f.onchange=function(){impFile(this.files&&this.files[0]);this.value=''};
  var bf=$('bkFileIn');if(bf)bf.onchange=function(){bkFile(this.files&&this.files[0]);this.value=''};
