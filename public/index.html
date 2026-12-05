@@ -298,6 +298,11 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .mck{display:flex;gap:var(--s3);align-items:center;min-height:var(--hit);padding:var(--s2) 0;border-bottom:1px solid var(--line)}.mck input{width:22px;height:22px;flex:none;accent-color:var(--acc)}
 .mck small{display:block}.mrow small{display:block;font-weight:400;color:var(--mute);font-size:var(--t-s)}.mrow{padding-top:var(--s2);padding-bottom:var(--s2)}
 .mox summary{cursor:pointer;min-height:var(--hit);display:flex;align-items:center;font-weight:700;color:var(--acc)}
+.mhero{background:var(--card);border:1px solid var(--acc);border-radius:var(--r-card);padding:var(--s3);margin:var(--s2) 0 var(--s4,24px)}.mhero.done{opacity:.85}.mht{display:block;font-size:var(--t-l,20px);margin:2px 0}.mhero p{margin:2px 0 var(--s2)}.mhb{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s1)}.mchip{font-size:var(--t-s);padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+.mday{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s2) var(--s3);margin:var(--s2) 0;color:var(--ink);font:inherit;cursor:pointer}.mday .mdt{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2)}.mday small{display:block;margin-top:var(--s1)}.mday.off{opacity:.7}
+.mrt{display:flex;gap:var(--s2);overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px var(--s2);-webkit-overflow-scrolling:touch}.mrc{flex:0 0 148px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s3);text-align:left;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px}.mrc i{font-style:normal;font-size:26px;line-height:1}.mrc small{color:var(--mute);font-size:var(--t-s)}
+.mown{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s2) var(--s3);margin:var(--s3) 0}.mown>summary{cursor:pointer;min-height:var(--hit);display:flex;align-items:center;justify-content:space-between;gap:var(--s2);list-style:none}.mown>summary::-webkit-details-marker{display:none}.mown>summary::after{content:'▾';color:var(--acc)}.mown[open]>summary::after{content:'▴'}.mown>summary small{display:block;font-weight:400}.mown .mi{background:transparent}
 .mckw{border-bottom:1px solid var(--line);padding-bottom:var(--s1)}.mckw .mck{border-bottom:0}
 .mhow{font-size:var(--t-s);margin-top:var(--s1)}.mhow summary{cursor:pointer;color:var(--acc);font-weight:600;display:inline-block;padding:2px 0;list-style:none}.mhow summary::-webkit-details-marker{display:none}.mhow summary::after{content:' ▾'}.mhow[open] summary::after{content:' ▴'}.mhow p,.mhow ul{margin:var(--s1) 0}.mhow ul{padding-left:1.2em}
 .mbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s2) var(--s3);margin:var(--s2) 0 var(--s3)}.mbox>summary{cursor:pointer;min-height:var(--hit);display:flex;align-items:center;list-style:none}.mbox>summary::-webkit-details-marker{display:none}.mbox>summary>span>b{display:block}.mbox.done{border-color:var(--acc)}
@@ -1236,10 +1241,10 @@ function mobRunHtml(k,list,min){var dn=mokGet(k),n=list.filter(function(x){retur
     +(x.per&&x.per.length?'<small class="tg">Per '+esc(x.per.join(', '))+'</small>':'')+'</span></label>'
     +(hs?'<button class="btns mtm" type="button" data-mtm="'+hs+'" aria-label="Timer di '+hs+' secondi: '+esc(x.n)+'">▶ '+hs+' s</button>':'')+mobHow(x)+'</li>'}).join('')+'</ul>'}}
 document.addEventListener('change',function(ev){var c=ev.target;if(!c.matches||!c.matches('[data-mok]'))return;
- mokSet(c.getAttribute('data-mok'),c.value,c.checked);var li=c.closest('.mrun');if(li)li.classList.toggle('ok',c.checked);
+ mokSet(c.getAttribute('data-mok'),c.value,c.checked);if(c.closest('#cfm'))mobToday();var li=c.closest('.mrun');if(li)li.classList.toggle('ok',c.checked);
  var bx=c.closest('[data-mbox]');if(!bx)return;var all=bx.querySelectorAll('[data-mok]'),n=0;all.forEach(function(x){if(x.checked)n++});
  var sp=bx.querySelector('[data-mcnt]');if(sp)sp.textContent=mobCntTxt(n,all.length)+' · circa '+sp.getAttribute('data-min')+' min';
- bx.classList.toggle('done',n==all.length);if(n==all.length&&bx.hasAttribute('data-auto'))setTimeout(function(){bx.open=false},600)});
+ bx.classList.toggle('done',n==all.length);if(!c.closest('#cfm')&&c.closest('#gMob'))renderMob();if(n==all.length&&bx.hasAttribute('data-auto'))setTimeout(function(){bx.open=false},600)});
 /* timer delle tenute: uno alla volta, un secondo tocco lo ferma; alla fine suona e vibra */
 var MTM={b:null,end:0,t:0,s:0};
 function mtmStop(){if(MTM.t)clearInterval(MTM.t);MTM.t=0;if(MTM.b){MTM.b.textContent='▶ '+MTM.s+' s';MTM.b.classList.remove('on')}MTM.b=null}
@@ -1257,30 +1262,43 @@ function mobToday(){var a=$('gMob'),c=$('gCool');if(!a||!c)return;a.innerHTML=''
    +r.h+'<p class="tg"><button class="linkb" type="button" data-mobs="'+cur.idx+'">Cambia esercizi</button></p></details>'}}
  var cl=mobCool(s);if(cl.length){var r2=mobRunHtml(k+'post',cl,mobMinL(cl));
   c.innerHTML='<details class="mbox'+(r2.all?' done':'')+'" data-mbox="1"><summary><span><b>Dopo: defaticamento</b> <span class="tg">facoltativo · '+r2.cnt+'</span></span></summary>'
-   +'<p class="tg">Allungamenti lenti a fine seduta: respira con calma e resta dove senti un allungamento leggero, senza dolore.</p>'+r2.h+'</details>'}}
+   +'<p class="tg">Allungamenti lenti a fine seduta: respira con calma e resta dove senti un allungamento leggero, senza dolore.</p>'+r2.h+'</details>'}renderMob()}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#pgBody [data-mobs]');if(!b)return;ev.preventDefault();mobDayForm(+b.getAttribute('data-mobs'),cur.plan)});
 
+/* pagina Mobilità: in cima la mobilità di oggi, poi i giorni della scheda, le routine «quando vuoi» e i tuoi esercizi (a tendina) */
+var MOBOWN=false;
+function mobChips(l){return '<span class="mchips">'+l.map(function(x){return '<span class="mchip">'+esc(x.n)+'</span>'}).join('')+'</span>'}
+function mobRtIco(n){return /defatic/i.test(n)?'🧘':/riscald/i.test(n)?'🔥':/mattin/i.test(n)?'🌅':/scrivan|postur/i.test(n)?'💻':'🤸'}
+function mobHeroHtml(){
+ var pid=prog(cur.plan)?cur.plan:ACT,p=prog(pid),si=pid==cur.plan?cur.idx:0,s=p&&p.sessions[si];if(!s||!s.ex.length)return '';
+ if(!mobOn(s))return '<div class="mhero"><span class="tg">Mobilità di oggi</span><b class="mht">'+esc(s.label)+'</b><p class="tg">Senza mobilità.</p><div class="mhb"><button class="btnp" type="button" data-mobs="'+si+'" data-mpid="'+esc(pid)+'">Attiva</button></div></div>';
+ var d=mobDay(s),dn=mokGet(pid+':'+si+':pre'),n=d.filter(function(x){return dn[nk(x.n)]}).length,all=d.length&&n==d.length;
+ return '<div class="mhero'+(all?' done':'')+'"><span class="tg">Mobilità di oggi</span><b class="mht">'+esc(s.label)+'</b>'
+  +'<p class="tg">'+(d.length?(all?'✓ Fatta · ':n?n+' di '+d.length+' fatti · ':d.length+' esercizi · ')+'circa '+mobMinL(d)+' min':'Nessun esercizio scelto')+'</p>'+(d.length?mobChips(d):'')
+  +'<div class="mhb">'+(d.length?'<button class="btnp" type="button" data-mrun="'+si+'" data-mpid="'+esc(pid)+'">'+(all?'Rivedi':n?'Continua':'Inizia')+'</button>':'')+'<button class="btns" type="button" data-mobs="'+si+'" data-mpid="'+esc(pid)+'">Cambia esercizi</button></div></div>'}
 function mobDaysHtml(){
- var p=prog(ACT);if(!p||!p.sessions.length)return '';var h='';
- p.sessions.forEach(function(s,i){var on=mobOn(s),d=mobDay(s);
-  h+='<li class="mi"><div class="mt"><b>'+esc(s.label)+'</b><span class="tg">'+(!on?'Senza mobilità':(d.length?esc(d.map(function(x){return x.n}).join(' · '))+' · circa '+mobMinL(d)+' min':'Nessun esercizio scelto'))+(on&&!Array.isArray(s.mobi)&&d.length?' <i>(consigliati in automatico)</i>':'')+'</span></div>'
-   +'<span class="ma"><button class="btns" type="button" data-mobs="'+i+'">'+(on?'Scegli esercizi':'Attiva')+'</button></span></li>'});
- return '<h2>Mobilità di ogni giorno</h2><p class="tg">Prima di ogni allenamento, in base agli esercizi del giorno. La trovi in Oggi sopra gli esercizi, da spuntare.</p><ol class="mlist">'+h+'</ol>';
+ var p=prog(ACT);if(!p||!p.sessions.length)return '';
+ return '<h2>Ogni giorno</h2><p class="tg">In base agli esercizi del giorno. Tocca un giorno per scegliere.</p>'+p.sessions.map(function(s,i){var on=mobOn(s),d=mobDay(s);
+  return '<button class="mday'+(on?'':' off')+'" type="button" data-mobs="'+i+'"><span class="mdt"><b>'+esc(s.label)+'</b><span class="tg">'+(!on?'Senza mobilità · Attiva ›':d.length?'circa '+mobMinL(d)+' min ›':'Nessun esercizio ›')+'</span></span>'
+   +(on&&d.length?mobChips(d):'')+(on&&!Array.isArray(s.mobi)&&d.length?'<small class="tg">Consigliati in automatico</small>':'')+'</button>'}).join('');
 }
 function renderMob(){
- var host=$('mobBody');if(!host)return;var a=MOBX.U,h=mobDaysHtml();
- if(MOBR.length){h+='<h2>Routine da fare quando vuoi</h2><p class="tg">Per i giorni di riposo, al mattino o in una pausa: si fanno da sole, fuori dalla scheda.</p><ol class="mlist">'
-  +MOBR.map(function(r,i){var l=r.esercizi.map(mobFind);return '<li class="mi"><div class="mt"><b>'+esc(r.nome)+'</b><span class="tg">'+l.length+' esercizi · circa '+mobMinL(l)+' min</span><div class="tg">'+esc(r.descrizione)+'</div></div><span class="ma"><button class="btns" type="button" data-mfree="'+i+'">Inizia</button></span></li>'}).join('')+'</ol>'}
- h+='<h2>I tuoi esercizi</h2><p class="tg">Hanno la precedenza nei consigli di ogni giorno, con le tue dosi e note · '+a.length+' eserciz'+(a.length==1?'io':'i')+'</p>';
- if(MMSG){h+='<div class="msg" role="status">'+esc(MMSG)+'</div>';MMSG=''}
+ var host=$('mobBody');if(!host)return;var a=MOBX.U,h=mobHeroHtml()+mobDaysHtml();
+ if(MOBR.length)h+='<h2>Quando vuoi</h2><p class="tg">Per i giorni di riposo, al mattino o in una pausa.</p><div class="mrt">'
+  +MOBR.map(function(r,i){var l=r.esercizi.map(mobFind);return '<button class="mrc" type="button" data-mfree="'+i+'"><i aria-hidden="true">'+mobRtIco(r.nome)+'</i><b>'+esc(r.nome)+'</b><small>'+l.length+' esercizi · '+mobMinL(l)+' min</small></button>'}).join('')+'</div>';
+ var msg='';if(MMSG){msg='<div class="msg" role="status">'+esc(MMSG)+'</div>';MMSG='';MOBOWN=true}
+ h+='<details class="mown"'+(MOBOWN?' open':'')+'><summary><span><b>I tuoi esercizi</b><small class="tg">'+a.length+' eserciz'+(a.length==1?'io':'i')+' · hanno la precedenza nei consigli, con le tue dosi e note</small></span></summary>'+msg;
  if(!a.length)h+='<p class="tg">Nessun esercizio tuo: i consigli usano il database. Aggiungine uno qui sotto.</p>';
  h+='<ol class="mlist">'+a.map(function(x,i){return '<li class="mi"><span class="mn" aria-hidden="true">'+(i+1)+'</span><div class="mt"><b>'+esc(x.n)+'</b><span class="tg">'+esc([x.d,x.a,mobTipo(x)=='dopo'?'meglio a fine seduta':''].filter(Boolean).join(' · '))+'</span>'+(x.h?'<div class="tg">'+esc(x.h)+'</div>':'')+mobHow(x)+'</div><span class="ma">'
   +'<button class="btns" type="button" data-mup="'+i+'" aria-label="Sposta su: '+esc(x.n)+'"'+(i?'':' disabled')+'>↑</button><button class="btns" type="button" data-mdn="'+i+'" aria-label="Sposta giù: '+esc(x.n)+'"'+(i<a.length-1?'':' disabled')+'>↓</button>'
   +'<button class="btns" type="button" data-med="'+i+'">Modifica</button><button class="btns" type="button" data-mrm="'+i+'">Togli</button></span></li>'}).join('')+'</ol>';
- h+='<div class="mfoot"><button class="btnp" type="button" data-mnew="1">＋ Aggiungi esercizio</button>'+(MOBR.length?'<button class="btns" type="button" data-mrt="1">Aggiungi da una routine</button>':'')+(MOBX.t?'<button class="btns" type="button" data-mres="1">Ripristina gli esercizi di base</button>':'')+'</div>';
- h+='<p class="tg">Prima dei carichi usa mobilità attiva e movimenti dinamici; gli allungamenti statici lunghi lasciali al defaticamento. Dopo la mobilità fai 2-3 serie di riscaldamento progressive sul primo esercizio. Se hai fastidio ai lombari, aggiungi 1x8 di cat-camel prima di stacchi e iperestensioni.</p>';
+ h+='<div class="mfoot"><button class="btnp" type="button" data-mnew="1">＋ Aggiungi esercizio</button>'+(MOBR.length?'<button class="btns" type="button" data-mrt="1">Aggiungi da una routine</button>':'')+(MOBX.t?'<button class="btns" type="button" data-mres="1">Ripristina gli esercizi di base</button>':'')+'</div></details>';
+ h+='<details class="mown mtips"><summary><span><b>Consigli</b></span></summary><p class="tg">Prima dei carichi usa mobilità attiva e movimenti dinamici; gli allungamenti statici lunghi lasciali al defaticamento. Dopo la mobilità fai 2-3 serie di riscaldamento progressive sul primo esercizio. Se hai fastidio ai lombari, aggiungi 1x8 di cat-camel prima di stacchi e iperestensioni.</p></details>';
  host.innerHTML=h;
 }
+/* mobilità del giorno come lista guidata: le spunte sono le stesse di Oggi */
+function mobDayRun(si,pid){var p=prog(pid),s=p&&p.sessions[si];if(!s)return;var d=mobDay(s),x=mobRunHtml(pid+':'+si+':pre',d,mobMinL(d));
+ cfmOpen('Mobilità di «'+s.label+'»','<div data-mbox="1"><p class="tg">'+x.cnt+'</p>'+x.h+'</div>',function(){});$('cfmOk').textContent='Chiudi';$('cfmNo').style.display='none'}
 function mobForm(g,i,err,v){
  var x=v||(i>=0?MOBX.U[i]:{n:'',d:'',h:'',a:''});
  cfmOpen(i>=0?'Modifica esercizio':'Nuovo esercizio di mobilità',(err?'<p class="warn">'+esc(err)+'</p>':'')
@@ -1322,7 +1340,8 @@ function onMob(ev){
  var t=ev.target,b,a=MOBX.U;
  if(t.closest('[data-mrt]')){mobRoutines();return}
  if(b=t.closest('[data-mfree]')){mobFree(+b.getAttribute('data-mfree'));return}
- if(b=t.closest('[data-mobs]')){mobDayForm(+b.getAttribute('data-mobs'));return}
+ if(b=t.closest('[data-mrun]')){mobDayRun(+b.getAttribute('data-mrun'),b.getAttribute('data-mpid'));return}
+ if(b=t.closest('[data-mobs]')){mobDayForm(+b.getAttribute('data-mobs'),b.getAttribute('data-mpid')||ACT);return}
  if(b=t.closest('[data-mnew]')){mobForm('U',-1);return}
  if(b=t.closest('[data-med]')){mobForm('U',+b.getAttribute('data-med'));return}
  if(b=t.closest('[data-mup]')||t.closest('[data-mdn]')){var up=b.hasAttribute('data-mup'),i=+b.getAttribute(up?'data-mup':'data-mdn'),j=up?i-1:i+1;if(j<0||j>=a.length)return;
@@ -3355,6 +3374,7 @@ window.addEventListener('pagehide',function(){if(FORMLIVE)awSave()});
 renderProg();renderTempi();
 buildUI();buildForm();buildReg();renderReg();
 renderMob();renderMobSug();
+(function(){var mb=$('mobBody');if(mb)mb.addEventListener('toggle',function(ev){var d=ev.target;if(d.classList&&d.classList.contains('mown')&&!d.classList.contains('mtips'))MOBOWN=d.open},true)})();
 ['mobSug','mobBody'].forEach(function(id){var el=$(id);if(el){el.addEventListener('click',onMob);el.addEventListener('change',onMobChange);if(id=='mobSug')el.addEventListener('toggle',function(ev){if(ev.target.classList&&ev.target.classList.contains('msug'))MSG2.open=ev.target.open},true)}});
 /* chiede al browser di non cancellare i dati quando manca spazio o il sito non viene aperto per giorni */
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(function(p){if(!p)return navigator.storage.persist()}).catch(function(){})}catch(e){}
@@ -3375,12 +3395,12 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    La campanella in Scheda raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
  {v:'2026-12-c',d:'2026-12-06',it:[
-  ['🤸','Mobilità da spuntare in Oggi','Sopra gli esercizi trovi la mobilità del giorno: spunta quelli fatti e usa il timer per le tenute.'],
+  ['🤸','Mobilità da spuntare','In Oggi sopra gli esercizi, o in Mobilità con «Inizia»: spunta quelli fatti e usa il timer per le tenute.'],
   ['🎯','Consigli dagli esercizi','La mobilità parte dagli esercizi della scheda (squat → caviglie e anche, lento avanti → spalle) ed è accesa per ogni giorno.'],
   ['🧘','Defaticamento a fine seduta','Sotto gli esercizi, facoltativo: gli allungamenti si fanno dopo, non più prima dei carichi.'],
   ['📖','Come si fa','Tocca «Come si fa» sotto ogni esercizio di mobilità per leggere come eseguirlo.'],
   ['🌅','Routine quando vuoi','In Mobilità: routine per i giorni di riposo, il mattino o la scrivania, con spunte e timer.'],
-  ['📋','Un solo elenco','In Mobilità «I tuoi esercizi» prende il posto di Upper e Lower; la durata si calcola dalle dosi.']]},
+  ['📋','Mobilità rinnovata','La pagina Mobilità ha la mobilità di oggi in cima e un solo elenco «I tuoi esercizi» al posto di Upper e Lower; la durata si calcola dalle dosi.']]},
  {v:'2026-12-b',d:'2026-12-05',it:[
   ['💪','Mappa dei muscoli a due livelli','Tocca un gruppo nella mappa per vedere i suoi capi e sotto-muscoli (bicipiti, petto, schiena, gambe…) e quante serie fa ognuno.'],
   ['🧬','Muscoli rivisti con le ricerche','Muscolo principale e secondari rivisti sugli studi scientifici; i secondari contano mezza serie.'],
