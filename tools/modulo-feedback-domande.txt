@@ -1,0 +1,180 @@
+FitSup · Il tuo parere — domande e risposte (proposta con una pagina per sezione)
+================================================================================
+
+Descrizione iniziale:
+Grazie per provare FitSup! Bastano circa 5 minuti. Le risposte servono solo a migliorare l'app
+e non sono collegate al tuo account. Le domande con * sono obbligatorie.
+
+Messaggio finale:
+Grazie! Il tuo parere ci aiuta a migliorare FitSup. 💪
+
+(*) = obbligatoria     [ ] = scelta multipla (una risposta)     ___ = testo libero
+
+
+1. CHI SEI
+----------
+Nome e cognome (facoltativo)  ___
+   Nota: Non è obbligatorio: puoi lasciarlo vuoto e rispondere in forma anonima.
+
+Su cosa usi FitSup? (*)
+   [ ] App Android
+   [ ] App iPhone
+   [ ] Sito sul telefono
+   [ ] Sito sul computer
+   [ ] Altro: ___
+
+Da quanto tempo la usi? (*)
+   [ ] Meno di una settimana
+   [ ] 1–4 settimane
+   [ ] Più di un mese
+
+Quante volte ti alleni a settimana?
+   [ ] 1–2
+   [ ] 3–4
+   [ ] 5 o più
+
+
+2. IMPRESSIONE GENERALE
+-----------------------
+Nel complesso, quanto ti piace FitSup? (*)
+   Scala 1–5   (1 = Per niente, 5 = Moltissimo)
+
+Quanto è facile da usare? (*)
+   Scala 1–5   (1 = Difficile, 5 = Facilissima)
+
+Quanto si legge bene sul telefono (testi, tasti, colori)? (*)
+   Scala 1–5   (1 = Male, 5 = Benissimo)
+
+Il tutorial iniziale ti è stato utile?
+   [ ] Sì
+   [ ] In parte
+   [ ] No
+   [ ] Non l'ho visto / l'ho saltato
+
+
+3. OGGI  (nuova)
+----------------
+Quanto è comodo registrare le serie (chili, ripetizioni, ✓)?
+   Scala 1–5   (1 = Scomodo, 5 = Comodissimo)
+
+Il timer di recupero ti è utile?
+   [ ] Molto
+   [ ] Abbastanza
+   [ ] Poco
+   [ ] Non l'ho usato
+
+Il riepilogo che compare dopo aver salvato l'allenamento ti è utile?
+   [ ] Molto
+   [ ] Abbastanza
+   [ ] Poco
+   [ ] Non l'ho visto
+
+Cosa cambieresti in Oggi?  ___
+
+
+4. SCHEDA  (nuova)
+------------------
+Come hai creato la tua scheda?
+   [ ] Da un modello pronto
+   [ ] Da zero
+   [ ] Importata da un file o da un testo
+   [ ] Non l'ho ancora creata
+
+Quanto è facile modificarla (giorni, esercizi, serie)?
+   Scala 1–5   (1 = Difficile, 5 = Facilissimo)
+
+La mappa dei muscoli ti è utile?
+   [ ] Molto
+   [ ] Abbastanza
+   [ ] Poco
+   [ ] Non l'ho usata
+
+Cosa cambieresti in Scheda?  ___
+
+
+5. PROGRESSI  (nuova)
+---------------------
+Il calendario (allenato, saltato, previsto, riposo) è chiaro?
+   Scala 1–5   (1 = Per niente, 5 = Chiarissimo)
+
+I grafici e i miglioramenti degli esercizi ti sono utili?
+   [ ] Molto
+   [ ] Abbastanza
+   [ ] Poco
+   [ ] Non li ho visti
+
+Cosa cambieresti in Progressi?  ___
+
+
+6. MOBILITÀ  (nuova)
+--------------------
+Fai la routine di mobilità prima di allenarti?
+   [ ] Sempre
+   [ ] A volte
+   [ ] Mai
+
+Quanto ti è utile la sezione Mobilità?
+   Scala 1–5   (1 = Per niente, 5 = Moltissimo)
+
+Cosa cambieresti in Mobilità?  ___
+
+
+7. OPZIONI  (nuova)
+-------------------
+Quale colore dell'app preferisci?   (spostata qui da «Le funzioni»)
+   [ ] Verde
+   [ ] Blu
+   [ ] Arancio
+   [ ] Viola
+   [ ] Grigio
+   [ ] Non li ho provati
+
+E il tema?   (spostata qui da «Le funzioni»)
+   [ ] Scuro
+   [ ] Chiaro
+   [ ] Automatico
+
+Hai attivato i promemoria degli allenamenti?
+   [ ] Sì, e arrivano
+   [ ] Sì, ma non arrivano
+   [ ] No
+
+Hai aggiunto FitSup alla schermata Home del telefono?
+   [ ] Sì
+   [ ] No
+   [ ] Non sapevo si potesse
+
+Cosa cambieresti in Opzioni?  ___
+
+
+8. PROBLEMI
+-----------
+Hai trovato errori o qualcosa che non funziona? (*)
+   [ ] Sì
+   [ ] No
+
+Se sì, raccontaci cosa è successo  ___
+   Nota: Cosa stavi facendo, cosa è successo e cosa ti aspettavi.
+         Se hai uno screenshot, mandacelo pure in chat.
+
+Che telefono usi?  ___
+   Nota: Per esempio «Samsung Galaxy S23» o «iPhone 15». Facoltativo.
+
+
+9. IDEE E SUGGERIMENTI
+----------------------
+Cosa ti piace di più?  ___
+
+Cosa manca o cosa cambieresti?  ___
+
+Quanto consiglieresti FitSup a un amico che si allena? (*)
+   Scala 0–10   (0 = Per niente, 10 = Sicuramente)
+
+Vuoi essere ricontattato? Lascia la tua email  ___
+   Nota: Facoltativo: solo se ti va di aiutarci con altre prove.
+
+
+--------------------------------------------------------------------------------
+Tolta rispetto alla versione attuale:
+- Pagina «Le funzioni»: la griglia «Quanto ti è utile…» (9 funzioni × Molto utile / Utile /
+  Poco utile / Non l'ho usata). Le stesse funzioni ora hanno una domanda nella loro pagina.
