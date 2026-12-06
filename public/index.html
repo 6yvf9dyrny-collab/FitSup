@@ -572,7 +572,7 @@ html[data-theme=light] #rest.show{box-shadow:0 10px 30px rgba(0,0,0,.15),0 0 0 1
 .temaseg{margin-bottom:var(--s2)}
 
 /* ---------- Scheda: mappa dei muscoli ---------- */
-:root{--mapbase:#1A241A;--mapoff:#2F3A2F;--map:#22C912;--mu1:#CFEFC6;--mlow:#FFB020}html[data-color=arancio]{--mlow:#F2D000}html[data-theme=light]{--mapbase:#DCE5DA;--mapoff:#BFCBBC}
+:root{--mapbase:#1A241A;--mapoff:#2F3A2F;--map:#22C912;--mu1:#CFEFC6;--mlow:#FFB020}html[data-color=arancio]{--mlow:#F2D000}html[data-color=arancio][data-theme=light]{--mlow:#E0B000}html[data-theme=light]{--mapbase:#DCE5DA;--mapoff:#BFCBBC}
 #progBody .ptop [data-pmap].on{background:var(--acc-soft);border-color:color-mix(in srgb,var(--acc) 45%,transparent);color:var(--acc-tx)}
 .bmap{margin:var(--s2) 0 var(--s4)}
 .bmap .mapd{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bmap .mapd::-webkit-scrollbar{display:none}.bmap .mapd button{flex:none}
@@ -586,7 +586,7 @@ html[data-theme=light] #rest.show{box-shadow:0 10px 30px rgba(0,0,0,.15),0 0 0 1
 .bmsvg .mu2{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--acc) 55%,transparent))}
 .minfo{text-align:center;margin:var(--s2) 0;font-size:var(--t-s)}
 .mleg{display:flex;justify-content:center;gap:var(--s3);font-size:var(--t-s);color:var(--mute);flex-wrap:wrap}
-.mleg i.mu0{background:#D9D7D5}.mleg i,.mlist2 i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:#D9D7D5}
+.mleg i.mu0{background:#D9D7D5}html[data-theme=light] .mleg i.mu0{background:#B4B1AE}.mleg i,.mlist2 i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:#D9D7D5}
 .mleg i.mu1,.mlist2 i.mu1{background:var(--mlow)}.mleg i.mu2,.mlist2 i.mu2{background:var(--map)}
 .mleg3{margin:var(--s3) 0 var(--s1)}
 .chips.mlow{justify-content:center;margin:0 0 var(--s2)}.chips.mlow button{border-color:var(--mlow);background:color-mix(in srgb,var(--mlow) 14%,var(--card))}.chips.mlow b{font-variant-numeric:tabular-nums;margin-left:2px}
