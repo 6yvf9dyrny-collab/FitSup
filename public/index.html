@@ -378,6 +378,8 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .exe .row2{display:grid;grid-template-columns:1fr 1.4fr;gap:var(--s2)}
 /* il Peso ha accanto unità e tasto →: su telefono va su una riga intera, altrimenti il numero non si vede */
 .exe .row2{grid-template-columns:1fr}@media (min-width:700px){.exe .row2{grid-template-columns:1.4fr 1fr}}
+.fvrw{display:flex;gap:6px;align-items:stretch}.fvrw input{flex:1 1 auto;min-width:0}.fvrw button{flex:none}
+.vrkp{display:flex;align-items:center;gap:8px;margin:var(--s2) 0;font-size:var(--t-s)}.vrkp input{width:20px;height:20px;flex:none}
 .exe .wun{display:flex;gap:6px;align-items:stretch}.exe .wun input{flex:1 1 auto;width:auto;min-width:90px;font-variant-numeric:tabular-nums;padding-left:10px;padding-right:10px}.exe .wun select{flex:0 0 76px;width:76px!important;min-width:0}.exe .wun .wto{flex:0 0 44px}
 .vdet>summary{cursor:pointer;color:var(--acc-tx);font-size:var(--t-s);font-weight:600;min-height:32px;display:flex;align-items:center}
 .exe .rc{display:flex;gap:var(--s2)}.exe .rc button{flex:1;margin:0}
@@ -1043,8 +1045,20 @@ function fzCheck(tr){if(!EDITP||!DRAFT)return;var e=DRAFT.sessions[+tr.getAttrib
    +'<div class="fzb"><button class="btnp" type="button" data-fz="link">Collega come variante</button><button class="btns" type="button" data-fz="new">Crea nuovo esercizio</button></div>',null)}
 /* variante predefinita: quella con cui l'esercizio parte in Oggi (senza: l'ultima usata) */
 function vrSel(e){var vs=parseVars(e._vt!==undefined?e._vt:varsToText(e.vars),e);if(e.vr&&!vs.some(function(v){return v.l==e.vr}))delete e.vr;
- return '<select data-fvr="1"><option value="">'+(vs.length?'Nessuna: l’ultima usata':'Nessuna (aggiungi le varianti qui sotto)')+'</option>'+vs.map(function(v){return '<option'+(v.l==e.vr?' selected':'')+'>'+esc(v.l)+'</option>'}).join('')+'</select>'}
+ return '<select data-fvr="1"><option value="">'+(vs.length?'Nessuna: l’ultima usata':'Nessuna (aggiungi le varianti qui sotto)')+'</option>'+vs.map(function(v){return '<option'+(v.l==e.vr?' selected':'')+'>'+esc(v.l)+'</option>'}).join('')+'<option value="__new">✏️ Scrivi una variante…</option></select>'}
+/* «Scrivi una variante…» in Scheda: una casella al posto dell'elenco; la variante va tra quelle dell'esercizio e diventa la predefinita */
+function fvrEx(tr){return DRAFT.sessions[+tr.getAttribute('data-i')].ex[+tr.getAttribute('data-j')]}
+function fvrAdd(tr){var e=fvrEx(tr),x=tr.querySelector('.fvrin'),v=x?x.value.trim():'';if(!v){if(x)x.focus();return}
+ v=v.charAt(0).toUpperCase()+v.slice(1);var vs=parseVars(e._vt!==undefined?e._vt:varsToText(e.vars),e),ex=vs.filter(function(q){return fold(q.l)==fold(v)})[0];
+ if(ex)v=ex.l;else vs.push({l:v,mu:guess(v)!='Altro'?guess(v):(e.mu||'Altro')});
+ e._vt=varsToText(vs);e._vcustom=1;e.vr=v;delete e.lk;var fv=tr.querySelector('.fzv');if(fv)fv.remove();
+ var vi=tr.querySelector('input[data-f=vars]');if(vi)vi.value=e._vt;tr.querySelector('.vrsel').innerHTML=vrSel(e);
+ var sm=tr.querySelector('.exs b');if(sm)sm.textContent=(e.name||'Nuovo esercizio')+' · '+v}
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('#progBody [data-fvra],#progBody [data-fvrx]');if(!t||!EDITP)return;var tr=t.closest('.exe');
+ if(t.hasAttribute('data-fvra'))fvrAdd(tr);else tr.querySelector('.vrsel').innerHTML=vrSel(fvrEx(tr))});
+document.addEventListener('keydown',function(ev){var t=ev.target;if(ev.key=='Enter'&&t&&t.classList&&t.classList.contains('fvrin')&&EDITP){ev.preventDefault();fvrAdd(t.closest('.exe'))}});
 document.addEventListener('change',function(ev){var el=ev.target;if(!el.matches||!el.matches('#progBody .exe select[data-fvr]')||!EDITP)return;var tr=el.closest('.exe'),e=DRAFT.sessions[+tr.getAttribute('data-i')].ex[+tr.getAttribute('data-j')];
+ if(el.value=='__new'){var sp=el.closest('.vrsel');sp.innerHTML='<span class="fvrw"><input class="fvrin" placeholder="es. presa larga, al multipower" autocomplete="off" aria-label="Nome della variante"><button class="btnp" type="button" data-fvra="1">Aggiungi</button><button class="btns" type="button" data-fvrx="1">Annulla</button></span>';sp.querySelector('.fvrin').focus();return}
  if(el.value)e.vr=el.value;else delete e.vr;delete e.lk;var fv=tr.querySelector('.fzv');if(fv)fv.remove();var sm=tr.querySelector('.exs b');if(sm)sm.textContent=(e.name||'Nuovo esercizio')+(e.vr?' · '+e.vr:'')});
 function fzApply(k){var x=FZ;FZ=null;cfmClose();if(!x||!DRAFT)return;var S=DRAFT.sessions[x.i],e=S&&S.ex[x.j];if(!e||(e.name||'').trim()!=x.v)return;var d=DBX[x.d];
  if(k=='new'){e._fz=fold(x.v);return}
@@ -2095,7 +2109,9 @@ function buildUI(){
   g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
   g.addEventListener('click',function(e){var d=e.target.closest('.slot.sw .del');if(d&&!d._go){e.stopImmediatePropagation();e.preventDefault();d._go=1;kill(d.closest('.slot'));setTimeout(function(){d._go=0},400)}},true);
  })();
- $('gForm').addEventListener('change',function(ev){var sel=ev.target.closest('select[data-vr]');if(!sel)return;var i=+sel.getAttribute('data-vr'),it=ITEMS[i],nv=sel.value,clash=ITEMS.some(function(x,j){return j!=i&&x.bk==it.bk&&x.vr==nv&&document.querySelector('.exc[data-i="'+j+'"]')});
+ $('gForm').addEventListener('change',function(ev){var sel=ev.target.closest('select[data-vr]');if(!sel)return;var i=+sel.getAttribute('data-vr'),it=ITEMS[i],nv=sel.value;
+  if(nv=='__new'){sel.value=it.vr;vrWrite(i);return}
+  var clash=ITEMS.some(function(x,j){return j!=i&&x.bk==it.bk&&x.vr==nv&&document.querySelector('.exc[data-i="'+j+'"]')});
   if(clash){sel.value=it.vr;msg('Questa variante è già presente in questo allenamento.');return}
   it.vr=nv;dirty=true;msg('');updMu(i);var l=document.querySelector('.exc[data-i="'+i+'"] .last');if(l)l.innerHTML=lastHtml(i)});
 }
@@ -2305,6 +2321,26 @@ document.addEventListener('click',function(ev){var t=ev.target;if(!t.closest||!t
   v4=v4.charAt(0).toUpperCase()+v4.slice(1);
   var s5=ITEMS[AVSRC];cfmClose();if(!s5)return;var ex5=s5.vars.filter(function(v){return fold(v.l)==fold(v4)})[0];avAdd(AVSRC,ex5?ex5.l:v4,ex5?'':(guess(v4)!='Altro'?guess(v4):s5.mu));return}
 });
+/* «Scrivi una variante…» nell'elenco Variante di Oggi: cambia la variante del blocco; se si vuole, la aggiunge alle varianti della scheda */
+var VRW=-1;
+function vrWrite(i){var it=ITEMS[i];if(!it)return;VRW=i;var pe=planExIn(cur.plan,it.bk);
+ cfmOpen('Scrivi una variante','<p class="tg">Per «'+esc(it.base)+'». Le serie già segnate restano.</p>'
+  +'<label class="avlb">Nome della variante<input id="vrTxt" class="avin" placeholder="es. presa larga, al multipower" autocomplete="off"></label>'
+  +(pe?'<label class="vrkp"><input type="checkbox" id="vrKeep" checked> Aggiungila alle varianti della scheda</label>':'')
+  +'<div class="pqb"><button class="btnp" type="button" data-vrc="1">Usa questa variante</button></div>',null);
+ setTimeout(function(){var x=$('vrTxt');if(x)x.focus()},350)}
+function vrApply(){var i=VRW,it=ITEMS[i],tx=$('vrTxt'),v=tx?tx.value.trim():'';if(!it)return;if(!v){if(tx)tx.focus();return}
+ v=v.charAt(0).toUpperCase()+v.slice(1);var keep=!!($('vrKeep')&&$('vrKeep').checked);
+ var ex=it.vars.filter(function(x){return fold(x.l)==fold(v)})[0];if(ex)v=ex.l;
+ if(ITEMS.some(function(x,j){return j!=i&&x.bk==it.bk&&x.vr==v&&document.querySelector('.exc[data-i="'+j+'"]')})){msg('Questa variante è già presente in questo allenamento.');return}
+ cfmClose();
+ if(!ex){var nv={l:v,mu:guess(v)!='Altro'?guess(v):it.mu},pe=keep?planExIn(cur.plan,it.bk):null;
+  if(pe){pe.vars=(pe.vars||[]).filter(function(x){return fold(x.l)!=fold(v)}).concat([nv]);savePlans();it.vars=pe.vars}
+  else it.vars=it.vars.concat([nv])}
+ it.vr=v;dirty=true;msg('');var sel=document.querySelector('select[data-vr="'+i+'"]');if(sel)sel.innerHTML=vrOpts(it);
+ updMu(i);var l=document.querySelector('.exc[data-i="'+i+'"] .last');if(l)l.innerHTML=lastHtml(i)}
+document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('#cfmBody [data-vrc]'))vrApply()});
+document.addEventListener('keydown',function(ev){if(ev.key=='Enter'&&ev.target&&ev.target.id=='vrTxt'){ev.preventDefault();vrApply()}});
 document.addEventListener('keydown',function(ev){if(ev.key=='Enter'&&ev.target&&ev.target.id=='avTxt'){ev.preventDefault();var b=document.querySelector('#cfmBody [data-avc]');if(b)b.click()}});
 /* «Crediti e licenze» (Opzioni): mostra public/credits.txt, salvato anche per l'uso offline */
 function crOpen(){cfmOpen('Crediti e licenze','<p class="tg">Caricamento…</p>',null);
@@ -2371,13 +2407,16 @@ function setEditUI(on){
  var s=on?SESS[editId]:null;
  $('gNote').innerHTML=s?'Stai modificando l’allenamento “'+esc(s.label)+'” del '+dL(s.date)+'. Puoi cambiare la data.'+(AW?' L’allenamento in corso ('+esc(AW.label||'seduta')+') è in pausa e riprende quando salvi o annulli.':'')+' <button class="btns" type="button" data-cancel="1">Annulla modifica</button>':'';
 }
-function cardHtml(i,open){
- var it=ITEMS[i],h='',n=it.ns!=null?it.ns:Math.max(slots(it.sr),it.sets.length),opts='<option value="">Standard</option>',has=!it.vr;
+/* opzioni dell'elenco «Variante» in Oggi: Standard, le varianti della scheda, quella in uso e, in fondo, «Scrivi una variante…» */
+function vrOpts(it){var opts='<option value="">Standard</option>',has=!it.vr;
  it.vars.forEach(function(v){if(v.l==it.vr)has=true;opts+='<option value="'+esc(v.l)+'"'+(v.l==it.vr?' selected':'')+'>'+esc(v.l)+'</option>'});
  if(!has)opts+='<option value="'+esc(it.vr)+'" selected>'+esc(it.vr)+'</option>';
+ return opts+'<option value="__new">✏️ Scrivi una variante…</option>'}
+function cardHtml(i,open){
+ var it=ITEMS[i],h='',n=it.ns!=null?it.ns:Math.max(slots(it.sr),it.sets.length),opts=vrOpts(it);
  var lh=lastHtml(i),ls=LASTV[i]||[];
  var sg=ssOf(it);h+='<details class="exc'+(sg?' ssg':'')+'" data-i="'+i+'"'+(open?' open':'')+'><summary>'+'<span class="drg" role="button" tabindex="0" aria-label="Trascina per spostare l’esercizio (o usa le frecce)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>'+'<span>'+(sg?'<span class="ssb">Superserie '+esc(sg)+'</span>':'')+(it.xt?'<span class="xtb">Extra</span>':'')+'<span class="exn">'+esc(it.base)+'</span><br><span class="tg" id="vsub'+i+'"></span>'+(function(){var pe=planExIn(cur.plan,it.bk)||planEx(it.bk)||{};return pe.note?'<span class="exnote">'+esc(pe.note)+'</span>':''})()+'</span><span class="cnt" id="cnt'+i+'">0/'+n+'</span></summary><div class="exb">'
-  +((it.vars.length||it.vr)?'<div class="vrow"><label>Variante <select data-vr="'+i+'">'+opts+'</select></label></div>':'')
+  +'<div class="vrow"><label>Variante <select data-vr="'+i+'">'+opts+'</select></label></div>'
   +'<div class="last">'+lh+'</div><div class="slots">';
  var pk=(planExIn(cur.plan,it.bk)||planEx(it.bk)||{}).kg||'';
  var un=unitOf(it),uu=uniOf(it);for(var j=0;j<n;j++)h+=slotHtml(j,it.sets[j]||{w:'',r:''},ls[j],kgAt(pk,j,n),0,un,uu);
@@ -3651,7 +3690,8 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Scheda raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
- {v:'2026-12-i',d:'2026-12-06',it:[
+ {v:'2026-12-j',d:'2026-12-06',it:[
+  ['✏️','Varianti scritte a mano','In Oggi, nell’elenco «Variante» di ogni esercizio, scegli «Scrivi una variante…»: puoi usarla solo oggi o aggiungerla alle varianti della scheda. Anche in Scheda, modificando un esercizio, «Variante predefinita» ha «Scrivi una variante…».'],
   ['📝','Questionario più corto','«Il tuo parere» (in Opzioni, «Rispondi al questionario») ora ha 3 pagine e si compila in 2 minuti, con domande aggiornate anche sulla nuova Mobilità.'],
   ['⏱️','Timer più stabile','Toccare il timer del recupero non fa più comparire o sparire la barra in basso: il timer resta fermo sotto il dito. Anche «Ripristina» segue la barra.'],
   ['🏆','Record in oro','In Progressi, se l’ultima volta di un esercizio è il tuo record, chili e «record» sono in oro; in oro anche i record nella «Storia» e nel riepilogo di fine allenamento. «Ripristina» ora è bianco, con una barra che mostra i 10 secondi.'],
