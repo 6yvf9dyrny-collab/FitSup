@@ -128,13 +128,14 @@ async function ping(req, env) {
   ).bind(ev, per, pl)));
   return json({ ok: true });
 }
-/* Totali del contatore in CSV, per il foglio Google (=IMPORTDATA). Serve la chiave STATS_KEY dell'ambiente Cloudflare
-   in ?key=...; senza chiave impostata o con chiave sbagliata risponde come un percorso inesistente.
+/* Totali del contatore in CSV, per il foglio Google (=IMPORTDATA). Serve la chiave in ?key=...: si controlla la sua impronta
+   SHA-256 con STATS_KEY_HASH (wrangler.toml), così la chiave non sta né nel codice né su Cloudflare.
+   Senza impronta impostata o con chiave sbagliata risponde come un percorso inesistente.
    Righe: riepilogo (oggi, settimana, mese), poi ultimi 60 giorni, 26 settimane e tutti i mesi, dal più recente. */
 const EV_NAME = { o: 'app aperta', t: 'allenamento salvato' };
 async function stats(url, env) {
   const key = url.searchParams.get('key') || '';
-  if (!env.STATS_KEY || !sameHex(key, env.STATS_KEY)) throw new HttpError(404, 'Percorso inesistente');
+  if (!env.STATS_KEY_HASH || !sameHex(await sha256(key), env.STATS_KEY_HASH)) throw new HttpError(404, 'Percorso inesistente');
   const { results } = await env.DB.prepare('SELECT ev, per, pl, n FROM stats').all();
   const tot = new Map();                                     // 'ev|per' -> { android, ios, web }
   for (const r of results) {
