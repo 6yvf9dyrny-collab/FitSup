@@ -279,7 +279,7 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .exl li{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3);border-top:1px solid var(--line)}.exl li:first-child{border-top:0}
 .book{margin:var(--s4) 0}
 .pdet{margin:var(--s4) 0}.pdet>summary{min-height:64px;padding:var(--s3) var(--s4);font-size:var(--t-m);display:flex;align-items:center}.pdet[open]>summary{border-bottom:1px solid var(--line);margin-bottom:var(--s3)}
-.pdet h2{font-size:20px;margin:var(--s4) 0 var(--s2)}.pdet .wkt th,.pdet .wkt td{padding:7px 10px;vertical-align:top}.pdet .wkt td:nth-child(2){white-space:nowrap}.pdet .wkt td:first-child{padding-left:27px;text-indent:-17px}@media(max-width:360px){.pdet .wkt th,.pdet .wkt td{padding:7px 6px}.pdet .wkt td:first-child{padding-left:23px}}.pdet .wkt td:last-child,.pdet .wkt th:last-child{text-align:center;width:1%}.wkt i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:1px}.wkt i.mu0{background:#D9D7D5}html[data-theme=light] .wkt i.mu0{background:#B4B1AE}.wkt i.mu1{background:var(--mlow)}.wkt i.mu2{background:var(--map)}
+.pdet h2{font-size:20px;margin:var(--s4) 0 var(--s2)}.pdet .wkt th,.pdet .wkt td{padding:7px 10px;vertical-align:top}.pdet .wkt td:nth-child(2){white-space:nowrap}.pdet .wkt td:first-child{padding-left:27px;text-indent:-17px}@media(max-width:360px){.pdet .wkt th,.pdet .wkt td{padding:7px 6px}.pdet .wkt td:first-child{padding-left:23px}}.pdet .wkt td:last-child,.pdet .wkt th:last-child{text-align:center;width:1%}.pdet .wkt td{white-space:nowrap}.pdet .wkt td:first-child{white-space:normal}.wkall{margin:0 0 var(--s2)}.wkok{margin:var(--s1) 0 var(--s2)}.tmpl{list-style:none;margin:var(--s2) 0;padding:0;border:1px solid var(--line);border-radius:var(--r)}.tmpl li{display:grid;grid-template-columns:1fr auto;column-gap:8px;padding:8px 10px;border-top:1px solid var(--line)}.tmpl li:first-child{border-top:0}.tmpl li span{grid-column:1;font-size:13px}.tmpl li em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-weight:700;white-space:nowrap}.tmpl li.tot span{display:none}.pdet .mzd{margin:var(--s3) 0 var(--s2)}.wkt i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:1px}.wkt i.mu0{background:#D9D7D5}html[data-theme=light] .wkt i.mu0{background:#B4B1AE}.wkt i.mu1{background:var(--mlow)}.wkt i.mu2{background:var(--map)}
 .bnav{display:flex;align-items:center;gap:var(--s2);position:sticky;top:0;z-index:3;background:var(--bg);padding:var(--s2) 0}
 .bar{flex:none;width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--acc-tx);font-size:34px;line-height:1;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 0 4px;cursor:pointer}
 .bar:disabled{opacity:.3;cursor:default}
@@ -1141,7 +1141,7 @@ function sugHtml(p){
  var w={};weekly(p).forEach(function(x){var g=grp(x.m);w[g]=(w[g]||0)+x.sets});
  var have={};p.sessions.forEach(function(s){s.ex.forEach(function(e){have[norm(e.name)]=1})});
  var gaps=[],over=[];
- Object.keys(TARGET).forEach(function(m){var t=TARGET[m],v=w[m]||0;if(v<t[0])gaps.push({m:m,v:v,min:t[0],max:t[1]});else if(v>t[1])over.push({m:m,v:v,max:t[1]})});
+ MAPG.forEach(function(m){var t=TARGET[m]||[4,12],v=w[m]||0;if(v<t[0])gaps.push({m:m,v:v,min:t[0],max:t[1]});else if(v>t[1])over.push({m:m,v:v,max:t[1]})});
  gaps.sort(function(a,b){return (b.min-b.v)-(a.min-a.v)});
  var h='';
  if(!gaps.length)h+='<p>La scheda raggiunge il minimo consigliato per tutti i muscoli principali. Per variare puoi usare il database qui sotto.</p>';
@@ -1156,7 +1156,7 @@ function sugHtml(p){
   h+='</div>';
  });
  if(over.length)h+='<p class="tg">Sopra l’intervallo consigliato: '+over.map(function(o){return esc(o.m)+' ('+nS(o.v)+' serie, oltre '+o.max+')'}).join(', ')+'. Non è per forza un problema, ma controlla il recupero.</p>';
- return '<details class="dbx sugd"'+(SUG.open?' open':'')+'><summary><b>Esercizi consigliati</b> <span class="tg">· '+(gaps.length?gaps.length+' muscol'+(gaps.length==1?'o':'i')+' sotto il minimo':'scheda completa')+'</span></summary>'+h+'<p class="tg">Intervalli indicativi di serie a settimana per muscolo, pensati per chi si allena con regolarità: non sostituiscono il parere di un allenatore.</p></details>';
+ return '<details class="dbx dbx1 sugd"'+(SUG.open?' open':'')+'><summary><b>Esercizi consigliati</b> <span class="tg">· '+(gaps.length?gaps.length+' da rinforzare':'scheda completa')+'</span></summary>'+h+'<p class="tg">Intervalli indicativi di serie a settimana per muscolo, pensati per chi si allena con regolarità: non sostituiscono il parere di un allenatore.</p></details>';
 }
 function dbResHtml(){
  var p=EDITP?DRAFT:prog(ACT),have={};p.sessions.forEach(function(s){s.ex.forEach(function(e){have[norm(e.name)]=1})});
@@ -1484,9 +1484,12 @@ function weeklyHtml(p){
  var M={};p.sessions.forEach(function(se,si){se.ex.forEach(function(e){var n=slots(e.sr);function add(g,v,sec){if(MAPG.indexOf(g)<0)return;var x=M[g]=M[g]||{sets:0,sec:0,ses:{}};x.sets+=v;if(sec)x.sec+=v;x.ses[si]=1}
   add(grp(e.mu||''),n);exSec(e).forEach(function(m){add(m,n*SECW,1)})})});
  var w=MAPG.filter(function(g){return M[g]}).map(function(g){return {m:g,sets:M[g].sets,sec:M[g].sec,ses:Object.keys(M[g].ses).length}});if(!w.length)return '';
- return '<h2>Serie a settimana</h2><div class="tw"><table class="wkt"><thead><tr><th>Muscolo</th><th>Serie</th><th>Sedute</th></tr></thead><tbody>'
-  +w.map(function(x){var t=TARGET[x.m]||[4,12],lv=!x.sets?0:x.sets>=t[0]?2:1;
-   return '<tr><td><i class="mu'+lv+'"></i>'+esc(x.m)+'</td><td><b>'+nS(x.sets)+'</b><small class="tg"> / min '+t[0]+'</small>'+(x.sec?'<br><small class="tg">'+nS(x.sec)+' indirette</small>':'')+'</td><td>'+x.ses+'</td></tr>'}).join('')+'</tbody></table></div><p class="tg">Ambra: sotto il minimo consigliato. Le serie indirette vengono da esercizi dove il muscolo aiuta soltanto (per esempio i tricipiti nella panca) e contano metà.</p>';
+ var low=w.filter(function(x){return x.sets<(TARGET[x.m]||[4,12])[0]}),sh=WKALL?w:low;
+ return '<h2>Serie a settimana</h2>'+(low.length?'':'<p class="wkok">Tutti i muscoli sono al minimo consigliato.</p>')
+  +(sh.length?'<div class="tw"><table class="wkt"><thead><tr><th>Muscolo</th><th>Serie / minimo</th><th>Sedute</th></tr></thead><tbody>'
+  +sh.map(function(x){var t=TARGET[x.m]||[4,12],lv=!x.sets?0:x.sets>=t[0]?2:1;
+   return '<tr><td><i class="mu'+lv+'"></i>'+esc(x.m)+'</td><td><b>'+nS(x.sets)+'</b><small class="tg"> / '+t[0]+'</small></td><td>'+x.ses+'</td></tr>'}).join('')+'</tbody></table></div>':'')
+  +(w.length>low.length?'<button type="button" class="btns wkall" data-wkall="1">'+(WKALL?'Mostra solo quelli da rinforzare':'Mostra tutti e '+w.length)+'</button>':'');
 }
 function muSel(v,attr){return '<select '+attr+'>'+MUSCOLI.map(function(m){return '<option'+(m==v?' selected':'')+'>'+m+'</option>'}).join('')+'</select>'}
 /* bozza della modifica della scheda: resta sul dispositivo finché non premi Salva o Annulla,
@@ -1543,7 +1546,7 @@ function renderProg(){
  host.innerHTML=h;if(!EDITP){renderTempi();muRevCheck()}else pdSave();
 }
 /* Scheda «a libro»: un giorno per pagina; si cambia con le frecce grandi, scorrendo col dito o con ← → */
-var BOOK={pid:'',i:-1,dir:0},PDET=false,PPDIR=0;
+var BOOK={pid:'',i:-1,dir:0},PDET=false,WKALL=false,PPDIR=0;
 /* ---------- mappa dei muscoli: modello umano (fronte e retro) con i muscoli allenati dalla scheda ---------- */
 var MAPV=false,MAPD=-1,MAPS=[],MAPZ='',MAPH=[],MLOPEN=false;
 document.addEventListener('toggle',function(e){if(e.target.classList&&e.target.classList.contains('mlistd'))MLOPEN=e.target.open},true);
@@ -1829,6 +1832,7 @@ function onProgClick(ev){
   me._open=true;renderProg();return}
  if(b=t.closest('[data-mobs]')){ev.preventDefault();if(!EDITP)mobDayForm(+b.getAttribute('data-mobs'));return}
  if(!EDITP&&(b=t.closest('[data-mugo]'))){muOpen([b.getAttribute('data-mugo')]);return}
+ if(t.closest('[data-wkall]')){WKALL=!WKALL;renderProg();return}
  if(t.closest('[data-pmap]')){MAPV=!MAPV;MAPS=[];MAPZ='';MAPH=[];if(MAPV)mapPreload();renderProg();return}
  if(b=t.closest('[data-mpre]')){var pk=b.getAttribute('data-mpre');if(pk=='x')MAPS=[];else{var pr=MAPPRE[+pk][1];MAPS=b.classList.contains('on')?[]:pr.slice()}mapRerender(b);return}
  if(b=t.closest('[data-mapd]')){var md=+b.getAttribute('data-mapd');MAPD=md<0||MAPD==md?-1:md;mapRerender(b);return}
@@ -1916,7 +1920,11 @@ function renderTempi(){
  if(!PROGS.length){host.innerHTML='<p>Nessun programma ancora: crea il tuo primo programma nella sezione Scheda e qui comparirà la durata stimata di ogni seduta.</p>';return}
  host.innerHTML=tempiHtml(PROGS,false);
 }
+var TEMPINOTE='<details class="mzd"><summary>Come si calcola</summary><p class="tg">Serie: un muscolo che aiuta soltanto (per esempio i tricipiti nella panca) conta mezza serie; ambra vuol dire sotto il minimo consigliato.</p><p class="tg">Durata: circa 45 secondi di lavoro per serie, più il recupero (3 minuti per hack squat e stacchi, 2 minuti per i multiarticolari e le serie fino a 6 ripetizioni, 1-1,25 minuti per gli isolamenti), più la mobilità quando prevista. Gli esercizi a braccio singolo contano entrambe le braccia.</p></details>';
 function tempiHtml(list,one){var h='';
+ if(one){var p1=list[0],t1=0;h='<ul class="tmpl">'+p1.sessions.map(function(s){var m=sessMin(s),n=0;s.ex.forEach(function(e){n+=slots(e.sr)});t1+=m;
+   return '<li><b>'+esc(s.label)+'</b><span class="tg">'+s.ex.length+' esercizi · '+n+' serie'+(mobOn(s)?' · mobilità':'')+'</span><em>'+range(m)+'</em></li>'}).join('')
+   +'<li class="tot"><b>Settimana</b><span></span><em>'+fmt(Math.round(t1/60*10)/10)+' ore circa</em></li></ul>'+TEMPINOTE;return h}
  list.forEach(function(p){
   var tot=0;
   h+=(one?'':'<h2>'+esc(p.name)+'</h2>')+'<div class="tw"><table><thead><tr><th>Seduta</th><th>Esercizi</th><th>Serie</th><th>Durata stimata</th></tr></thead><tbody>';
@@ -1924,7 +1932,7 @@ function tempiHtml(list,one){var h='';
    h+='<tr><td>'+esc(s.label)+(mobOn(s)?' <small class="tg">+ mobilità</small>':'')+'</td><td>'+s.ex.length+'</td><td>'+n+'</td><td>'+range(m)+'</td></tr>'});
   h+='<tr><td><b>Totale settimana</b></td><td></td><td></td><td><b>'+Math.round(tot/60*10)/10+' ore circa</b></td></tr></tbody></table></div>';
  });
- h+='<p class="tg">Stima calcolata dalle serie della scheda: circa 45 secondi di lavoro per serie, più il recupero (3 minuti per hack squat e stacchi, 2 minuti per i multiarticolari e le serie fino a 6 ripetizioni, 1-1,25 minuti per gli isolamenti), più la mobilità quando prevista (calcolata dalle dosi degli esercizi scelti). Gli esercizi a braccio singolo contano entrambe le braccia.</p>';
+ h+=TEMPINOTE;
  return h;
 }
 
@@ -3491,7 +3499,7 @@ var NKEY='nu_novita_v1',NDAYS=30,NOV=[
  {v:'2026-12-e',d:'2026-12-06',it:[
   ['🟠','Mappa: cosa manca a colpo d’occhio','In Scheda → Muscoli i muscoli sotto il minimo sono in ambra, quelli a posto nel colore pieno; sotto trovi quelli da rinforzare.'],
   ['👆','Mappa: un tocco sceglie il muscolo','Sul corpo e nell’elenco il tocco sceglie il muscolo; capi e fasci si aprono con «Vedi capi ›» o «Vedi fasci ›». Il tasto Indietro del telefono torna alla mappa intera.'],
-  ['📏','Scheda più compatta','In fondo alla scheda «Dettagli della scheda» e «Database esercizi» occupano una riga sola. Nei dettagli, le serie a settimana usano gli stessi muscoli, minimi e colori della mappa.'],
+  ['📏','Scheda più compatta','In fondo alla scheda «Dettagli della scheda» e «Database esercizi» occupano una riga sola. Nei dettagli vedi subito solo i muscoli da rinforzare (con gli stessi minimi e colori della mappa) e la durata di ogni giorno in una riga.'],
   ['📅','Calendario più chiaro','In Progressi i giorni hanno un segno oltre al colore (✓ allenato, ✕ saltato, ↺ recuperato) e i giorni futuri sono più tenui.'],
   ['💾','Modifiche al sicuro','Mentre modifichi la scheda «Salva» e «Annulla» restano in alto; se chiudi l’app, al ritorno ritrovi le modifiche da salvare.'],
   ['👋','Si parte dalla scheda','In Oggi, finché non hai una scheda, il tasto principale è «Scegli una scheda».'],
