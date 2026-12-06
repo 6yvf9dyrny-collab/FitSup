@@ -828,7 +828,7 @@ textarea.parin{min-height:84px;resize:vertical}
 #pr .emini>div{background:var(--esurf);border-radius:20px;padding:12px 14px;min-width:0}
 #pr .emini span{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #pr .emini b{display:block;font-size:22px;font-weight:650;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}#pr .emini small{font-size:13px;font-weight:500;color:var(--mute)}
-#pr .emini2{margin:12px 0 0}#pr .emini2>div{background:var(--esurf2)}
+#pr .emini small.eunit{display:block;font-size:12px;line-height:1.3;margin-top:1px}#pr .emini2{margin:12px 0 0}#pr .emini2>div{background:var(--esurf2)}
 #pr .emu{display:grid;grid-template-columns:84px 1fr 32px;align-items:center;gap:10px;margin-top:10px;font-size:var(--t-s)}
 #pr .emu span{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #pr .emu i{height:8px;border-radius:4px;background:var(--esurf2);overflow:hidden}#pr .emu i b{display:block;height:100%;border-radius:4px;background:var(--acc)}
@@ -2889,7 +2889,7 @@ function renderE(){
  /* settimana: allenamenti salvati da lunedì a domenica */
  var dn=Object.keys(SESS).filter(function(k){var x=SESS[k].date;return x>=w0&&x<=w1}).length;
  var mk=td.slice(0,7),mo=0,tot=0;Object.keys(T).forEach(function(k){if(k<=td){tot++;if(k.slice(0,7)==mk)mo++}});
- mi.innerHTML='<div><span>Settimana</span><b>'+dn+'</b></div><div><span>'+MESIL[now.getMonth()].replace(/^./,function(c){return c.toUpperCase()})+'</span><b>'+mo+'<small> '+(mo==1?'volta':'volte')+'</small></b></div><div><span>In tutto</span><b>'+tot+'</b></div>';
+ mi.innerHTML='<div><span>Settimana</span><b>'+dn+'<small class="eunit">'+(dn==1?'allenamento':'allenamenti')+'</small></b></div><div><span>'+MESIL[now.getMonth()].replace(/^./,function(c){return c.toUpperCase()})+'</span><b>'+mo+'<small> '+(mo==1?'volta':'volte')+'</small></b></div><div><span>In tutto</span><b>'+tot+'</b></div>';
  var all=Object.keys(SESS).map(function(k){return SESS[k]}),mc={},mx=0;
  all.forEach(function(o){if(o.date<w0||o.date>w1)return;(o.ex||[]).forEach(function(e){var n=eSetsOf(e).length;if(!n)return;var g=grp(e.mu||'Altro');mc[g]=(mc[g]||0)+n})});
  var mg=Object.keys(mc).sort(function(a,b){return mc[b]-mc[a]});mg.forEach(function(g){if(mc[g]>mx)mx=mc[g]});
@@ -3766,8 +3766,8 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Scheda raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
- {v:'2026-12-n',d:'2026-12-06',it:[
-  ['🗓️','Settimana più chiara','In Progressi, «Settimana» conta gli allenamenti salvati da lunedì a domenica.'],
+ {v:'2026-12-o',d:'2026-12-06',it:[
+  ['🗓️','Settimana più chiara','In Progressi, «Settimana» mostra quanti allenamenti hai salvato da lunedì a domenica.'],
   ['📅','Progressi rinnovato','In Progressi il calendario è in un riquadro in evidenza; sotto trovi la settimana, le serie per muscolo e l’ultimo allenamento.'],
   ['💡','Suggerimenti una volta sola','Il suggerimento in cima a ogni sezione compare solo la prima volta, anche se non tocchi «Ho capito».'],
   ['✏️','Varianti scritte a mano','In Oggi, nell’elenco «Variante» di ogni esercizio, scegli «Scrivi una variante…»: puoi usarla solo oggi o aggiungerla alle varianti della scheda. Anche in Scheda, modificando un esercizio, «Variante predefinita» ha «Scrivi una variante…».'],
