@@ -155,6 +155,8 @@ body.kb .rest.show{position:fixed;left:8px;right:8px;top:calc(var(--kbtop,0px) +
 .slot .sn{text-align:center;font-weight:700;color:var(--mute)}
 .slot input{width:100%;min-width:0;height:var(--hit);font-size:var(--t-in);text-align:center;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink)}
 .slot.cp input{color:var(--mute);font-style:italic}.cpall{margin:0 0 var(--s3)}.ordman{margin:0 0 var(--s3)}.runb.old{border-color:var(--warn)}
+/* «Annulla allenamento»: rosso, si capisce che butta via l'allenamento in corso */
+.runb .linkb[data-stop]{flex:none;color:var(--bad);border:1.5px solid var(--bad);border-radius:var(--r);text-decoration:none;font-weight:700;padding:0 var(--s3);background:color-mix(in srgb,var(--bad) 8%,transparent)}.runb .linkb[data-stop]:hover{background:color-mix(in srgb,var(--bad) 16%,transparent)}
 .accf .otp{font-size:28px;letter-spacing:.4em;text-align:center;font-variant-numeric:tabular-nums}
 .slot input::placeholder{color:var(--ink);opacity:.55}
 .slot .ok{width:var(--hit);height:var(--hit);border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--mute);font-size:20px;line-height:1;cursor:pointer;padding:0}
@@ -3641,7 +3643,7 @@ var NKEY='nu_novita_v1',NDAYS=30,NOV=[
   ['🏆','Record personali','A fine allenamento vedi i nuovi record; in Progressi trovi i record di ogni esercizio, le settimane di fila e il riepilogo del mese.'],
   ['📈','Storia dell’esercizio','In Oggi, «Storia» mostra record, andamento e ultime volte di un esercizio.'],
   ['🗺️','Mappa: Previsto o Fatto','In Scheda → Muscoli scegli «Fatto (7 giorni)» per vedere i muscoli che hai allenato davvero; «Esercizi consigliati ›» apre gli esercizi del muscolo.'],
-  ['↩️','Ripristina','Se annulli l’allenamento o elimini una scheda, un giorno o un allenamento, per 10 secondi puoi toccare «Ripristina».'],
+  ['↩️','Ripristina','Se annulli l’allenamento o elimini una scheda, un giorno o un allenamento, per 10 secondi puoi toccare «Ripristina». «Annulla allenamento» ora è rosso, così si nota.'],
   ['🔔','Promemoria più facili','In Opzioni → Promemoria scegli giorno e orario di ogni allenamento; il permesso per le notifiche si chiede quando lo attivi.'],
   ['📆','Calendario della mobilità','In Mobilità un calendario a parte segna i giorni in cui hai fatto mobilità; le spiegazioni sono nel tasto «?».'],
   ['🔥','Riscaldamento e cedimento','In Oggi tocca il numero di una serie: R riscaldamento (non conta nel volume e nei record), C a cedimento.'],
