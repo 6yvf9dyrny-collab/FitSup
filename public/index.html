@@ -210,7 +210,7 @@ table.ed input{width:100%;min-width:90px}
 .bgrp{margin:0 0 var(--s4)}.bh{font-size:var(--t-l);margin:var(--s3) 0 var(--s2);color:var(--ink)}
 .dbi{display:flex;gap:var(--s3);align-items:center;justify-content:space-between;padding:var(--s2) var(--s3);margin:var(--s2) 0}
 .dbi .btns{flex:none}.mb{display:flex;gap:var(--s2);flex:none;flex-wrap:wrap;justify-content:flex-end}
-.sg{margin:var(--s3) 0}.sg>div:first-child{margin-bottom:var(--s1)}
+.sg{margin:var(--s3) 0}.sg>div:first-child{margin-bottom:var(--s1)}.sgh i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:1px;background:#D9D7D5}.sgh i.mu1{background:var(--mlow)}.sgh .tg{font-size:13px}.sgi{display:flex;align-items:center;gap:10px;padding:6px 0 6px 17px;border-top:1px solid var(--line)}.sgi>div{flex:1;min-width:0}.sgi b{display:block;font-weight:600}.sgi small{display:block}.sgi .sga{flex:none;width:var(--hit);height:var(--hit);min-height:var(--hit);padding:0;font-size:20px;border-radius:12px}
 .dbx{margin:var(--s4) 0;padding:0 var(--s3) var(--s2)}.dbx>summary{padding:var(--s3) 0;cursor:pointer;min-height:var(--hit)}
 details>summary{min-height:var(--hit);display:flex;align-items:center;gap:var(--s1);cursor:pointer}
 input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
@@ -1151,12 +1151,12 @@ function sugHtml(p){
   ops.forEach(function(i){if(pick.length<3&&!eq[DBX[i][2]]){pick.push(i);eq[DBX[i][2]]=1}});
   ops.forEach(function(i){if(pick.length<3&&pick.indexOf(i)<0)pick.push(i)});
   var s=p.sessions[bestSession(p,g.m)];
-  h+='<div class="sg"><div><b>'+esc(g.m)+'</b>: '+nS(g.v)+' serie a settimana, minimo consigliato '+g.min+' <span class="tg">(intervallo '+g.min+'–'+g.max+')</span></div>';
-  pick.forEach(function(i){h+=dbItem(DBX[i],i,'<button class="btns" type="button" data-sugadd="'+i+'">＋ Aggiungi</button>',false,'Giorno proposto: '+esc(s?s.label:'-'))});
+  h+='<div class="sg"><div class="sgh"><i class="mu'+(g.v?1:0)+'"></i><b>'+esc(g.m)+'</b> <span class="tg">'+nS(g.v)+' / '+g.min+' serie'+(s?' · va in '+esc(s.label):'')+'</span></div>';
+  pick.forEach(function(i){var d=DBX[i];h+='<div class="sgi" title="'+esc(d[4])+'"><div><b>'+esc(d[0])+'</b><small class="tg">'+esc(d[2])+' · '+esc(d[3])+(d[5]?' · unilaterale':'')+'</small></div><button class="btns sga" type="button" data-sugadd="'+i+'" aria-label="Aggiungi '+esc(d[0])+'">＋</button></div>'});
   h+='</div>';
  });
- if(over.length)h+='<p class="tg">Sopra l’intervallo consigliato: '+over.map(function(o){return esc(o.m)+' ('+nS(o.v)+' serie, oltre '+o.max+')'}).join(', ')+'. Non è per forza un problema, ma controlla il recupero.</p>';
- return '<details class="dbx dbx1 sugd"'+(SUG.open?' open':'')+'><summary><b>Esercizi consigliati</b> <span class="tg">· '+(gaps.length?gaps.length+' da rinforzare':'scheda completa')+'</span></summary>'+h+'<p class="tg">Intervalli indicativi di serie a settimana per muscolo, pensati per chi si allena con regolarità: non sostituiscono il parere di un allenatore.</p></details>';
+ var nt='';if(over.length)nt+='<p class="tg">Sopra l’intervallo consigliato: '+over.map(function(o){return esc(o.m)+' ('+nS(o.v)+' serie, oltre '+o.max+')'}).join(', ')+'. Non è per forza un problema, ma controlla il recupero.</p>';
+ return '<details class="dbx dbx1 sugd"'+(SUG.open?' open':'')+'><summary><b>Esercizi consigliati</b> <span class="tg">· '+(gaps.length?gaps.length+' da rinforzare':'scheda completa')+'</span></summary>'+h+'<details class="mzd"><summary>Come funziona</summary><p class="tg">Per ogni muscolo sotto il minimo trovi tre esercizi che non hai già in scheda; ＋ li aggiunge al giorno indicato.</p>'+nt+'<p class="tg">Intervalli indicativi di serie a settimana per muscolo, pensati per chi si allena con regolarità: non sostituiscono il parere di un allenatore.</p></details></details>';
 }
 function dbResHtml(){
  var p=EDITP?DRAFT:prog(ACT),have={};p.sessions.forEach(function(s){s.ex.forEach(function(e){have[norm(e.name)]=1})});
@@ -3499,7 +3499,7 @@ var NKEY='nu_novita_v1',NDAYS=30,NOV=[
  {v:'2026-12-e',d:'2026-12-06',it:[
   ['🟠','Mappa: cosa manca a colpo d’occhio','In Scheda → Muscoli i muscoli sotto il minimo sono in ambra, quelli a posto nel colore pieno; sotto trovi quelli da rinforzare.'],
   ['👆','Mappa: un tocco sceglie il muscolo','Sul corpo e nell’elenco il tocco sceglie il muscolo; capi e fasci si aprono con «Vedi capi ›» o «Vedi fasci ›». Il tasto Indietro del telefono torna alla mappa intera.'],
-  ['📏','Scheda più compatta','In fondo alla scheda «Dettagli della scheda» e «Database esercizi» occupano una riga sola. Nei dettagli vedi subito solo i muscoli da rinforzare (con gli stessi minimi e colori della mappa) e la durata di ogni giorno in una riga.'],
+  ['📏','Scheda più compatta','In fondo alla scheda «Dettagli della scheda» e «Database esercizi» occupano una riga sola. Nei dettagli vedi subito solo i muscoli da rinforzare (con gli stessi minimi e colori della mappa) e la durata di ogni giorno in una riga. Anche gli esercizi consigliati sono più compatti: tocca ＋ per aggiungerli.'],
   ['📅','Calendario più chiaro','In Progressi i giorni hanno un segno oltre al colore (✓ allenato, ✕ saltato, ↺ recuperato) e i giorni futuri sono più tenui.'],
   ['💾','Modifiche al sicuro','Mentre modifichi la scheda «Salva» e «Annulla» restano in alto; se chiudi l’app, al ritorno ritrovi le modifiche da salvare.'],
   ['👋','Si parte dalla scheda','In Oggi, finché non hai una scheda, il tasto principale è «Scegli una scheda».'],
