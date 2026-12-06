@@ -685,6 +685,8 @@ html[data-color=grigio]:not([data-theme=light]) .tabs a[data-p=pg].on svg{backgr
 .tut-h.blk{pointer-events:auto}
 .tut-h.none{display:none}
 .tut-c{position:fixed;left:12px;right:12px;margin:0 auto;max-width:360px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;box-shadow:0 10px 32px rgba(0,0,0,.45)}
+/* novità lunghe: il tasto per chiudere resta in vista in fondo alla finestra */
+.tut.nov .tut-n{position:sticky;bottom:-1px;background:var(--card);padding-top:8px;padding-bottom:4px;margin-bottom:-4px}
 .tut-c h3{margin:0 0 6px;font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-weight:400;font-size:26px;letter-spacing:.6px;line-height:1.05;color:var(--acc-tx)}
 .tut-c p{margin:0 0 6px;font-size:15px;line-height:1.4}
 .tut-c .tut-t{color:var(--acc-tx);font-weight:700;font-size:14px}
@@ -3462,16 +3464,14 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
  {v:'2026-12-d',d:'2026-12-06',it:[
   ['📅','Calendario più chiaro','In Progressi i giorni hanno un segno oltre al colore (✓ allenato, ✕ saltato, ↺ recuperato) e i giorni futuri sono più tenui.'],
-  ['💾','Modifiche al sicuro','Se chiudi l’app mentre modifichi la scheda, al ritorno ritrovi le modifiche da salvare.'],
+  ['💾','Modifiche al sicuro','Mentre modifichi la scheda «Salva» e «Annulla» restano in alto; se chiudi l’app, al ritorno ritrovi le modifiche da salvare.'],
   ['👋','Si parte dalla scheda','In Oggi, finché non hai una scheda, il tasto principale è «Scegli una scheda».'],
   ['💪','Mappa più semplice','Nella mappa dei muscoli i nomi scientifici e come si contano le serie sono nella tendina sotto l’elenco.'],
-  ['🔎','Elenchi per esercizio o per data','In Progressi scegli «Per esercizio» o «Per data» accanto alla ricerca.']]},
- {v:'2026-12-c',d:'2026-12-06',it:[
+  ['🔎','Elenchi per esercizio o per data','In Progressi scegli «Per esercizio» o «Per data» accanto alla ricerca.'],
   ['✋','Niente salvataggi per sbaglio','In Oggi, se premi «Salva allenamento» con serie ancora da fare, l’app chiede prima di chiudere.'],
   ['🏋️','Chili già pronti','In Oggi, dopo una serie la successiva propone gli stessi chili: scrivi solo le ripetizioni.'],
   ['🧭','Nomi più chiari','La pagina in basso al centro si chiama Oggi; Opzioni ha «Tema» (scuro o chiaro) e «Colore».'],
   ['📋','Tasti con la scritta in Scheda','«Modifica» e «Muscoli» in alto; nel tasto ⋯ ordini i giorni, crei una scheda o la elimini.'],
-  ['💾','Salva sempre a portata','Mentre modifichi la scheda, «Salva» e «Annulla» restano in alto.'],
   ['⚙️','Opzioni in ordine','L’account è in alto; schede e backup, promemoria e aiuto sono in gruppi da aprire.'],
   ['👆','Più facile da toccare e da leggere','Tasti più grandi e, nel tema chiaro, testi colorati più scuri.'],
   ['🤸','Mobilità da spuntare','In Oggi tocca «Prima: mobilità» sopra gli esercizi: si apre la lista in Mobilità, da spuntare, con il timer per le tenute.'],
@@ -3494,6 +3494,9 @@ var NKEY='nu_novita_v1',NDAYS=30,NOV=[
   ['💪','Mappa dei muscoli più vicina','Tocca il nome del muscolo sotto un esercizio per aprirla.'],
   ['✅','Riepilogo dell’allenamento','Quando salvi vedi subito i muscoli che hai lavorato.'],
   ['❓','Mobilità più snella','Le spiegazioni ora sono nel «?» accanto al titolo.']]}];
+/* novità dello stesso giorno: una sola notifica (anche se per sbaglio ci sono due blocchi con la stessa data) */
+NOV=(function(l){var o=[];l.forEach(function(x){var g=o.length&&o[o.length-1].d==x.d?o[o.length-1]:null;
+ if(g){g.it=g.it.concat(x.it);if(x.v>g.v)g.v=x.v;if(!g.go&&x.go)g.go=x.go}else o.push({v:x.v,d:x.d,go:x.go,it:x.it.slice()})});return o})(NOV);
 var NVER=NOV[0].v,NV=NOV[0].it;
 var nroot=null;
 function novAge(x){return (Date.now()-new Date(x.d+'T12:00:00').getTime())/864e5}
@@ -3520,7 +3523,7 @@ function novDlg(label,html,btns){nroot=document.createElement('div');nroot.class
  c.onclick=function(e){var b=e.target.closest('[data-nov]');if(b)novClose(b.getAttribute('data-nov')=='go')};nroot.querySelector('.tut-b').onclick=function(){novClose()};document.addEventListener('keydown',novKey);
  try{c.querySelector('.btnp').focus({preventScroll:true})}catch(e){}}
 function novShow(){if(nroot||root)return;var r=NOV[0];
- novDlg('Novità di FitSup','<h3>Novità in FitSup</h3>'+novItems(r.it)+'<p class="novf">Le ritrovi nella campanella in alto in Scheda per un mese. Il tutorial completo è in Opzioni → Aiuto e crediti.</p>',
+ novDlg('Novità di FitSup','<h3>Novità in FitSup</h3>'+(r.it.length>6?'<p class="novf">Tocca un titolo per leggere i dettagli.</p>'+novItemsC(r.it):novItems(r.it))+'<p class="novf">Le ritrovi nella campanella in alto in Scheda per un mese. Il tutorial completo è in Opzioni → Aiuto e crediti.</p>',
   (r.go?'<button type="button" class="btns" data-nov="go">'+r.go+'</button>':'')+'<button type="button" class="btnp" data-nov="ok">Ho capito</button>')}
 window.novShow=novShow;
 /* campanella: le novità dell'ultimo mese, dalla più recente; aprirla le segna come lette */
