@@ -77,3 +77,16 @@ CREATE TABLE IF NOT EXISTS codes (
   sent_at    INTEGER NOT NULL,
   PRIMARY KEY (email_hash, purpose)
 );
+
+-- Contatore anonimo (nessun account, identificativo né IP): l'app manda al massimo un segnale al giorno per evento.
+--   ev  = 'o' app aperta | 't' allenamento salvato
+--   per = 'd:AAAA-MM-GG' giorno | 'w:AAAA-Wnn' settimana ISO | 'm:AAAA-MM' mese (ora italiana)
+--   pl  = 'android' | 'ios' | 'web';  n = dispositivi diversi in quel periodo
+-- L'API crea la tabella da sola se manca.
+CREATE TABLE IF NOT EXISTS stats (
+  ev  TEXT NOT NULL,
+  per TEXT NOT NULL,
+  pl  TEXT NOT NULL,
+  n   INTEGER NOT NULL,
+  PRIMARY KEY (ev, per, pl)
+);

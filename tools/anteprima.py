@@ -22,6 +22,11 @@ class H(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(b)
 
     def _api(self):
+        if self.path.startswith('/api/ping'):
+            n = int(self.headers.get('Content-Length') or 0)
+            if n:
+                self.rfile.read(n)
+            return self._json(200, {'ok': True})
         if self.path.startswith('/api/sync'):
             n = int(self.headers.get('Content-Length') or 0)
             if n:
