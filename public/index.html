@@ -175,8 +175,8 @@ body.kb .rest.show{position:fixed;left:8px;right:8px;top:calc(var(--kbtop,0px) +
 .dock{position:sticky;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + var(--s2));z-index:30;margin:var(--s4) 0 0;display:flex;flex-direction:column;gap:var(--s2)}
 .dock .msg{margin:0;padding:var(--s2) var(--s3);background:var(--card);border:1px solid var(--line);border-radius:var(--r);color:var(--ink);box-shadow:0 4px 16px rgba(0,0,0,.12)}.dock .msg:empty{display:none}
 .dock .btnp{width:100%;min-height:52px;font-size:var(--t-l);box-shadow:0 4px 16px rgba(0,0,0,.18)}
-/* «Salva allenamento» resta fermo in fondo al modulo (non galleggia sopra gli esercizi); messaggi e timer restano visibili */
-.gsave{display:block;width:100%;min-height:52px;font-size:var(--t-l);margin:var(--s3) 0 0}
+/* «Salva allenamento» sta nella barra in basso con messaggi e recupero: resta sempre visibile mentre scorri gli esercizi */
+.gsave{display:block;width:100%;min-height:48px;font-size:var(--t-l);margin:0}.dock .gsave{min-height:48px}
 .rest{display:none;align-items:center;gap:var(--s2);background:var(--ink);color:var(--bg);border-radius:var(--r-card);padding:var(--s2) var(--s2) var(--s2) var(--s4);box-shadow:0 4px 16px rgba(0,0,0,.25)}
 .rest.show{display:flex}
 .rest b{font-size:28px;font-variant-numeric:tabular-nums;min-width:72px}
@@ -302,6 +302,8 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .sheet.open .sheet-bg{opacity:1}
 .sheet-box{position:absolute;left:0;right:0;bottom:0;max-height:86%;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--card);color:var(--ink);border-radius:var(--r-card) var(--r-card) 0 0;padding:var(--s4) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-width:720px;margin:0 auto}
 .sheet.open .sheet-box{transform:translateY(0)}
+.sheet-box>.sheet-h{position:sticky;top:calc(-1*var(--s4));z-index:5;background:var(--card);margin:calc(-1*var(--s4)) calc(-1*var(--s4)) var(--s2);padding:var(--s3) var(--s4) var(--s2);border-bottom:1px solid var(--line)}
+.sheet-box>.cfb{position:sticky;bottom:calc(-1*(var(--s4) + env(safe-area-inset-bottom,0px)));z-index:5;background:var(--card);margin:var(--s3) calc(-1*var(--s4)) calc(-1*(var(--s4) + env(safe-area-inset-bottom,0px)));padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 .sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--s2)}.shb{display:flex;gap:var(--s2);flex:none}.sheet-h{gap:var(--s3)}#cfmT0{min-width:0;overflow-wrap:anywhere}#cfmT0 small{display:block;font-size:var(--t-s);font-weight:400;color:var(--mute);margin-bottom:2px}#cfmOk2{display:none}.oktop #cfmOk2{display:inline-block}.oktop .cfb{display:none}
 #mdBtn{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -496,7 +498,7 @@ html.locked main,html.locked .tabs,html.locked header.hd{display:none!important}
 #pg .exb .vrow{margin-bottom:6px}
 #pg .exb .last{margin:2px 0 6px}
 #pg .slots{gap:6px}
-#pg #gSave{margin:var(--s2) 0 var(--s3)}
+#pg #gSave{margin:0}
 
 /* ---------- serie: scorri verso sinistra per eliminarla ---------- */
 .slots{overflow:hidden;border-radius:var(--r)}
@@ -2041,7 +2043,7 @@ function buildUI(){
   +'<label>Seduta<select id="gDay"></select></label><label>Data<input type="date" id="gDate"></label></div>'
   +'<div class="msg" id="gNote"></div><div id="gMob"></div><div id="gForm"></div><button class="btns xtadd" id="gExtra" type="button">+ Aggiungi esercizio extra</button><div id="gCool"></div>'
   +'<div class="dock"><div class="msg" id="gMsg" role="status"></div><div class="rest" id="rest" role="timer" aria-live="off"><div class="rh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M12 2v3"/></svg><span id="restL">Recupero</span><button type="button" class="rav" data-rest="a" id="restA" aria-label="Avviso a fine recupero"></button></div><b id="restT" role="button" tabindex="0" aria-expanded="false" title="Tocca per pausa, ricomincia, −15 e avviso">0:00</b><div class="rbar" aria-hidden="true"><i id="restBar"></i></div><div class="rc2"><button type="button" data-rest="-15" aria-label="Togli 15 secondi">−15</button><button type="button" data-rest="p" id="restP" aria-label="Pausa"><span class="rpa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></span><span class="rpl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></button><button type="button" data-rest="r" aria-label="Ricomincia il recupero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button><button type="button" data-rest="15" aria-label="Aggiungi 15 secondi">+15</button><button type="button" data-rest="0">Fine</button></div></div>'
-  +'</div><button class="btnp gsave" id="gSave" type="button">Salva allenamento</button>'
+  +'<button class="btnp gsave" id="gSave" type="button">Salva allenamento</button></div>'
   +'<div id="presB"></div>'
   +'<p><button class="linkb" id="gClear" type="button">Svuota il modulo</button></p>';
  cur.date=today();fillProgs();fillDays();suggest();$('gDay').value=cur.idx;$('gDate').value=cur.date;
@@ -3650,7 +3652,8 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Scheda raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
- {v:'2026-12-f',d:'2026-12-06',it:[
+ {v:'2026-12-g',d:'2026-12-06',it:[
+  ['💾','«Salva» sempre a portata','«Salva allenamento» resta in basso mentre scorri gli esercizi; nelle finestre «Salva» e «Chiudi» restano in alto e i tasti in fondo restano visibili.'],
   ['🔁','Ripetizioni suggerite','In Oggi, dopo una serie la successiva propone chili e ripetizioni: tocca ✓ per usarli.'],
   ['⏱️','Recupero compatto e schermo acceso','Il timer del recupero sta in una riga (tocca il tempo per ingrandirlo) e durante l’allenamento lo schermo resta acceso.'],
   ['🏆','Record personali','A fine allenamento vedi i nuovi record; in Progressi trovi i record di ogni esercizio, le settimane di fila e il riepilogo del mese.'],
