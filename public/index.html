@@ -254,6 +254,8 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .plts{display:flex;flex-wrap:wrap;gap:6px;margin:var(--s1) 0 var(--s2)}
 .plt{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 8px;border-radius:8px;font-weight:800;background:var(--head);color:var(--ink);border:1px solid var(--line);font-variant-numeric:tabular-nums}
 .plt.p25{background:#C0392B;color:#fff}.plt.p20{background:#2E6FD8;color:#fff}.plt.p15{background:#E5B92E;color:#1A1A1A}.plt.p10{background:#2E9E5B;color:#fff}
+.hint{display:flex;align-items:flex-start;gap:var(--s2);margin:0 0 var(--s3);padding:var(--s2) var(--s3);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 10%,var(--card));border-radius:var(--r)}
+.hint p{flex:1;margin:0;font-size:var(--t-s);line-height:1.4}.hint .btns{flex:none;white-space:nowrap}
 .cfadd .cfb button{flex:1}.cfn{padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:var(--r);margin:var(--s2) 0}.cfn b{display:block;font-size:17px}.cfn small{display:block;margin-top:2px}.cfn p{margin:var(--s1) 0 0;font-size:13px}
 .mdbox{white-space:pre-wrap;word-break:break-word;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s2);margin:var(--s2) 0}
 
@@ -830,8 +832,18 @@ function showTab(id,push){var show=GROUP[id]||[id];window.scrollTo(0,0);
  [].forEach.call(tb,function(x){var on=x.getAttribute('data-p')==id;x.className=on?'on':'';if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
  [].forEach.call(document.querySelectorAll('.panel'),function(p){p.className='panel'+(show.indexOf(p.id)>=0?' on':'')});
  if(push!==false&&history.replaceState)history.replaceState(null,'','#'+id);
- if(window.onTabShown)window.onTabShown(id)}
+ if(window.onTabShown)window.onTabShown(id);hintTab(id)}
 window.showTab=showTab;
+var HINTK='nu_hint_v1',HINTS={ps:'Tocca «Modifica» per cambiare giorni, esercizi e serie; «Muscoli» apre la mappa del corpo.',
+ pg:'Tocca il numero di una serie per segnarla come riscaldamento (R) o a cedimento (C). «Storia» mostra le volte passate dell’esercizio.',
+ pr:'In alto le settimane di fila e i record; sotto il calendario e i miglioramenti di ogni esercizio.',
+ pm:'La mobilità del giorno la spunti in Oggi; qui trovi le routine «quando vuoi» e il calendario dei giorni fatti.',
+ pi:'Qui ci sono account, backup, promemoria e colori. In «Aiuto e crediti» rivedi la guida.'};
+function hintTab(id){var t=HINTS[id],sec=document.getElementById(id);if(!t||!sec||sec.querySelector('.hint')||document.querySelector('.tut'))return;var o={};
+ try{if(!localStorage.getItem('nu_tutorial_v1'))return;o=JSON.parse(localStorage.getItem(HINTK)||'{}')||{}}catch(e){return}if(o[id])return;
+ var d=document.createElement('div');d.className='hint';d.setAttribute('role','note');d.innerHTML='<span aria-hidden="true">💡</span><p>'+t+'</p><button class="btns" type="button">Ho capito</button>';
+ var h=sec.querySelector('.hlpt')||sec.querySelector('h1');h.insertAdjacentElement('afterend',d);
+ d.querySelector('button').onclick=function(){o[id]=1;try{localStorage.setItem(HINTK,JSON.stringify(o))}catch(e){}d.remove()}}
 /* telefono: la barra si nasconde scorrendo in giù o toccando uno spazio vuoto, e torna scorrendo in su o con un altro tocco */
 (function(){var t=document.getElementById('tabs'),ly=scrollY,acc=0,mob=matchMedia('(max-width:767px)');
  var back=0;
@@ -3322,7 +3334,7 @@ function renderSettings(){
   +'<p class="msg" id="ntM"></p>'
   +(isNative()?'':'<p><button class="btns btnw" type="button" data-ics="1">Aggiungi i promemoria al calendario del telefono</button></p><p class="msg" id="icsM"></p>')
   +'</details>'+'<details class="ogrp" data-og="aiu"'+(OGRP.aiu?' open':'')+'><summary><span><b>Aiuto e crediti</b><br><span class="tg">tutorial, segnalazioni, crediti e licenze</span></span></summary>'
-  +'<div id="tutRow"><h3>Guida</h3><p class="tg">Un giro veloce di tutte le sezioni dell’app'+(isNative()?'':' e come aggiungere FitSup alla schermata Home')+'.</p><div class="ptool"><button class="btns" type="button" data-tutst="1">Rivedi il tutorial</button>'+(isNative()?'':'<button class="btns" type="button" data-insst="1">Installa sulla Home</button>')+'</div></div>'
+  +'<div id="tutRow"><h3>Guida</h3><p class="tg">Una guida di 4 passi sulle sezioni dell’app'+(isNative()?'':' e come aggiungere FitSup alla schermata Home')+'.</p><div class="ptool"><button class="btns" type="button" data-tutst="1">Rivedi il tutorial</button>'+(isNative()?'':'<button class="btns" type="button" data-insst="1">Installa sulla Home</button>')+'</div></div>'
   +'<div id="segRow"><h3>Aiutaci a migliorare</h3><p class="tg">Hai trovato un problema o hai un’idea? Mandacela: arriva direttamente a chi sviluppa FitSup.</p><div class="ptool"><button class="btns" type="button" data-segn="1">Segnala un bug o un’idea</button>'+((function(){try{return localStorage.getItem('nu_parere_v1')!='ok'}catch(e){return false}})()?'<button class="btns" type="button" data-parst="1">Rispondi al questionario</button>':'')+'</div></div>'
   +'<h3>Crediti e licenze</h3><p class="tg">Autori e licenze dei materiali di terze parti: mappa anatomica Z-Anatomy, font, librerie.</p><div class="ptool"><button class="btns" type="button" data-credits="1">Crediti e licenze</button></div></details>';
  var f=$('impFileIn');if(f)f.onchange=function(){impFile(this.files&&this.files[0]);this.value=''};
@@ -3623,7 +3635,18 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Scheda raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
- {v:'2026-12-e',d:'2026-12-06',it:[
+ {v:'2026-12-f',d:'2026-12-06',it:[
+  ['🔁','Ripetizioni suggerite','In Oggi, dopo una serie la successiva propone chili e ripetizioni: tocca ✓ per usarli.'],
+  ['⏱️','Recupero compatto e schermo acceso','Il timer del recupero sta in una riga (tocca il tempo per ingrandirlo) e durante l’allenamento lo schermo resta acceso.'],
+  ['🏆','Record personali','A fine allenamento vedi i nuovi record; in Progressi trovi i record di ogni esercizio, le settimane di fila e il riepilogo del mese.'],
+  ['📈','Storia dell’esercizio','In Oggi, «Storia» mostra record, andamento e ultime volte di un esercizio.'],
+  ['🗺️','Mappa: Previsto o Fatto','In Scheda → Muscoli scegli «Fatto (7 giorni)» per vedere i muscoli che hai allenato davvero; «Esercizi consigliati ›» apre gli esercizi del muscolo.'],
+  ['↩️','Ripristina','Se annulli l’allenamento o elimini una scheda, un giorno o un allenamento, per 10 secondi puoi toccare «Ripristina».'],
+  ['🔔','Promemoria più facili','In Opzioni → Promemoria scegli giorno e orario di ogni allenamento; il permesso per le notifiche si chiede quando lo attivi.'],
+  ['📆','Calendario della mobilità','In Mobilità un calendario a parte segna i giorni in cui hai fatto mobilità; le spiegazioni sono nel tasto «?».'],
+  ['🔥','Riscaldamento e cedimento','In Oggi tocca il numero di una serie: R riscaldamento (non conta nel volume e nei record), C a cedimento.'],
+  ['🏋️','Calcolo dischi','Negli esercizi con il bilanciere «Dischi» ti dice quali dischi mettere per lato.'],
+  ['🧭','Guida più corta','Il tutorial ha 4 passi; la prima volta che apri una sezione trovi un breve suggerimento.'],
   ['🟠','Mappa: cosa manca a colpo d’occhio','In Scheda → Muscoli i muscoli sotto il minimo sono in ambra, quelli a posto nel colore pieno; sotto trovi quelli da rinforzare.'],
   ['👆','Mappa: un tocco sceglie il muscolo','Sul corpo e nell’elenco il tocco sceglie il muscolo; capi e fasci si aprono con «Vedi capi ›» o «Vedi fasci ›». Il tasto Indietro del telefono torna alla mappa intera.'],
   ['📏','Scheda più compatta','In fondo alla scheda «Dettagli della scheda» e «Database esercizi» occupano una riga sola. Nei dettagli vedi subito solo i muscoli da rinforzare (con gli stessi minimi e colori della mappa) e la durata di ogni giorno in una riga. Gli esercizi consigliati sono divisi per muscolo in tendine: tocca ＋ per aggiungerli.'],
@@ -3814,19 +3837,10 @@ function segnShow(){if(sroot)return;var tipo='Bug';
  document.addEventListener('keydown',segnKey);setTimeout(function(){try{c.querySelector('#segD').focus({preventScroll:true})}catch(e){}},50)}
 window.segnShow=segnShow;
 var KEY='nu_tutorial_v1',ST=[
- {c:1,img:1,h:'Benvenuto in FitSup',p:['Un giro veloce di un minuto per vedere dove trovi tutto.','Puoi saltarlo e rivederlo quando vuoi da Opzioni.']},
- {t:'#tabs',h:'Le sezioni',p:['Da questa barra passi da una sezione all’altra.','Sul telefono si nasconde quando scorri in giù e torna scorrendo in su.']},
- {t:'#tabs [data-p=ps]',tap:1,h:'La tua scheda',p:['Qui c’è il programma della settimana.'],tt:'Tocca «Scheda» per aprirla'},
- {tab:'ps',t:'#progBody .ptop',h:'Modifica la scheda',p:['«Modifica» cambia giorni, esercizi e serie; «Muscoli» apre la mappa del corpo.','Nel tasto ⋯ ordini i giorni, crei una nuova scheda o la elimini. Le modifiche si salvano nel tuo account.']},
- {tab:'ps',t:'[data-pmap]',h:'Mappa dei muscoli',p:['Apre il corpo umano: tocca uno o più muscoli per vedere quanto li alleni e gli esercizi che li lavorano.','Ci arrivi anche toccando il nome del muscolo sotto un esercizio.']},
- {t:'#tabs [data-p=pg]',tap:1,h:'L’allenamento di oggi',p:['Quando sei in palestra parti da qui.'],tt:'Tocca «Oggi»'},
- {tab:'pg',t:'#pgBody [data-start],#pgBody',h:'Avvia e registra',p:['«Avvia allenamento» segna l’ora di inizio.','Tocca ✓ alla fine di ogni serie: parte il recupero. Le caselle grigie sono i valori della volta scorsa; per togliere una serie scorrila verso sinistra.','Quando salvi vedi subito i muscoli che hai lavorato.']},
- {tab:'pg',t:'#pg h1 .hlp',h:'Serve un promemoria?',p:['Il tasto «?» riassume come funziona la pagina. Lo trovi anche in Mobilità.']},
- {tab:'pr',t:'#calBox',h:'Progressi',p:['Il calendario segna i giorni di allenamento e di riposo.','Più sotto trovi l’andamento del mese e i miglioramenti di ogni esercizio.']},
- {tab:'pm',t:'#mobBody',h:'Mobilità',p:['La mobilità di ogni giorno, scelta in base agli esercizi della scheda: in Oggi la spunti, con il timer per le tenute.']},
- {tab:'pi',t:'.colseg',h:'Il tuo colore',p:['Scegli il colore dell’app: verde, blu, arancio, viola o grigio.','Sopra passi dal tema scuro a quello chiaro.']},
- {tab:'pi',t:'[data-og=aiu]',h:'Opzioni',p:['In alto l’account; sotto, in gruppi, schede e backup e i promemoria.','In «Aiuto e crediti» puoi rivedere questo tutorial quando vuoi.']},
- {c:1,h:'Tutto pronto',p:['Buon allenamento!'],last:1}];
+ {c:1,img:1,h:'Benvenuto in FitSup',p:['Tre passi per partire. Puoi saltarli e rivederli da Opzioni → Aiuto e crediti.']},
+ {t:'#tabs',h:'Le sezioni',p:['<b>Scheda</b>: il tuo programma. <b>Oggi</b>: l’allenamento in palestra. <b>Progressi</b>: calendario e record. <b>Mobilità</b> e <b>Opzioni</b>.']},
+ {tab:'pg',t:'#pgBody [data-start],#pgBody',h:'Allenati',p:['«Avvia allenamento», poi tocca ✓ alla fine di ogni serie: parte il recupero.','I valori in grigio sono quelli della volta scorsa. Il tasto «?» in alto spiega la pagina.']},
+ {c:1,h:'Tutto pronto',p:['La prima volta che apri una sezione trovi un breve suggerimento.','Buon allenamento!'],last:1}];
 var i=0,root=null,prevTab='pg',vis=[],hist=false;
 function $q(sel){var a=sel.split(',');for(var k=0;k<a.length;k++){var e=document.querySelector(a[k]);if(e&&e.getClientRects().length)return e}return null}
 function curTab(){var a=document.querySelector('#tabs a.on');return a?a.getAttribute('data-p'):'pg'}
