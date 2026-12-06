@@ -828,11 +828,17 @@ textarea.parin{min-height:84px;resize:vertical}
 #pr .emini>div{background:var(--esurf);border-radius:20px;padding:12px 14px;min-width:0}
 #pr .emini span{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #pr .emini b{display:block;font-size:22px;font-weight:650;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}#pr .emini small{font-size:13px;font-weight:500;color:var(--mute)}
-#pr .emini2{margin:12px 0 0}#pr .emini2>div{background:var(--esurf2)}
+#pr .emini small.eunit{display:block;font-size:12px;line-height:1.3;margin-top:1px}#pr .emini2{margin:12px 0 0}#pr .emini2>div{background:var(--esurf2)}
 #pr .emu{display:grid;grid-template-columns:84px 1fr 32px;align-items:center;gap:10px;margin-top:10px;font-size:var(--t-s)}
 #pr .emu span{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #pr .emu i{height:8px;border-radius:4px;background:var(--esurf2);overflow:hidden}#pr .emu i b{display:block;height:100%;border-radius:4px;background:var(--acc)}
 #pr .emu em{font-style:normal;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+#pr .emini .emed{background:var(--esurf2);border:0;border-radius:20px;padding:12px 14px;min-width:0;text-align:left;color:inherit;cursor:pointer;grid-column:span 1}
+#pr .emini .emed b{font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#pr .emini .emed b i{font-style:normal;margin-right:4px}
+#pr .emini .emed em{display:block;font-style:normal;font-size:12px;color:var(--acc-tx);margin-top:4px}#pr .emini .emed.got{box-shadow:inset 0 0 0 1px var(--line)}
+.hofi{margin:0 0 10px}.hof{list-style:none;margin:0;padding:0;display:grid;gap:8px}.hof li{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.hof li.off{opacity:.5;border-color:transparent}.hof li.off .hofm{filter:grayscale(1)}.hofm{font-size:26px;line-height:1;width:36px;text-align:center;flex:none}
+.hofx{display:flex;flex-direction:column;min-width:0}.hofx small{color:var(--mute);font-size:13px;line-height:1.35}.hofx .hofs{color:var(--acc-tx);margin-top:2px}.hof li.off .hofs{color:var(--mute)}
 #pr .elast{margin:0;display:flex;flex-direction:column;gap:2px}#pr .elast b{font-size:16px}#pr .elast .tg{margin:0}
 #pr details.dbx{border:0;background:var(--esurf);border-radius:24px;padding:0 16px 8px}
 #pr .prb1 input{border-radius:22px;background:var(--esurf);border-color:transparent}
@@ -2878,10 +2884,44 @@ function fillSel(id,vals,cur0,all){
  el.innerHTML=h;el.value=ok?cur0:'';return el.value;
 }
 /* Progressi in stile «E»: piccoli dati, serie per muscolo della settimana e ultimo allenamento, tutti dai dati veri */
-function eNum(v){var n=parseFloat(String(v==null?'':v).replace(',','.'));return isFinite(n)?n:0}
 function eSetsOf(e){return (e.sets||[]).filter(function(x){return x&&!x.skip&&!x.off&&(x.w||x.r)})}
-function eVol(o){var v=0;(o.ex||[]).forEach(function(e){eSetsOf(e).forEach(function(x){v+=eNum(x.w)*Math.round(eNum(x.r))})});return Math.round(v)}
-function eKg(v){return String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+/* medaglie: obiettivi calcolati dagli allenamenti salvati (niente da salvare a parte); ognuna sa in quale allenamento si è sbloccata */
+var MEDS=[
+ {id:'w1',i:'🏁',n:'Primo passo',d:'Salva il primo allenamento.',k:'w',t:1},
+ {id:'w10',i:'🏋️',n:'10 allenamenti',d:'Salva 10 allenamenti.',k:'w',t:10},
+ {id:'w25',i:'🏋️',n:'25 allenamenti',d:'Salva 25 allenamenti.',k:'w',t:25},
+ {id:'w50',i:'🏋️',n:'50 allenamenti',d:'Salva 50 allenamenti.',k:'w',t:50},
+ {id:'w100',i:'🏋️',n:'100 allenamenti',d:'Salva 100 allenamenti.',k:'w',t:100},
+ {id:'w250',i:'🏋️',n:'250 allenamenti',d:'Salva 250 allenamenti.',k:'w',t:250},
+ {id:'k3',i:'📅',n:'Settimana piena',d:'Fai 3 allenamenti nella stessa settimana (da lunedì a domenica).',k:'k',t:3},
+ {id:'k5',i:'📅',n:'Settimana di ferro',d:'Fai 5 allenamenti nella stessa settimana.',k:'k',t:5},
+ {id:'c4',i:'🔥',n:'Un mese di fila',d:'Allenati almeno una volta a settimana per 4 settimane di fila.',k:'c',t:4},
+ {id:'c12',i:'🔥',n:'Tre mesi di fila',d:'Almeno un allenamento a settimana per 12 settimane di fila.',k:'c',t:12},
+ {id:'c26',i:'🔥',n:'Sei mesi di fila',d:'Almeno un allenamento a settimana per 26 settimane di fila.',k:'c',t:26},
+ {id:'c52',i:'🔥',n:'Un anno di fila',d:'Almeno un allenamento a settimana per 52 settimane di fila.',k:'c',t:52},
+ {id:'r1',i:'🏆',n:'Primo record',d:'Batti un tuo record in un esercizio.',k:'r',t:1},
+ {id:'r10',i:'🏆',n:'10 record',d:'Batti 10 tuoi record.',k:'r',t:10},
+ {id:'r50',i:'🏆',n:'50 record',d:'Batti 50 tuoi record.',k:'r',t:50},
+ {id:'s100',i:'💪',n:'100 serie',d:'Completa 100 serie.',k:'s',t:100},
+ {id:'s500',i:'💪',n:'500 serie',d:'Completa 500 serie.',k:'s',t:500},
+ {id:'s1000',i:'💪',n:'1.000 serie',d:'Completa 1.000 serie.',k:'s',t:1000},
+ {id:'s5000',i:'💪',n:'5.000 serie',d:'Completa 5.000 serie.',k:'s',t:5000}];
+function medScan(){
+ var ss=Object.keys(SESS).map(function(k){return SESS[k]}).filter(function(o){return o.date}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.ts||0)-(b.ts||0)});
+ var rc={};prScan().recs.forEach(function(x){rc[x.id]=(rc[x.id]||0)+1});
+ var v={w:0,k:0,c:0,r:0,s:0},wk={},got={},by={};
+ function mon(d){var x=dOf(d);return addD(d,-((x.getDay()+6)%7))}
+ ss.forEach(function(o){var m=mon(o.date);wk[m]=(wk[m]||0)+1;
+  v.w++;v.s+=(o.ex||[]).reduce(function(a,e){return a+eSetsOf(e).filter(function(x){return x.t!='w'}).length},0);v.r+=rc[o.id]||0;v.k=Math.max(v.k,wk[m]);
+  var n=0,w=m;while(wk[w]){n++;w=addD(w,-7)}v.c=Math.max(v.c,n);
+  MEDS.forEach(function(md){if(!got[md.id]&&v[md.k]>=md.t){got[md.id]={id:o.id,date:o.date};(by[o.id]=by[o.id]||[]).push(md)}})});
+ return {got:got,by:by,v:v}}
+function medHof(){var M=medScan(),n=Object.keys(M.got).length;
+ cfmOpen('Hall of Fame','<p class="tg hofi">'+n+' medagli'+(n==1?'a':'e')+' su '+MEDS.length+'. Si sbloccano da sole con gli allenamenti che salvi.</p><ul class="hof">'+MEDS.map(function(md){var g=M.got[md.id],c=Math.min(M.v[md.k],md.t);
+  return '<li class="'+(g?'on':'off')+'"><span class="hofm" aria-hidden="true">'+md.i+'</span><span class="hofx"><b>'+esc(md.n)+'</b><small>'+esc(md.d)+'</small><small class="hofs">'+(g?'Sbloccata '+esc(dNice(g.date)):c+' su '+md.t)+'</small></span></li>'}).join('')+'</ul>',null)}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-hof]');if(b)medHof()});
+/* durata di un allenamento: da «Avvia» a «Salva»; oltre 5 ore vuol dire che è rimasto aperto, quindi non si mostra */
+function eDur(o){if(!o.start||!o.end)return '';var m=Math.round((o.end-o.start)/60000);if(m<1||m>300)return '';return m<60?m+'<small> min</small>':Math.floor(m/60)+'<small> h</small> '+pad(m%60)+'<small> min</small>'}
 function renderE(){
  var mi=$('eMini');if(!mi)return;
  var td=today(),now=dOf(td),T=trainedSet(),wd=(now.getDay()+6)%7,w0=addD(td,-wd),w1=addD(w0,6);
@@ -2889,7 +2929,7 @@ function renderE(){
  /* settimana: allenamenti salvati da lunedì a domenica */
  var dn=Object.keys(SESS).filter(function(k){var x=SESS[k].date;return x>=w0&&x<=w1}).length;
  var mk=td.slice(0,7),mo=0,tot=0;Object.keys(T).forEach(function(k){if(k<=td){tot++;if(k.slice(0,7)==mk)mo++}});
- mi.innerHTML='<div><span>Settimana</span><b>'+dn+'</b></div><div><span>'+MESIL[now.getMonth()].replace(/^./,function(c){return c.toUpperCase()})+'</span><b>'+mo+'<small> '+(mo==1?'volta':'volte')+'</small></b></div><div><span>In tutto</span><b>'+tot+'</b></div>';
+ mi.innerHTML='<div><span>Settimana</span><b>'+dn+'<small class="eunit">'+(dn==1?'allenamento':'allenamenti')+'</small></b></div><div><span>'+MESIL[now.getMonth()].replace(/^./,function(c){return c.toUpperCase()})+'</span><b>'+mo+'<small> '+(mo==1?'volta':'volte')+'</small></b></div><div><span>In tutto</span><b>'+tot+'</b></div>';
  var all=Object.keys(SESS).map(function(k){return SESS[k]}),mc={},mx=0;
  all.forEach(function(o){if(o.date<w0||o.date>w1)return;(o.ex||[]).forEach(function(e){var n=eSetsOf(e).length;if(!n)return;var g=grp(e.mu||'Altro');mc[g]=(mc[g]||0)+n})});
  var mg=Object.keys(mc).sort(function(a,b){return mc[b]-mc[a]});mg.forEach(function(g){if(mc[g]>mx)mx=mc[g]});
@@ -2898,11 +2938,12 @@ function renderE(){
  else mg.slice(0,8).forEach(function(g){h+='<div class="emu"><span>'+esc(g)+'</span><i aria-hidden="true"><b style="width:'+Math.max(6,Math.round(mc[g]/mx*100))+'%"></b></i><em>'+mc[g]+'</em></div>'});
  $('eMus').innerHTML=h;
  var last=all.filter(function(o){return o.date<=td}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(b.ts||0)-(a.ts||0)})[0];
- h='<div class="ecardh"><h2 class="eh" id="eLastH">Ultimo allenamento</h2>'+(last?'<span class="tg">'+esc(last.date==td?'oggi':dNice(last.date))+'</span>':'')+'</div>';
+ h='<div class="ecardh"><h2 class="eh" id="eLastH">Ultimo allenamento</h2>'+(last?'<span class="tg">'+esc(last.date==td?'oggi':dNice(last.date))+'</span>':'')+'</div>';var MS=last?medScan():null;
  if(!last)h+='<p class="tg">Quando salvi il primo allenamento lo trovi qui.</p>';
- else{var ns=0;(last.ex||[]).forEach(function(e){ns+=eSetsOf(e).length});var mn=last.start&&last.end?Math.round((last.end-last.start)/60000):0;
+ else{var ns=0;(last.ex||[]).forEach(function(e){ns+=eSetsOf(e).length});var mn=eDur(last),md=MS.by[last.id]||[];
   h+='<p class="elast"><b>'+esc(last.label||'Allenamento')+'</b><span class="tg">'+(last.ex||[]).length+' esercizi'+(last.pn?' · '+esc(last.pn):'')+'</span></p><div class="emini emini2">'
-   +(mn?'<div><span>Durata</span><b>'+mn+'<small> min</small></b></div>':'')+'<div><span>Serie</span><b>'+ns+'</b></div><div><span>Volume</span><b>'+eKg(eVol(last))+'<small> kg</small></b></div></div>'}
+   +(mn?'<div><span>Durata</span><b>'+mn+'</b></div>':'')+'<div><span>Serie</span><b>'+ns+'</b></div>'
+   +'<button type="button" class="emed'+(md.length?' got':'')+'" data-hof="1" aria-label="'+(md.length?'Medaglia sbloccata: '+esc(md.map(function(x){return x.n}).join(', '))+'. ':'')+'Apri la Hall of Fame"><span>Medaglia</span><b>'+(md.length?'<i aria-hidden="true">'+md[md.length-1].i+'</i>'+esc(md[md.length-1].n)+(md.length>1?' <small>+'+(md.length-1)+'</small>':''):'<small>nessuna</small>')+'</b><em>Hall of Fame ›</em></button></div>'}
  $('eLast').innerHTML=h;
 }
 function buildReg(){
@@ -3766,46 +3807,17 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Scheda raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
- {v:'2026-12-n',d:'2026-12-06',it:[
-  ['🗓️','Settimana più chiara','In Progressi, «Settimana» conta gli allenamenti salvati da lunedì a domenica.'],
-  ['📅','Progressi rinnovato','In Progressi il calendario è in un riquadro in evidenza; sotto trovi la settimana, le serie per muscolo e l’ultimo allenamento.'],
-  ['💡','Suggerimenti una volta sola','Il suggerimento in cima a ogni sezione compare solo la prima volta, anche se non tocchi «Ho capito».'],
-  ['✏️','Varianti scritte a mano','In Oggi, nell’elenco «Variante» di ogni esercizio, scegli «Scrivi una variante…»: puoi usarla solo oggi o aggiungerla alle varianti della scheda. Anche in Scheda, modificando un esercizio, «Variante predefinita» ha «Scrivi una variante…».'],
-  ['📝','Questionario più corto','«Il tuo parere» (in Opzioni, «Rispondi al questionario») ora ha 3 pagine e si compila in 2 minuti, con domande aggiornate anche sulla nuova Mobilità.'],
-  ['⏱️','Timer più stabile','Toccare il timer del recupero non fa più comparire o sparire la barra in basso: il timer resta fermo sotto il dito. Anche «Ripristina» segue la barra.'],
-  ['🏆','Record in oro','In Progressi, se l’ultima volta di un esercizio è il tuo record, chili e «record» sono in oro; in oro anche i record nella «Storia» e nel riepilogo di fine allenamento. «Ripristina» ora è bianco, con una barra che mostra i 10 secondi.'],
-  ['💾','«Salva» sempre a portata','«Salva allenamento» resta in basso mentre scorri gli esercizi; nelle finestre «Salva» e «Chiudi» restano in alto e i tasti in fondo restano visibili.'],
-  ['🔁','Ripetizioni suggerite','In Oggi, dopo una serie la successiva propone chili e ripetizioni: tocca ✓ per usarli.'],
-  ['⏱️','Recupero compatto e schermo acceso','Il timer del recupero sta in una riga (tocca il tempo per ingrandirlo) e durante l’allenamento lo schermo resta acceso.'],
-  ['🏆','Record personali','A fine allenamento vedi i nuovi record; in Progressi li trovi nell’elenco degli esercizi.'],
-  ['📈','Storia dell’esercizio','In Oggi, «Storia» mostra record, andamento e ultime volte di un esercizio.'],
-  ['🗺️','Mappa senza suggerimenti','In Scheda → Muscoli, accanto a «Previsto», «Disattiva suggerimenti» toglie minimi settimanali, muscoli da rinforzare ed esercizi consigliati: la mappa colora solo i muscoli allenati.'],
-  ['↩️','Ripristina','Se annulli l’allenamento o elimini una scheda, un giorno o un allenamento, per 10 secondi puoi toccare «Ripristina». «Annulla allenamento» ora è rosso e chiede conferma prima di annullare.'],
-  ['🔔','Promemoria più facili','In Opzioni → Promemoria scegli giorno e orario di ogni allenamento; il permesso per le notifiche si chiede quando lo attivi.'],
-  ['📆','Calendario della mobilità','In Mobilità un calendario a parte segna i giorni in cui hai fatto mobilità; le spiegazioni sono nel tasto «?».'],
-  ['🔥','Riscaldamento e cedimento','In Oggi tocca il numero di una serie: R riscaldamento (non conta nel volume e nei record), C a cedimento.'],
-  ['🏋️','Calcolo dischi','Negli esercizi con il bilanciere «Dischi» ti dice quali dischi mettere per lato.'],
-  ['🧭','Guida più corta','Il tutorial ha 4 passi; la prima volta che apri una sezione trovi un breve suggerimento.'],
-  ['🟠','Mappa: cosa manca a colpo d’occhio','In Scheda → Muscoli i muscoli sotto il minimo sono in ambra, quelli a posto nel colore pieno; sotto trovi quelli da rinforzare.'],
-  ['👆','Mappa: un tocco sceglie il muscolo','Sul corpo e nell’elenco il tocco sceglie il muscolo; capi e fasci si aprono con «Vedi capi ›» o «Vedi fasci ›». Il tasto Indietro del telefono torna alla mappa intera.'],
-  ['📏','Scheda più compatta','In fondo alla scheda «Dettagli della scheda» e «Database esercizi» occupano una riga sola. Nei dettagli vedi subito solo i muscoli da rinforzare (con gli stessi minimi e colori della mappa) e la durata di ogni giorno in una riga. Gli esercizi consigliati sono divisi per muscolo in tendine: tocca ＋ per aggiungerli.'],
-  ['📅','Calendario più chiaro','In Progressi i giorni hanno un segno oltre al colore (✓ allenato, ✕ saltato, ↺ recuperato) e i giorni futuri sono più tenui.'],
-  ['💾','Modifiche al sicuro','Mentre modifichi la scheda «Salva» e «Annulla» restano in alto; se chiudi l’app, al ritorno ritrovi le modifiche da salvare.'],
-  ['👋','Si parte dalla scheda','In Oggi, finché non hai una scheda, il tasto principale è «Scegli una scheda».'],
-  ['📚','Nomi scientifici in tendina','Nella mappa dei muscoli i nomi scientifici e come si contano le serie sono nella tendina sotto l’elenco dei capi.'],
-  ['🔎','Elenchi per esercizio o per data','In Progressi scegli «Per esercizio» o «Per data» accanto alla ricerca.'],
-  ['✋','Niente salvataggi per sbaglio','In Oggi, se premi «Salva allenamento» con serie ancora da fare, l’app chiede prima di chiudere.'],
-  ['🏋️','Chili già pronti','In Oggi, dopo una serie la successiva propone gli stessi chili: scrivi solo le ripetizioni.'],
-  ['🧭','Nomi più chiari','La pagina in basso al centro si chiama Oggi; Opzioni ha «Tema» (scuro o chiaro) e «Colore».'],
-  ['📋','Tasti con la scritta in Scheda','«Modifica» e «Muscoli» in alto; nel tasto ⋯ ordini i giorni, crei una scheda o la elimini.'],
-  ['⚙️','Opzioni in ordine','L’account è in alto; schede e backup, promemoria e aiuto sono in gruppi da aprire.'],
-  ['👆','Più facile da toccare e da leggere','Tasti più grandi e, nel tema chiaro, testi colorati più scuri.'],
-  ['🤸','Mobilità da spuntare','In Oggi tocca «Prima: mobilità» sopra gli esercizi: si apre la lista in Mobilità, da spuntare, con il timer per le tenute.'],
-  ['🎯','Consigli dagli esercizi','La mobilità parte dagli esercizi della scheda (squat → caviglie e anche, lento avanti → spalle) ed è accesa per ogni giorno.'],
-  ['🧘','Defaticamento a fine seduta','In Oggi sotto gli esercizi, facoltativo: gli allungamenti si fanno dopo, non più prima dei carichi.'],
-  ['📖','Come si fa','Tocca «Come si fa» sotto ogni esercizio di mobilità per leggere come eseguirlo.'],
-  ['🌅','Routine quando vuoi','In Mobilità: routine per i giorni di riposo, il mattino o la scrivania, con spunte e timer.'],
-  ['📋','Mobilità rinnovata','La pagina Mobilità ha la mobilità di oggi in cima; Upper e Lower lasciano il posto a «Le tue dosi e i tuoi esercizi». La durata si calcola dalle dosi.']]},
+ {v:'2026-12-q',d:'2026-12-07',it:[
+  ['🏅','Medaglie e Hall of Fame','In Progressi, «Ultimo allenamento» mostra la medaglia sbloccata in quell’allenamento: toccala per aprire la Hall of Fame con tutte le medaglie.'],
+  ['🗓️','Settimana e durata più chiare','In Progressi «Settimana» conta gli allenamenti da lunedì a domenica; la durata si legge in ore e minuti.']]},
+ {v:'2026-12-p',d:'2026-12-06',it:[
+  ['📅','Progressi rinnovato','Calendario in evidenza, serie per muscolo della settimana e ultimo allenamento; i record sono in oro.'],
+  ['⏱️','Oggi più veloce','Chili e ripetizioni già proposti, timer del recupero in una riga, schermo acceso, «Salva» sempre in basso, «Dischi», serie R/C e «Storia» di ogni esercizio.'],
+  ['✏️','Varianti scritte a mano','Nell’elenco «Variante» (in Oggi e in Scheda) scegli «Scrivi una variante…».'],
+  ['🗺️','Mappa dei muscoli','Un tocco sceglie il muscolo, «Vedi capi ›» apre i capi; «Disattiva suggerimenti» toglie i minimi e colora solo i muscoli allenati.'],
+  ['🤸','Mobilità rinnovata','La mobilità di oggi si spunta da Oggi ed è scelta in base agli esercizi; in Mobilità trovi routine «quando vuoi» e il loro calendario.'],
+  ['↩️','Meno errori','Per 10 secondi puoi «Ripristinare» ciò che hai annullato o eliminato; l’app chiede conferma prima di annullare o salvare con serie da fare.'],
+  ['⚙️','App più semplice','Nomi più chiari, Opzioni in ordine, promemoria più facili, tasti più grandi, guida in 4 passi e suggerimenti che compaiono una volta sola.']]},
  {v:'2026-12-b',d:'2026-12-05',it:[
   ['💪','Mappa dei muscoli a due livelli','Tocca un gruppo nella mappa per vedere i suoi capi e sotto-muscoli (bicipiti, petto, schiena, gambe…) e quante serie fa ognuno.'],
   ['🧬','Muscoli rivisti con le ricerche','Muscolo principale e secondari rivisti sugli studi scientifici; i secondari contano mezza serie.'],
