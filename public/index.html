@@ -260,6 +260,15 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .plt.p25{background:#C0392B;color:#fff}.plt.p20{background:#2E6FD8;color:#fff}.plt.p15{background:#E5B92E;color:#1A1A1A}.plt.p10{background:#2E9E5B;color:#fff}
 .hint{display:flex;align-items:flex-start;gap:var(--s2);margin:0 0 var(--s3);padding:var(--s2) var(--s3);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 10%,var(--card));border-radius:var(--r)}
 .hint{flex-wrap:wrap}.hint>span{flex:none;line-height:1.4}.hint p{flex:1 1 0;min-width:0;margin:0;font-size:var(--t-s);line-height:1.4}.hint .btns{flex:none;white-space:nowrap;margin-left:auto}
+/* Mobilità compatta */
+#pm h2{margin:var(--s4,24px) 0 var(--s2)}
+.mhero{padding:var(--s2) var(--s3);margin:var(--s2) 0 var(--s3)}.mhero p{margin:2px 0 var(--s1)}
+.mhb{gap:6px;margin-top:var(--s2)}.mhb button{min-height:40px;padding:0 12px;font-size:var(--t-s)}
+.mnames{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:var(--t-s);color:var(--mute);line-height:1.35}
+.mday{padding:10px var(--s3);margin:6px 0}
+.mcal{padding:var(--s2)}.mcal .calh{margin:0 0 var(--s2)}.mcal .calh button{min-width:40px;min-height:40px;font-size:20px}.mcal .calh b{font-size:var(--t-m,17px)}
+.mcal .cgrid{gap:3px}#pm .mcal .cgrid .cd{aspect-ratio:auto;height:34px;min-height:34px;border-radius:7px}.mcal .cstat{margin-top:var(--s2)}
+.mrc{flex-basis:160px;padding:var(--s2) var(--s3);gap:2px}.mrc b{line-height:1.25}.mrc b i{font-size:16px}
 .cfadd .cfb button{flex:1}.cfn{padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:var(--r);margin:var(--s2) 0}.cfn b{display:block;font-size:17px}.cfn small{display:block;margin-top:2px}.cfn p{margin:var(--s1) 0 0;font-size:13px}
 .mdbox{white-space:pre-wrap;word-break:break-word;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s2);margin:var(--s2) 0}
 
@@ -801,7 +810,7 @@ textarea.parin{min-height:84px;resize:vertical}
 <main>
 <section class="panel on" id="ps"><div class="phd"><h1>Scheda</h1><button type="button" class="bell" id="bell" aria-label="Notifiche" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><i aria-hidden="true"></i></button></div><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="progBody"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
 <section class="panel" id="pt"><h2>Durata stimata delle sedute</h2><div id="tempiBody"></div></section>
-<section class="panel" id="pm"><h1>Mobilità<button class="hlp" type="button" aria-expanded="false" aria-controls="pmHelp" aria-label="Come funziona">?</button></h1><div class="hlpt" id="pmHelp" hidden><p>Ogni giorno della scheda ha la sua mobilità, consigliata in base agli esercizi che fai (squat → caviglie e anche, lento avanti → spalle…). La trovi in Oggi sopra gli esercizi: spunta quelli fatti e usa il timer per le tenute. In «Giorni della scheda» tocca un giorno per scegliere i suoi esercizi.</p><p>Prima dell’allenamento ci sono solo esercizi dinamici; gli allungamenti sono nel defaticamento facoltativo, sotto gli esercizi.</p><p>Le routine «quando vuoi» sono per i giorni di riposo, al mattino o in una pausa.</p><p>In «Le tue dosi e i tuoi esercizi» cambi dose e note o aggiungi esercizi: valgono ovunque (consigli del giorno, lista da spuntare, tempi). Per cambiare la dose di un esercizio dell’app, aggiungilo con lo stesso nome.</p><p>Il calendario segna in verde i giorni in cui hai spuntato almeno un esercizio di mobilità.</p><p><b>Consigli:</b> prima dei carichi usa mobilità attiva e movimenti dinamici; gli allungamenti lunghi lasciali al defaticamento. Dopo la mobilità fai 2-3 serie di riscaldamento sul primo esercizio. Con fastidio ai lombari aggiungi 1x8 di cat-camel prima di stacchi e iperestensioni.</p></div><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="mobBody"></div><div id="mobSug"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
+<section class="panel" id="pm"><h1>Mobilità<button class="hlp" type="button" aria-expanded="false" aria-controls="pmHelp" aria-label="Come funziona">?</button></h1><div class="hlpt" id="pmHelp" hidden><p>Ogni giorno della scheda ha la sua mobilità, consigliata in base agli esercizi che fai (squat → caviglie e anche, lento avanti → spalle…). La trovi in Oggi sopra gli esercizi: spunta quelli fatti e usa il timer per le tenute. In «Giorni della scheda» tocca un giorno per scegliere i suoi esercizi; finché non li cambi sono consigliati in automatico.</p><p>Prima dell’allenamento ci sono solo esercizi dinamici; gli allungamenti sono nel defaticamento facoltativo, sotto gli esercizi.</p><p>Le routine «quando vuoi» sono per i giorni di riposo, al mattino o in una pausa.</p><p>In «Le tue dosi e i tuoi esercizi» cambi dose e note o aggiungi esercizi: valgono ovunque (consigli del giorno, lista da spuntare, tempi). Per cambiare la dose di un esercizio dell’app, aggiungilo con lo stesso nome.</p><p>Il calendario segna in verde i giorni in cui hai spuntato almeno un esercizio di mobilità.</p><p><b>Consigli:</b> prima dei carichi usa mobilità attiva e movimenti dinamici; gli allungamenti lunghi lasciali al defaticamento. Dopo la mobilità fai 2-3 serie di riscaldamento sul primo esercizio. Con fastidio ai lombari aggiungi 1x8 di cat-camel prima di stacchi e iperestensioni.</p></div><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="mobBody"></div><div id="mobSug"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
 <section class="panel" id="pg"><h1>Oggi<button class="hlp" type="button" aria-expanded="false" aria-controls="pgHelp" aria-label="Come funziona">?</button></h1><div class="hlpt" id="pgHelp" hidden><p>Tocca ✓ alla fine di ogni serie: parte il recupero. Le caselle grigie sono i valori della volta scorsa.</p><p>Per togliere una serie scorrila verso sinistra.</p><p>Tocca il numero della serie per cambiarne il tipo: <b>R</b> riscaldamento (non conta nel volume e nei record), <b>C</b> a cedimento. «Dischi» (negli esercizi con il bilanciere) ti dice quali dischi mettere per lato.</p><p>«Avvia allenamento» segna data e ora di inizio: finiscono nel registro quando salvi l’allenamento.</p><p>«Sono andato in palestra» segna la presenza di oggi e l’orario, anche senza registrare le serie.</p></div><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="pgBody"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
 <section class="panel" id="pi"><h1>Opzioni</h1><div id="accBox"></div><div id="setBody"></div></section>
 <section class="panel" id="pr"><h1>Progressi</h1><noscript><p>Questa sezione richiede JavaScript.</p></noscript><div id="prBody"></div><a class="up" href="#tabs">↑ Torna al menu</a></section>
@@ -1350,7 +1359,7 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
 
 /* pagina Mobilità: in cima la mobilità di oggi, poi i giorni della scheda, le routine «quando vuoi» e i tuoi esercizi (a tendina) */
 var MOBOWN=false;
-function mobChips(l){return '<span class="mchips">'+l.map(function(x){return '<span class="mchip">'+esc(x.n)+'</span>'}).join('')+'</span>'}
+function mobChips(l){return '<span class="mnames">'+l.map(function(x){return esc(x.n)}).join(' · ')+'</span>'}
 function mobRtIco(n){return /defatic/i.test(n)?'🧘':/riscald/i.test(n)?'🔥':/mattin/i.test(n)?'🌅':/scrivan|postur/i.test(n)?'💻':'🤸'}
 function mobHeroHtml(){
  var pid=prog(cur.plan)?cur.plan:ACT,p=prog(pid),si=pid==cur.plan?cur.idx:0,s=p&&p.sessions[si];if(!s||!s.ex.length)return '';
@@ -1370,7 +1379,7 @@ function mobDaysHtml(){
  var p=prog(ACT);if(!p||!p.sessions.length)return '';
  return '<h2>Giorni della scheda</h2>'+p.sessions.map(function(s,i){var on=mobOn(s),d=mobDay(s);
   return '<button class="mday'+(on?'':' off')+'" type="button" data-mobs="'+i+'"><span class="mdt"><b>'+esc(s.label)+'</b><span class="tg">'+(!on?'Senza mobilità · Attiva ›':d.length?'circa '+mobMinL(d)+' min ›':'Nessun esercizio ›')+'</span></span>'
-   +(on&&d.length?mobChips(d):'')+(on&&!Array.isArray(s.mobi)&&d.length?'<small class="tg">Consigliati in automatico</small>':'')+'</button>'}).join('');
+   +(on&&d.length?mobChips(d):'')+'</button>'}).join('');
 }
 function mobCalHtml(){
  var td=today(),now=dOf(td),d0=new Date(now.getFullYear(),now.getMonth()+MCAL.off,1),y=d0.getFullYear(),m=d0.getMonth(),
@@ -1391,7 +1400,7 @@ function renderMob(){
  var host=$('mobBody');if(!host)return;var a=MOBX.U,h=mobHeroHtml()+mobDaysHtml();
  h+='<h2>Calendario</h2>'+mobCalHtml();
  if(MOBR.length)h+='<h2>Quando vuoi</h2><div class="mrt">'
-  +MOBR.map(function(r,i){var l=r.esercizi.map(mobFind);return '<button class="mrc" type="button" data-mfree="'+i+'"><i aria-hidden="true">'+mobRtIco(r.nome)+'</i><b>'+esc(r.nome)+'</b><small>'+l.length+' esercizi · '+mobMinL(l)+' min</small></button>'}).join('')+'</div>';
+  +MOBR.map(function(r,i){var l=r.esercizi.map(mobFind);return '<button class="mrc" type="button" data-mfree="'+i+'"><b><i aria-hidden="true">'+mobRtIco(r.nome)+'</i> '+esc(r.nome)+'</b><small>'+l.length+' esercizi · '+mobMinL(l)+' min</small></button>'}).join('')+'</div>';
  var msg='';if(MMSG){msg='<div class="msg" role="status">'+esc(MMSG)+'</div>';MMSG='';MOBOWN=true}
  h+='<details class="mown"'+(MOBOWN?' open':'')+'><summary><span><b>Le tue dosi e i tuoi esercizi</b><small class="tg">'+(a.length?a.length+' eserciz'+(a.length==1?'io':'i')+' · ':'')+'cambia dosi e note, o aggiungi esercizi che non ci sono</small></span></summary>'+msg
   ; if(!a.length)h+='<p class="tg">Per ora nessuno: l’app usa dosi e note del suo database.</p>';
