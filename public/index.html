@@ -470,6 +470,7 @@ html.locked main,html.locked .tabs,html.locked header.hd{display:none!important}
  main{padding-bottom:calc(var(--nav-h) + 56px + env(safe-area-inset-bottom,0px))}
  .dock{bottom:calc(var(--nav-h) + 24px + env(safe-area-inset-bottom,0px));transition:bottom .35s}
  body:has(.tabs.hid) .dock{bottom:calc(var(--s2) + env(safe-area-inset-bottom,0px))}
+ .undot{transition:bottom .35s}body:has(.tabs.hid) .undot{bottom:calc(var(--s2) + env(safe-area-inset-bottom,0px))}
  main{-webkit-user-select:none;user-select:none}
  main input,main textarea,main [contenteditable]{-webkit-user-select:text;user-select:text}
 }
@@ -870,7 +871,8 @@ function hintTab(id){var t=HINTS[id],sec=document.getElementById(id);if(!t||!sec
  var d=document.createElement('div');d.className='hint';d.setAttribute('role','note');d.innerHTML='<span aria-hidden="true">💡</span><p>'+t+'</p><button class="btns" type="button">Ho capito</button>';
  var h=sec.querySelector('.hlpt')||sec.querySelector('h1');if(h&&h.parentNode!=sec)h=h.parentNode;h.insertAdjacentElement('afterend',d);
  d.querySelector('button').onclick=function(){o[id]=1;try{localStorage.setItem(HINTK,JSON.stringify(o))}catch(e){}d.remove()}}
-/* telefono: la barra si nasconde scorrendo in giù o toccando uno spazio vuoto, e torna scorrendo in su o con un altro tocco */
+/* telefono: la barra si nasconde scorrendo in giù o toccando uno spazio vuoto, e torna scorrendo in su o con un altro tocco.
+   I tocchi sul timer del recupero, su «Salva allenamento» e su «Ripristina» non la muovono: il timer non salta sotto il dito */
 (function(){var t=document.getElementById('tabs'),ly=scrollY,acc=0,mob=matchMedia('(max-width:767px)');
  var back=0;
  /* allenamento avviato («Avvia allenamento»): la barra resta nascosta finché non la richiami */
@@ -879,7 +881,7 @@ function hintTab(id){var t=HINTS[id],sec=document.getElementById(id);if(!t||!sec
  var t0=Date.now();addEventListener('scroll',function(){var y=scrollY,d=y-ly;ly=y;if(!d||!mob.matches||Date.now()-t0<800)return;if(y<60){acc=0;hide(false);return}
   if((d>0)!==(acc>0))acc=0;acc+=d;if(acc>24)hide(true);else if(acc<-24)hide(false);else if(t.classList.contains('hid'))hide(true)},{passive:true});
  document.addEventListener('click',function(e){if(!mob.matches||e.detail>1||!e.target.closest('main'))return;
-  if(e.target.closest('a,button,input,select,textarea,label,summary,[role=button],[tabindex],[contenteditable],svg,dialog,.slot'))return;
+  if(e.target.closest('a,button,input,select,textarea,label,summary,[role=button],[tabindex],[contenteditable],svg,dialog,.slot,.dock,.undot'))return;
   hide(!t.classList.contains('hid'))});
  t.addEventListener('click',function(){hide(false)});
  var ind=document.createElement('span');ind.className='ind';ind.setAttribute('aria-hidden','true');t.insertBefore(ind,t.firstChild);
@@ -3663,6 +3665,7 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    La campanella in Scheda raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
  {v:'2026-12-g',d:'2026-12-06',it:[
+  ['⏱️','Timer più stabile','Toccare il timer del recupero non fa più comparire o sparire la barra in basso: il timer resta fermo sotto il dito. Anche «Ripristina» segue la barra.'],
   ['🏆','Record in oro','In Progressi, se l’ultima volta di un esercizio è il tuo record, chili e «record» sono in oro; in oro anche i record nella «Storia» e nel riepilogo di fine allenamento. «Ripristina» ora è bianco, con una barra che mostra i 10 secondi.'],
   ['💾','«Salva» sempre a portata','«Salva allenamento» resta in basso mentre scorri gli esercizi; nelle finestre «Salva» e «Chiudi» restano in alto e i tasti in fondo restano visibili.'],
   ['🔁','Ripetizioni suggerite','In Oggi, dopo una serie la successiva propone chili e ripetizioni: tocca ✓ per usarli.'],
