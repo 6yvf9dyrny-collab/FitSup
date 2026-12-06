@@ -240,7 +240,7 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .accf .btnp{margin-top:var(--s2)}
 .recbox{border:2px solid var(--acc);background:var(--acc-soft);border-radius:var(--r-card);padding:var(--s3);margin:0 0 var(--s3)}
 .recbox code{display:block;font:700 20px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.06em;margin:var(--s2) 0;user-select:all}
-.cfb{display:flex;gap:var(--s2);margin:var(--s3) 0 var(--s1)}.psum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:var(--s2) 0}.psum>div{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:2px}.psum b{font-size:22px;line-height:1.1}.psum small{font-size:11px;color:var(--mute);line-height:1.2}.psm{margin:0 0 var(--s2)}
+.cfb{display:flex;gap:var(--s2);margin:var(--s3) 0 var(--s1)}.psm{margin:0 0 var(--s2)}
 
 .sumr{list-style:none;margin:var(--s2) 0;padding:8px 10px;border:1px solid var(--acc);border-radius:var(--r);background:var(--acc-soft)}.sumr li{padding:3px 0}.sumr span{color:var(--mute);font-size:13px}
 .hrec{display:flex;gap:8px;margin:var(--s2) 0}.hrec span{flex:1;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);padding:8px 10px}.hrec b{font-size:20px}.hrec small{font-size:12px}
@@ -280,6 +280,7 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 #pr h2 small{font-family:inherit;font-size:var(--t-s);letter-spacing:0}
 .pxk.rec b{color:var(--gold-tx)}.pxk.rec small{color:var(--gold-tx);opacity:.85}
 .hrec span{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}.hrec b{color:var(--gold-tx)}
+.psum2{gap:4px 16px;margin:var(--s2) 0 0}.psum2+.psm{margin:2px 0 0}
 .cfadd .cfb button{flex:1}.cfn{padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:var(--r);margin:var(--s2) 0}.cfn b{display:block;font-size:17px}.cfn small{display:block;margin-top:2px}.cfn p{margin:var(--s1) 0 0;font-size:13px}
 .mdbox{white-space:pre-wrap;word-break:break-word;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s2);margin:var(--s2) 0}
 
@@ -2830,8 +2831,8 @@ function renderSum(){var host=$('sumBox');if(!host)return;var all=Object.keys(SE
  var ym=today().slice(0,7),mn=new Date().toLocaleDateString('it-IT',{month:'long'}),ms=all.filter(function(x){return x.date.slice(0,7)==ym}),sets=0,mc={};
  ms.forEach(function(x){x.ex.forEach(function(e){var n=e.sets.filter(function(y){return !y.skip&&y.t!='w'&&(y.w||y.r)}).length;sets+=n;var g=grp(e.mu||'');if(n&&MAPG.indexOf(g)>=0)mc[g]=(mc[g]||0)+n})});
  var P=prScan(),rm=P.recs.filter(function(x){return x.date.slice(0,7)==ym}).length,top=Object.keys(mc).sort(function(a,b){return mc[b]-mc[a]}).slice(0,3),st=streakWeeks();
- host.innerHTML='<div class="psum"><div><b>'+st+'</b><small>'+(st==1?'settimana':'settimane')+' di fila</small></div><div><b>'+ms.length+'</b><small>allenament'+(ms.length==1?'o':'i')+' a '+mn+'</small></div><div><b>'+sets+'</b><small>serie a '+mn+'</small></div><div><b>'+rm+'</b><small>record a '+mn+'</small></div></div>'
-  +(top.length?'<p class="tg psm">Più allenati a '+mn+': '+top.map(esc).join(', ')+'.</p>':'')}
+ host.innerHTML='<div class="cstat psum2"><span><b>'+st+'</b> '+(st==1?'settimana':'settimane')+' di fila</span><span><b>'+ms.length+'</b> allenament'+(ms.length==1?'o':'i')+'</span><span><b>'+sets+'</b> serie</span><span><b>'+rm+'</b> record</span></div>'
+  +'<p class="tg psm">Allenamenti, serie e record di '+mn+'.'+(top.length?' Più allenati: '+top.map(esc).join(', ')+'.':'')+'</p>'}
 function renderReg(){
  if(!$('rgList'))return;renderSum();renderCal();renderQr();renderMon();var fc=$('fCnt');if(fc){var nf=['pr','sed','ex','vr','from','to'].filter(function(k){return FIL[k]}).length+(FIL.ord!='plan'?1:0);fc.textContent=nf?'· '+nf+' attiv'+(nf==1?'o':'i'):''}var bw=$('bkW');if(bw)bw.textContent=bkHint();
  var all=Object.keys(SESS).map(function(k){return SESS[k]});
