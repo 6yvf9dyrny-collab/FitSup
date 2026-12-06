@@ -1754,13 +1754,13 @@ function mzRoleBic(e,h){var m=muFix(e.mu||''),g=grp(m);
 function mzSets(p,z){var o={},ss=mapSrc(p);
  z.heads.forEach(function(h){o[h.k]=0});ss.forEach(function(s){s.ex.forEach(function(e){var n=slots(e.sr);z.heads.forEach(function(h){o[h.k]+=n*mzRole(e,h,z)})})});return o}
 /* livello 2: non c'è un minimo per singolo capo, quindi il colore confronta i capi tra loro (il più allenato è pieno) */
-function mzHtml(p,g){var z=MZ[g],w=z.w||['capo','capi'],o=mzSets(p,z),mx=Math.max.apply(null,z.heads.map(function(x){return o[x.k]||0}).concat([0])),fa=function(n){return n&&mx?.3+.7*n/mx:0},sel=function(k){return MAPH.indexOf(k)>=0};
+function mzHtml(p,g){var z=MZ[g],w=z.w||['capo','capi'],o=mzSets(p,z),mx=Math.max.apply(null,z.heads.map(function(x){return o[x.k]||0}).concat([0])),fa=function(n){return n&&mx?(MAPNS?1:.3+.7*n/mx):0},sel=function(k){return MAPH.indexOf(k)>=0};
  var h='<div class="mzh"><button class="btns" type="button" data-mzback="1">‹ Indietro</button><b>'+esc(g)+'</b><span class="tg">Tocca un '+w[0]+'</span></div>'
   +'<div class="m3wrap mzw'+(MAPH.length?' hassel':'')+'"><figure class="m3 mzf" data-z="'+z.img+'"><img src="corpo/'+z.img+'.webp" alt="'+esc(g)+': '+z.heads.map(function(x){return x.l}).join(', ')+'" width="600" height="840">'
   +mzOrd(z).map(function(x,k){var n=o[x.k];return '<i class="ml lv'+(n?2:0)+(sel(x.k)?' sel':'')+'" style="--m:url(corpo/'+z.img+'-'+x.k+'.png);--a:'+fa(n).toFixed(2)+';--i:'+k+'" aria-hidden="true"></i>'}).join('')
   +'<figcaption>'+esc(z.cap)+'</figcaption></figure></div>'
   +'<ul class="mzl">'+z.heads.map(function(x){var n=o[x.k];return '<li data-mzh="'+x.k+'" role="checkbox" tabindex="0" aria-checked="'+sel(x.k)+'"'+(sel(x.k)?' class="sel"':'')+'><i class="mu'+(n?2:0)+'" style="opacity:'+(n?fa(n).toFixed(2):1)+'"></i><span><b>'+esc(x.l)+'</b>'+(x.deep?'<small>'+esc(x.deep)+'</small>':'')+'</span><b>'+nS(n)+'</b></li>'}).join('')+'</ul>'
-  +'<p class="minfo">Serie'+(MAPD<0?' a settimana':' in questo giorno')+' per '+w[0]+'. Il colore mostra quale '+w[0]+' lavora di più rispetto agli altri; il minimo consigliato vale per il muscolo intero, nella mappa generale.</p>'
+  +'<p class="minfo">Serie'+(MAPD<0?' a settimana':' in questo giorno')+' per '+w[0]+'.'+(MAPNS?' Colorati i '+w[1]+' allenati.':' Il colore mostra quale '+w[0]+' lavora di più rispetto agli altri; il minimo consigliato vale per il muscolo intero, nella mappa generale.')+'</p>'
   /* spiegazione sugli studi e nomi scientifici: per chi li vuole, in una tendina */
   +'<details class="mzd"'+(MZDET?' open':'')+'><summary>Come si contano e nomi scientifici</summary><p class="minfo">'+esc(z.note)+'</p><ul class="mzlat">'+z.heads.map(function(x){return '<li><b>'+esc(x.l)+'</b>: <i>'+esc(x.lat)+'</i></li>'}).join('')+'</ul></details>';
  if(MAPH.length){var ex=[],seen={};
@@ -1800,7 +1800,8 @@ function mapSets(p){var o={},ss=mapSrc(p);
  ss.forEach(function(s){s.ex.forEach(function(e){var g=grp(e.mu||''),n=slots(e.sr);if(MAPG.indexOf(g)>=0)o[g]=(o[g]||0)+n;
   exSec(e).forEach(function(x){if(MAPG.indexOf(x)>=0)o[x]=(o[x]||0)+n*SECW})})});return o}
 function mapTarget(g){var t=TARGET[g]||[4,12];if(MAPD>=0&&!MAPF)return [Math.max(1,Math.round(t[0]/2)),t[1]];return t}
-function mapLevel(n,g){if(!n)return 0;return n>=mapTarget(g)[0]?2:1}
+/* senza suggerimenti niente minimi: un muscolo è solo allenato (2) o no (0) */
+function mapLevel(n,g){if(!n)return 0;if(MAPNS)return 2;return n>=mapTarget(g)[0]?2:1}
 /* figura 3D dal modello anatomico Z-Anatomy (CC BY-SA 4.0, da BodyParts3D), preparato in Blender: rendering di fronte e retro e una maschera per ogni gruppo muscolare;
    ogni maschera si colora sopra il rendering (moltiplica: resta l'ombreggiatura 3D) */
 var MAPV3={fronte:["addome", "adduttori", "avambracci", "bicipiti", "dentato", "femorali", "glutei", "lombari", "petto", "polpacci", "quadricipiti", "schiena", "deltoidi-anteriori", "deltoidi-laterali", "tricipiti"],retro:["addome", "adduttori", "avambracci", "dentato", "femorali", "glutei", "lombari", "polpacci", "quadricipiti", "schiena", "deltoidi-laterali", "deltoidi-posteriori", "trapezio", "tricipiti"]};
@@ -1848,8 +1849,8 @@ function mapHtml(p){
  h+=map3d(o);
  var per=MAPF?' negli ultimi 7 giorni':MAPD<0?' a settimana':' in questo giorno',info;
  if(MAPS.length){var tot=0,ok=0;MAPS.forEach(function(g){tot+=o[g]||0;if(mapLevel(o[g]||0,g)==2)ok++});
-  info='<b>'+MAPS.length+(MAPS.length==1?' muscolo scelto':' muscoli scelti')+'</b> · '+nS(tot)+' serie'+per+' · '+ok+' su '+MAPS.length+' al minimo consigliato.<br>Tocca di nuovo un muscolo per toglierlo.'}
- else info='<b>'+okN+'</b> al minimo · <b>'+low.length+'</b> da rinforzare · <b>'+zero+'</b> non allenati'+(MAPF?' (serie fatte negli ultimi 7 giorni)':MAPD<0?' (settimana)':' (in questo giorno)')+'.<br>Tocca uno o più muscoli, sul corpo o qui sotto, per vedere serie ed esercizi.';
+  info='<b>'+MAPS.length+(MAPS.length==1?' muscolo scelto':' muscoli scelti')+'</b> · '+nS(tot)+' serie'+per+(MAPNS?'':' · '+ok+' su '+MAPS.length+' al minimo consigliato')+'.<br>Tocca di nuovo un muscolo per toglierlo.'}
+ else info=(MAPNS?'<b>'+on+'</b> allenati':'<b>'+okN+'</b> al minimo · <b>'+low.length+'</b> da rinforzare')+' · <b>'+zero+'</b> non allenati'+(MAPF?' (serie fatte negli ultimi 7 giorni)':MAPD<0?' (settimana)':' (in questo giorno)')+'.<br>Tocca uno o più muscoli, sul corpo o qui sotto, per vedere serie ed esercizi.';
  if(MAPF&&!on&&!MAPS.length)info='Negli ultimi 7 giorni non hai salvato allenamenti: la mappa si colora quando salvi le serie in Oggi.';
  h+='<div class="chips mpre">'+MAPPRE.map(function(x,i){var on2=x[1].every(mapSel)&&MAPS.length==x[1].length;return '<button type="button" data-mpre="'+i+'"'+(on2?' class="on"':'')+'>'+x[0]+'</button>'}).join('')
   +'</div>';
@@ -1858,11 +1859,11 @@ function mapHtml(p){
  if(!MAPNS&&!MAPS.length&&low.length)h+='<div class="chips mlow" role="group" aria-label="Da rinforzare">'+low.map(function(g){return '<button type="button" data-mu="'+g+'">'+esc(g)+' <b>'+nS(o[g]||0)+'/'+mapTarget(g)[0]+'</b></button>'}).join('')+'</div>';
  if(MAPS.length){
   /* dettaglio dei muscoli scelti ed esercizi della scheda che li allenano */
-  h+='<ul class="msel">'+MAPS.map(function(g){var n=o[g]||0,t=mapTarget(g),lv=mapLevel(n,g);return '<li data-mu="'+esc(g)+'" role="checkbox" aria-checked="true" tabindex="0" title="Tocca per togliere"><i class="mu'+lv+'"></i><b>'+esc(g)+'</b><span>'+nS(n)+' serie · minimo '+t[0]+', fino a '+t[1]+'</span><em class="'+(lv==2?'ok':lv==1?'mid':'no')+'">'+(lv==2?'minimo raggiunto':lv==1?'sotto il minimo':'non allenato')+'</em>'+'<span class="mzb">'+(mzKey(g)?'<button type="button" class="mzgo" data-mzgo="'+g+'">Vedi '+(MZ[mzKey(g)].w||['capo','capi'])[1]+' ›</button>':'')+(lv<2&&!MAPF&&!MAPNS?'<button type="button" class="mzgo" data-sugo="'+g+'">Esercizi consigliati ›</button>':'')+'</span></li>'}).join('')+'</ul>';
+  h+='<ul class="msel">'+MAPS.map(function(g){var n=o[g]||0,t=mapTarget(g),lv=mapLevel(n,g);return '<li data-mu="'+esc(g)+'" role="checkbox" aria-checked="true" tabindex="0" title="Tocca per togliere"><i class="mu'+lv+'"></i><b>'+esc(g)+'</b><span>'+nS(n)+' serie'+(MAPNS?'':' · minimo '+t[0]+', fino a '+t[1])+'</span><em class="'+(lv==2?'ok':lv==1?'mid':'no')+'">'+(MAPNS?(n?'allenato':'non allenato'):lv==2?'minimo raggiunto':lv==1?'sotto il minimo':'non allenato')+'</em>'+'<span class="mzb">'+(mzKey(g)?'<button type="button" class="mzgo" data-mzgo="'+g+'">Vedi '+(MZ[mzKey(g)].w||['capo','capi'])[1]+' ›</button>':'')+(lv<2&&!MAPF&&!MAPNS?'<button type="button" class="mzgo" data-sugo="'+g+'">Esercizi consigliati ›</button>':'')+'</span></li>'}).join('')+'</ul>';
   var ex=[],seen={};(MAPD>=0&&p.sessions[MAPD]?[[p.sessions[MAPD],MAPD]]:p.sessions.map(function(x,i){return [x,i]})).forEach(function(si){si[0].ex.forEach(function(e){var g=grp(e.mu||''),sec=exSec(e).filter(mapSel),pr=mapSel(g);if(!pr&&!sec.length)return;var k=norm(e.name)+'|'+si[1];if(seen[k])return;seen[k]=1;ex.push({n:e.name,sr:e.sr,g:e.mu||g,s:sec,pr:pr,d:si[0].label})})});
   ex.sort(function(a,b){return b.pr-a.pr});
   h+='<h3 class="mexh">Esercizi della scheda per questi muscoli</h3>'+(ex.length?'<ul class="mex">'+ex.map(function(x){return '<li><span><b>'+esc(x.n)+'</b><small class="tg">'+(x.pr?esc(x.g):'Principale: '+esc(x.g))+(x.s.length?' · secondario: '+esc(x.s.join(', '))+' (½ serie)':'')+' · '+esc(x.d)+'</small></span><b class="srb">'+esc(x.sr)+'</b></li>'}).join('')+'</ul>':'<p class="tg">Nessun esercizio della scheda allena questi muscoli'+(MAPD<0?'':' in questo giorno')+'. Puoi aggiungerne dal Database esercizi qui sotto.</p>')}
- h+='<div class="mleg mleg3"><span><i class="mu0"></i>non allenato</span><span><i class="mu1"></i>sotto il minimo</span><span><i class="mu2"></i>minimo raggiunto</span></div>'
+ h+=(MAPNS?'<div class="mleg"><span><i class="mu0"></i>non allenato</span><span><i class="mu2"></i>allenato</span></div>':'<div class="mleg mleg3"><span><i class="mu0"></i>non allenato</span><span><i class="mu1"></i>sotto il minimo</span><span><i class="mu2"></i>minimo raggiunto</span></div>')
   +'<details class="mlistd"'+(MLOPEN?' open':'')+'><summary>Tutti i muscoli ('+MAPG.length+')</summary>'
   +'<ul class="mlist2">'+MAPG.map(function(g){var n=o[g]||0;return '<li data-mu="'+g+'" role="checkbox" tabindex="0" aria-checked="'+mapSel(g)+'"'+(mapSel(g)?' class="sel"':'')+'><i class="mu'+mapLevel(n,g)+'"></i><span>'+esc(g)+'</span><b>'+nS(n)+'</b></li>'}).join('')+'</ul></details>'+'</section>';
  return h}
@@ -3716,7 +3717,7 @@ var NKEY='nu_novita_v1',NDAYS=30,NOV=[
   ['⏱️','Recupero compatto e schermo acceso','Il timer del recupero sta in una riga (tocca il tempo per ingrandirlo) e durante l’allenamento lo schermo resta acceso.'],
   ['🏆','Record personali','A fine allenamento vedi i nuovi record; in Progressi li trovi nell’elenco degli esercizi.'],
   ['📈','Storia dell’esercizio','In Oggi, «Storia» mostra record, andamento e ultime volte di un esercizio.'],
-  ['🗺️','Mappa senza suggerimenti','In Scheda → Muscoli, accanto a «Previsto», «Disattiva suggerimenti» nasconde i muscoli da rinforzare e gli esercizi consigliati.'],
+  ['🗺️','Mappa senza suggerimenti','In Scheda → Muscoli, accanto a «Previsto», «Disattiva suggerimenti» toglie minimi settimanali, muscoli da rinforzare ed esercizi consigliati: la mappa colora solo i muscoli allenati.'],
   ['↩️','Ripristina','Se annulli l’allenamento o elimini una scheda, un giorno o un allenamento, per 10 secondi puoi toccare «Ripristina». «Annulla allenamento» ora è rosso e chiede conferma prima di annullare.'],
   ['🔔','Promemoria più facili','In Opzioni → Promemoria scegli giorno e orario di ogni allenamento; il permesso per le notifiche si chiede quando lo attivi.'],
   ['📆','Calendario della mobilità','In Mobilità un calendario a parte segna i giorni in cui hai fatto mobilità; le spiegazioni sono nel tasto «?».'],
