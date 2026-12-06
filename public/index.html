@@ -259,7 +259,7 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .plt{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 8px;border-radius:8px;font-weight:800;background:var(--head);color:var(--ink);border:1px solid var(--line);font-variant-numeric:tabular-nums}
 .plt.p25{background:#C0392B;color:#fff}.plt.p20{background:#2E6FD8;color:#fff}.plt.p15{background:#E5B92E;color:#1A1A1A}.plt.p10{background:#2E9E5B;color:#fff}
 .hint{display:flex;align-items:flex-start;gap:var(--s2);margin:0 0 var(--s3);padding:var(--s2) var(--s3);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 10%,var(--card));border-radius:var(--r)}
-.hint p{flex:1;margin:0;font-size:var(--t-s);line-height:1.4}.hint .btns{flex:none;white-space:nowrap}
+.hint{flex-wrap:wrap}.hint>span{flex:none;line-height:1.4}.hint p{flex:1 1 0;min-width:0;margin:0;font-size:var(--t-s);line-height:1.4}.hint .btns{flex:none;white-space:nowrap;margin-left:auto}
 .cfadd .cfb button{flex:1}.cfn{padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:var(--r);margin:var(--s2) 0}.cfn b{display:block;font-size:17px}.cfn small{display:block;margin-top:2px}.cfn p{margin:var(--s1) 0 0;font-size:13px}
 .mdbox{white-space:pre-wrap;word-break:break-word;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s2);margin:var(--s2) 0}
 
@@ -846,7 +846,7 @@ var HINTK='nu_hint_v1',HINTS={ps:'Tocca «Modifica» per cambiare giorni, eserci
 function hintTab(id){var t=HINTS[id],sec=document.getElementById(id);if(!t||!sec||sec.querySelector('.hint')||document.querySelector('.tut'))return;var o={};
  try{if(!localStorage.getItem('nu_tutorial_v1'))return;o=JSON.parse(localStorage.getItem(HINTK)||'{}')||{}}catch(e){return}if(o[id])return;
  var d=document.createElement('div');d.className='hint';d.setAttribute('role','note');d.innerHTML='<span aria-hidden="true">💡</span><p>'+t+'</p><button class="btns" type="button">Ho capito</button>';
- var h=sec.querySelector('.hlpt')||sec.querySelector('h1');h.insertAdjacentElement('afterend',d);
+ var h=sec.querySelector('.hlpt')||sec.querySelector('h1');if(h&&h.parentNode!=sec)h=h.parentNode;h.insertAdjacentElement('afterend',d);
  d.querySelector('button').onclick=function(){o[id]=1;try{localStorage.setItem(HINTK,JSON.stringify(o))}catch(e){}d.remove()}}
 /* telefono: la barra si nasconde scorrendo in giù o toccando uno spazio vuoto, e torna scorrendo in su o con un altro tocco */
 (function(){var t=document.getElementById('tabs'),ly=scrollY,acc=0,mob=matchMedia('(max-width:767px)');
