@@ -243,6 +243,7 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .hsp{width:100%;height:auto;margin-top:var(--s2)}.hsp polyline{stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.hspl{display:flex;justify-content:space-between;margin:0;font-size:12px}
 .hh{font-size:15px;margin:var(--s3) 0 var(--s1)}.hl{list-style:none;margin:0;padding:0}.hl li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}.hl b{font-weight:600;text-align:right}
 .mond{margin-top:var(--s3)}
+.undot{position:fixed;left:12px;right:12px;bottom:calc(var(--nav-h,64px) + 24px + env(safe-area-inset-bottom,0px));z-index:120;display:none;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:12px;background:var(--ink);color:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.35)}.undot.show{display:flex}.undot span{flex:1;font-weight:600}.undot button{min-height:var(--hit);padding:0 14px;border-radius:10px;border:0;background:var(--acc);color:var(--acc-ink);font:inherit;font-weight:700;cursor:pointer}
 .bmap .mfat{display:flex;margin:0 0 var(--s2)}.bmap .mfat button{flex:1;min-height:var(--hit)}
 .cfadd .cfb button{flex:1}.cfn{padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:var(--r);margin:var(--s2) 0}.cfn b{display:block;font-size:17px}.cfn small{display:block;margin-top:2px}.cfn p{margin:var(--s1) 0 0;font-size:13px}
 .mdbox{white-space:pre-wrap;word-break:break-word;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s2);margin:var(--s2) 0}
@@ -1406,7 +1407,7 @@ function onMob(ev){
  if(b=t.closest('[data-med]')){mobForm('U',+b.getAttribute('data-med'));return}
  if(b=t.closest('[data-mup]')||t.closest('[data-mdn]')){var up=b.hasAttribute('data-mup'),i=+b.getAttribute(up?'data-mup':'data-mdn'),j=up?i-1:i+1;if(j<0||j>=a.length)return;
   var x=a[i];a[i]=a[j];a[j]=x;saveMobx();mobChanged();var nb=document.querySelector('#mobBody [data-'+(up?'mup':'mdn')+'="'+j+'"]');if(nb&&!nb.disabled)nb.focus();return}
- if(b=t.closest('[data-mrm]')){var k=+b.getAttribute('data-mrm'),it=a[k];if(!it)return;armed(b,'Conferma',function(){a.splice(k,1);MMSG='Tolto «'+it.n+'».';saveMobx();mobChanged()});return}
+ if(b=t.closest('[data-mrm]')){var k=+b.getAttribute('data-mrm'),it=a[k];if(!it)return;a.splice(k,1);MMSG='';saveMobx();mobChanged();undoToast('Tolto «'+it.n+'».',function(){a.splice(Math.min(k,a.length),0,it);saveMobx();mobChanged()});return}
  if(b=t.closest('[data-mres]')){armed(b,'Conferma: torna alla base',function(){var d=mobDefault();MOBX.U=d.U;MOBX.L=[];MMSG='Esercizi riportati a quelli di base.';saveMobx();delete MOBX.t;try{localStorage.setItem(MKEY,JSON.stringify(MOBX))}catch(e){}mobChanged()});return}
 }
 function onMobChange(){}
@@ -1842,8 +1843,14 @@ function ssClean(s){var n={};s.ex.forEach(function(x){if(x.ss)n[x.ss]=(n[x.ss]||
 function recTxt(sec){sec=+sec;return sec%60?Math.floor(sec/60)+':'+pad(sec%60):(sec/60)+' min'}
 function recSel(e){var b=restBase(e.name,e.sr,e.mu),v=parseInt(e.rec,10)||0,opts=[30,45,60,75,90,105,120,150,180,240,300];if(v&&opts.indexOf(v)<0)opts.push(v);opts.sort(function(a,c){return a-c});
  return '<select data-f="rec" aria-label="Recupero tra le serie"><option value="">Base: '+recTxt(b)+'</option>'+opts.map(function(o){return '<option value="'+o+'"'+(o==v?' selected':'')+'>'+recTxt(o)+'</option>'}).join('')+'</select>'}
+/* «Ripristina»: l'azione si fa subito e per 10 secondi si può tornare indietro (al posto della conferma con doppio tocco) */
+var UNDO={t:0,fn:null};
+function undoToast(txt,fn){var el=$('undoT');if(!el){el=document.createElement('div');el.id='undoT';el.className='undot';el.setAttribute('role','status');document.body.appendChild(el);
+  el.addEventListener('click',function(e){if(!e.target.closest('[data-undo]'))return;var f=UNDO.fn;undoHide();if(f)f()})}
+ clearTimeout(UNDO.t);UNDO.fn=fn;el.innerHTML='<span>'+esc(txt)+'</span><button type="button" data-undo="1">Ripristina</button>';el.classList.add('show');UNDO.t=setTimeout(undoHide,10000)}
+function undoHide(){clearTimeout(UNDO.t);UNDO.fn=null;var el=$('undoT');if(el)el.classList.remove('show')}
 function armed(b,txt,fn){
- if(!b.getAttribute('data-armed')){var old=b.textContent;b.setAttribute('data-armed','1');b.textContent=txt;setTimeout(function(){b.removeAttribute('data-armed');b.textContent=old},3000);return}
+ if(!b.getAttribute('data-armed')){var old=b.textContent;b.setAttribute('data-armed','1');b.textContent=txt;setTimeout(function(){b.removeAttribute('data-armed');b.textContent=old},6000);return}
  fn();
 }
 /* menu «⋯» della Scheda: si chiude toccando fuori o scegliendo una voce (Elimina resta aperto per il secondo tocco) */
@@ -1877,10 +1884,10 @@ function onProgClick(ev){
  if(b=t.closest('[data-sugadd]')){var di=+b.getAttribute('data-sugadd'),pp=EDITP?DRAFT:prog(ACT);askAdd(DBX[di],bestSession(pp,grp(DBX[di][1])));return}
  if(t.closest('[data-req]')){reqOpen({n:DBF.q});return}
  if(b=t.closest('[data-dbadd]')){var dj=+b.getAttribute('data-dbadd'),tt=$('dbT');askAdd(DBX[dj],tt?+tt.value:0);return}
-  if(b=t.closest('[data-pdel]')){armed(b,'Conferma eliminazione',function(){
+  if(b=t.closest('[data-pdel]')){(function(fn){var sp=JSON.parse(JSON.stringify(PROGS)),sa=ACT;fn();if(PROGS.length<sp.length)undoToast('Scheda eliminata.',function(){PROGS=sp;ACT=sa;savePlans();PMSG='Scheda ripristinata.';afterPlanChange()})})(function(){
    if(PROGS.length<=1){PMSG='Serve almeno un programma: creane un altro prima di eliminare questo.';renderProg();return}
    PROGS=PROGS.filter(function(x){return x.id!=ACT});ACT=f0();if(!prog(cur.plan))cur.plan=f0();savePlans();PMSG='Programma eliminato. Gli allenamenti già registrati restano in Progressi.';afterPlanChange()});return}
- if(b=t.closest('[data-pall]')){armed(b,'Conferma eliminazione',function(){resetPlans();loadProgs();ACT=f0();cur.plan=f0();PMSG='Programmi eliminati: puoi ricominciare.';afterPlanChange()});return}
+ if(b=t.closest('[data-pall]')){(function(){var sp=JSON.parse(JSON.stringify(PROGS)),sa=ACT;resetPlans();loadProgs();ACT=f0();cur.plan=f0();PMSG='Programmi eliminati: puoi ricominciare.';afterPlanChange();undoToast('Tutte le schede eliminate.',function(){PROGS=sp;ACT=sa;cur.plan=sa;savePlans();PMSG='Schede ripristinate.';afterPlanChange()})})();return}
  if(b=t.closest('[data-bpg]')){bookGo(BOOK.i+(+b.getAttribute('data-bpg')));return}
  if(b=t.closest('[data-bgo]')){bookGo(+b.getAttribute('data-bgo'));return}
  if(t.closest('[data-pord]')){ordOpen();return}
@@ -2336,7 +2343,9 @@ function renderStart(){var h=$('startB');if(!h)return;if(editId){h.innerHTML='';
  h.innerHTML='<div class="runb'+(old?' old':'')+'"><span><b>'+(old?'Allenamento ancora aperto':'✓ Allenamento avviato alle '+hhmm(st.t))+'</b><br><span class="tg">'+(old?'avviato '+(st.date==today()?'oggi':dL(st.date))+' alle '+hhmm(st.t)+'. Hai finito? Tocca «Salva allenamento» in fondo, altrimenti annullalo.':(st.date==today()?'oggi':dL(st.date))+' · in corso da '+durTxt(Date.now()-st.t))+'</span></span><button class="linkb" type="button" data-stop="1">Annulla allenamento</button></div>'}
 function onStart(ev){if(ev.target.closest('[data-goscheda]')){if(window.showTab)window.showTab('ps');return}var b=ev.target.closest('[data-start],[data-stop]');if(!b)return;
  if(b.hasAttribute('data-start')){START={t:Date.now(),date:today()};stStore();if(!editId&&cur.date!=START.date){cur.date=START.date;$('gDate').value=cur.date;refreshLast()}renderStart();msg('Allenamento avviato alle '+hhmm(START.t)+'.');return}
- armed(b,'Conferma: cancella le serie',function(){START=null;stStore();if(!editId){awReset();buildForm()}renderStart();msg('Allenamento annullato: serie, timer e orario azzerati.')})}
+ if(FORMLIVE)awSave();var sAW=AW?JSON.parse(JSON.stringify(AW)):null,sST=START?JSON.parse(JSON.stringify(START)):null,ed=!!editId;
+ START=null;stStore();if(!ed){awReset();buildForm()}renderStart();msg('');
+ undoToast('Allenamento annullato.',function(){START=sST;stStore();if(!ed&&sAW){AW=sAW;awStore();FORMLIVE=false;buildForm()}renderStart();awBar();msg('Allenamento ripristinato.')})}
 function save(){
  if(!cur.date){msg('Scegli una data.');return}
  var old=editId?SESS[editId]:null,lv=!old&&LIVE?LIVE:null,s=sessionsOf(cur.plan)[cur.idx],p=prog(cur.plan),label=old?old.label:(lv&&lv.label?lv.label:(s?s.label:'')),plan=old?old.plan:(lv&&lv.plan?lv.plan:cur.plan),pn=old?(old.pn||(prog(old.plan)||{}).name||''):(lv&&lv.pn?lv.pn:(p?p.name:'')),ex=[],any=false;
@@ -2770,7 +2779,7 @@ function onReg(ev){if(ev.target.closest('[data-recall]')){RECALL=!RECALL;renderS
  if(b=t.closest('.seg button[data-v]')){FIL.view=b.getAttribute('data-v');renderReg();return}
  if(b=t.closest('[data-edit]')){startEdit(b.getAttribute('data-edit'));return}
  if(b=t.closest('[data-del]')){
-  armed(b,'Conferma',function(){var id=b.getAttribute('data-del'),was=editId==id;if(was){editId=null;dirty=false}delSession(id);renderReg();if(was||FORMLIVE||!dirty)buildForm();else refreshLast()});
+  (function(fn){var id0=b.getAttribute('data-del'),cp=SESS[id0]?JSON.parse(JSON.stringify(SESS[id0])):null;fn();if(cp)undoToast('Allenamento eliminato.',function(){putSession(cp);renderReg();refreshLast()})})(function(){var id=b.getAttribute('data-del'),was=editId==id;if(was){editId=null;dirty=false}delSession(id);renderReg();if(was||FORMLIVE||!dirty)buildForm();else refreshLast()});
  }
 }
 
