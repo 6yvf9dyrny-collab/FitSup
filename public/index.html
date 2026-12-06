@@ -280,7 +280,6 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 #pr h2 small{font-family:inherit;font-size:var(--t-s);letter-spacing:0}
 .pxk.rec b{color:var(--gold-tx)}.pxk.rec small{color:var(--gold-tx);opacity:.85}
 .hrec span{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}.hrec b{color:var(--gold-tx)}
-.psum2{gap:4px 16px;margin:var(--s2) 0 0}.psum2+.psm{margin:2px 0 0}
 .cfadd .cfb button{flex:1}.cfn{padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:var(--r);margin:var(--s2) 0}.cfn b{display:block;font-size:17px}.cfn small{display:block;margin-top:2px}.cfn p{margin:var(--s1) 0 0;font-size:13px}
 .mdbox{white-space:pre-wrap;word-break:break-word;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s2);margin:var(--s2) 0}
 
@@ -864,7 +863,7 @@ function showTab(id,push){var show=GROUP[id]||[id];window.scrollTo(0,0);
 window.showTab=showTab;
 var HINTK='nu_hint_v1',HINTS={ps:'Tocca «Modifica» per cambiare giorni, esercizi e serie; «Muscoli» apre la mappa del corpo.',
  pg:'Tocca il numero di una serie per segnarla come riscaldamento (R) o a cedimento (C). «Storia» mostra le volte passate dell’esercizio.',
- pr:'In alto le settimane di fila e i record; sotto il calendario e i miglioramenti di ogni esercizio.',
+ pr:'Il calendario segna allenamenti e riposi: tocca un giorno per cambiarlo. Sotto, i miglioramenti e i record di ogni esercizio.',
  pm:'La mobilità del giorno la spunti in Oggi; qui trovi le routine «quando vuoi» e il calendario dei giorni fatti.',
  pi:'Qui ci sono account, backup, promemoria e colori. In «Aiuto e crediti» rivedi la guida.'};
 function hintTab(id){var t=HINTS[id],sec=document.getElementById(id);if(!t||!sec||sec.querySelector('.hint')||document.querySelector('.tut'))return;var o={};
@@ -2805,7 +2804,7 @@ function fillSel(id,vals,cur0,all){
  el.innerHTML=h;el.value=ok?cur0:'';return el.value;
 }
 function buildReg(){
- $('prBody').innerHTML='<div id="sumBox"></div><h2 class="ch">Presenze</h2><div class="cal" id="calBox"></div><details class="dbx dbx1 mond"><summary><b>Andamento mese per mese</b> <span class="tg">· miglioramento medio</span></summary><div id="monBox"></div></details><h2>Esercizi</h2><div class="prbar" id="prBar"><div class="prb1"><input type="search" id="fQ" placeholder="Cerca esercizio" aria-label="Cerca esercizio" autocomplete="off"><div class="seg"><button type="button" data-v="e">Per esercizio</button><button type="button" data-v="w">Per data</button></div></div><div class="chips prmu" id="fMu" role="group" aria-label="Filtra per muscolo"></div></div>'
+ $('prBody').innerHTML='<h2 class="ch">Presenze</h2><div class="cal" id="calBox"></div><details class="dbx dbx1 mond"><summary><b>Andamento mese per mese</b> <span class="tg">· miglioramento medio</span></summary><div id="monBox"></div></details><h2>Esercizi</h2><div class="prbar" id="prBar"><div class="prb1"><input type="search" id="fQ" placeholder="Cerca esercizio" aria-label="Cerca esercizio" autocomplete="off"><div class="seg"><button type="button" data-v="e">Per esercizio</button><button type="button" data-v="w">Per data</button></div></div><div class="chips prmu" id="fMu" role="group" aria-label="Filtra per muscolo"></div></div>'
   +'<details class="dbx fbox" id="fBox"><summary>Filtri <span class="tg" id="fCnt"></span></summary><div class="fld"><label>Programma<select id="fPr"></select></label><label>Seduta<select id="fSed"></select></label><label>Esercizio<select id="fEx"></select></label><label id="fVrL" style="display:none">Variante<select id="fVr"></select></label><label>Dal<input type="date" id="fFrom"></label><label>Al<input type="date" id="fTo"></label>'
   +'<label>Ordine<select id="fOrd"><option value="plan">Ordine di allenamento (scheda)</option><option value="new">Più recenti prima</option><option value="old">Meno recenti prima</option></select></label><label id="fMetL">Grafico degli esercizi<select id="fMet"><option value="e1">Forza stimata (1RM)</option><option value="top">Carico massimo</option><option value="vol">Volume (kg × ripetizioni)</option><option value="comp">Completamento della scheda</option></select></label></div>'
   +'<button class="btns" type="button" id="fReset">Azzera filtri</button></details><div id="rgList"></div>';
@@ -2820,20 +2819,8 @@ function buildReg(){
  $('fReset').onclick=function(){FIL.q='';FIL.mu='';$('fQ').value='';FIL.pr='';FIL.sed='';FIL.ex='';FIL.vr='';FIL.from='';FIL.to='';FIL.ord='plan';FIL.met='e1';$('fFrom').value='';$('fTo').value='';$('fOrd').value='plan';$('fMet').value='e1';renderReg()};
  $('rgList').addEventListener('toggle',function(ev){var d=ev.target;if(d.getAttribute&&d.getAttribute('data-wk'))OPEN[d.getAttribute('data-wk')]=d.open},true);
 }
-/* in cima a Progressi: settimane di fila, il mese in corso e i record personali */
-function wkKey(d){var p=d.split('-'),wd=(new Date(+p[0],+p[1]-1,+p[2]).getDay()+6)%7;return dayN(d)-wd}
-function streakWeeks(){var W={};Object.keys(SESS).forEach(function(id){W[wkKey(SESS[id].date)]=1});
- Object.keys(PRES.d||{}).forEach(function(d){if(PRES.d[d]&&PRES.d[d].st=='si')W[wkKey(d)]=1});
- QR.list.forEach(function(q){(q.dates||[]).forEach(function(d){W[wkKey(d)]=1})});
- var k=wkKey(today()),n=0;if(!W[k])k-=7;while(W[k]){n++;k-=7}return n}
-function renderSum(){var host=$('sumBox');if(!host)return;var all=Object.keys(SESS).map(function(id){return SESS[id]});
- if(!all.length&&!QR.list.length){host.innerHTML='';return}
- var ym=today().slice(0,7),mn=new Date().toLocaleDateString('it-IT',{month:'long'}),ms=all.filter(function(x){return x.date.slice(0,7)==ym}),sets=0,mc={};
- ms.forEach(function(x){x.ex.forEach(function(e){var n=e.sets.filter(function(y){return !y.skip&&y.t!='w'&&(y.w||y.r)}).length;sets+=n;var g=grp(e.mu||'');if(n&&MAPG.indexOf(g)>=0)mc[g]=(mc[g]||0)+n})});
- var P=prScan(),rm=P.recs.filter(function(x){return x.date.slice(0,7)==ym}).length,top=Object.keys(mc).sort(function(a,b){return mc[b]-mc[a]}).slice(0,3),st=streakWeeks();
- host.innerHTML='<div class="cstat psum2"><span><b>'+st+'</b> '+(st==1?'settimana':'settimane')+' di fila</span><span><b>'+ms.length+'</b> allenament'+(ms.length==1?'o':'i')+'</span><span><b>'+sets+'</b> serie</span><span><b>'+rm+'</b> record</span></div>'}
 function renderReg(){
- if(!$('rgList'))return;renderSum();renderCal();renderQr();renderMon();var fc=$('fCnt');if(fc){var nf=['pr','sed','ex','vr','from','to'].filter(function(k){return FIL[k]}).length+(FIL.ord!='plan'?1:0);fc.textContent=nf?'· '+nf+' attiv'+(nf==1?'o':'i'):''}var bw=$('bkW');if(bw)bw.textContent=bkHint();
+ if(!$('rgList'))return;renderCal();renderQr();renderMon();var fc=$('fCnt');if(fc){var nf=['pr','sed','ex','vr','from','to'].filter(function(k){return FIL[k]}).length+(FIL.ord!='plan'?1:0);fc.textContent=nf?'· '+nf+' attiv'+(nf==1?'o':'i'):''}var bw=$('bkW');if(bw)bw.textContent=bkHint();
  var all=Object.keys(SESS).map(function(k){return SESS[k]});
  var mc={};all.forEach(function(s){s.ex.forEach(function(e){var g=grp(e.mu||'Altro');mc[g]=(mc[g]||0)+1})});
  var mus=Object.keys(mc).sort(function(a,b){return mc[b]-mc[a]||a.localeCompare(b,'it')});if(FIL.mu&&!mc[FIL.mu])FIL.mu='';
@@ -3670,7 +3657,7 @@ var NKEY='nu_novita_v1',NDAYS=30,NOV=[
   ['💾','«Salva» sempre a portata','«Salva allenamento» resta in basso mentre scorri gli esercizi; nelle finestre «Salva» e «Chiudi» restano in alto e i tasti in fondo restano visibili.'],
   ['🔁','Ripetizioni suggerite','In Oggi, dopo una serie la successiva propone chili e ripetizioni: tocca ✓ per usarli.'],
   ['⏱️','Recupero compatto e schermo acceso','Il timer del recupero sta in una riga (tocca il tempo per ingrandirlo) e durante l’allenamento lo schermo resta acceso.'],
-  ['🏆','Record personali','A fine allenamento vedi i nuovi record; in Progressi trovi i record di ogni esercizio, le settimane di fila e il riepilogo del mese.'],
+  ['🏆','Record personali','A fine allenamento vedi i nuovi record; in Progressi li trovi nell’elenco degli esercizi.'],
   ['📈','Storia dell’esercizio','In Oggi, «Storia» mostra record, andamento e ultime volte di un esercizio.'],
   ['🗺️','Mappa: Previsto o Fatto','In Scheda → Muscoli scegli «Fatto (7 giorni)» per vedere i muscoli che hai allenato davvero; «Esercizi consigliati ›» apre gli esercizi del muscolo.'],
   ['↩️','Ripristina','Se annulli l’allenamento o elimini una scheda, un giorno o un allenamento, per 10 secondi puoi toccare «Ripristina». «Annulla allenamento» ora è rosso e chiede conferma prima di annullare.'],
