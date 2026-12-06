@@ -279,6 +279,7 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .exl li{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3);border-top:1px solid var(--line)}.exl li:first-child{border-top:0}
 .book{margin:var(--s4) 0}
 .pdet{margin:var(--s4) 0}.pdet>summary{min-height:64px;padding:var(--s3) var(--s4);font-size:var(--t-m);display:flex;align-items:center}.pdet[open]>summary{border-bottom:1px solid var(--line);margin-bottom:var(--s3)}
+.pdet h2{font-size:20px;margin:var(--s4) 0 var(--s2)}.pdet .wkt th,.pdet .wkt td{padding:7px 10px;vertical-align:top}.pdet .wkt td:first-child{white-space:nowrap}.pdet .wkt td:last-child,.pdet .wkt th:last-child{text-align:center;width:1%}.wkt i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:1px}.wkt i.mu0{background:#D9D7D5}html[data-theme=light] .wkt i.mu0{background:#B4B1AE}.wkt i.mu1{background:var(--mlow)}.wkt i.mu2{background:var(--map)}
 .bnav{display:flex;align-items:center;gap:var(--s2);position:sticky;top:0;z-index:3;background:var(--bg);padding:var(--s2) 0}
 .bar{flex:none;width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--acc-tx);font-size:34px;line-height:1;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 0 4px;cursor:pointer}
 .bar:disabled{opacity:.3;cursor:default}
@@ -1479,9 +1480,13 @@ function notesHtml(t){
  return h+(ul?'</ul>':'');
 }
 function weeklyHtml(p){
- var w=weekly(p);if(!w.length)return '';
- return '<h2>Serie settimanali per muscolo (calcolate dalla scheda)</h2><div class="tw"><table><thead><tr><th>Muscolo</th><th>Serie</th><th>Sedute</th></tr></thead><tbody>'
-  +w.map(function(x){return '<tr><td>'+esc(x.m)+'</td><td>'+nS(x.sets)+(x.sec?' <small class="tg">(di cui '+nS(x.sec)+' da secondario)</small>':'')+'</td><td>'+x.ses+'</td></tr>'}).join('')+'</tbody></table></div><p class="tg">Un muscolo secondario conta mezza serie: per esempio la panca piana lavora soprattutto il petto, ma anche deltoide anteriore e tricipiti.</p>';
+ /* stessi gruppi e stessi minimi della mappa dei muscoli */
+ var M={};p.sessions.forEach(function(se,si){se.ex.forEach(function(e){var n=slots(e.sr);function add(g,v,sec){if(MAPG.indexOf(g)<0)return;var x=M[g]=M[g]||{sets:0,sec:0,ses:{}};x.sets+=v;if(sec)x.sec+=v;x.ses[si]=1}
+  add(grp(e.mu||''),n);exSec(e).forEach(function(m){add(m,n*SECW,1)})})});
+ var w=MAPG.filter(function(g){return M[g]}).map(function(g){return {m:g,sets:M[g].sets,sec:M[g].sec,ses:Object.keys(M[g].ses).length}});if(!w.length)return '';
+ return '<h2>Serie a settimana</h2><div class="tw"><table class="wkt"><thead><tr><th>Muscolo</th><th>Serie</th><th>Sedute</th></tr></thead><tbody>'
+  +w.map(function(x){var t=TARGET[x.m]||[4,12],lv=!x.sets?0:x.sets>=t[0]?2:1;
+   return '<tr><td><i class="mu'+lv+'"></i>'+esc(x.m)+'</td><td><b>'+nS(x.sets)+'</b><small class="tg"> / min '+t[0]+'</small>'+(x.sec?'<br><small class="tg">'+nS(x.sec)+' indirette</small>':'')+'</td><td>'+x.ses+'</td></tr>'}).join('')+'</tbody></table></div><p class="tg">Ambra: sotto il minimo consigliato. Le serie indirette vengono da esercizi dove il muscolo aiuta soltanto (per esempio i tricipiti nella panca) e contano metà.</p>';
 }
 function muSel(v,attr){return '<select '+attr+'>'+MUSCOLI.map(function(m){return '<option'+(m==v?' selected':'')+'>'+m+'</option>'}).join('')+'</select>'}
 /* bozza della modifica della scheda: resta sul dispositivo finché non premi Salva o Annulla,
@@ -1533,7 +1538,7 @@ function renderProg(){
  if(EDITP)h+='<button class="btns" type="button" data-sadd="1" style="margin-top:var(--s4)">Giorni a settimana: '+DRAFT.sessions.length+'</button>';
  if(EDITP)h+='<h2>Note del programma</h2><textarea class="nt" data-pnotes="1" placeholder="Una riga per paragrafo; le righe che iniziano con - diventano elenco">'+esc(p.notes)+'</textarea>'+dbHtml(p);
  else{h+='<details class="dbx dbx1 pdet"'+(PDET?' open':'')+'><summary><b>Dettagli della scheda</b> <span class="tg">· '+(p.notes.trim()?'serie, durata, note':'serie e durata')+'</span></summary>'
-   +weeklyHtml(p)+'<h2>Durata stimata delle sedute</h2><div id="tempiSlot"></div>'+sugHtml(p)+(p.notes.trim()?'<h2>Note</h2><div class="notes">'+notesHtml(p.notes)+'</div>':'')+'</details>'+dbHtml(p);
+   +weeklyHtml(p)+'<h2>Durata delle sedute</h2><div id="tempiSlot"></div>'+sugHtml(p)+(p.notes.trim()?'<h2>Note</h2><div class="notes">'+notesHtml(p.notes)+'</div>':'')+'</details>'+dbHtml(p);
 }
  host.innerHTML=h;if(!EDITP){renderTempi();muRevCheck()}else pdSave();
 }
@@ -3486,7 +3491,7 @@ var NKEY='nu_novita_v1',NDAYS=30,NOV=[
  {v:'2026-12-e',d:'2026-12-06',it:[
   ['🟠','Mappa: cosa manca a colpo d’occhio','In Scheda → Muscoli i muscoli sotto il minimo sono in ambra, quelli a posto nel colore pieno; sotto trovi quelli da rinforzare.'],
   ['👆','Mappa: un tocco sceglie il muscolo','Sul corpo e nell’elenco il tocco sceglie il muscolo; capi e fasci si aprono con «Vedi capi ›» o «Vedi fasci ›». Il tasto Indietro del telefono torna alla mappa intera.'],
-  ['📏','Scheda più compatta','In fondo alla scheda «Dettagli della scheda» e «Database esercizi» occupano una riga sola.'],
+  ['📏','Scheda più compatta','In fondo alla scheda «Dettagli della scheda» e «Database esercizi» occupano una riga sola. Nei dettagli, le serie a settimana usano gli stessi muscoli, minimi e colori della mappa.'],
   ['📅','Calendario più chiaro','In Progressi i giorni hanno un segno oltre al colore (✓ allenato, ✕ saltato, ↺ recuperato) e i giorni futuri sono più tenui.'],
   ['💾','Modifiche al sicuro','Mentre modifichi la scheda «Salva» e «Annulla» restano in alto; se chiudi l’app, al ritorno ritrovi le modifiche da salvare.'],
   ['👋','Si parte dalla scheda','In Oggi, finché non hai una scheda, il tasto principale è «Scegli una scheda».'],
