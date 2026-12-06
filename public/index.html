@@ -2889,7 +2889,7 @@ function renderE(){
  /* settimana: allenamenti salvati da lunedì a domenica */
  var dn=Object.keys(SESS).filter(function(k){var x=SESS[k].date;return x>=w0&&x<=w1}).length;
  var mk=td.slice(0,7),mo=0,tot=0;Object.keys(T).forEach(function(k){if(k<=td){tot++;if(k.slice(0,7)==mk)mo++}});
- mi.innerHTML='<div><span>Settimana</span><b>'+dn+'<small> salvat'+(dn==1?'o':'i')+'</small></b></div><div><span>'+MESIL[now.getMonth()].replace(/^./,function(c){return c.toUpperCase()})+'</span><b>'+mo+'<small> '+(mo==1?'volta':'volte')+'</small></b></div><div><span>In tutto</span><b>'+tot+'</b></div>';
+ mi.innerHTML='<div><span>Settimana</span><b>'+dn+'</b></div><div><span>'+MESIL[now.getMonth()].replace(/^./,function(c){return c.toUpperCase()})+'</span><b>'+mo+'<small> '+(mo==1?'volta':'volte')+'</small></b></div><div><span>In tutto</span><b>'+tot+'</b></div>';
  var all=Object.keys(SESS).map(function(k){return SESS[k]}),mc={},mx=0;
  all.forEach(function(o){if(o.date<w0||o.date>w1)return;(o.ex||[]).forEach(function(e){var n=eSetsOf(e).length;if(!n)return;var g=grp(e.mu||'Altro');mc[g]=(mc[g]||0)+n})});
  var mg=Object.keys(mc).sort(function(a,b){return mc[b]-mc[a]});mg.forEach(function(g){if(mc[g]>mx)mx=mc[g]});
