@@ -2488,7 +2488,7 @@ function save(){
  var id=editId||newId('w'),o={id:id,date:cur.date,plan:plan,pn:pn,label:label,ts:old?(old.ts||Date.now()):Date.now(),ex:ex},upd=!!old;
  if(old){if(old.start)o.start=old.start;if(old.end)o.end=old.end}
  else if(curStart()){var S0=curStart();o.start=S0.t;o.end=Date.now();if(!PRES.d[o.date]||PRES.d[o.date].st!='si'){PRES.d[o.date]={st:'si',time:hhmm(S0.t)};presSave()}START=null;stStore()}
- putSession(o).then(function(ok){
+ putSession(o).then(function(ok){if(!upd)ping('t');
   if(upd){editId=null;dirty=false}else{awReset();var ss=sessionsOf(cur.plan);if(ss.length>1){var k=-1;ss.forEach(function(x,q){if(x.label==label)k=q});cur.idx=((k<0?cur.idx:k)+1)%ss.length;$('gDay').value=cur.idx;NEXTMSG=ss[cur.idx].label}}buildForm();renderReg();
   if(!upd)sumOpen(o);
   msg((ok?(upd?'Allenamento aggiornato: ':'Allenamento salvato: '):'Account non disponibile, salvato su questo dispositivo: ')+label+', '+dL(o.date)+'.');
@@ -3049,6 +3049,18 @@ function syDoc(key){var k=key.split(':')[0],id=key.slice(k.length+1);
  if(k=='bk')return {kind:k,id:id,data:BKS};
  if(k=='qr'){var qr=qrGet(id);return qr?{kind:k,id:id,data:qr}:{kind:k,id:id,deleted:true}}
  return null}
+/* contatore anonimo: al massimo un segnale al giorno per «app aperta» (o) e «allenamento salvato» (t), senza account
+   né identificativi; w/m = primo segnale della settimana/del mese, così il server conta i dispositivi diversi */
+var PGKEY='nu_ping_v1';
+function pgPer(t){var d=new Date(t),z=function(n){return (n<10?'0':'')+n},ds=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()),
+ day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),thu=day+(3-(new Date(day).getUTCDay()+6)%7)*864e5,wy=new Date(thu).getUTCFullYear(),
+ wk=1+Math.floor((thu-Date.UTC(wy,0,1))/(7*864e5));return {d:ds,w:wy+'-W'+z(wk),m:ds.slice(0,7)}}
+function ping(ev){if(!AUTH||!navigator.onLine||!window.fetch)return;/* solo chi è entrato nell'app, non chi vede la pagina d'accesso; l'account non viene mandato */var st={};try{st=JSON.parse(localStorage.getItem(PGKEY)||'{}')||{}}catch(e){}
+ var c=pgPer(Date.now()),o=st[ev]||{};if(o.d===c.d||ping[ev])return;ping[ev]=1;
+ var p=isNative()?(/Android/i.test(navigator.userAgent)?'android':'ios'):'web';
+ fetch(API+'/ping',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({e:ev,w:o.w!==c.w?1:0,m:o.m!==c.m?1:0,p:p})})
+  .then(function(r){if(r.ok){st[ev]=c;try{localStorage.setItem(PGKEY,JSON.stringify(st))}catch(e){}}}).catch(function(){}).then(function(){ping[ev]=0})}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)ping('o')});
 function api(path,opt){opt=opt||{};var h={'Content-Type':'application/json'};if(AUTH&&AUTH.token)h.Authorization='Bearer '+AUTH.token;
  return fetch(API+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined}).then(function(r){
   return r.json().catch(function(){return {}}).then(function(j){if(r.status==401&&AUTH&&path.indexOf('/auth/')!==0){AUTH=null;authSave();SYMSG='Sessione scaduta: accedi di nuovo.';renderAcc()}if(!r.ok){var er=new Error(j.error||('Errore '+r.status));er.data=j;er.status=r.status;throw er}return j})})}
@@ -3652,6 +3664,7 @@ if(!$('pgBody')||!$('prBody')||!$('progBody'))return;
 OVR=lsPlanGet();loadProgs();
 MOBX=mobNorm(lsMGet());
 SESS=lsGet();presLoad();authLoad();ntLoad();bksLoad();awLoad();stLoad();qrLoad();
+setTimeout(function(){ping('o')},3000);
 $('progBody').addEventListener('click',onProgClick);
 $('progBody').addEventListener('input',onProgInput);$('progBody').addEventListener('mousedown',exPick);$('progBody').addEventListener('click',exPick);
 $('progBody').addEventListener('focusin',function(ev){var el=ev.target;if(EDITP&&el.matches&&el.matches('.exe input[data-f=name]'))exSug(el.closest('.exe'),el.value||' ')});

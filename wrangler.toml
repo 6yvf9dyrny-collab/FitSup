@@ -7,6 +7,9 @@ compatibility_date = "2026-11-01"
 [vars]
 # ID client OAuth di Google (pubblico, non è un segreto): da impostare quando è pronto
 GOOGLE_CLIENT_ID = ""
+# Impronta SHA-256 della chiave del foglio Google del contatore (/api/stats?key=...). Non è un segreto:
+# la chiave vera è solo nel foglio e in ~/FitSup-chiave/stats-key.txt sul Mac.
+STATS_KEY_HASH = "cc3d6584b8ce4ca4c11f6c12d670ffbfcff93a555329d521096166579867c465"
 
 [[d1_databases]]
 binding = "DB"

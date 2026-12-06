@@ -46,6 +46,8 @@ const LIMITS = {
   mail_ip:  [20, 3600e3],         // codici chiesti dallo stesso IP all'ora
   push_u:   [20_000, 864e5],      // documenti salvati per utente al giorno
   req_u:    [600, 3600e3],        // richieste di sincronizzazione per utente all'ora
+  stats_all: [2000, 864e5],      // letture dei totali (foglio Google) al giorno
+  ping_all: [200_000, 864e5],     // contatore anonimo: segnali in tutto al giorno (freno d'emergenza, nessun IP salvato)
 };
 const KINDS = new Set(['w', 'plan', 'mobx', 'pres', 'bk', 'qr', 'ui']);  // bk = backup della scheda (max 2, nel documento), qr = report trimestrale, ui = popup già visti (tutorial, novità, questionario, revisione muscoli)
 const GOOGLE_ISS = new Set(['accounts.google.com', 'https://accounts.google.com']);
@@ -83,6 +85,8 @@ async function route(req, env) {
   if (p === '/auth/resend' && req.method === 'POST') { await limit(env, 'mail_ip', ip); return resendCode(req, env); }
   if (p === '/auth/forgot' && req.method === 'POST') { await limit(env, 'mail_ip', ip); return forgot(req, env); }
   if (p === '/auth/google' && req.method === 'POST') { await limit(env, 'auth_ip', ip); return authGoogle(req, env); }
+  if (p === '/ping' && req.method === 'POST') { await limit(env, 'ping_all', 'all'); return ping(req, env); }
+  if (p === '/stats' && req.method === 'GET') { await limit(env, 'stats_all', 'all'); return stats(url, env); }
 
   const user = await requireUser(req, env);
   await limit(env, 'req_u', user.id);
@@ -105,6 +109,65 @@ async function route(req, env) {
     return json({ ok: true });
   }
   throw new HttpError(404, 'Percorso inesistente');
+}
+
+/* ---------- contatore anonimo ---------- */
+/* L'app manda al massimo un segnale al giorno per evento, senza account, identificativo né IP salvato:
+   { e: 'o' app aperta | 't' allenamento salvato, w: 1 se è il primo della settimana, m: 1 se è il primo del mese,
+     p: 'android' | 'ios' | 'web' }. Si sommano solo contatori per giorno, settimana e mese (ora italiana).
+   Persone diverse in un giorno = somma di per = 'd:AAAA-MM-GG'; nella settimana 'w:AAAA-Wnn'; nel mese 'm:AAAA-MM'. */
+const PLATFORMS = new Set(['android', 'ios', 'web']);
+async function ping(req, env) {
+  const b = await req.json().catch(() => ({})) || {};
+  const ev = b.e === 't' ? 't' : 'o', pl = PLATFORMS.has(b.p) ? b.p : 'web', { d, w, m } = romePeriods(Date.now());
+  const pers = ['d:' + d];
+  if (b.w) pers.push('w:' + w);
+  if (b.m) pers.push('m:' + m);
+  await env.DB.batch(pers.map(per => env.DB.prepare(
+    'INSERT INTO stats (ev, per, pl, n) VALUES (?, ?, ?, 1) ON CONFLICT(ev, per, pl) DO UPDATE SET n = n + 1'
+  ).bind(ev, per, pl)));
+  return json({ ok: true });
+}
+/* Totali del contatore in CSV, per il foglio Google (=IMPORTDATA). Serve la chiave in ?key=...: si controlla la sua impronta
+   SHA-256 con STATS_KEY_HASH (wrangler.toml), così la chiave non sta né nel codice né su Cloudflare.
+   Senza impronta impostata o con chiave sbagliata risponde come un percorso inesistente.
+   Righe: riepilogo (oggi, settimana, mese), poi ultimi 60 giorni, 26 settimane e tutti i mesi, dal più recente. */
+const EV_NAME = { o: 'app aperta', t: 'allenamento salvato' };
+async function stats(url, env) {
+  const key = url.searchParams.get('key') || '';
+  if (!env.STATS_KEY_HASH || !sameHex(await sha256(key), env.STATS_KEY_HASH)) throw new HttpError(404, 'Percorso inesistente');
+  const { results } = await env.DB.prepare('SELECT ev, per, pl, n FROM stats').all();
+  const tot = new Map();                                     // 'ev|per' -> { android, ios, web }
+  for (const r of results) {
+    const k = r.ev + '|' + r.per, t = tot.get(k) || { android: 0, ios: 0, web: 0 };
+    t[r.pl] = (t[r.pl] || 0) + r.n; tot.set(k, t);
+  }
+  const now = Date.now(), { d, w, m } = romePeriods(now);
+  const row = (sez, per, label, ev) => {
+    const t = tot.get(ev + '|' + per) || { android: 0, ios: 0, web: 0 };
+    return [sez, label, EV_NAME[ev], t.android, t.ios, t.web, t.android + t.ios + t.web];
+  };
+  const out = [['sezione', 'periodo', 'evento', 'android', 'iphone', 'sito', 'totale']];
+  for (const ev of ['o', 't']) {
+    out.push(row('riepilogo', 'd:' + d, 'oggi ' + d, ev));
+    out.push(row('riepilogo', 'w:' + w, 'questa settimana ' + w, ev));
+    out.push(row('riepilogo', 'm:' + m, 'questo mese ' + m, ev));
+  }
+  const pers = kind => [...new Set(results.filter(r => r.per.startsWith(kind + ':')).map(r => r.per))].sort().reverse();
+  for (const [kind, sez, max] of [['d', 'giorno', 60], ['w', 'settimana', 26], ['m', 'mese', 120]])
+    for (const per of pers(kind).slice(0, max))
+      for (const ev of ['o', 't']) out.push(row(sez, per, per.slice(2), ev));
+  out.push(['aggiornato', new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', dateStyle: 'short', timeStyle: 'short' }).format(new Date(now)), '', '', '', '', '']);
+  const csv = out.map(r => r.map(v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(',')).join('\n') + '\n';
+  return new Response(csv, { headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Cache-Control': 'no-store' } });
+}
+/* Giorno, settimana ISO e mese di un istante, in ora italiana. */
+function romePeriods(t) {
+  const d = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(t));
+  const [y, mo, da] = d.split('-').map(Number), day = Date.UTC(y, mo - 1, da);
+  const thu = day + (3 - (new Date(day).getUTCDay() + 6) % 7) * 864e5, wy = new Date(thu).getUTCFullYear();
+  const wk = 1 + Math.floor((thu - Date.UTC(wy, 0, 1)) / (7 * 864e5));
+  return { d, w: wy + '-W' + String(wk).padStart(2, '0'), m: d.slice(0, 7) };
 }
 
 /* L'email mostrata all'utente: decifrata da email_enc; negli account non ancora convertiti è nella colonna email. */
@@ -547,6 +610,7 @@ async function ensureTables(env) {
   if (tablesReady) return;
   await env.DB.batch([
     env.DB.prepare('CREATE TABLE IF NOT EXISTS limits (k TEXT PRIMARY KEY, n INTEGER NOT NULL, reset INTEGER NOT NULL)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS stats (ev TEXT NOT NULL, per TEXT NOT NULL, pl TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (ev, per, pl))'),
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS codes (email_hash TEXT NOT NULL, purpose TEXT NOT NULL, code_hash TEXT NOT NULL,
       expires_at INTEGER NOT NULL, tries INTEGER NOT NULL DEFAULT 0, sent_at INTEGER NOT NULL, PRIMARY KEY (email_hash, purpose))`),
   ]);
