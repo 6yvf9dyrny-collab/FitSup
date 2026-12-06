@@ -872,7 +872,9 @@ function hintTab(id){var t=HINTS[id],sec=document.getElementById(id);if(!t||!sec
  try{if(!localStorage.getItem('nu_tutorial_v1'))return;o=JSON.parse(localStorage.getItem(HINTK)||'{}')||{}}catch(e){return}if(o[id])return;
  var d=document.createElement('div');d.className='hint';d.setAttribute('role','note');d.innerHTML='<span aria-hidden="true">💡</span><p>'+t+'</p><button class="btns" type="button">Ho capito</button>';
  var h=sec.querySelector('.hlpt')||sec.querySelector('h1');if(h&&h.parentNode!=sec)h=h.parentNode;h.insertAdjacentElement('afterend',d);
- d.querySelector('button').onclick=function(){o[id]=1;try{localStorage.setItem(HINTK,JSON.stringify(o))}catch(e){}d.remove()}}
+ /* visto appena compare: alla prossima apertura dell'app non torna, anche senza «Ho capito» (e vale per l'account, non solo per il dispositivo) */
+ o[id]=1;try{localStorage.setItem(HINTK,JSON.stringify(o))}catch(e){}if(window.uiSync)uiSync();
+ d.querySelector('button').onclick=function(){d.remove()}}
 /* telefono: la barra si nasconde scorrendo in giù o toccando uno spazio vuoto, e torna scorrendo in su o con un altro tocco.
    I tocchi sul timer del recupero, su «Salva allenamento» e su «Ripristina» non la muovono: il timer non salta sotto il dito */
 (function(){var t=document.getElementById('tabs'),ly=scrollY,acc=0,mob=matchMedia('(max-width:767px)');
@@ -3032,10 +3034,10 @@ function sySave(){try{localStorage.setItem(SYKEY,JSON.stringify(SYNC))}catch(e){
 function syMark(kind,id){if(!AUTH)return;SYNC.q[kind+':'+id]=(SYNC.q[kind+':'+id]||0)+1;sySave();clearTimeout(SYT);SYT=setTimeout(syFlush,1500)}
 /* stato dei popup legato all'account (non al dispositivo): tutorial, novità, questionario, revisione dei muscoli.
    «Installa sulla Home» resta del dispositivo: l'installazione si fa su ogni telefono */
-var UIK=['nu_tutorial_v1','nu_novita_v1','nu_parere_v1','nu_mu_rev_v1'];
+var UIK=['nu_tutorial_v1','nu_novita_v1','nu_parere_v1','nu_mu_rev_v1','nu_hint_v1'];
 function uiGet(){var o={};UIK.forEach(function(k){try{var v=localStorage.getItem(k);if(v)o[k]=v}catch(e){}});return o}
 function uiPick(k,a,b){if(!a)return b;if(!b)return a;
- if(k=='nu_mu_rev_v1'){try{return JSON.stringify(Object.assign({},JSON.parse(b),JSON.parse(a)))}catch(e){return a}}
+ if(k=='nu_mu_rev_v1'||k=='nu_hint_v1'){try{return JSON.stringify(Object.assign({},JSON.parse(b),JSON.parse(a)))}catch(e){return a}}
  if(k=='nu_parere_v1')return a=='ok'||b=='ok'?'ok':a=='no'||b=='no'?'no':(a>b?a:b);
  if(k=='nu_tutorial_v1')return +a&&+b?String(Math.min(+a,+b)):a;
  return a>b?a:b}
@@ -3707,7 +3709,8 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Scheda raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
- {v:'2026-12-k',d:'2026-12-06',it:[
+ {v:'2026-12-l',d:'2026-12-06',it:[
+  ['💡','Suggerimenti una volta sola','Il suggerimento in cima a ogni sezione compare solo la prima volta, anche se non tocchi «Ho capito».'],
   ['✏️','Varianti scritte a mano','In Oggi, nell’elenco «Variante» di ogni esercizio, scegli «Scrivi una variante…»: puoi usarla solo oggi o aggiungerla alle varianti della scheda. Anche in Scheda, modificando un esercizio, «Variante predefinita» ha «Scrivi una variante…».'],
   ['📝','Questionario più corto','«Il tuo parere» (in Opzioni, «Rispondi al questionario») ora ha 3 pagine e si compila in 2 minuti, con domande aggiornate anche sulla nuova Mobilità.'],
   ['⏱️','Timer più stabile','Toccare il timer del recupero non fa più comparire o sparire la barra in basso: il timer resta fermo sotto il dito. Anche «Ripristina» segue la barra.'],
