@@ -559,6 +559,8 @@ html:not(.locked) main{position:relative;z-index:1}
 .ogrp[open]>summary{border-bottom:1px solid var(--line);margin-bottom:var(--s2)}.ogrp>summary b{font-size:var(--t-m)}.ogrp h3{margin:var(--s4) 0 var(--s2)}.ogrp>:last-child{margin-bottom:var(--s4)}
 #progBody .dbx>summary::after{content:'';position:absolute;right:4px;top:50%;margin-top:-7px;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
 #progBody .dbx[open]>summary::after{transform:rotate(-135deg);margin-top:-2px}
+/* tendine in fondo alla scheda: una riga sola, meno spazio */
+.dbx1{margin:var(--s2) 0;padding-bottom:0}.dbx1[open]{padding-bottom:var(--s2)}.dbx1>summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px 28px 10px 0;min-height:var(--hit);box-sizing:border-box}
 
 /* ---------- tema chiaro (Opzioni → Aspetto) ---------- */
 html[data-theme=light]{--bg:#F2F6F1;--card:#FFFFFF;--head:#EEF4EC;--line:#D3DFD0;--ink:#0D160C;--mute:#566553;--acc:#1FB50F;--acc-tx:#177A0C;--ok:#1FB50F;--acc-ink:#000;--acc-soft:#E2F6DE;--floor:#E5ECE3;--stage:#EEF3ED;--bad:#D33A49;--warn:#B07A00;color-scheme:light}
@@ -1167,7 +1169,7 @@ function dbHtml(p){
  var mus=[],eqs=[];DBX.forEach(function(d){var g=grp(d[1]);if(mus.indexOf(g)<0)mus.push(g);if(eqs.indexOf(d[2])<0)eqs.push(d[2])});
  function opt(a,c){return a.map(function(x){return '<option'+(x==c?' selected':'')+'>'+esc(x)+'</option>'}).join('')}
  if(DBF.t>=p.sessions.length)DBF.t=0;
- return '<details class="dbx"'+(DBF.open?' open':'')+'><summary><b>Database esercizi</b> <span class="tg">· '+DBX.length+' esercizi da cui scegliere</span></summary>'
+ return '<details class="dbx dbx1"'+(DBF.open?' open':'')+'><summary><b>Database esercizi</b> <span class="tg">· '+DBX.length+' esercizi</span></summary>'
   +'<div class="fld"><label>Muscolo<select data-dbf="mu"><option value="">Tutti</option>'+opt(mus,DBF.mu)+'</select></label>'
   +'<label>Attrezzo<select data-dbf="eq"><option value="">Tutti</option>'+opt(eqs,DBF.eq)+'</select></label>'
   +'<label>Cerca<input data-dbf="q" value="'+esc(DBF.q)+'" placeholder="es. gambe, cavi"></label>'
@@ -1530,7 +1532,7 @@ function renderProg(){
  if(!EDITP)h+=MAPV?mapHtml(p):bookHtml(p);
  if(EDITP)h+='<button class="btns" type="button" data-sadd="1" style="margin-top:var(--s4)">Giorni a settimana: '+DRAFT.sessions.length+'</button>';
  if(EDITP)h+='<h2>Note del programma</h2><textarea class="nt" data-pnotes="1" placeholder="Una riga per paragrafo; le righe che iniziano con - diventano elenco">'+esc(p.notes)+'</textarea>'+dbHtml(p);
- else{h+='<details class="dbx pdet"'+(PDET?' open':'')+'><summary><span><b>Dettagli e azioni generali della scheda</b><br><span class="tg">Serie settimanali, durata stimata, esercizi consigliati'+(p.notes.trim()?', note':'')+'</span></span></summary>'
+ else{h+='<details class="dbx dbx1 pdet"'+(PDET?' open':'')+'><summary><b>Dettagli della scheda</b> <span class="tg">· '+(p.notes.trim()?'serie, durata, note':'serie e durata')+'</span></summary>'
    +weeklyHtml(p)+'<h2>Durata stimata delle sedute</h2><div id="tempiSlot"></div>'+sugHtml(p)+(p.notes.trim()?'<h2>Note</h2><div class="notes">'+notesHtml(p.notes)+'</div>':'')+'</details>'+dbHtml(p);
 }
  host.innerHTML=h;if(!EDITP){renderTempi();muRevCheck()}else pdSave();
@@ -3484,6 +3486,7 @@ var NKEY='nu_novita_v1',NDAYS=30,NOV=[
  {v:'2026-12-e',d:'2026-12-06',it:[
   ['🟠','Mappa: cosa manca a colpo d’occhio','In Scheda → Muscoli i muscoli sotto il minimo sono in ambra, quelli a posto nel colore pieno; sotto trovi quelli da rinforzare.'],
   ['👆','Mappa: un tocco sceglie il muscolo','Sul corpo e nell’elenco il tocco sceglie il muscolo; capi e fasci si aprono con «Vedi capi ›» o «Vedi fasci ›». Il tasto Indietro del telefono torna alla mappa intera.'],
+  ['📏','Scheda più compatta','In fondo alla scheda «Dettagli della scheda» e «Database esercizi» occupano una riga sola.'],
   ['📅','Calendario più chiaro','In Progressi i giorni hanno un segno oltre al colore (✓ allenato, ✕ saltato, ↺ recuperato) e i giorni futuri sono più tenui.'],
   ['💾','Modifiche al sicuro','Mentre modifichi la scheda «Salva» e «Annulla» restano in alto; se chiudi l’app, al ritorno ritrovi le modifiche da salvare.'],
   ['👋','Si parte dalla scheda','In Oggi, finché non hai una scheda, il tasto principale è «Scegli una scheda».'],
