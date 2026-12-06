@@ -156,10 +156,19 @@ async function stats(url, env) {
   const pers = kind => [...new Set(results.filter(r => r.per.startsWith(kind + ':')).map(r => r.per))].sort().reverse();
   for (const [kind, sez, max] of [['d', 'giorno', 60], ['w', 'settimana', 26], ['m', 'mese', 120]])
     for (const per of pers(kind).slice(0, max))
-      for (const ev of ['o', 't']) out.push(row(sez, per, per.slice(2), ev));
+      for (const ev of ['o', 't']) out.push(row(sez, per, perLabel(per), ev));
   out.push(['aggiornato', new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', dateStyle: 'short', timeStyle: 'short' }).format(new Date(now)), '', '', '', '', '']);
   const csv = out.map(r => r.map(v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(',')).join('\n') + '\n';
   return new Response(csv, { headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Cache-Control': 'no-store' } });
+}
+/* Etichetta del periodo che Google Fogli non trasforma in un numero di data: «2026-12-06 · dom», «2026-12 · dicembre». */
+const GG = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
+const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+function perLabel(per) {
+  const v = per.slice(2);
+  if (per[0] === 'd') { const [y, m, d] = v.split('-').map(Number); return v + ' · ' + GG[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]; }
+  if (per[0] === 'm') return v + ' · ' + MESI[+v.slice(5, 7) - 1];
+  return v;
 }
 /* Giorno, settimana ISO e mese di un istante, in ora italiana. */
 function romePeriods(t) {
