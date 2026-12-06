@@ -269,6 +269,7 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .mcal{padding:var(--s2)}.mcal .calh{margin:0 0 var(--s2)}.mcal .calh button{min-width:40px;min-height:40px;font-size:20px}.mcal .calh b{font-size:var(--t-m,17px)}
 .mcal .cgrid{gap:3px}#pm .mcal .cgrid .cd{aspect-ratio:auto;height:34px;min-height:34px;border-radius:7px}.mcal .cstat{margin-top:var(--s2)}
 .mrc{flex-basis:160px;padding:var(--s2) var(--s3);gap:2px}.mrc b{line-height:1.25}.mrc b i{font-size:16px}
+.btnp.btnbad{background:var(--bad);border-color:var(--bad);color:#fff}
 .cfadd .cfb button{flex:1}.cfn{padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:var(--r);margin:var(--s2) 0}.cfn b{display:block;font-size:17px}.cfn small{display:block;margin-top:2px}.cfn p{margin:var(--s1) 0 0;font-size:13px}
 .mdbox{white-space:pre-wrap;word-break:break-word;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s2);margin:var(--s2) 0}
 
@@ -2417,7 +2418,10 @@ function renderStart(){var h=$('startB');if(!h)return;if(editId){h.innerHTML='';
  h.innerHTML='<div class="runb'+(old?' old':'')+'"><span class="rbi" aria-hidden="true">'+(old?'!':'✓')+'</span><span class="rbt"><b>'+(old?'Allenamento ancora aperto':'Allenamento in corso')+'</b><span class="tg">'+(old?'avviato '+(st.date==today()?'oggi':dL(st.date))+' alle '+hhmm(st.t)+'. Hai finito? Tocca «Salva allenamento» in fondo, altrimenti annullalo.':(st.date==today()?'':dL(st.date)+' · ')+'dalle '+hhmm(st.t)+' · da '+durTxt(Date.now()-st.t))+'</span></span><button class="linkb" type="button" data-stop="1" aria-label="Annulla allenamento">Annulla</button></div>'}
 function onStart(ev){if(ev.target.closest('[data-goscheda]')){if(window.showTab)window.showTab('ps');return}var b=ev.target.closest('[data-start],[data-stop]');if(!b)return;
  if(b.hasAttribute('data-start')){START={t:Date.now(),date:today()};stStore();if(!editId&&cur.date!=START.date){cur.date=START.date;$('gDate').value=cur.date;refreshLast()}renderStart();msg('Allenamento avviato alle '+hhmm(START.t)+'.');return}
- if(FORMLIVE)awSave();var sAW=AW?JSON.parse(JSON.stringify(AW)):null,sST=START?JSON.parse(JSON.stringify(START)):null,ed=!!editId;
+ if(FORMLIVE)awSave();var cn=AW&&!editId?awCount(AW):{d:0,n:0};
+ cfmOpen('Annullare l’allenamento?','<p>'+(cn.d?'Perdi '+(cn.d==1?'la serie fatta':'le '+cn.d+' serie fatte')+' e l’ora di inizio.':'Perdi l’ora di inizio.')+'</p><p class="tg">Subito dopo puoi ancora toccare «Ripristina» per 10 secondi.</p>',stopWorkout);
+ $('cfmOk').textContent='Annulla allenamento';$('cfmOk').className='btnp btnbad';$('cfmNo').textContent='Continua'}
+function stopWorkout(){var sAW=AW?JSON.parse(JSON.stringify(AW)):null,sST=START?JSON.parse(JSON.stringify(START)):null,ed=!!editId;
  START=null;stStore();if(!ed){awReset();buildForm()}renderStart();msg('');
  undoToast('Allenamento annullato.',function(){START=sST;stStore();if(!ed&&sAW){AW=sAW;awStore();FORMLIVE=false;buildForm()}renderStart();awBar();msg('Allenamento ripristinato.')})}
 function save(){
@@ -3659,7 +3663,7 @@ var NKEY='nu_novita_v1',NDAYS=30,NOV=[
   ['🏆','Record personali','A fine allenamento vedi i nuovi record; in Progressi trovi i record di ogni esercizio, le settimane di fila e il riepilogo del mese.'],
   ['📈','Storia dell’esercizio','In Oggi, «Storia» mostra record, andamento e ultime volte di un esercizio.'],
   ['🗺️','Mappa: Previsto o Fatto','In Scheda → Muscoli scegli «Fatto (7 giorni)» per vedere i muscoli che hai allenato davvero; «Esercizi consigliati ›» apre gli esercizi del muscolo.'],
-  ['↩️','Ripristina','Se annulli l’allenamento o elimini una scheda, un giorno o un allenamento, per 10 secondi puoi toccare «Ripristina». «Annulla allenamento» ora è rosso, così si nota.'],
+  ['↩️','Ripristina','Se annulli l’allenamento o elimini una scheda, un giorno o un allenamento, per 10 secondi puoi toccare «Ripristina». «Annulla allenamento» ora è rosso e chiede conferma prima di annullare.'],
   ['🔔','Promemoria più facili','In Opzioni → Promemoria scegli giorno e orario di ogni allenamento; il permesso per le notifiche si chiede quando lo attivi.'],
   ['📆','Calendario della mobilità','In Mobilità un calendario a parte segna i giorni in cui hai fatto mobilità; le spiegazioni sono nel tasto «?».'],
   ['🔥','Riscaldamento e cedimento','In Oggi tocca il numero di una serie: R riscaldamento (non conta nel volume e nei record), C a cedimento.'],
