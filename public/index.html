@@ -175,8 +175,8 @@ body.kb .rest.show{position:fixed;left:8px;right:8px;top:calc(var(--kbtop,0px) +
 .dock{position:sticky;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + var(--s2));z-index:30;margin:var(--s4) 0 0;display:flex;flex-direction:column;gap:var(--s2)}
 .dock .msg{margin:0;padding:var(--s2) var(--s3);background:var(--card);border:1px solid var(--line);border-radius:var(--r);color:var(--ink);box-shadow:0 4px 16px rgba(0,0,0,.12)}.dock .msg:empty{display:none}
 .dock .btnp{width:100%;min-height:52px;font-size:var(--t-l);box-shadow:0 4px 16px rgba(0,0,0,.18)}
-/* «Salva allenamento» resta fermo in fondo al modulo (non galleggia sopra gli esercizi); messaggi e timer restano visibili */
-.gsave{display:block;width:100%;min-height:52px;font-size:var(--t-l);margin:var(--s3) 0 0}
+/* «Salva allenamento» sta nella barra in basso con messaggi e recupero: resta sempre visibile mentre scorri gli esercizi */
+.gsave{display:block;width:100%;min-height:48px;font-size:var(--t-l);margin:0}.dock .gsave{min-height:48px}
 .rest{display:none;align-items:center;gap:var(--s2);background:var(--ink);color:var(--bg);border-radius:var(--r-card);padding:var(--s2) var(--s2) var(--s2) var(--s4);box-shadow:0 4px 16px rgba(0,0,0,.25)}
 .rest.show{display:flex}
 .rest b{font-size:28px;font-variant-numeric:tabular-nums;min-width:72px}
@@ -269,6 +269,7 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .mcal{padding:var(--s2)}.mcal .calh{margin:0 0 var(--s2)}.mcal .calh button{min-width:40px;min-height:40px;font-size:20px}.mcal .calh b{font-size:var(--t-m,17px)}
 .mcal .cgrid{gap:3px}#pm .mcal .cgrid .cd{aspect-ratio:auto;height:34px;min-height:34px;border-radius:7px}.mcal .cstat{margin-top:var(--s2)}
 .mrc{flex-basis:160px;padding:var(--s2) var(--s3);gap:2px}.mrc b{line-height:1.25}.mrc b i{font-size:16px}
+.btnp.btnbad{background:var(--bad);border-color:var(--bad);color:#fff}
 .cfadd .cfb button{flex:1}.cfn{padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:var(--r);margin:var(--s2) 0}.cfn b{display:block;font-size:17px}.cfn small{display:block;margin-top:2px}.cfn p{margin:var(--s1) 0 0;font-size:13px}
 .mdbox{white-space:pre-wrap;word-break:break-word;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s2);margin:var(--s2) 0}
 
@@ -302,6 +303,8 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .sheet.open .sheet-bg{opacity:1}
 .sheet-box{position:absolute;left:0;right:0;bottom:0;max-height:86%;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--card);color:var(--ink);border-radius:var(--r-card) var(--r-card) 0 0;padding:var(--s4) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-width:720px;margin:0 auto}
 .sheet.open .sheet-box{transform:translateY(0)}
+.sheet-box>.sheet-h{position:sticky;top:calc(-1*var(--s4));z-index:5;background:var(--card);margin:calc(-1*var(--s4)) calc(-1*var(--s4)) var(--s2);padding:var(--s3) var(--s4) var(--s2);border-bottom:1px solid var(--line)}
+.sheet-box>.cfb{position:sticky;bottom:calc(-1*(var(--s4) + env(safe-area-inset-bottom,0px)));z-index:5;background:var(--card);margin:var(--s3) calc(-1*var(--s4)) calc(-1*(var(--s4) + env(safe-area-inset-bottom,0px)));padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 .sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--s2)}.shb{display:flex;gap:var(--s2);flex:none}.sheet-h{gap:var(--s3)}#cfmT0{min-width:0;overflow-wrap:anywhere}#cfmT0 small{display:block;font-size:var(--t-s);font-weight:400;color:var(--mute);margin-bottom:2px}#cfmOk2{display:none}.oktop #cfmOk2{display:inline-block}.oktop .cfb{display:none}
 #mdBtn{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -496,7 +499,7 @@ html.locked main,html.locked .tabs,html.locked header.hd{display:none!important}
 #pg .exb .vrow{margin-bottom:6px}
 #pg .exb .last{margin:2px 0 6px}
 #pg .slots{gap:6px}
-#pg #gSave{margin:var(--s2) 0 var(--s3)}
+#pg #gSave{margin:0}
 
 /* ---------- serie: scorri verso sinistra per eliminarla ---------- */
 .slots{overflow:hidden;border-radius:var(--r)}
@@ -2041,7 +2044,7 @@ function buildUI(){
   +'<label>Seduta<select id="gDay"></select></label><label>Data<input type="date" id="gDate"></label></div>'
   +'<div class="msg" id="gNote"></div><div id="gMob"></div><div id="gForm"></div><button class="btns xtadd" id="gExtra" type="button">+ Aggiungi esercizio extra</button><div id="gCool"></div>'
   +'<div class="dock"><div class="msg" id="gMsg" role="status"></div><div class="rest" id="rest" role="timer" aria-live="off"><div class="rh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M12 2v3"/></svg><span id="restL">Recupero</span><button type="button" class="rav" data-rest="a" id="restA" aria-label="Avviso a fine recupero"></button></div><b id="restT" role="button" tabindex="0" aria-expanded="false" title="Tocca per pausa, ricomincia, −15 e avviso">0:00</b><div class="rbar" aria-hidden="true"><i id="restBar"></i></div><div class="rc2"><button type="button" data-rest="-15" aria-label="Togli 15 secondi">−15</button><button type="button" data-rest="p" id="restP" aria-label="Pausa"><span class="rpa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></span><span class="rpl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></button><button type="button" data-rest="r" aria-label="Ricomincia il recupero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button><button type="button" data-rest="15" aria-label="Aggiungi 15 secondi">+15</button><button type="button" data-rest="0">Fine</button></div></div>'
-  +'</div><button class="btnp gsave" id="gSave" type="button">Salva allenamento</button>'
+  +'<button class="btnp gsave" id="gSave" type="button">Salva allenamento</button></div>'
   +'<div id="presB"></div>'
   +'<p><button class="linkb" id="gClear" type="button">Svuota il modulo</button></p>';
  cur.date=today();fillProgs();fillDays();suggest();$('gDay').value=cur.idx;$('gDate').value=cur.date;
@@ -2415,7 +2418,10 @@ function renderStart(){var h=$('startB');if(!h)return;if(editId){h.innerHTML='';
  h.innerHTML='<div class="runb'+(old?' old':'')+'"><span class="rbi" aria-hidden="true">'+(old?'!':'✓')+'</span><span class="rbt"><b>'+(old?'Allenamento ancora aperto':'Allenamento in corso')+'</b><span class="tg">'+(old?'avviato '+(st.date==today()?'oggi':dL(st.date))+' alle '+hhmm(st.t)+'. Hai finito? Tocca «Salva allenamento» in fondo, altrimenti annullalo.':(st.date==today()?'':dL(st.date)+' · ')+'dalle '+hhmm(st.t)+' · da '+durTxt(Date.now()-st.t))+'</span></span><button class="linkb" type="button" data-stop="1" aria-label="Annulla allenamento">Annulla</button></div>'}
 function onStart(ev){if(ev.target.closest('[data-goscheda]')){if(window.showTab)window.showTab('ps');return}var b=ev.target.closest('[data-start],[data-stop]');if(!b)return;
  if(b.hasAttribute('data-start')){START={t:Date.now(),date:today()};stStore();if(!editId&&cur.date!=START.date){cur.date=START.date;$('gDate').value=cur.date;refreshLast()}renderStart();msg('Allenamento avviato alle '+hhmm(START.t)+'.');return}
- if(FORMLIVE)awSave();var sAW=AW?JSON.parse(JSON.stringify(AW)):null,sST=START?JSON.parse(JSON.stringify(START)):null,ed=!!editId;
+ if(FORMLIVE)awSave();var cn=AW&&!editId?awCount(AW):{d:0,n:0};
+ cfmOpen('Annullare l’allenamento?','<p>'+(cn.d?'Perdi '+(cn.d==1?'la serie fatta':'le '+cn.d+' serie fatte')+' e l’ora di inizio.':'Perdi l’ora di inizio.')+'</p><p class="tg">Subito dopo puoi ancora toccare «Ripristina» per 10 secondi.</p>',stopWorkout);
+ $('cfmOk').textContent='Annulla allenamento';$('cfmOk').className='btnp btnbad';$('cfmNo').textContent='Continua'}
+function stopWorkout(){var sAW=AW?JSON.parse(JSON.stringify(AW)):null,sST=START?JSON.parse(JSON.stringify(START)):null,ed=!!editId;
  START=null;stStore();if(!ed){awReset();buildForm()}renderStart();msg('');
  undoToast('Allenamento annullato.',function(){START=sST;stStore();if(!ed&&sAW){AW=sAW;awStore();FORMLIVE=false;buildForm()}renderStart();awBar();msg('Allenamento ripristinato.')})}
 function save(){
@@ -3650,13 +3656,14 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Scheda raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
- {v:'2026-12-f',d:'2026-12-06',it:[
+ {v:'2026-12-g',d:'2026-12-06',it:[
+  ['💾','«Salva» sempre a portata','«Salva allenamento» resta in basso mentre scorri gli esercizi; nelle finestre «Salva» e «Chiudi» restano in alto e i tasti in fondo restano visibili.'],
   ['🔁','Ripetizioni suggerite','In Oggi, dopo una serie la successiva propone chili e ripetizioni: tocca ✓ per usarli.'],
   ['⏱️','Recupero compatto e schermo acceso','Il timer del recupero sta in una riga (tocca il tempo per ingrandirlo) e durante l’allenamento lo schermo resta acceso.'],
   ['🏆','Record personali','A fine allenamento vedi i nuovi record; in Progressi trovi i record di ogni esercizio, le settimane di fila e il riepilogo del mese.'],
   ['📈','Storia dell’esercizio','In Oggi, «Storia» mostra record, andamento e ultime volte di un esercizio.'],
   ['🗺️','Mappa: Previsto o Fatto','In Scheda → Muscoli scegli «Fatto (7 giorni)» per vedere i muscoli che hai allenato davvero; «Esercizi consigliati ›» apre gli esercizi del muscolo.'],
-  ['↩️','Ripristina','Se annulli l’allenamento o elimini una scheda, un giorno o un allenamento, per 10 secondi puoi toccare «Ripristina». «Annulla allenamento» ora è rosso, così si nota.'],
+  ['↩️','Ripristina','Se annulli l’allenamento o elimini una scheda, un giorno o un allenamento, per 10 secondi puoi toccare «Ripristina». «Annulla allenamento» ora è rosso e chiede conferma prima di annullare.'],
   ['🔔','Promemoria più facili','In Opzioni → Promemoria scegli giorno e orario di ogni allenamento; il permesso per le notifiche si chiede quando lo attivi.'],
   ['📆','Calendario della mobilità','In Mobilità un calendario a parte segna i giorni in cui hai fatto mobilità; le spiegazioni sono nel tasto «?».'],
   ['🔥','Riscaldamento e cedimento','In Oggi tocca il numero di una serie: R riscaldamento (non conta nel volume e nei record), C a cedimento.'],
