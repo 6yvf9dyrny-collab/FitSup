@@ -808,6 +808,35 @@ textarea.parin{min-height:84px;resize:vertical}
 .insl{margin:8px 0 6px;padding:0 0 0 22px}
 .insl li{font-size:15px;line-height:1.4;margin:0 0 6px}
 .insl b{color:var(--acc-tx)}
+
+/* Progressi · stile E: riquadri arrotondati, il calendario in evidenza */
+#pr{--esurf:color-mix(in srgb,var(--ink) 6%,var(--bg));--esurf2:color-mix(in srgb,var(--ink) 11%,var(--bg))}
+#pr .eprd{margin:-6px 0 12px;color:var(--mute);font-size:var(--t-s)}
+#pr .ecard{background:var(--esurf);border-radius:24px;padding:16px;margin:0 0 10px}
+#pr .ehero{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),var(--esurf);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 24%,transparent)}
+#pr .eh{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:17px!important;font-weight:650;letter-spacing:0!important;margin:0!important;line-height:1.2}
+#pr .ecardh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 10px}#pr .ecardh .tg{margin:0}
+#pr .ehero .eh{margin:0 0 10px!important}
+#pr .ehero .cal{background:none;border:0;padding:0;margin:0}
+#pr .ehero .seg{display:flex;padding:4px;gap:0;border-radius:22px;background:var(--esurf2);margin:0 0 10px}
+#pr .ehero .seg button{border:0;border-radius:18px;background:transparent;min-height:40px;color:var(--mute);font-weight:600}
+#pr .ehero .seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+#pr .ehero .calh button{border-radius:50%;background:transparent;border-color:color-mix(in srgb,var(--ink) 18%,transparent)}
+#pr .ehero .cgrid .cd{border-radius:12px}
+#pr .ehero .mm{border-radius:16px}
+#pr .emini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+#pr .emini>div{background:var(--esurf);border-radius:20px;padding:12px 14px;min-width:0}
+#pr .emini span{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pr .emini b{display:block;font-size:22px;font-weight:650;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}#pr .emini small{font-size:13px;font-weight:500;color:var(--mute)}
+#pr .emini2{margin:12px 0 0}#pr .emini2>div{background:var(--esurf2)}
+#pr .emu{display:grid;grid-template-columns:84px 1fr 32px;align-items:center;gap:10px;margin-top:10px;font-size:var(--t-s)}
+#pr .emu span{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pr .emu i{height:8px;border-radius:4px;background:var(--esurf2);overflow:hidden}#pr .emu i b{display:block;height:100%;border-radius:4px;background:var(--acc)}
+#pr .emu em{font-style:normal;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+#pr .elast{margin:0;display:flex;flex-direction:column;gap:2px}#pr .elast b{font-size:16px}#pr .elast .tg{margin:0}
+#pr details.dbx{border:0;background:var(--esurf);border-radius:24px;padding:0 16px 8px}
+#pr .prb1 input{border-radius:22px;background:var(--esurf);border-color:transparent}
+#pr .prbar .seg button{border-radius:22px}
 </style>
 </head>
 <body>
@@ -2848,8 +2877,35 @@ function fillSel(id,vals,cur0,all){
  vals.forEach(function(v){var val=Array.isArray(v)?v[0]:v,lab=Array.isArray(v)?v[1]:v;if(val==cur0)ok=true;h+='<option value="'+esc(val)+'">'+esc(lab)+'</option>'});
  el.innerHTML=h;el.value=ok?cur0:'';return el.value;
 }
+/* Progressi in stile «E»: piccoli dati, serie per muscolo della settimana e ultimo allenamento, tutti dai dati veri */
+function eNum(v){var n=parseFloat(String(v==null?'':v).replace(',','.'));return isFinite(n)?n:0}
+function eSetsOf(e){return (e.sets||[]).filter(function(x){return x&&!x.skip&&!x.off&&(x.w||x.r)})}
+function eVol(o){var v=0;(o.ex||[]).forEach(function(e){eSetsOf(e).forEach(function(x){v+=eNum(x.w)*Math.round(eNum(x.r))})});return Math.round(v)}
+function eKg(v){return String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function renderE(){
+ var mi=$('eMini');if(!mi)return;
+ var td=today(),now=dOf(td),T=trainedSet(),wd=(now.getDay()+6)%7,w0=addD(td,-wd),w1=addD(w0,6),pl=0,dn=0,i,d;
+ var dt=$('eDate');if(dt){var g=dNice(td);dt.textContent=g.charAt(0).toUpperCase()+g.slice(1)}
+ for(i=0;i<7;i++){d=addD(w0,i);if(plannedOn(d))pl++;if(T[d])dn++}
+ var mk=td.slice(0,7),mo=0,tot=0;Object.keys(T).forEach(function(k){if(k<=td){tot++;if(k.slice(0,7)==mk)mo++}});
+ mi.innerHTML='<div><span>Settimana</span><b>'+dn+(pl?'<small>/'+pl+'</small>':'')+'</b></div><div><span>'+MESIL[now.getMonth()].replace(/^./,function(c){return c.toUpperCase()})+'</span><b>'+mo+'<small> '+(mo==1?'volta':'volte')+'</small></b></div><div><span>In tutto</span><b>'+tot+'</b></div>';
+ var all=Object.keys(SESS).map(function(k){return SESS[k]}),mc={},mx=0;
+ all.forEach(function(o){if(o.date<w0||o.date>w1)return;(o.ex||[]).forEach(function(e){var n=eSetsOf(e).length;if(!n)return;var g=grp(e.mu||'Altro');mc[g]=(mc[g]||0)+n})});
+ var mg=Object.keys(mc).sort(function(a,b){return mc[b]-mc[a]});mg.forEach(function(g){if(mc[g]>mx)mx=mc[g]});
+ var h='<div class="ecardh"><h2 class="eh" id="eMusH">Serie per muscolo</h2><span class="tg">questa settimana</span></div>';
+ if(!mg.length)h+='<p class="tg">Ancora nessuna serie questa settimana. Le vedi qui appena salvi un allenamento.</p>';
+ else mg.slice(0,8).forEach(function(g){h+='<div class="emu"><span>'+esc(g)+'</span><i aria-hidden="true"><b style="width:'+Math.max(6,Math.round(mc[g]/mx*100))+'%"></b></i><em>'+mc[g]+'</em></div>'});
+ $('eMus').innerHTML=h;
+ var last=all.filter(function(o){return o.date<=td}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(b.ts||0)-(a.ts||0)})[0];
+ h='<div class="ecardh"><h2 class="eh" id="eLastH">Ultimo allenamento</h2>'+(last?'<span class="tg">'+esc(last.date==td?'oggi':dNice(last.date))+'</span>':'')+'</div>';
+ if(!last)h+='<p class="tg">Quando salvi il primo allenamento lo trovi qui.</p>';
+ else{var ns=0;(last.ex||[]).forEach(function(e){ns+=eSetsOf(e).length});var mn=last.start&&last.end?Math.round((last.end-last.start)/60000):0;
+  h+='<p class="elast"><b>'+esc(last.label||'Allenamento')+'</b><span class="tg">'+(last.ex||[]).length+' esercizi'+(last.pn?' · '+esc(last.pn):'')+'</span></p><div class="emini emini2">'
+   +(mn?'<div><span>Durata</span><b>'+mn+'<small> min</small></b></div>':'')+'<div><span>Serie</span><b>'+ns+'</b></div><div><span>Volume</span><b>'+eKg(eVol(last))+'<small> kg</small></b></div></div>'}
+ $('eLast').innerHTML=h;
+}
 function buildReg(){
- $('prBody').innerHTML='<h2 class="ch">Presenze</h2><div class="cal" id="calBox"></div><details class="dbx dbx1 mond"><summary><b>Andamento mese per mese</b> <span class="tg">· miglioramento medio</span></summary><div id="monBox"></div></details><h2>Esercizi</h2><div class="prbar" id="prBar"><div class="prb1"><input type="search" id="fQ" placeholder="Cerca esercizio" aria-label="Cerca esercizio" autocomplete="off"><div class="seg"><button type="button" data-v="e">Per esercizio</button><button type="button" data-v="w">Per data</button></div></div><div class="chips prmu" id="fMu" role="group" aria-label="Filtra per muscolo"></div></div>'
+ $('prBody').innerHTML='<p class="eprd" id="eDate"></p><section class="ecard ehero" aria-labelledby="eCalH"><h2 class="eh" id="eCalH">Calendario</h2><div class="cal" id="calBox"></div></section><div class="emini" id="eMini"></div><section class="ecard" id="eMus" aria-labelledby="eMusH"></section><section class="ecard" id="eLast" aria-labelledby="eLastH"></section><details class="dbx dbx1 mond"><summary><b>Andamento mese per mese</b> <span class="tg">· miglioramento medio</span></summary><div id="monBox"></div></details><h2>Esercizi</h2><div class="prbar" id="prBar"><div class="prb1"><input type="search" id="fQ" placeholder="Cerca esercizio" aria-label="Cerca esercizio" autocomplete="off"><div class="seg"><button type="button" data-v="e">Per esercizio</button><button type="button" data-v="w">Per data</button></div></div><div class="chips prmu" id="fMu" role="group" aria-label="Filtra per muscolo"></div></div>'
   +'<details class="dbx fbox" id="fBox"><summary>Filtri <span class="tg" id="fCnt"></span></summary><div class="fld"><label>Programma<select id="fPr"></select></label><label>Seduta<select id="fSed"></select></label><label>Esercizio<select id="fEx"></select></label><label id="fVrL" style="display:none">Variante<select id="fVr"></select></label><label>Dal<input type="date" id="fFrom"></label><label>Al<input type="date" id="fTo"></label>'
   +'<label>Ordine<select id="fOrd"><option value="plan">Ordine di allenamento (scheda)</option><option value="new">Più recenti prima</option><option value="old">Meno recenti prima</option></select></label><label id="fMetL">Grafico degli esercizi<select id="fMet"><option value="e1">Forza stimata (1RM)</option><option value="top">Carico massimo</option><option value="vol">Volume (kg × ripetizioni)</option><option value="comp">Completamento della scheda</option></select></label></div>'
   +'<button class="btns" type="button" id="fReset">Azzera filtri</button></details><div id="rgList"></div>';
@@ -2865,7 +2921,7 @@ function buildReg(){
  $('rgList').addEventListener('toggle',function(ev){var d=ev.target;if(d.getAttribute&&d.getAttribute('data-wk'))OPEN[d.getAttribute('data-wk')]=d.open},true);
 }
 function renderReg(){
- if(!$('rgList'))return;renderCal();renderQr();renderMon();var fc=$('fCnt');if(fc){var nf=['pr','sed','ex','vr','from','to'].filter(function(k){return FIL[k]}).length+(FIL.ord!='plan'?1:0);fc.textContent=nf?'· '+nf+' attiv'+(nf==1?'o':'i'):''}var bw=$('bkW');if(bw)bw.textContent=bkHint();
+ if(!$('rgList'))return;renderCal();renderE();renderQr();renderMon();var fc=$('fCnt');if(fc){var nf=['pr','sed','ex','vr','from','to'].filter(function(k){return FIL[k]}).length+(FIL.ord!='plan'?1:0);fc.textContent=nf?'· '+nf+' attiv'+(nf==1?'o':'i'):''}var bw=$('bkW');if(bw)bw.textContent=bkHint();
  var all=Object.keys(SESS).map(function(k){return SESS[k]});
  var mc={};all.forEach(function(s){s.ex.forEach(function(e){var g=grp(e.mu||'Altro');mc[g]=(mc[g]||0)+1})});
  var mus=Object.keys(mc).sort(function(a,b){return mc[b]-mc[a]||a.localeCompare(b,'it')});if(FIL.mu&&!mc[FIL.mu])FIL.mu='';
@@ -3709,7 +3765,8 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Scheda raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
- {v:'2026-12-l',d:'2026-12-06',it:[
+ {v:'2026-12-m',d:'2026-12-06',it:[
+  ['📅','Progressi rinnovato','In Progressi il calendario è in un riquadro in evidenza; sotto trovi la settimana, le serie per muscolo e l’ultimo allenamento.'],
   ['💡','Suggerimenti una volta sola','Il suggerimento in cima a ogni sezione compare solo la prima volta, anche se non tocchi «Ho capito».'],
   ['✏️','Varianti scritte a mano','In Oggi, nell’elenco «Variante» di ogni esercizio, scegli «Scrivi una variante…»: puoi usarla solo oggi o aggiungerla alle varianti della scheda. Anche in Scheda, modificando un esercizio, «Variante predefinita» ha «Scrivi una variante…».'],
   ['📝','Questionario più corto','«Il tuo parere» (in Opzioni, «Rispondi al questionario») ora ha 3 pagine e si compila in 2 minuti, con domande aggiornate anche sulla nuova Mobilità.'],
