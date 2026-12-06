@@ -1376,9 +1376,11 @@ function mobCalHtml(){
  var td=today(),now=dOf(td),d0=new Date(now.getFullYear(),now.getMonth()+MCAL.off,1),y=d0.getFullYear(),m=d0.getMonth(),
   lead=(d0.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),n=0,wk=0,h='<div class="cgrid">';
  ['L','M','M','G','V','S','D'].forEach(function(w){h+='<span class="wd" aria-hidden="true">'+w+'</span>'});
- for(var i=0;i<lead;i++)h+='<span class="cd out"></span>';
- for(var d=1;d<=days;d++){var k=y+'-'+pad(m+1)+'-'+pad(d),c=MOBH[k];if(c)n++;
-  h+='<span class="cd'+(c?' si':'')+(k>td?' fut rest':'')+(k==td?' td':'')+'" aria-label="'+d+(c?': mobilità fatta, '+c+' eserciz'+(c==1?'io':'i'):'')+'">'+d+'</span>'}
+ function cell(k,adj){var c=MOBH[k],dd=+k.slice(8);if(c&&!adj)n++;
+  return '<span class="cd'+(c?' si':'')+(k>td?' fut rest':'')+(k==td?' td':'')+(adj?' adj':'')+'" aria-label="'+dd+(adj?' '+MESIL[+k.slice(5,7)-1]:'')+(c?': mobilità fatta, '+c+' eserciz'+(c==1?'io':'i'):'')+'">'+dd+'</span>'}
+ for(var i=0;i<lead;i++)h+=cell(dStr(new Date(y,m,i-lead+1)),1);
+ for(var d=1;d<=days;d++)h+=cell(y+'-'+pad(m+1)+'-'+pad(d));
+ var tail=(7-(lead+days)%7)%7;for(var q=1;q<=tail;q++)h+=cell(dStr(new Date(y,m+1,q)),1);
  for(var j=0;j<7;j++){if(MOBH[addD(td,-j)])wk++}
  return '<div class="cal mcal"><div class="calh"><button type="button" data-mcoff="-1" aria-label="Mese precedente">‹</button><b>'+MESIL[m]+' '+y+'</b><button type="button" data-mcoff="1" aria-label="Mese successivo"'+(MCAL.off>=0?' disabled':'')+'>›</button></div>'
   +h+'</div><div class="cstat"><span><b>'+n+'</b> '+(n==1?'giorno':'giorni')+' nel mese</span><span><b>'+wk+'</b> negli ultimi 7 giorni</span></div>'
