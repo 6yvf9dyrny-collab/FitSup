@@ -240,15 +240,18 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .accf .btnp{margin-top:var(--s2)}
 .recbox{border:2px solid var(--acc);background:var(--acc-soft);border-radius:var(--r-card);padding:var(--s3);margin:0 0 var(--s3)}
 .recbox code{display:block;font:700 20px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.06em;margin:var(--s2) 0;user-select:all}
-.cfb{display:flex;gap:var(--s2);margin:var(--s3) 0 var(--s1)}.psum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:var(--s2) 0}.psum>div{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:2px}.psum b{font-size:22px;line-height:1.1}.psum small{font-size:11px;color:var(--mute);line-height:1.2}.psm{margin:0 0 var(--s2)}
-.prl{list-style:none;margin:var(--s2) 0;padding:0;border:1px solid var(--line);border-radius:var(--r)}.prl li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 10px;border-top:1px solid var(--line)}.prl li:first-child{border-top:0}.prl li>span{display:flex;flex-direction:column;min-width:0}.prl .prv{align-items:flex-end;white-space:nowrap}.prl small{font-size:12px}
+.cfb{display:flex;gap:var(--s2);margin:var(--s3) 0 var(--s1)}.psm{margin:0 0 var(--s2)}
+
 .sumr{list-style:none;margin:var(--s2) 0;padding:8px 10px;border:1px solid var(--acc);border-radius:var(--r);background:var(--acc-soft)}.sumr li{padding:3px 0}.sumr span{color:var(--mute);font-size:13px}
 .hrec{display:flex;gap:8px;margin:var(--s2) 0}.hrec span{flex:1;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);padding:8px 10px}.hrec b{font-size:20px}.hrec small{font-size:12px}
 .hsp{width:100%;height:auto;margin-top:var(--s2)}.hsp polyline{stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.hspl{display:flex;justify-content:space-between;margin:0;font-size:12px}
 .hh{font-size:15px;margin:var(--s3) 0 var(--s1)}.hl{list-style:none;margin:0;padding:0}.hl li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}.hl b{font-weight:600;text-align:right}
 .mond{margin-top:var(--s3)}
 .ntd{display:flex;flex-direction:column;gap:6px;margin:var(--s2) 0 var(--s3)}.ntr{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center}.ntr b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ntr select,.ntr input{min-height:var(--hit);font-size:var(--t-in);padding:0 6px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink)}.ntr input{width:96px}
-.undot{position:fixed;left:12px;right:12px;bottom:calc(var(--nav-h,64px) + 24px + env(safe-area-inset-bottom,0px));z-index:120;display:none;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:12px;background:var(--ink);color:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.35)}.undot.show{display:flex}.undot span{flex:1;font-weight:600}.undot button{min-height:var(--hit);padding:0 14px;border-radius:10px;border:0;background:var(--acc);color:var(--acc-ink);font:inherit;font-weight:700;cursor:pointer}
+.undot{overflow:hidden;left:12px;right:12px;bottom:calc(var(--nav-h,64px) + 24px + env(safe-area-inset-bottom,0px));z-index:120;display:none;align-items:center;gap:10px;padding:8px 8px 11px 14px;border-radius:12px;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.35);position:fixed}
+.undot button{display:inline-flex;align-items:center;gap:6px}.undot button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.undob{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--ink);transform-origin:left}.undot.show .undob{animation:undob 10s linear forwards}
+@keyframes undob{to{transform:scaleX(0)}}@media (prefers-reduced-motion:reduce){.undot.show .undob{animation:none}}.undot.show{display:flex}.undot span{flex:1;font-weight:600}.undot button{min-height:var(--hit);padding:0 14px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font:inherit;font-weight:700;cursor:pointer}
 .bmap .mfat{display:flex;margin:0 0 var(--s2)}.bmap .mfat button{flex:1;min-height:var(--hit)}
 .mcal .cd{cursor:default}.mcal .calh button:disabled{opacity:.35;cursor:default}.mcalt{text-align:center;margin:var(--s2) 0 0}
 #pg .slot button.sn{border:0;padding:0;font:inherit;font-weight:700;cursor:pointer;min-width:26px}
@@ -270,6 +273,13 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .mcal .cgrid{gap:3px}#pm .mcal .cgrid .cd{aspect-ratio:auto;height:34px;min-height:34px;border-radius:7px}.mcal .cstat{margin-top:var(--s2)}
 .mrc{flex-basis:160px;padding:var(--s2) var(--s3);gap:2px}.mrc b{line-height:1.25}.mrc b i{font-size:16px}
 .btnp.btnbad{background:var(--bad);border-color:var(--bad);color:#fff}
+/* record personali: oro, l'unico posto dove compare */
+:root{--gold:#E7B43A;--gold-tx:#F2C55C}html[data-theme=light]{--gold:#C08A12;--gold-tx:#8A6100}
+.sumr{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--card))}
+#calBox .cleg{gap:4px 10px;font-size:12px}#calBox>p.tg{margin:var(--s1) 0 0;font-size:12px}
+#pr h2 small{font-family:inherit;font-size:var(--t-s);letter-spacing:0}
+.pxk.rec b{color:var(--gold-tx)}.pxk.rec small{color:var(--gold-tx);opacity:.85}
+.hrec span{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}.hrec b{color:var(--gold-tx)}
 .cfadd .cfb button{flex:1}.cfn{padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:var(--r);margin:var(--s2) 0}.cfn b{display:block;font-size:17px}.cfn small{display:block;margin-top:2px}.cfn p{margin:var(--s1) 0 0;font-size:13px}
 .mdbox{white-space:pre-wrap;word-break:break-word;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s2);margin:var(--s2) 0}
 
@@ -460,6 +470,7 @@ html.locked main,html.locked .tabs,html.locked header.hd{display:none!important}
  main{padding-bottom:calc(var(--nav-h) + 56px + env(safe-area-inset-bottom,0px))}
  .dock{bottom:calc(var(--nav-h) + 24px + env(safe-area-inset-bottom,0px));transition:bottom .35s}
  body:has(.tabs.hid) .dock{bottom:calc(var(--s2) + env(safe-area-inset-bottom,0px))}
+ .undot{transition:bottom .35s}body:has(.tabs.hid) .undot{bottom:calc(var(--s2) + env(safe-area-inset-bottom,0px))}
  main{-webkit-user-select:none;user-select:none}
  main input,main textarea,main [contenteditable]{-webkit-user-select:text;user-select:text}
 }
@@ -852,7 +863,7 @@ function showTab(id,push){var show=GROUP[id]||[id];window.scrollTo(0,0);
 window.showTab=showTab;
 var HINTK='nu_hint_v1',HINTS={ps:'Tocca «Modifica» per cambiare giorni, esercizi e serie; «Muscoli» apre la mappa del corpo.',
  pg:'Tocca il numero di una serie per segnarla come riscaldamento (R) o a cedimento (C). «Storia» mostra le volte passate dell’esercizio.',
- pr:'In alto le settimane di fila e i record; sotto il calendario e i miglioramenti di ogni esercizio.',
+ pr:'Il calendario segna allenamenti e riposi: tocca un giorno per cambiarlo. Sotto, i miglioramenti e i record di ogni esercizio.',
  pm:'La mobilità del giorno la spunti in Oggi; qui trovi le routine «quando vuoi» e il calendario dei giorni fatti.',
  pi:'Qui ci sono account, backup, promemoria e colori. In «Aiuto e crediti» rivedi la guida.'};
 function hintTab(id){var t=HINTS[id],sec=document.getElementById(id);if(!t||!sec||sec.querySelector('.hint')||document.querySelector('.tut'))return;var o={};
@@ -860,7 +871,8 @@ function hintTab(id){var t=HINTS[id],sec=document.getElementById(id);if(!t||!sec
  var d=document.createElement('div');d.className='hint';d.setAttribute('role','note');d.innerHTML='<span aria-hidden="true">💡</span><p>'+t+'</p><button class="btns" type="button">Ho capito</button>';
  var h=sec.querySelector('.hlpt')||sec.querySelector('h1');if(h&&h.parentNode!=sec)h=h.parentNode;h.insertAdjacentElement('afterend',d);
  d.querySelector('button').onclick=function(){o[id]=1;try{localStorage.setItem(HINTK,JSON.stringify(o))}catch(e){}d.remove()}}
-/* telefono: la barra si nasconde scorrendo in giù o toccando uno spazio vuoto, e torna scorrendo in su o con un altro tocco */
+/* telefono: la barra si nasconde scorrendo in giù o toccando uno spazio vuoto, e torna scorrendo in su o con un altro tocco.
+   I tocchi sul timer del recupero, su «Salva allenamento» e su «Ripristina» non la muovono: il timer non salta sotto il dito */
 (function(){var t=document.getElementById('tabs'),ly=scrollY,acc=0,mob=matchMedia('(max-width:767px)');
  var back=0;
  /* allenamento avviato («Avvia allenamento»): la barra resta nascosta finché non la richiami */
@@ -869,7 +881,7 @@ function hintTab(id){var t=HINTS[id],sec=document.getElementById(id);if(!t||!sec
  var t0=Date.now();addEventListener('scroll',function(){var y=scrollY,d=y-ly;ly=y;if(!d||!mob.matches||Date.now()-t0<800)return;if(y<60){acc=0;hide(false);return}
   if((d>0)!==(acc>0))acc=0;acc+=d;if(acc>24)hide(true);else if(acc<-24)hide(false);else if(t.classList.contains('hid'))hide(true)},{passive:true});
  document.addEventListener('click',function(e){if(!mob.matches||e.detail>1||!e.target.closest('main'))return;
-  if(e.target.closest('a,button,input,select,textarea,label,summary,[role=button],[tabindex],[contenteditable],svg,dialog,.slot'))return;
+  if(e.target.closest('a,button,input,select,textarea,label,summary,[role=button],[tabindex],[contenteditable],svg,dialog,.slot,.dock,.undot'))return;
   hide(!t.classList.contains('hid'))});
  t.addEventListener('click',function(){hide(false)});
  var ind=document.createElement('span');ind.className='ind';ind.setAttribute('aria-hidden','true');t.insertBefore(ind,t.firstChild);
@@ -1901,7 +1913,7 @@ function recSel(e){var b=restBase(e.name,e.sr,e.mu),v=parseInt(e.rec,10)||0,opts
 var UNDO={t:0,fn:null};
 function undoToast(txt,fn){var el=$('undoT');if(!el){el=document.createElement('div');el.id='undoT';el.className='undot';el.setAttribute('role','status');document.body.appendChild(el);
   el.addEventListener('click',function(e){if(!e.target.closest('[data-undo]'))return;var f=UNDO.fn;undoHide();if(f)f()})}
- clearTimeout(UNDO.t);UNDO.fn=fn;el.innerHTML='<span>'+esc(txt)+'</span><button type="button" data-undo="1">Ripristina</button>';el.classList.add('show');UNDO.t=setTimeout(undoHide,10000)}
+ clearTimeout(UNDO.t);UNDO.fn=fn;el.innerHTML='<span>'+esc(txt)+'</span><button type="button" data-undo="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Ripristina</button><i class="undob" aria-hidden="true"></i>';el.classList.remove('show');void el.offsetWidth;el.classList.add('show');UNDO.t=setTimeout(undoHide,10000)}
 function undoHide(){clearTimeout(UNDO.t);UNDO.fn=null;var el=$('undoT');if(el)el.classList.remove('show')}
 function armed(b,txt,fn){
  if(!b.getAttribute('data-armed')){var old=b.textContent;b.setAttribute('data-armed','1');b.textContent=txt;setTimeout(function(){b.removeAttribute('data-armed');b.textContent=old},6000);return}
@@ -2778,7 +2790,7 @@ function viewE(list){
    if(P){var kg=L.m.top!==null&&P.m.top!==null,d0=kg?L.m.top-P.m.top:L.m.reps-P.m.reps;tb=d0?sg(d0)+fmt(Math.abs(d0))+(kg?' kg':' rep'):'=';tc=d0>0?'up2':(d0<0?'dn':'eq')}
    var sp=spark(rs.map(function(r){return mval(r,FIL.met)}).filter(function(y){return y!==null&&isFinite(y)}));
    h+='<details class="exr exd" data-ek="'+esc(ek)+'"'+(OPEN['e:'+ek]?' open':'')+'><summary><span class="pxl"><b>'+esc(title)+'</b><small class="tg">'+(v.mu?esc(v.mu)+' · ':'')+esc(L.sr||'')+' · '+dS(L.date)+'</small></span>'
-    +'<span class="pxk"><b>'+main+'</b><small class="tg">'+(best!==null&&L.m.top!==null?(best>L.m.top?'max '+fmt(best):'record'):rs.length+' volt'+(rs.length==1?'a':'e'))+'</small></span>'
+    +'<span class="pxk'+(best!==null&&L.m.top!==null&&best<=L.m.top?' rec':'')+'"><b>'+main+'</b><small class="tg">'+(best!==null&&L.m.top!==null?(best>L.m.top?'max '+fmt(best):'🏆 record'):rs.length+' volt'+(rs.length==1?'a':'e'))+'</small></span>'
     +(sp?'<span class="exs2 '+tc+'">'+sp+'</span>':'')+(tb?'<span class="exb2 '+tc+'">'+(tc=='up2'?'▲ ':tc=='dn'?'▼ ':'')+esc(tb)+'</span>':'')
     +'</summary><div class="exdb">'+(OPEN['e:'+ek]?exDet(ek):'')+'</div></details>';
   });
@@ -2792,7 +2804,7 @@ function fillSel(id,vals,cur0,all){
  el.innerHTML=h;el.value=ok?cur0:'';return el.value;
 }
 function buildReg(){
- $('prBody').innerHTML='<div id="sumBox"></div><h2 class="ch">Presenze</h2><div class="cal" id="calBox"></div><details class="dbx dbx1 mond"><summary><b>Andamento mese per mese</b> <span class="tg">· miglioramento medio</span></summary><div id="monBox"></div></details><h2>Esercizi</h2><div class="prbar" id="prBar"><div class="prb1"><input type="search" id="fQ" placeholder="Cerca esercizio" aria-label="Cerca esercizio" autocomplete="off"><div class="seg"><button type="button" data-v="e">Per esercizio</button><button type="button" data-v="w">Per data</button></div></div><div class="chips prmu" id="fMu" role="group" aria-label="Filtra per muscolo"></div></div>'
+ $('prBody').innerHTML='<h2 class="ch">Presenze</h2><div class="cal" id="calBox"></div><details class="dbx dbx1 mond"><summary><b>Andamento mese per mese</b> <span class="tg">· miglioramento medio</span></summary><div id="monBox"></div></details><h2>Esercizi</h2><div class="prbar" id="prBar"><div class="prb1"><input type="search" id="fQ" placeholder="Cerca esercizio" aria-label="Cerca esercizio" autocomplete="off"><div class="seg"><button type="button" data-v="e">Per esercizio</button><button type="button" data-v="w">Per data</button></div></div><div class="chips prmu" id="fMu" role="group" aria-label="Filtra per muscolo"></div></div>'
   +'<details class="dbx fbox" id="fBox"><summary>Filtri <span class="tg" id="fCnt"></span></summary><div class="fld"><label>Programma<select id="fPr"></select></label><label>Seduta<select id="fSed"></select></label><label>Esercizio<select id="fEx"></select></label><label id="fVrL" style="display:none">Variante<select id="fVr"></select></label><label>Dal<input type="date" id="fFrom"></label><label>Al<input type="date" id="fTo"></label>'
   +'<label>Ordine<select id="fOrd"><option value="plan">Ordine di allenamento (scheda)</option><option value="new">Più recenti prima</option><option value="old">Meno recenti prima</option></select></label><label id="fMetL">Grafico degli esercizi<select id="fMet"><option value="e1">Forza stimata (1RM)</option><option value="top">Carico massimo</option><option value="vol">Volume (kg × ripetizioni)</option><option value="comp">Completamento della scheda</option></select></label></div>'
   +'<button class="btns" type="button" id="fReset">Azzera filtri</button></details><div id="rgList"></div>';
@@ -2807,25 +2819,8 @@ function buildReg(){
  $('fReset').onclick=function(){FIL.q='';FIL.mu='';$('fQ').value='';FIL.pr='';FIL.sed='';FIL.ex='';FIL.vr='';FIL.from='';FIL.to='';FIL.ord='plan';FIL.met='e1';$('fFrom').value='';$('fTo').value='';$('fOrd').value='plan';$('fMet').value='e1';renderReg()};
  $('rgList').addEventListener('toggle',function(ev){var d=ev.target;if(d.getAttribute&&d.getAttribute('data-wk'))OPEN[d.getAttribute('data-wk')]=d.open},true);
 }
-/* in cima a Progressi: settimane di fila, il mese in corso e i record personali */
-var RECALL=false;
-function wkKey(d){var p=d.split('-'),wd=(new Date(+p[0],+p[1]-1,+p[2]).getDay()+6)%7;return dayN(d)-wd}
-function streakWeeks(){var W={};Object.keys(SESS).forEach(function(id){W[wkKey(SESS[id].date)]=1});
- Object.keys(PRES.d||{}).forEach(function(d){if(PRES.d[d]&&PRES.d[d].st=='si')W[wkKey(d)]=1});
- QR.list.forEach(function(q){(q.dates||[]).forEach(function(d){W[wkKey(d)]=1})});
- var k=wkKey(today()),n=0;if(!W[k])k-=7;while(W[k]){n++;k-=7}return n}
-function renderSum(){var host=$('sumBox');if(!host)return;var all=Object.keys(SESS).map(function(id){return SESS[id]});
- if(!all.length&&!QR.list.length){host.innerHTML='';return}
- var ym=today().slice(0,7),mn=new Date().toLocaleDateString('it-IT',{month:'long'}),ms=all.filter(function(x){return x.date.slice(0,7)==ym}),sets=0,mc={};
- ms.forEach(function(x){x.ex.forEach(function(e){var n=e.sets.filter(function(y){return !y.skip&&y.t!='w'&&(y.w||y.r)}).length;sets+=n;var g=grp(e.mu||'');if(n&&MAPG.indexOf(g)>=0)mc[g]=(mc[g]||0)+n})});
- var P=prScan(),rm=P.recs.filter(function(x){return x.date.slice(0,7)==ym}).length,top=Object.keys(mc).sort(function(a,b){return mc[b]-mc[a]}).slice(0,3),st=streakWeeks();
- var B=Object.keys(P.best).map(function(k){return P.best[k]}).filter(function(x){return x.w!==null||x.e!==null}).sort(function(a,b){var da=a.wd>a.ed?a.wd:a.ed,db=b.wd>b.ed?b.wd:b.ed;return da<db?1:da>db?-1:0}),sh=RECALL?B:B.slice(0,5);
- host.innerHTML='<div class="psum"><div><b>'+st+'</b><small>'+(st==1?'settimana':'settimane')+' di fila</small></div><div><b>'+ms.length+'</b><small>allenament'+(ms.length==1?'o':'i')+' a '+mn+'</small></div><div><b>'+sets+'</b><small>serie a '+mn+'</small></div><div><b>'+rm+'</b><small>record a '+mn+'</small></div></div>'
-  +(top.length?'<p class="tg psm">Più allenati a '+mn+': '+top.map(esc).join(', ')+'.</p>':'')
-  +(B.length?'<h2>Record</h2><ul class="prl">'+sh.map(function(x){return '<li><span><b>'+esc(x.name)+'</b><small class="tg">'+dL(x.wd>x.ed?x.wd:x.ed)+'</small></span><span class="prv">'+(x.w!==null?'<b>'+fmt(x.w)+' kg</b>':'')+(x.e!==null?'<small class="tg">1RM '+fmt(Math.round(x.e))+' kg</small>':'')+'</span></li>'}).join('')+'</ul>'
-   +(B.length>5?'<button type="button" class="btns wkall" data-recall="1">'+(RECALL?'Mostra solo i più recenti':'Mostra tutti ('+B.length+')')+'</button>':''):'')}
 function renderReg(){
- if(!$('rgList'))return;renderSum();renderCal();renderQr();renderMon();var fc=$('fCnt');if(fc){var nf=['pr','sed','ex','vr','from','to'].filter(function(k){return FIL[k]}).length+(FIL.ord!='plan'?1:0);fc.textContent=nf?'· '+nf+' attiv'+(nf==1?'o':'i'):''}var bw=$('bkW');if(bw)bw.textContent=bkHint();
+ if(!$('rgList'))return;renderCal();renderQr();renderMon();var fc=$('fCnt');if(fc){var nf=['pr','sed','ex','vr','from','to'].filter(function(k){return FIL[k]}).length+(FIL.ord!='plan'?1:0);fc.textContent=nf?'· '+nf+' attiv'+(nf==1?'o':'i'):''}var bw=$('bkW');if(bw)bw.textContent=bkHint();
  var all=Object.keys(SESS).map(function(k){return SESS[k]});
  var mc={};all.forEach(function(s){s.ex.forEach(function(e){var g=grp(e.mu||'Altro');mc[g]=(mc[g]||0)+1})});
  var mus=Object.keys(mc).sort(function(a,b){return mc[b]-mc[a]||a.localeCompare(b,'it')});if(FIL.mu&&!mc[FIL.mu])FIL.mu='';
@@ -2852,7 +2847,7 @@ function renderReg(){
  else h=(FIL.view=='w'?viewW(list):viewE(list));
  $('rgList').innerHTML=h;
 }
-function onReg(ev){if(ev.target.closest('[data-recall]')){RECALL=!RECALL;renderSum();return}
+function onReg(ev){
  var t=ev.target,b;
  if(b=t.closest('.seg button[data-v]')){FIL.view=b.getAttribute('data-v');renderReg();return}
  if(b=t.closest('[data-edit]')){startEdit(b.getAttribute('data-edit'));return}
@@ -3447,7 +3442,7 @@ function monthHtml(y,m,T,st0,td,mini){
  return h+'</div>'}
 function calStats(a,b,T,st0,td){var si=0,no=0,d=a;while(d<=b&&d<=td){var s=dayStatus(d,T,st0,td);if(s=='si')si++;else if(s=='no')no++;d=addD(d,1)}
  var pc=si+no?Math.round(si/(si+no)*100):null;
- return '<div class="cstat"><span><b>'+si+'</b> allenamenti</span><span><b>'+no+'</b> saltati</span>'+(pc!==null?'<span><b>'+pc+'%</b> costanza</span>':'')+'</div>'}
+ return '<div class="cstat"><span><b>'+si+'</b> '+(si==1?'allenamento':'allenamenti')+'</span><span><b>'+no+'</b> '+(no==1?'saltato':'saltati')+'</span>'+(pc!==null?'<span><b>'+pc+'%</b> costanza</span>':'')+'</div>'}
 function renderCal(){
  var host=$('calBox');if(!host)return;
  var T=trainedSet(),st0=startDay(),td=today(),now=dOf(td),h='',a,b,title,y,m,i;
@@ -3464,7 +3459,7 @@ function renderCal(){
    h+='<button type="button" class="mm" data-cmo="'+mo+'" aria-label="Apri '+MESIL[dm.getMonth()]+' '+dm.getFullYear()+'"><b>'+MESIL[dm.getMonth()].slice(0,3)+'</b>'+monthHtml(dm.getFullYear(),dm.getMonth(),T,st0,td,true)+'</button>'}
   h+='</div>'}
  h+=calStats(a,b,T,st0,td);
- h+='<div class="cleg"><span><i class="lg si"></i>allenato</span><span><i class="lg no"></i>saltato</span><span><i class="lg plan"></i>previsto</span><span><i class="lg rec"></i>recuperato</span><span><i class="lg rest"></i>riposo</span></div><p class="tg">Tocca un giorno per segnarlo come allenato, saltato o riposo.</p>';
+ h+='<div class="cleg"><span><i class="lg si"></i>allenato</span><span><i class="lg no"></i>saltato</span><span><i class="lg plan"></i>previsto</span><span><i class="lg rec"></i>recuperato</span><span><i class="lg rest"></i>riposo</span></div><p class="tg">Tocca un giorno per cambiarlo.</p>';
  
  host.innerHTML=h;
 }
@@ -3656,11 +3651,13 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Scheda raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
- {v:'2026-12-g',d:'2026-12-06',it:[
+ {v:'2026-12-h',d:'2026-12-06',it:[
+  ['⏱️','Timer più stabile','Toccare il timer del recupero non fa più comparire o sparire la barra in basso: il timer resta fermo sotto il dito. Anche «Ripristina» segue la barra.'],
+  ['🏆','Record in oro','In Progressi, se l’ultima volta di un esercizio è il tuo record, chili e «record» sono in oro; in oro anche i record nella «Storia» e nel riepilogo di fine allenamento. «Ripristina» ora è bianco, con una barra che mostra i 10 secondi.'],
   ['💾','«Salva» sempre a portata','«Salva allenamento» resta in basso mentre scorri gli esercizi; nelle finestre «Salva» e «Chiudi» restano in alto e i tasti in fondo restano visibili.'],
   ['🔁','Ripetizioni suggerite','In Oggi, dopo una serie la successiva propone chili e ripetizioni: tocca ✓ per usarli.'],
   ['⏱️','Recupero compatto e schermo acceso','Il timer del recupero sta in una riga (tocca il tempo per ingrandirlo) e durante l’allenamento lo schermo resta acceso.'],
-  ['🏆','Record personali','A fine allenamento vedi i nuovi record; in Progressi trovi i record di ogni esercizio, le settimane di fila e il riepilogo del mese.'],
+  ['🏆','Record personali','A fine allenamento vedi i nuovi record; in Progressi li trovi nell’elenco degli esercizi.'],
   ['📈','Storia dell’esercizio','In Oggi, «Storia» mostra record, andamento e ultime volte di un esercizio.'],
   ['🗺️','Mappa: Previsto o Fatto','In Scheda → Muscoli scegli «Fatto (7 giorni)» per vedere i muscoli che hai allenato davvero; «Esercizi consigliati ›» apre gli esercizi del muscolo.'],
   ['↩️','Ripristina','Se annulli l’allenamento o elimini una scheda, un giorno o un allenamento, per 10 secondi puoi toccare «Ripristina». «Annulla allenamento» ora è rosso e chiede conferma prima di annullare.'],
