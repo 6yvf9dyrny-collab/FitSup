@@ -836,6 +836,16 @@ textarea.parin{min-height:84px;resize:vertical}
 #pr .emini .emed{background:var(--esurf2);border:0;border-radius:20px;padding:12px 14px;min-width:0;text-align:left;color:inherit;cursor:pointer;grid-column:span 1}
 #pr .emini .emed b{font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#pr .emini .emed b i{font-style:normal;margin-right:4px}
 #pr .emini .emed em{display:block;font-style:normal;font-size:12px;color:var(--acc-tx);margin-top:4px}#pr .emini .emed.got{box-shadow:inset 0 0 0 1px var(--line)}
+.hoft{display:flex;gap:4px;margin:4px 0 0}.hoft span{font-size:11px;line-height:1;padding:4px 7px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.hoft .hl0.on{background:#B87333;border-color:#B87333;color:#fff}.hoft .hl1.on{background:#C9CED6;border-color:#C9CED6;color:#111}.hoft .hl2.on{background:var(--gold);border-color:var(--gold);color:#111}
+.hofn{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:14px;border:1px solid var(--acc);margin:0 0 10px}.hofn b{font-size:16px}.hofn b i{font-style:normal;margin-right:6px}.hofn small{color:var(--mute);font-size:13px}.hofn .hofs{color:var(--acc-tx)}
+.hofbar{display:block;height:6px;border-radius:3px;background:var(--line);margin:6px 0 2px;overflow:hidden}.hofbar b{display:block;height:100%;background:var(--acc)}
+.hofw{display:flex;gap:8px;align-items:flex-end;margin-top:6px}.hofw label{display:flex;flex-direction:column;font-size:12px;color:var(--mute)}.hofw input{width:90px}
+#pr .emini .emed.ml0{box-shadow:inset 0 0 0 1px #B87333}#pr .emini .emed.ml1{box-shadow:inset 0 0 0 1px #C9CED6}#pr .emini .emed.ml2{box-shadow:inset 0 0 0 1px var(--gold)}
+.summed{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 12px;margin:0 0 10px;border-radius:14px;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--card));color:inherit;cursor:pointer}
+.summed>span:first-child{font-size:24px}.summed span{display:flex;flex-direction:column;min-width:0;flex:1}.summed small{color:var(--mute);font-size:13px}.summed em{font-style:normal;font-size:12px;color:var(--acc-tx)}
+.hoftab{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px 0 4px}.hoftab::-webkit-scrollbar{display:none}.hoftab button{flex:none}.hoftab small{opacity:.7;font-weight:400;margin-left:2px;font-variant-numeric:tabular-nums}
+.hofpg{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;gap:0}.hofpg::-webkit-scrollbar{display:none}.hofp{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
 .hofi{margin:0 0 10px}.hof{list-style:none;margin:0;padding:0;display:grid;gap:8px}.hof li{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .hof li.off{opacity:.5;border-color:transparent}.hof li.off .hofm{filter:grayscale(1)}.hofm{font-size:26px;line-height:1;width:36px;text-align:center;flex:none}
 .hofx{display:flex;flex-direction:column;min-width:0}.hofx small{color:var(--mute);font-size:13px;line-height:1.35}.hofx .hofs{color:var(--acc-tx);margin-top:2px}.hof li.off .hofs{color:var(--mute)}
@@ -1327,7 +1337,7 @@ function chooserHtml(){
 }
 function makeProg(ti){
  var np;
- if(ti<0)np={id:newId('p'),name:'Nuovo programma',sessions:[{label:'Giorno 1',day:-1,mob:'UL',ex:[{name:'Nuovo esercizio',sr:'3x10',note:'',mu:'Altro',vars:[]}]}],notes:''};
+ if(ti<0)np={id:newId('p'),own:1,cd:today(),name:'Nuovo programma',sessions:[{label:'Giorno 1',day:-1,mob:'UL',ex:[{name:'Nuovo esercizio',sr:'3x10',note:'',mu:'Altro',vars:[]}]}],notes:''};
  else{var t=TPLS[ti],nm='Scheda '+t.n,k=2;while(PROGS.some(function(x){return x.name==nm}))nm='Scheda '+t.n+' ('+(k++)+')';np={id:newId('p'),name:nm,notes:'',sessions:t.s.map(function(x){return {label:x.l,day:x.d,mob:x.m,ex:x.e.map(function(nm){var d=dbFind(nm),o={name:nm,sr:d?d[3]:'3x10',note:'',mu:d?d[1]:guess(nm),vars:catVars(nm)};if(d&&d[5])o.uni=1;return o})}})}}
  PROGS.push(np);ACT=np.id;NEWP=np.id;NEWSEL=false;EDITP=true;DRAFT=clone(np);renderProg();
 }
@@ -1897,6 +1907,7 @@ function sumOpen(o){var c={},sets=0;o.ex.forEach(function(e){var n=e.sets.filter
  var dur=o.start&&o.end?durTxt(o.end-o.start)+' · ':'';
  var rc=prScan().recs.filter(function(x){return x.id==o.id});
  cfmOpen(rc.length?'Nuovo record! 🏆':'Allenamento salvato ✓','<p class="tg sumi">'+esc(o.label||'Allenamento')+' · '+dur+sets+(sets==1?' serie':' serie')+' · '+o.ex.length+(o.ex.length==1?' esercizio':' esercizi')+'</p>'
+  +(function(){var nm=medScan().by[o.id]||[];return nm.length?'<button type="button" class="summed" data-hof="1"><span aria-hidden="true">'+nm[nm.length-1][0].i+'</span><span><b>'+(nm.length==1?'Nuova medaglia':nm.length+' nuove medaglie')+'</b><small>'+esc(nm.map(function(x){return medName(x[0],x[1])}).join(' · '))+'</small></span><em>Hall of Fame ›</em></button>':''})()
   +(rc.length?'<ul class="sumr">'+rc.map(function(x){return '<li><b>'+esc(x.name)+'</b> <span>'+prTxt(x)+'</span></li>'}).join('')+'</ul>':'')
   +(gs.length?'<div class="sumap">'+map3d(c,function(n){return n?.35+.65*Math.min(1,n/6):0})+'</div><p class="tg">Muscoli lavorati</p><div class="sumu">'+gs.map(function(g){return '<span>'+esc(g)+' <b>'+nS(c[g])+'</b></span>'}).join('')+'</div>':'')
   +'<div class="pqb sumb">'+(gs.length?'<button class="btns" type="button" data-sumap="'+esc(gs.join('|'))+'" data-sday="'+esc(o.label||'')+'">Vedi la mappa</button>':'')+'<button class="btnp" type="button" data-sumx="1">Fatto</button></div>',null)}
@@ -2939,41 +2950,95 @@ function fillSel(id,vals,cur0,all){
 }
 /* Progressi in stile «E»: piccoli dati, serie per muscolo della settimana e ultimo allenamento, tutti dai dati veri */
 function eSetsOf(e){return (e.sets||[]).filter(function(x){return x&&!x.skip&&!x.off&&(x.w||x.r)})}
-/* medaglie: obiettivi calcolati dagli allenamenti salvati (niente da salvare a parte); ognuna sa in quale allenamento si è sbloccata */
+/* medaglie: famiglie con tre livelli (bronzo, argento, oro) o medaglie singole; tutto si calcola dai dati già salvati
+   (allenamenti, calendario, mobilità, schede). Le medaglie degli allenamenti sanno in quale allenamento si sono sbloccate */
 var MEDS=[
- {id:'w1',i:'🏁',n:'Primo passo',d:'Salva il primo allenamento.',k:'w',t:1},
- {id:'w10',i:'🏋️',n:'10 allenamenti',d:'Salva 10 allenamenti.',k:'w',t:10},
- {id:'w25',i:'🏋️',n:'25 allenamenti',d:'Salva 25 allenamenti.',k:'w',t:25},
- {id:'w50',i:'🏋️',n:'50 allenamenti',d:'Salva 50 allenamenti.',k:'w',t:50},
- {id:'w100',i:'🏋️',n:'100 allenamenti',d:'Salva 100 allenamenti.',k:'w',t:100},
- {id:'w250',i:'🏋️',n:'250 allenamenti',d:'Salva 250 allenamenti.',k:'w',t:250},
- {id:'k3',i:'📅',n:'Settimana piena',d:'Fai 3 allenamenti nella stessa settimana (da lunedì a domenica).',k:'k',t:3},
- {id:'k5',i:'📅',n:'Settimana di ferro',d:'Fai 5 allenamenti nella stessa settimana.',k:'k',t:5},
- {id:'c4',i:'🔥',n:'Un mese di fila',d:'Allenati almeno una volta a settimana per 4 settimane di fila.',k:'c',t:4},
- {id:'c12',i:'🔥',n:'Tre mesi di fila',d:'Almeno un allenamento a settimana per 12 settimane di fila.',k:'c',t:12},
- {id:'c26',i:'🔥',n:'Sei mesi di fila',d:'Almeno un allenamento a settimana per 26 settimane di fila.',k:'c',t:26},
- {id:'c52',i:'🔥',n:'Un anno di fila',d:'Almeno un allenamento a settimana per 52 settimane di fila.',k:'c',t:52},
- {id:'r1',i:'🏆',n:'Primo record',d:'Batti un tuo record in un esercizio.',k:'r',t:1},
- {id:'r10',i:'🏆',n:'10 record',d:'Batti 10 tuoi record.',k:'r',t:10},
- {id:'r50',i:'🏆',n:'50 record',d:'Batti 50 tuoi record.',k:'r',t:50},
- {id:'s100',i:'💪',n:'100 serie',d:'Completa 100 serie.',k:'s',t:100},
- {id:'s500',i:'💪',n:'500 serie',d:'Completa 500 serie.',k:'s',t:500},
- {id:'s1000',i:'💪',n:'1.000 serie',d:'Completa 1.000 serie.',k:'s',t:1000},
- {id:'s5000',i:'💪',n:'5.000 serie',d:'Completa 5.000 serie.',k:'s',t:5000}];
+ {k:'w1',c:'a',i:'🏁',n:'Primo passo',t:[1],o:function(){return 'Salva il primo allenamento.'}},
+ {k:'w',c:'a',i:'🏋️',n:'Allenamenti',t:[10,50,100],o:function(t){return 'Salva '+t+' allenamenti.'},l:function(t){return t+' allenamenti'}},
+ {k:'k',c:'c',i:'📅',n:'Settimana piena',t:[3,4,5],o:function(t){return 'Fai '+t+' allenamenti nella stessa settimana (da lunedì a domenica).'},l:function(t){return t+' in una settimana'}},
+ {k:'c',c:'c',i:'🔥',n:'Settimane di fila',t:[4,12,52],o:function(t){return 'Allenati almeno una volta a settimana per '+t+' settimane di fila.'},l:function(t){return t+' settimane di fila'}},
+ {k:'fe',c:'c',i:'🎯',n:'Fedele alla scheda',t:[4,8,12],o:function(t){return t+' settimane di fila con tutti gli allenamenti della scheda, senza giorni saltati.'},l:function(t){return t+' settimane senza saltare'}},
+ {k:'mp',c:'c',i:'🗓️',n:'Mese perfetto',t:[1,3,6],o:function(t){return t==1?'Un mese intero senza giorni saltati (almeno 4 allenamenti).':t+' mesi interi senza giorni saltati.'},l:function(t){return t==1?'1 mese perfetto':t+' mesi perfetti'}},
+ {k:'rc',c:'c',i:'↺',n:'Recupero fatto',t:[1],o:function(){return 'Recupera un allenamento saltato.'}},
+ {k:'rt',c:'c',i:'🔙',n:'Ritorno',t:[21],o:function(){return 'Torna ad allenarti dopo almeno 3 settimane di pausa.'}},
+ {k:'r',c:'f',i:'🏆',n:'Record',t:[1,10,50],o:function(t){return t==1?'Batti un tuo record in un esercizio.':'Batti '+t+' tuoi record.'},l:function(t){return t==1?'Primo record':t+' record'}},
+ {k:'mr',c:'f',i:'⚡',n:'Tris di record',t:[3],o:function(){return 'Batti 3 record nello stesso allenamento.'}},
+ {k:'cl',c:'f',i:'🔩',n:'Club dei chili',t:[60,100,140],o:function(t){return 'Solleva '+t+' kg in squat, panca o stacco.'},l:function(t){return 'Club dei '+t}},
+ {k:'pc',c:'f',i:'⚖️',n:'Peso corporeo',t:[1,1.5,2],o:function(t){return 'Solleva '+fmt(t)+' volte il tuo peso in squat o stacco.'},l:function(t){return fmt(t)+'× il tuo peso'},f:function(v){return fmt(Math.floor(v*10)/10)+'×'},bw:1},
+ {k:'pk',c:'f',i:'📈',n:'Chili in più',t:[10,25,50],o:function(t){return 'In un esercizio, solleva '+t+' kg in più della prima volta.'},l:function(t){return '+'+t+' kg'},f:function(v){return '+'+fmt(v)+' kg'}},
+ {k:'s',c:'a',i:'💪',n:'Serie',t:[100,1000,5000],o:function(t){return 'Completa '+eK(t)+' serie.'},l:function(t){return eK(t)+' serie'}},
+ {k:'ms',c:'a',i:'🏃',n:'Maratona di serie',t:[30],o:function(){return 'Fai 30 serie in un solo allenamento.'}},
+ {k:'cc',c:'a',i:'🧍',n:'Corpo completo',t:[10],o:function(){return 'In una settimana allena almeno 10 gruppi muscolari.'}},
+ {k:'m1',c:'m',i:'🤸',n:'Primo stretching',t:[1],o:function(){return 'Spunta la prima mobilità.'}},
+ {k:'m',c:'m',i:'🧘',n:'Mobilità costante',t:[7,30,100],o:function(t){return 'Fai mobilità in '+t+' giorni.'},l:function(t){return t+' giorni di mobilità'}},
+ {k:'mx',c:'m',i:'🌿',n:'Mobilità nel riposo',t:[1],o:function(){return 'Fai mobilità in un giorno senza allenamento.'}},
+ {k:'ex',c:'e',i:'🧭',n:'Curioso',t:[10,25,50],o:function(t){return 'Prova '+t+' esercizi diversi.'},l:function(t){return t+' esercizi diversi'}},
+ {k:'va',c:'e',i:'🔀',n:'Varianti',t:[5],o:function(){return 'Usa 5 varianti diverse degli esercizi.'}},
+ {k:'sc',c:'e',i:'📝',n:'La tua scheda',t:[1],o:function(){return 'Crea una scheda tua partendo dal programma vuoto.'}}];
+var MEDL=['Bronzo','Argento','Oro'],MEDC=[['a','Allenamento'],['c','Costanza'],['f','Forza'],['m','Mobilità'],['e','Esplorazione']];
+function eK(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function medKg(x){var n=parseFloat(String(x==null?'':x).replace(',','.'));return isFinite(n)?n:0}
+function medBW(){try{return medKg(localStorage.getItem('nu_pesocorp_v1'))}catch(e){return 0}}
+/* nome di un livello: «Oro · 100 allenamenti»; le medaglie singole hanno solo il nome */
+function medName(md,j){return md.t.length>1?MEDL[j]+' · '+md.l(md.t[j]):md.n}
 function medScan(){
  var ss=Object.keys(SESS).map(function(k){return SESS[k]}).filter(function(o){return o.date}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.ts||0)-(b.ts||0)});
  var rc={};prScan().recs.forEach(function(x){rc[x.id]=(rc[x.id]||0)+1});
- var v={w:0,k:0,c:0,r:0,s:0},wk={},got={},by={};
- function mon(d){var x=dOf(d);return addD(d,-((x.getDay()+6)%7))}
- ss.forEach(function(o){var m=mon(o.date);wk[m]=(wk[m]||0)+1;
-  v.w++;v.s+=(o.ex||[]).reduce(function(a,e){return a+eSetsOf(e).filter(function(x){return x.t!='w'}).length},0);v.r+=rc[o.id]||0;v.k=Math.max(v.k,wk[m]);
-  var n=0,w=m;while(wk[w]){n++;w=addD(w,-7)}v.c=Math.max(v.c,n);
-  MEDS.forEach(function(md){if(!got[md.id]&&v[md.k]>=md.t){got[md.id]={id:o.id,date:o.date};(by[o.id]=by[o.id]||[]).push(md)}})});
+ var v={},got={},by={},wk={},wg={},fst={},exs={},vas={},prev='',bw=medBW(),big=/squat|stacco|deadlift|panca/i,rel=/squat|stacco|deadlift/i;
+ MEDS.forEach(function(md){v[md.k]=0});
+ function up(k,x,sid,date){if(x>v[k])v[k]=x;MEDS.forEach(function(md){if(md.k!=k)return;md.t.forEach(function(t,j){var id=k+':'+j;if(!got[id]&&v[k]>=t){got[id]={date:date,sid:sid};if(sid)(by[sid]=by[sid]||[]).push([md,j])}})})}
+ function mon(d){return addD(d,-((dOf(d).getDay()+6)%7))}
+ ss.forEach(function(o){var m=mon(o.date),n=0,gs=wg[m]=wg[m]||{};wk[m]=(wk[m]||0)+1;
+  (o.ex||[]).forEach(function(e){var done=eSetsOf(e).filter(function(x){return x.t!='w'}),nm=eBase(e),key=norm(nm).toLowerCase(),top=0;n+=done.length;
+   if(!done.length)return;gs[grp(e.mu||'Altro')]=1;exs[key]=1;if(e.vr)vas[key+'|'+norm(e.vr).toLowerCase()]=1;
+   done.forEach(function(x){var w=medKg(x.w);if(w>top)top=w});
+   if(top){if(big.test(nm))up('cl',top,o.id,o.date);if(bw&&rel.test(nm))up('pc',top/bw,o.id,o.date);
+    if(fst[key]===undefined)fst[key]=top;else up('pk',top-fst[key],o.id,o.date)}});
+  var c=0,w=m;while(wk[w]){c++;w=addD(w,-7)}
+  up('w1',v.w+1,o.id,o.date);up('w',v.w+1,o.id,o.date);up('k',wk[m],o.id,o.date);up('c',c,o.id,o.date);up('s',v.s+n,o.id,o.date);up('ms',n,o.id,o.date);
+  up('r',v.r+(rc[o.id]||0),o.id,o.date);up('mr',rc[o.id]||0,o.id,o.date);up('cc',Object.keys(gs).length,o.id,o.date);
+  up('ex',Object.keys(exs).length,o.id,o.date);up('va',Object.keys(vas).length,o.id,o.date);
+  if(prev)up('rt',dayN(o.date)-dayN(prev),o.id,o.date);prev=o.date});
+ /* calendario: recuperi, settimane senza saltare, mesi perfetti (solo settimane e mesi già finiti) */
+ var T=trainedSet(),td=today(),st0=startDay(),d=mon(st0),rec=0,fe=0,mp=0,wsi=0,wno=0,msi=0,mno=0,cp=prog(ACT)||prog(f0()),np=cp?cp.sessions.filter(function(x){return x.day>=0}).length:0;
+ /* «Fedele» e «Mese perfetto» solo con giorni della scheda nel calendario: senza, non c'è niente da rispettare */
+ while(d<td){var s=d>=st0?dayStatus(d,T,st0,td):'rest',nx=addD(d,1);
+  if(s=='rec')up('rc',++rec,null,d);
+  if(s=='si'){wsi++;msi++}else if(s=='no'){wno++;mno++}
+  if(dOf(d).getDay()==0){if(nx<=td&&np){fe=wsi>=np&&!wno?fe+1:0;up('fe',fe,null,d)}wsi=wno=0}
+  if(nx.slice(8)=='01'){if(nx<=td&&d>=st0&&np){if(msi>=4&&!mno)up('mp',++mp,null,d)}msi=mno=0}
+  d=nx}
+ /* mobilità e schede */
+ var md0=Object.keys(MOBH).filter(function(x){return MOBH[x]>0}).sort();
+ md0.forEach(function(x,i){up('m1',i+1,null,x);up('m',i+1,null,x);if(!T[x])up('mx',1,null,x)});
+ PROGS.forEach(function(p){if(p.own)up('sc',1,null,p.cd||'')});
  return {got:got,by:by,v:v}}
-function medHof(){var M=medScan(),n=Object.keys(M.got).length;
- cfmOpen('Hall of Fame','<p class="tg hofi">'+n+' medagli'+(n==1?'a':'e')+' su '+MEDS.length+'. Si sbloccano da sole con gli allenamenti che salvi.</p><ul class="hof">'+MEDS.map(function(md){var g=M.got[md.id],c=Math.min(M.v[md.k],md.t);
-  return '<li class="'+(g?'on':'off')+'"><span class="hofm" aria-hidden="true">'+md.i+'</span><span class="hofx"><b>'+esc(md.n)+'</b><small>'+esc(md.d)+'</small><small class="hofs">'+(g?'Sbloccata '+esc(dNice(g.date)):c+' su '+md.t)+'</small></span></li>'}).join('')+'</ul>',null)}
-document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-hof]');if(b)medHof()});
+/* la medaglia bloccata più vicina, per «Prossima medaglia» */
+function medNext(M){var b=null;MEDS.forEach(function(md){if(md.bw&&!medBW())return;md.t.some(function(t,j){if(M.got[md.k+':'+j])return false;var p=Math.min(1,M.v[md.k]/t);if(!b||p>b.p)b={md:md,j:j,p:p};return true})});return b}
+function medProg(md,j,M){var t=md.t[j],x=Math.min(M.v[md.k],t);return md.f?md.f(x)+' su '+md.f(t):(md.k=='rt'?x+' su '+t+' giorni':eK(Math.floor(x))+' su '+eK(t))}
+function medHof(){var M=medScan(),n=Object.keys(M.got).length,tot=MEDS.reduce(function(a,md){return a+md.t.length},0),nx=medNext(M),bw=medBW();
+ var h='<p class="tg hofi">'+n+' su '+tot+' medaglie. Si sbloccano da sole con quello che salvi.</p>';
+ if(nx)h+='<div class="hofn"><span class="tg">Prossima medaglia</span><b><i aria-hidden="true">'+nx.md.i+'</i>'+esc(medName(nx.md,nx.j))+'</b><small>'+esc(nx.md.o(nx.md.t[nx.j]))+'</small><span class="hofbar" aria-hidden="true"><b style="width:'+Math.round(nx.p*100)+'%"></b></span><small class="hofs">'+medProg(nx.md,nx.j,M)+'</small></div>';
+ if(HOFP<0)HOFP=nx?Math.max(0,MEDC.map(function(c){return c[0]}).indexOf(nx.md.c)):0;
+ var tb='',pg=MEDC.map(function(cg,ci){var L=MEDS.filter(function(md){return md.c==cg[0]}),gn=0,tn=0;L.forEach(function(md){md.t.forEach(function(t,j){tn++;if(M.got[md.k+':'+j])gn++})});
+  tb+='<button type="button" role="tab" data-hofp="'+ci+'" aria-selected="'+(ci==HOFP)+'" class="'+(ci==HOFP?'on':'')+'">'+cg[1]+' <small>'+gn+'/'+tn+'</small></button>';
+  return '<section class="hofp" role="tabpanel" aria-label="'+cg[1]+', '+gn+' su '+tn+'"><ul class="hof">'+L.map(function(md){var gj=-1;md.t.forEach(function(t,j){if(M.got[md.k+':'+j])gj=j});var nj=gj+1<md.t.length?gj+1:-1,g=gj>=0?M.got[md.k+':'+gj]:null;
+  var st=nj>=0?(md.bw&&!bw?'Scrivi qui sotto il tuo peso per sbloccarla.':md.o(md.t[nj])):md.t.length>1?'Tutti i livelli sbloccati.':md.o(md.t[0]);
+  return '<li class="'+(gj>=0?'on':'off')+'"><span class="hofm" aria-hidden="true">'+md.i+'</span><span class="hofx"><b>'+esc(md.n)+'</b><small>'+esc(st)+'</small>'
+   +(md.t.length>1?'<span class="hoft">'+md.t.map(function(t,j){var x=M.got[md.k+':'+j];return '<span class="hl'+j+(x?' on':'')+'" title="'+esc(medName(md,j))+(x&&x.date?', '+esc(dNice(x.date)):'')+'">'+MEDL[j]+'</span>'}).join('')+'</span>':'')
+   +'<small class="hofs">'+(g?'Sbloccata'+(g.date?' '+esc(dNice(g.date)):'')+(nj>=0?' · prossimo livello: '+medProg(md,nj,M):''):(md.bw&&!bw?'':medProg(md,0,M)))+'</small>'
+   +(md.bw?'<span class="hofw"><label>Il tuo peso<input type="text" inputmode="decimal" id="hofBw" value="'+(bw?fmt(bw):'')+'" placeholder="kg" aria-label="Il tuo peso corporeo in kg"></label><button class="btns" type="button" data-hofbw="1">Salva</button></span>':'')
+   +'</span></li>'}).join('')+'</ul></section>'}).join('');
+ h+='<div class="chips hoftab" role="tablist" aria-label="Categorie">'+tb+'</div><div class="hofpg" id="hofPg">'+pg+'</div>';
+ cfmOpen('Hall of Fame',h,null);
+ var P=$('hofPg');if(!P)return;var go=function(){P.scrollLeft=HOFP*P.clientWidth};go();requestAnimationFrame(go);
+ P.addEventListener('scroll',function(){var i=Math.round(P.scrollLeft/(P.clientWidth||1));if(i!=HOFP)hofSel(i)},{passive:true})}
+var HOFP=-1;
+function hofSel(i){HOFP=i;[].forEach.call(document.querySelectorAll('[data-hofp]'),function(x,k){x.classList.toggle('on',k==i);x.setAttribute('aria-selected',k==i);if(k==i&&x.scrollIntoView)x.scrollIntoView({block:'nearest',inline:'nearest'})})}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-hofp]');if(!b)return;var P=$('hofPg');var i=+b.getAttribute('data-hofp');hofSel(i);if(P)P.scrollLeft=i*P.clientWidth});
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-hof],[data-hofbw]');if(!b)return;
+ if(b.hasAttribute('data-hofbw')){var w=medKg(($('hofBw')||{}).value);try{if(w>=30&&w<=300)localStorage.setItem('nu_pesocorp_v1',String(w));else localStorage.removeItem('nu_pesocorp_v1')}catch(e){}renderE()}
+ medHof()});
 /* durata di un allenamento: da «Avvia» a «Salva»; oltre 5 ore vuol dire che è rimasto aperto, quindi non si mostra */
 function eDur(o){if(!o.start||!o.end)return '';var m=Math.round((o.end-o.start)/60000);if(m<1||m>300)return '';return m<60?m+'<small> min</small>':Math.floor(m/60)+'<small> h</small> '+pad(m%60)+'<small> min</small>'}
 function renderE(){
@@ -2997,7 +3062,7 @@ function renderE(){
  else{var ns=0;(last.ex||[]).forEach(function(e){ns+=eSetsOf(e).length});var mn=eDur(last),md=MS.by[last.id]||[];
   h+='<p class="elast"><b>'+esc(last.label||'Allenamento')+'</b><span class="tg">'+(last.ex||[]).length+' esercizi'+(last.pn?' · '+esc(last.pn):'')+'</span></p><div class="emini emini2">'
    +(mn?'<div><span>Durata</span><b>'+mn+'</b></div>':'')+'<div><span>Serie</span><b>'+ns+'</b></div>'
-   +'<button type="button" class="emed'+(md.length?' got':'')+'" data-hof="1" aria-label="'+(md.length?'Medaglia sbloccata: '+esc(md.map(function(x){return x.n}).join(', '))+'. ':'')+'Apri la Hall of Fame"><span>Medaglia</span><b>'+(md.length?'<i aria-hidden="true">'+md[md.length-1].i+'</i>'+esc(md[md.length-1].n)+(md.length>1?' <small>+'+(md.length-1)+'</small>':''):'<small>nessuna</small>')+'</b><em>Hall of Fame ›</em></button></div>'}
+   +'<button type="button" class="emed'+(md.length?' got ml'+md[md.length-1][1]:'')+'" data-hof="1" aria-label="'+(md.length?'Medaglia sbloccata: '+esc(md.map(function(x){return medName(x[0],x[1])}).join(', '))+'. ':'')+'Apri la Hall of Fame"><span>Medaglia</span><b>'+(md.length?'<i aria-hidden="true">'+md[md.length-1][0].i+'</i>'+esc(medName(md[md.length-1][0],md[md.length-1][1]))+(md.length>1?' <small>+'+(md.length-1)+'</small>':''):'<small>nessuna</small>')+'</b><em>Hall of Fame ›</em></button></div>'}
  $('eLast').innerHTML=h;
 }
 function buildReg(){
@@ -3861,9 +3926,9 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Scheda raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
- {v:'2026-12-r',d:'2026-12-07',it:[
+ {v:'2026-12-s',d:'2026-12-07',it:[
   ['🏠','Oggi come home','Prima di iniziare, Oggi mostra i tuoi numeri e le scorciatoie; «Inizia allenamento» ti chiede quale giorno della scheda fare.'],
-  ['🏅','Medaglie e Hall of Fame','In Progressi, «Ultimo allenamento» mostra la medaglia sbloccata in quell’allenamento: toccala per aprire la Hall of Fame con tutte le medaglie.'],
+  ['🏅','Medaglie e Hall of Fame','In Progressi, «Ultimo allenamento» mostra la medaglia sbloccata in quell’allenamento: toccala per aprire la Hall of Fame. Le medaglie hanno tre livelli (bronzo, argento, oro) e premiano anche forza, costanza, mobilità e nuovi esercizi; in cima vedi la prossima da sbloccare. Sono divise in categorie: scorri di lato per passare da una all’altra.'],
   ['🗓️','Settimana e durata più chiare','In Progressi «Settimana» conta gli allenamenti da lunedì a domenica; la durata si legge in ore e minuti.']]},
  {v:'2026-12-p',d:'2026-12-06',it:[
   ['📅','Progressi rinnovato','Calendario in evidenza, serie per muscolo della settimana e ultimo allenamento; i record sono in oro.'],
