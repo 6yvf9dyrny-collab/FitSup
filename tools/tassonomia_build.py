@@ -528,6 +528,30 @@ REV_P1 = {
 for _k, _v in REV_P1.items():
     REV.setdefault(_k, {}).update(_v)
 
+# ---------------------------------------------------------------- secondo studio, priorità P2
+# Correzioni sostenute da crescita misurata (§8 del report). Co-principale = 1 serie piena, come il principale.
+# Le tre righe «incerte» (#68 sissy squat, #194 pendulum, #195 belt squat) restano come sono: mancano dati diretti.
+N_P2_SQ = "Negli squat profondi con carico crescono anche grande gluteo e grande adduttore (risonanza: Kubo 2019, Plotkin 2023), quindi sono co-principali. Il retto femorale cresce poco: attraversa anca e ginocchio e negli esercizi multi-articolari lavora poco (Ema 2016)."
+N_P2_PRESS = "In 12 settimane di leg press (risonanza, Kinoshita 2026) il grande gluteo cresce del 15% e il grande adduttore quanto il vasto laterale: sono co-principali. Il retto femorale quasi non cresce. La posizione dei piedi non cambia l'attività dei quadricipiti."
+N_P2_EXT = "In 12 settimane di leg extension (risonanza, Kinoshita 2026) il retto femorale cresce del 13%, ma i vasti guadagnano più volume: sono co-principali. Lo schienale reclinato allunga il retto femorale."
+N_P2_HT = "Il grande gluteo cresce come con lo squat (Plotkin 2023, risonanza). I vasti lavorano ma non crescono, quindi non sono secondari."
+REV_P2 = {
+    60: dict(co=["gluteo_grande", "grande_adduttore"], sec=[], nota=N_P2_SQ),
+    61: dict(co=["gluteo_grande", "grande_adduttore"], sec=["erettori"], nota=N_P2_SQ + " Il soleo non ha prove di crescita."),
+    62: dict(co=["gluteo_grande", "grande_adduttore"], sec=["erettori"], nota=N_P2_SQ + " Il retto dell'addome stabilizza il busto: non conta come secondario."),
+    63: dict(co=["gluteo_grande", "grande_adduttore"], sec=[], nota=N_P2_PRESS),
+    64: dict(co=["vasti"], sec=[], nota=N_P2_EXT),
+    73: dict(sec=["femorali", "grande_adduttore"], nota=N_P2_HT),
+    81: dict(co=["gluteo_grande", "grande_adduttore"], sec=["adduttore_lungo"], nota="Come lo squat: con la profondità crescono grande gluteo e grande adduttore (Kubo 2019, risonanza). Il passo largo aggiunge poco."),
+    195: dict(co=["gluteo_grande", "grande_adduttore"], sec=["gluteo_medio"], nota=N_P2_PRESS),
+    196: dict(co=["vasti"], sec=[], nota=N_P2_EXT),
+    202: dict(sec=[], nota="Isometrico al ginocchio: lavorano soprattutto i vasti. Il retto femorale non ha prove di crescita qui."),
+    213: dict(sec=["femorali", "grande_adduttore"], nota=N_P2_HT),
+    214: dict(sec=["femorali", "grande_adduttore"], nota=N_P2_HT),
+}
+for _k, _v in REV_P2.items():
+    REV.setdefault(_k, {}).update(_v)
+
 
 # righe con etichetta senza capo e codice di un capo che ha la sua etichetta: l'etichetta segue il codice
 ETICHETTA_CAPO = {v: k for k, v in VECCHIO.items() if v[1]}

@@ -1148,14 +1148,14 @@
    "muscolo_attuale": "Quadricipiti",
    "gruppo": "quadricipiti",
    "sotto_muscolo": "vasti",
-   "secondari": [
-    "gluteo_grande",
-    "grande_adduttore",
-    "retto_femorale"
-   ],
+   "secondari": [],
    "evidenza": "moderata",
    "tipo_evidenza": "emg",
-   "nota": "Lo squat fa crescere i vasti ma quasi non il retto femorale; in profondità crescono anche grande gluteo e adduttori (Kubo 2019, risonanza). I femorali quasi non crescono."
+   "co_principale": [
+    "gluteo_grande",
+    "grande_adduttore"
+   ],
+   "nota": "Negli squat profondi con carico crescono anche grande gluteo e grande adduttore (risonanza: Kubo 2019, Plotkin 2023), quindi sono co-principali. Il retto femorale cresce poco: attraversa anca e ginocchio e negli esercizi multi-articolari lavora poco (Ema 2016)."
   },
   {
    "nome": "Squat bilanciere",
@@ -1163,14 +1163,15 @@
    "gruppo": "quadricipiti",
    "sotto_muscolo": "vasti",
    "secondari": [
-    "gluteo_grande",
-    "grande_adduttore",
-    "soleo",
     "erettori"
    ],
    "evidenza": "forte",
    "tipo_evidenza": "imaging",
-   "nota": "Lo squat fa crescere i vasti ma quasi non il retto femorale; in profondità crescono anche grande gluteo e adduttori (Kubo 2019, risonanza). I femorali quasi non crescono."
+   "co_principale": [
+    "gluteo_grande",
+    "grande_adduttore"
+   ],
+   "nota": "Negli squat profondi con carico crescono anche grande gluteo e grande adduttore (risonanza: Kubo 2019, Plotkin 2023), quindi sono co-principali. Il retto femorale cresce poco: attraversa anca e ginocchio e negli esercizi multi-articolari lavora poco (Ema 2016). Il soleo non ha prove di crescita."
   },
   {
    "nome": "Front squat",
@@ -1178,41 +1179,42 @@
    "gruppo": "quadricipiti",
    "sotto_muscolo": "vasti",
    "secondari": [
-    "gluteo_grande",
-    "grande_adduttore",
-    "soleo",
-    "erettori",
-    "retto_addome"
+    "erettori"
    ],
    "evidenza": "moderata",
    "tipo_evidenza": "emg",
-   "nota": "Lo squat fa crescere i vasti ma quasi non il retto femorale; in profondità crescono anche grande gluteo e adduttori (Kubo 2019, risonanza). I femorali quasi non crescono."
+   "co_principale": [
+    "gluteo_grande",
+    "grande_adduttore"
+   ],
+   "nota": "Negli squat profondi con carico crescono anche grande gluteo e grande adduttore (risonanza: Kubo 2019, Plotkin 2023), quindi sono co-principali. Il retto femorale cresce poco: attraversa anca e ginocchio e negli esercizi multi-articolari lavora poco (Ema 2016). Il retto dell'addome stabilizza il busto: non conta come secondario."
   },
   {
    "nome": "Leg press",
    "muscolo_attuale": "Quadricipiti",
    "gruppo": "quadricipiti",
    "sotto_muscolo": "vasti",
-   "secondari": [
-    "retto_femorale",
+   "secondari": [],
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "co_principale": [
     "gluteo_grande",
     "grande_adduttore"
    ],
-   "evidenza": "moderata",
-   "tipo_evidenza": "emg",
-   "nota": "Revisione sistematica EMG (Martín-Fuentes 2020): vasti più attivi, retto femorale poco sotto. In 8 settimane la leg press fa crescere di più il vasto laterale, la leg extension il retto femorale (2024)."
+   "nota": "In 12 settimane di leg press (risonanza, Kinoshita 2026) il grande gluteo cresce del 15% e il grande adduttore quanto il vasto laterale: sono co-principali. Il retto femorale quasi non cresce. La posizione dei piedi non cambia l'attività dei quadricipiti."
   },
   {
    "nome": "Leg extension",
    "muscolo_attuale": "Quadricipiti",
    "gruppo": "quadricipiti",
    "sotto_muscolo": "retto_femorale",
-   "secondari": [
-    "vasti"
-   ],
+   "secondari": [],
    "evidenza": "moderata",
    "tipo_evidenza": "imaging",
-   "nota": "Unico esercizio comune che fa crescere bene il retto femorale (risonanza); schienale più reclinato = retto più allungato. I vasti lavorano comunque molto."
+   "co_principale": [
+    "vasti"
+   ],
+   "nota": "In 12 settimane di leg extension (risonanza, Kinoshita 2026) il retto femorale cresce del 13%, ma i vasti guadagnano più volume: sono co-principali. Lo schienale reclinato allunga il retto femorale."
   },
   {
    "nome": "Affondi camminati",
@@ -1328,12 +1330,11 @@
    "sotto_muscolo": "gluteo_grande",
    "secondari": [
     "femorali",
-    "grande_adduttore",
-    "vasti"
+    "grande_adduttore"
    ],
    "evidenza": "discordante",
    "tipo_evidenza": "imaging",
-   "nota": "L'EMG del grande gluteo è più alta che nello squat, ma la crescita misurata è simile (Plotkin 2023)."
+   "nota": "Il grande gluteo cresce come con lo squat (Plotkin 2023, risonanza). I vasti lavorano ma non crescono, quindi non sono secondari."
   },
   {
    "nome": "Abductor machine",
@@ -1430,13 +1431,15 @@
    "gruppo": "quadricipiti",
    "sotto_muscolo": "vasti",
    "secondari": [
-    "grande_adduttore",
-    "adduttore_lungo",
-    "gluteo_grande"
+    "adduttore_lungo"
    ],
    "evidenza": "discordante",
    "tipo_evidenza": "misto",
-   "nota": "Il passo largo aumenta poco adduttori e glutei; i quadricipiti restano i principali. Gli adduttori crescono soprattutto con la profondità, non con la larghezza."
+   "co_principale": [
+    "gluteo_grande",
+    "grande_adduttore"
+   ],
+   "nota": "Come lo squat: con la profondità crescono grande gluteo e grande adduttore (Kubo 2019, risonanza). Il passo largo aggiunge poco."
   },
   {
    "nome": "Calf in piedi",
@@ -2922,24 +2925,28 @@
    "gruppo": "quadricipiti",
    "sotto_muscolo": "vasti",
    "secondari": [
-    "retto_femorale",
-    "gluteo_grande",
     "gluteo_medio"
    ],
    "evidenza": "debole",
-   "tipo_evidenza": "anatomia/biomeccanica"
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "co_principale": [
+    "gluteo_grande",
+    "grande_adduttore"
+   ],
+   "nota": "In 12 settimane di leg press (risonanza, Kinoshita 2026) il grande gluteo cresce del 15% e il grande adduttore quanto il vasto laterale: sono co-principali. Il retto femorale quasi non cresce. La posizione dei piedi non cambia l'attività dei quadricipiti."
   },
   {
    "nome": "Leg extension a una gamba",
    "muscolo_attuale": "Quadricipiti",
    "gruppo": "quadricipiti",
    "sotto_muscolo": "retto_femorale",
-   "secondari": [
-    "vasti"
-   ],
+   "secondari": [],
    "evidenza": "moderata",
    "tipo_evidenza": "imaging",
-   "nota": "Vedi «Leg extension»."
+   "co_principale": [
+    "vasti"
+   ],
+   "nota": "In 12 settimane di leg extension (risonanza, Kinoshita 2026) il retto femorale cresce del 13%, ma i vasti guadagnano più volume: sono co-principali. Lo schienale reclinato allunga il retto femorale."
   },
   {
    "nome": "Affondi in avanti",
@@ -3011,11 +3018,10 @@
    "muscolo_attuale": "Quadricipiti",
    "gruppo": "quadricipiti",
    "sotto_muscolo": "vasti",
-   "secondari": [
-    "retto_femorale"
-   ],
+   "secondari": [],
    "evidenza": "debole",
-   "tipo_evidenza": "anatomia/biomeccanica"
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Isometrico al ginocchio: lavorano soprattutto i vasti. Il retto femorale non ha prove di crescita qui."
   },
   {
    "nome": "Step-up frontale alto",
@@ -3157,11 +3163,11 @@
    "sotto_muscolo": "gluteo_grande",
    "secondari": [
     "femorali",
-    "grande_adduttore",
-    "vasti"
+    "grande_adduttore"
    ],
    "evidenza": "moderata",
-   "tipo_evidenza": "emg"
+   "tipo_evidenza": "emg",
+   "nota": "Il grande gluteo cresce come con lo squat (Plotkin 2023, risonanza). I vasti lavorano ma non crescono, quindi non sono secondari."
   },
   {
    "nome": "Hip thrust Smith",
@@ -3170,11 +3176,11 @@
    "sotto_muscolo": "gluteo_grande",
    "secondari": [
     "femorali",
-    "grande_adduttore",
-    "vasti"
+    "grande_adduttore"
    ],
    "evidenza": "moderata",
-   "tipo_evidenza": "emg"
+   "tipo_evidenza": "emg",
+   "nota": "Il grande gluteo cresce come con lo squat (Plotkin 2023, risonanza). I vasti lavorano ma non crescono, quindi non sono secondari."
   },
   {
    "nome": "Hip thrust a una gamba",
@@ -3721,7 +3727,7 @@
    "da": "Adduttori",
    "a": "Quadricipiti › Vasti",
    "evidenza": "discordante",
-   "motivo": "Il passo largo aumenta poco adduttori e glutei; i quadricipiti restano i principali. Gli adduttori crescono soprattutto con la profondità, non con la larghezza."
+   "motivo": "Come lo squat: con la profondità crescono grande gluteo e grande adduttore (Kubo 2019, risonanza). Il passo largo aggiunge poco."
   },
   {
    "nome": "Tibialis raise",

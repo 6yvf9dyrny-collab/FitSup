@@ -1,6 +1,6 @@
 {
  "versione": 1,
- "nota": "Database di FitSup. rec = recupero consigliato in secondi; uni = 1 se si esegue un lato alla volta; sec = muscoli secondari (mezza serie ciascuno sulla mappa); prima = muscolo principale prima della revisione; cap = [principale, co-principali, secondari] con gli id dei sotto-muscoli di tools/tassonomia-muscoli.json (vista di dettaglio della mappa). Generato da tools/db_build.py.",
+ "nota": "Database di FitSup. rec = recupero consigliato in secondi; uni = 1 se si esegue un lato alla volta; co = altri muscoli principali (una serie piena ciascuno); sec = muscoli secondari (mezza serie ciascuno sulla mappa); prima = muscolo principale prima della revisione; cap = [principale, co-principali, secondari] con gli id dei sotto-muscoli di tools/tassonomia-muscoli.json (vista di dettaglio della mappa). Generato da tools/db_build.py.",
  "esercizi": [
   {
    "nome": "Chest manubri",
@@ -1239,20 +1239,19 @@
    "muscolo": "Quadricipiti",
    "attrezzo": "Macchina",
    "serie": "4x8",
-   "descrizione": "La posizione dei piedi cambia il muscolo colpito.",
+   "descrizione": "Scendi in profondità, schiena ben appoggiata.",
    "rec": 180,
-   "sec": [
+   "co": [
     "Glutei",
     "Adduttori"
    ],
    "cap": [
     "vasti",
-    [],
     [
      "gluteo_grande",
-     "grande_adduttore",
-     "retto_femorale"
-    ]
+     "grande_adduttore"
+    ],
+    []
    ]
   },
   {
@@ -1262,19 +1261,20 @@
    "serie": "4x6",
    "descrizione": "Esercizio base per le gambe.",
    "rec": 180,
-   "sec": [
+   "co": [
     "Glutei",
-    "Adduttori",
-    "Polpacci",
+    "Adduttori"
+   ],
+   "sec": [
     "Lombari"
    ],
    "cap": [
     "vasti",
-    [],
     [
      "gluteo_grande",
-     "grande_adduttore",
-     "soleo",
+     "grande_adduttore"
+    ],
+    [
      "erettori"
     ]
    ]
@@ -1286,22 +1286,21 @@
    "serie": "4x6",
    "descrizione": "Busto più verticale, più quadricipiti.",
    "rec": 180,
-   "sec": [
+   "co": [
     "Glutei",
-    "Adduttori",
-    "Polpacci",
-    "Lombari",
-    "Addome"
+    "Adduttori"
+   ],
+   "sec": [
+    "Lombari"
    ],
    "cap": [
     "vasti",
-    [],
     [
      "gluteo_grande",
-     "grande_adduttore",
-     "soleo",
-     "erettori",
-     "retto_addome"
+     "grande_adduttore"
+    ],
+    [
+     "erettori"
     ]
    ]
   },
@@ -1310,20 +1309,19 @@
    "muscolo": "Quadricipiti",
    "attrezzo": "Macchina",
    "serie": "4x10",
-   "descrizione": "Piedi bassi: quadricipiti; alti: glutei.",
+   "descrizione": "Scendi finché il bacino resta appoggiato.",
    "rec": 180,
-   "sec": [
+   "co": [
     "Glutei",
     "Adduttori"
    ],
    "cap": [
     "vasti",
-    [],
     [
-     "retto_femorale",
      "gluteo_grande",
      "grande_adduttore"
-    ]
+    ],
+    []
    ]
   },
   {
@@ -1331,14 +1329,14 @@
    "muscolo": "Quadricipiti",
    "attrezzo": "Macchina",
    "serie": "3x12",
-   "descrizione": "Isolamento del quadricipite.",
+   "descrizione": "Schienale reclinato: il retto femorale lavora più allungato.",
    "rec": 90,
    "cap": [
     "retto_femorale",
-    [],
     [
      "vasti"
-    ]
+    ],
+    []
    ]
   },
   {
@@ -1511,16 +1509,14 @@
    "rec": 120,
    "sec": [
     "Femorali",
-    "Adduttori",
-    "Quadricipiti"
+    "Adduttori"
    ],
    "cap": [
     "gluteo_grande",
     [],
     [
      "femorali",
-     "grande_adduttore",
-     "vasti"
+     "grande_adduttore"
     ]
    ]
   },
@@ -1672,17 +1668,18 @@
    "descrizione": "Piedi larghi, punte in fuori.",
    "rec": 120,
    "prima": "Adduttori",
-   "sec": [
-    "Adduttori",
-    "Glutei"
+   "co": [
+    "Glutei",
+    "Adduttori"
    ],
    "cap": [
     "vasti",
-    [],
     [
-     "grande_adduttore",
-     "adduttore_lungo",
-     "gluteo_grande"
+     "gluteo_grande",
+     "grande_adduttore"
+    ],
+    [
+     "adduttore_lungo"
     ]
    ]
   },
@@ -2054,9 +2051,11 @@
    "serie": "3x12",
    "descrizione": "Sdraiato sulla panca, porta il manubrio dietro la testa e torna.",
    "rec": 90,
+   "co": [
+    "Schiena"
+   ],
    "sec": [
     "Tricipiti",
-    "Schiena",
     "Dentato"
    ],
    "cap": [
@@ -3981,15 +3980,17 @@
    "descrizione": "Un piede al centro della pedana.",
    "rec": 120,
    "uni": 1,
-   "sec": [
-    "Glutei"
+   "co": [
+    "Glutei",
+    "Adduttori"
    ],
    "cap": [
     "vasti",
-    [],
     [
-     "retto_femorale",
      "gluteo_grande",
+     "grande_adduttore"
+    ],
+    [
      "gluteo_medio"
     ]
    ]
@@ -4004,10 +4005,10 @@
    "uni": 1,
    "cap": [
     "retto_femorale",
-    [],
     [
      "vasti"
-    ]
+    ],
+    []
    ]
   },
   {
@@ -4129,9 +4130,7 @@
    "cap": [
     "vasti",
     [],
-    [
-     "retto_femorale"
-    ]
+    []
    ]
   },
   {
@@ -4348,16 +4347,14 @@
    "rec": 120,
    "sec": [
     "Femorali",
-    "Adduttori",
-    "Quadricipiti"
+    "Adduttori"
    ],
    "cap": [
     "gluteo_grande",
     [],
     [
      "femorali",
-     "grande_adduttore",
-     "vasti"
+     "grande_adduttore"
     ]
    ]
   },
@@ -4370,16 +4367,14 @@
    "rec": 120,
    "sec": [
     "Femorali",
-    "Adduttori",
-    "Quadricipiti"
+    "Adduttori"
    ],
    "cap": [
     "gluteo_grande",
     [],
     [
      "femorali",
-     "grande_adduttore",
-     "vasti"
+     "grande_adduttore"
     ]
    ]
   },
