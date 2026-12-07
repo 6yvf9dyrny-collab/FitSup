@@ -3377,7 +3377,8 @@ function pgPer(t){var d=new Date(t),z=function(n){return (n<10?'0':'')+n},ds=d.g
  wk=1+Math.floor((thu-Date.UTC(wy,0,1))/(7*864e5));return {d:ds,w:wy+'-W'+z(wk),m:ds.slice(0,7)}}
 function ping(ev){if(!AUTH||!navigator.onLine||!window.fetch)return;/* solo chi è entrato nell'app, non chi vede la pagina d'accesso; l'account non viene mandato */var st={};try{st=JSON.parse(localStorage.getItem(PGKEY)||'{}')||{}}catch(e){}
  var c=pgPer(Date.now()),o=st[ev]||{};if(o.d===c.d||ping[ev])return;ping[ev]=1;
- var p=isNative()?(/Android/i.test(navigator.userAgent)?'android':'ios'):'web';
+ /* Android: il ponte FitSupAndroid c'è fin dall'avvio (il finto webkit arriva solo a pagina caricata) e la WebView ha «; wv)» */
+ var ua=navigator.userAgent,p=window.FitSupAndroid||(/Android/i.test(ua)&&/; wv\)/.test(ua))?'android':isNative()?'ios':'web';
  fetch(API+'/ping',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({e:ev,w:o.w!==c.w?1:0,m:o.m!==c.m?1:0,p:p})})
   .then(function(r){if(r.ok){st[ev]=c;try{localStorage.setItem(PGKEY,JSON.stringify(st))}catch(e){}}}).catch(function(){}).then(function(){ping[ev]=0})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)ping('o')});
