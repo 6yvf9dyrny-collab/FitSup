@@ -1,9 +1,9 @@
 {
  "versione": 1,
- "nota": "Database di FitSup. rec = recupero consigliato in secondi; uni = 1 se si esegue un lato alla volta; co = altri muscoli principali (una serie piena ciascuno); sec = muscoli secondari (mezza serie ciascuno sulla mappa); prima = muscolo principale prima della revisione; cap = [principale, co-principali, secondari] con gli id dei sotto-muscoli di tools/tassonomia-muscoli.json (vista di dettaglio della mappa). Generato da tools/db_build.py.",
+ "nota": "Database di FitSup. rec = recupero consigliato in secondi; uni = 1 se si esegue un lato alla volta; co = altri muscoli principali (una serie piena ciascuno); sec = muscoli secondari (mezza serie ciascuno sulla mappa); prima = muscolo principale prima della revisione; rinominati = nome vecchio → nome nuovo (l’app aggiorna le schede e tiene lo storico sul nome vecchio); cap = [principale, co-principali, secondari] con gli id dei sotto-muscoli di tools/tassonomia-muscoli.json (vista di dettaglio della mappa). Generato da tools/db_build.py.",
  "esercizi": [
   {
-   "nome": "Chest manubri",
+   "nome": "Panca piana manubri",
    "muscolo": "Petto",
    "attrezzo": "Manubri",
    "serie": "4x8",
@@ -63,11 +63,11 @@
    ]
   },
   {
-   "nome": "Chest manubri 45°",
+   "nome": "Panca inclinata manubri",
    "muscolo": "Petto alto",
    "attrezzo": "Manubri",
    "serie": "3x8-10",
-   "descrizione": "Panca inclinata a 30-45° per la parte alta.",
+   "descrizione": "Panca inclinata a circa 30° per la parte alta.",
    "rec": 120,
    "sec": [
     "Deltoidi anteriori",
@@ -140,7 +140,7 @@
    ]
   },
   {
-   "nome": "Dip alle parallele",
+   "nome": "Dip alle parallele busto inclinato",
    "muscolo": "Petto",
    "attrezzo": "Corpo libero",
    "serie": "3x8",
@@ -860,7 +860,7 @@
    ]
   },
   {
-   "nome": "French press manubrio",
+   "nome": "Estensione sopra la testa con manubrio",
    "muscolo": "Tricipiti (capo lungo)",
    "attrezzo": "Manubri",
    "serie": "3x10",
@@ -877,7 +877,7 @@
    ]
   },
   {
-   "nome": "Dip alle parallele (tricipiti)",
+   "nome": "Dip alle parallele busto dritto",
    "muscolo": "Tricipiti",
    "attrezzo": "Corpo libero",
    "serie": "3x8",
@@ -897,7 +897,7 @@
    ]
   },
   {
-   "nome": "Kickback ai cavi",
+   "nome": "Kickback tricipiti ai cavi",
    "muscolo": "Tricipiti",
    "attrezzo": "Cavi",
    "serie": "3x12",
@@ -1063,7 +1063,7 @@
    ]
   },
   {
-   "nome": "Leg raises",
+   "nome": "Leg raise a terra",
    "muscolo": "Addome",
    "attrezzo": "Corpo libero",
    "serie": "3x12",
@@ -1164,7 +1164,7 @@
    ]
   },
   {
-   "nome": "Hyperext",
+   "nome": "Iperestensioni a 45°",
    "muscolo": "Lombari",
    "attrezzo": "Corpo libero",
    "serie": "3x12",
@@ -1499,7 +1499,7 @@
    "muscolo": "Glutei",
    "attrezzo": "Bilanciere",
    "serie": "4x8",
-   "descrizione": "Pausa in alto, mento verso il petto.",
+   "descrizione": "Schiena sulla panca, pausa in alto, mento verso il petto.",
    "rec": 120,
    "sec": [
     "Femorali",
@@ -1515,7 +1515,7 @@
    ]
   },
   {
-   "nome": "Abductor machine",
+   "nome": "Macchina abduttori",
    "muscolo": "Glutei",
    "attrezzo": "Macchina",
    "serie": "3x15",
@@ -1555,7 +1555,7 @@
    ]
   },
   {
-   "nome": "Glute bridge",
+   "nome": "Glute bridge a terra",
    "muscolo": "Glutei",
    "attrezzo": "Corpo libero",
    "serie": "3x12",
@@ -1573,7 +1573,7 @@
    ]
   },
   {
-   "nome": "Cable kickback glutei",
+   "nome": "Kickback glutei ai cavi",
    "muscolo": "Glutei",
    "attrezzo": "Cavi",
    "serie": "3x12",
@@ -1616,7 +1616,7 @@
    ]
   },
   {
-   "nome": "Adductor machine",
+   "nome": "Macchina adduttori",
    "muscolo": "Adduttori",
    "attrezzo": "Macchina",
    "serie": "3x12",
@@ -1718,7 +1718,7 @@
    ]
   },
   {
-   "nome": "Tibialis raise",
+   "nome": "Sollevamento delle punte",
    "muscolo": "Tibiali",
    "attrezzo": "Corpo libero",
    "serie": "3x15",
@@ -2789,7 +2789,7 @@
    ]
   },
   {
-   "nome": "Alzate laterali su panca inclinata",
+   "nome": "Alzata laterale sdraiato su un fianco",
    "muscolo": "Deltoidi laterali",
    "attrezzo": "Manubri",
    "serie": "3x12",
@@ -3287,7 +3287,7 @@
    ]
   },
   {
-   "nome": "Kickback manubrio",
+   "nome": "Kickback tricipiti manubrio",
    "muscolo": "Tricipiti",
    "attrezzo": "Manubri",
    "serie": "3x12",
@@ -3606,7 +3606,7 @@
    ]
   },
   {
-   "nome": "Leg raises alla sedia romana",
+   "nome": "Knee raise alla sedia verticale",
    "muscolo": "Addome",
    "attrezzo": "Corpo libero",
    "serie": "3x12",
@@ -3756,7 +3756,7 @@
    ]
   },
   {
-   "nome": "Bicicletta",
+   "nome": "Crunch bicicletta",
    "muscolo": "Addome",
    "attrezzo": "Corpo libero",
    "serie": "3x20",
@@ -3838,7 +3838,7 @@
    ]
   },
   {
-   "nome": "Back extension 45° con peso",
+   "nome": "Iperestensioni a 45° con peso",
    "muscolo": "Lombari",
    "attrezzo": "Corpo libero",
    "serie": "3x12",
@@ -3878,7 +3878,7 @@
    ]
   },
   {
-   "nome": "Goblet squat",
+   "nome": "Goblet squat con manubrio",
    "muscolo": "Quadricipiti",
    "attrezzo": "Manubri",
    "serie": "3x10",
@@ -3900,7 +3900,7 @@
    ]
   },
   {
-   "nome": "Squat con kettlebell",
+   "nome": "Goblet squat con kettlebell",
    "muscolo": "Quadricipiti",
    "attrezzo": "Kettlebell",
    "serie": "3x12",
@@ -4386,7 +4386,7 @@
    ]
   },
   {
-   "nome": "Glute bridge con bilanciere",
+   "nome": "Glute bridge a terra con bilanciere",
    "muscolo": "Glutei",
    "attrezzo": "Bilanciere",
    "serie": "3x10",
@@ -4426,7 +4426,7 @@
    ]
   },
   {
-   "nome": "Kickback alla macchina",
+   "nome": "Kickback glutei alla macchina",
    "muscolo": "Glutei",
    "attrezzo": "Macchina",
    "serie": "3x12",
@@ -4555,7 +4555,7 @@
    ]
   },
   {
-   "nome": "Reverse hyper ai cavi",
+   "nome": "Kickback glutei a busto inclinato",
    "muscolo": "Glutei",
    "attrezzo": "Cavi",
    "serie": "3x12",
@@ -4732,7 +4732,7 @@
    ]
   },
   {
-   "nome": "Saltelli sul posto",
+   "nome": "Saltelli sulle punte",
    "muscolo": "Polpacci",
    "attrezzo": "Corpo libero",
    "serie": "3x30s",
@@ -5936,8 +5936,8 @@
   },
   {
    "per": "curl e braccia",
-   "re": "curl|french|skull|push.?down|kickback|polso|wrist|farmer|hammer",
-   "no": "leg|femoral|gamba|nordic",
+   "re": "curl|french|skull|push.?down|kickback|estension[ei] sopra la testa|polso|wrist|farmer|hammer",
+   "no": "leg|femoral|gamba|nordic|glute",
    "mob": [
     "Mobilità dei polsi",
     "Pronazione e supinazione con peso"
@@ -5955,7 +5955,7 @@
   },
   {
    "per": "l’addome",
-   "re": "crunch|plank|addom|russian|leg raise|ab wheel|windmill|turkish|hollow",
+   "re": "crunch|plank|addom|russian|leg raise|knee raise|ab wheel|windmill|turkish|hollow",
    "no": "",
    "mob": [
     "Dead bug",
@@ -5964,6 +5964,32 @@
    ]
   }
  ],
+ "rinominati": {
+  "Chest manubri": "Panca piana manubri",
+  "Chest manubri 45°": "Panca inclinata manubri",
+  "Dip alle parallele": "Dip alle parallele busto inclinato",
+  "Dip alle parallele (tricipiti)": "Dip alle parallele busto dritto",
+  "Kickback ai cavi": "Kickback tricipiti ai cavi",
+  "Kickback manubrio": "Kickback tricipiti manubrio",
+  "Cable kickback glutei": "Kickback glutei ai cavi",
+  "Kickback alla macchina": "Kickback glutei alla macchina",
+  "Reverse hyper ai cavi": "Kickback glutei a busto inclinato",
+  "Hyperext": "Iperestensioni a 45°",
+  "Back extension 45° con peso": "Iperestensioni a 45° con peso",
+  "Glute bridge": "Glute bridge a terra",
+  "Glute bridge con bilanciere": "Glute bridge a terra con bilanciere",
+  "Leg raises": "Leg raise a terra",
+  "Leg raises alla sedia romana": "Knee raise alla sedia verticale",
+  "Abductor machine": "Macchina abduttori",
+  "Adductor machine": "Macchina adduttori",
+  "French press manubrio": "Estensione sopra la testa con manubrio",
+  "Goblet squat": "Goblet squat con manubrio",
+  "Squat con kettlebell": "Goblet squat con kettlebell",
+  "Alzate laterali su panca inclinata": "Alzata laterale sdraiato su un fianco",
+  "Tibialis raise": "Sollevamento delle punte",
+  "Saltelli sul posto": "Saltelli sulle punte",
+  "Bicicletta": "Crunch bicicletta"
+ },
  "routine": [
   {
    "nome": "Riscaldamento parte alta",

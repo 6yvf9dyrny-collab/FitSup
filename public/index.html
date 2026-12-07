@@ -1052,17 +1052,17 @@ var VARC=[[/squat|leg press/i,[['Piedi bassi e stretti','Quadricipiti'],['Piedi 
  [/skull|french/i,[['Davanti alla fronte','Tricipiti'],['Oltre la testa','Tricipiti (capo lungo)']]],
  [/lateral raise|alzate laterali/i,[['Busto dritto','Deltoidi laterali'],['Busto inclinato in avanti','Deltoidi posteriori']]],
  [/romanian|stacco rum/i,[['Gambe quasi tese','Femorali'],['Gambe piegate, bacino indietro','Glutei']]],
- [/hyperext/i,[['Schiena dritta','Lombari'],['Schiena arrotondata, punte fuori','Glutei']]]];
+ [/hyperext|iperestensioni a 45/i,[['Schiena dritta','Lombari'],['Schiena arrotondata, punte fuori','Glutei']]]];
 function catVars(name){for(var i=0;i<VARC.length;i++)if(VARC[i][0].test(name))return VARC[i][1].map(function(x){return {l:x[0],mu:x[1]}});return []}
 function varsToText(v){return (v||[]).map(function(x){return x.l+'='+x.mu}).join('; ')}
 function parseVars(t,e){var out=[];String(t||'').split(';').forEach(function(p){p=p.trim();if(!p)return;var i=p.lastIndexOf('='),l=i>=0?p.slice(0,i).trim():p,m=i>=0?p.slice(i+1).trim():'',mu=null;
   if(m)for(var j=0;j<MUSCOLI.length;j++)if(MUSCOLI[j].toLowerCase()==m.toLowerCase())mu=MUSCOLI[j];
   if(!mu){var g=guess(l);mu=g!='Altro'?g:(e.mu||'Altro')}
   if(l)out.push({l:l,mu:mu})});return out}
-var MUR=[['Cuffia dei rotatori',/extrarot|intrarot|rotazione (esterna|interna)|external rot|internal rot|cuffia/i],['Tibiali',/tibial/i],['Avambracci',/wrist|kitty|avambrac/i],['Deltoidi posteriori',/reverse fly|face pull|posterior|rear delt/i],['Deltoidi laterali',/lateral|alzate lat/i],
- ['Deltoidi anteriori',/lento avanti|shoulder press|military|arnold|alzate fron/i],['Addome',/crunch|leg raise|dragon|plank|addom|ab wheel|sit-?up/i],['Dentato',/serratus|dentato/i],
- ['Polpacci',/calf|polpacc/i],['Adduttori',/adduct/i],['Glutei',/abduct|hip thrust|glute|gluteo/i],['Femorali',/leg curl|romanian|stacco rum|femoral|nordic/i],
- ['Quadricipiti',/squat|leg extension|leg press|affond|lunge|quadric/i],['Lombari',/hyperext|lombar|good morning/i],['Tricipiti',/skull|pushdown|overhead ext|french|tricip|dip|kickback/i],
+var MUR=[['Cuffia dei rotatori',/extrarot|intrarot|rotazione (esterna|interna)|external rot|internal rot|cuffia/i],['Tibiali',/tibial|sollevamento delle punte/i],['Avambracci',/wrist|kitty|avambrac/i],['Deltoidi posteriori',/reverse fly|face pull|posterior|rear delt/i],['Deltoidi laterali',/lateral|alzate lat/i],
+ ['Deltoidi anteriori',/lento avanti|shoulder press|military|arnold|alzate fron/i],['Addome',/crunch|leg raise|knee raise|dragon|plank|addom|ab wheel|sit-?up/i],['Dentato',/serratus|dentato/i],
+ ['Polpacci',/calf|polpacc/i],['Adduttori',/adduct|addutt/i],['Glutei',/abduct|abdutt|hip thrust|glute|gluteo/i],['Femorali',/leg curl|romanian|stacco rum|femoral|nordic/i],
+ ['Quadricipiti',/squat|leg extension|leg press|affond|lunge|quadric/i],['Lombari',/hyperext|iperest|back ext|lombar|good morning/i],['Tricipiti',/skull|pushdown|overhead ext|estension[ei] sopra la testa|french|tricip|dip|kickback/i],
  ['Bicipiti',/curl|bicip|chin/i],['Petto',/chest|croci|panca|petto|push-?up|fly|bench|pectoral/i],['Schiena',/lat |lat$|pulldown|rematore|row|trazion|pull-?up|dorsal/i],['Trapezio',/shrug|trapez/i]];
 /* database di esercizi, mobilità e routine pronte: file separato esercizi.json (lo genera tools/db_build.py).
    Si legge all'avvio, prima di disegnare l'app (richiesta sincrona: i dati servono subito, e il service worker
@@ -1074,6 +1074,9 @@ var DBJ=(function(){var j=null,t='';try{var x=new XMLHttpRequest();x.open('GET',
  else{try{j=JSON.parse(localStorage.getItem('nu_db_v1')||'null')}catch(e){j=null}}
  return j&&j.esercizi?j:{esercizi:[],mobilita:[],routine:[]}})();
 var DBX=DBJ.esercizi.map(function(e){return [e.nome,e.muscolo,e.attrezzo,e.serie,e.descrizione,e.uni?1:0,+e.rec||0,e.sec||[],e.prima||'',e.cap||null,e.co||[]]});
+/* esercizi rinominati (nome vecchio → nuovo): le schede salvate prendono il nome nuovo all'apertura; storico, record e
+   ultime serie restano sulla chiave del nome vecchio (RINK: chiave nuova → chiave vecchia), così non si spezzano */
+var RIN=DBJ.rinominati||{},RINO={},RINK={};Object.keys(RIN).forEach(function(o){RINO[RIN[o]]=o;RINK[norm0(RIN[o])]=norm0(o)});
 var MOBDB=(DBJ.mobilita||[]).map(function(m){return [m.nome,m.zona,m.gruppo,m.dose,m.descrizione,m.tipo||'',m.punti||[]]}),MOBR=DBJ.routine||[],
  MOBPER=(DBJ.mobilita_per_esercizio||[]).map(function(x){return {per:x.per,mob:x.mob||[],r:new RegExp(x.re,'i'),q:x.no?new RegExp(x.no,'i'):null}});
 var MAREE=['Spalle e scapole','Colonna toracica','Anche','Caviglie','Polsi e gomiti','Core e bacino','Collo'];
@@ -1082,16 +1085,16 @@ var TARGET={'Petto':[10,20],'Schiena':[10,20],'Trapezio':[4,12],'Deltoidi latera
 var LOWER={'Quadricipiti':1,'Femorali':1,'Glutei':1,'Adduttori':1,'Polpacci':1,'Lombari':1};
 var TPLS=[
 {n:'3 giorni',t:'Full body',d:'Tutto il corpo in ogni seduta, adatto a chi ha poco tempo.',s:[
- {l:'Full body A',d:1,m:'',e:['Squat bilanciere','Chest manubri','Lat machine','Lateral raises','Seated leg curl','Cable crunch']},
- {l:'Full body B',d:3,m:'',e:['Leg press','Lento avanti manubri','Rematore manubrio a un braccio','Chest manubri 45°','Romanian deadlift','Curl manubri alternato','Pushdown alla corda']},
- {l:'Full body C',d:5,m:'',e:['Hack squat','Chest press macchina','Pulley basso','Face pull','Hip thrust','Leg raises','Calf in piedi']}]},
+ {l:'Full body A',d:1,m:'',e:['Squat bilanciere','Panca piana manubri','Lat machine','Lateral raises','Seated leg curl','Cable crunch']},
+ {l:'Full body B',d:3,m:'',e:['Leg press','Lento avanti manubri','Rematore manubrio a un braccio','Panca inclinata manubri','Romanian deadlift','Curl manubri alternato','Pushdown alla corda']},
+ {l:'Full body C',d:5,m:'',e:['Hack squat','Chest press macchina','Pulley basso','Face pull','Hip thrust','Leg raise a terra','Calf in piedi']}]},
 {n:'4 giorni',t:'Parte alta e parte bassa',d:'Parte alta e parte bassa a giorni alterni, ogni muscolo due volte a settimana.',s:[
- {l:'Upper A',d:1,m:'U',e:['Chest manubri','Lat machine','Rematore con bilanciere','Lateral raises','Curl bilanciere EZ','Skull breaker']},
+ {l:'Upper A',d:1,m:'U',e:['Panca piana manubri','Lat machine','Rematore con bilanciere','Lateral raises','Curl bilanciere EZ','Skull breaker']},
  {l:'Lower A',d:2,m:'L',e:['Squat bilanciere','Leg extension','Seated leg curl','Hip thrust','Calf in piedi','Cable crunch']},
- {l:'Upper B',d:4,m:'U',e:['Chest manubri 45°','Pulldown cavo singolo','Low row 45°','Face pull','Hammer curl','Overhead extension']},
- {l:'Lower B',d:5,m:'L',e:['Romanian deadlift','Hack squat','Lying leg curl','Adductor machine','Sitting calf','Leg raises']}]},
+ {l:'Upper B',d:4,m:'U',e:['Panca inclinata manubri','Pulldown cavo singolo','Low row 45°','Face pull','Hammer curl','Overhead extension']},
+ {l:'Lower B',d:5,m:'L',e:['Romanian deadlift','Hack squat','Lying leg curl','Macchina adduttori','Sitting calf','Leg raise a terra']}]},
 {n:'3 giorni',t:'Spinte, tirate, gambe',d:'Spinte, tirate e gambe in tre sedute distinte.',s:[
- {l:'Push',d:1,m:'U',e:['Panca piana bilanciere','Lento avanti manubri','Chest manubri 45°','Lateral raises','Pushdown alla corda','Overhead extension']},
+ {l:'Push',d:1,m:'U',e:['Panca piana bilanciere','Lento avanti manubri','Panca inclinata manubri','Lateral raises','Pushdown alla corda','Overhead extension']},
  {l:'Pull',d:3,m:'U',e:['Lat machine','Rematore con bilanciere','Low row 45°','Face pull','Curl bilanciere EZ','Hammer curl']},
  {l:'Legs',d:5,m:'L',e:['Squat bilanciere','Romanian deadlift','Leg extension','Seated leg curl','Calf in piedi','Cable crunch']}]}];
 var MOBX={U:[],L:[]},DBF={mu:'',eq:'',q:'',open:false,t:0},MOBA='auto',NEWSEL=false,MMSG='',MKEY='nu_mobx_v1',SUG={open:false},MSG2={open:false},CFM=null,CFMTK=0;
@@ -1099,7 +1102,7 @@ var MOBX={U:[],L:[]},DBF={mu:'',eq:'',q:'',open:false,t:0},MOBA='auto',NEWSEL=fa
 function muFix(m){return typeof m=='string'?m.replace(/^Spalle (anteriori|laterali|posteriori)$/,'Deltoidi $1'):m}
 function grp(m){m=muFix(m);if(/^Petto/.test(m))return 'Petto';if(/^Bicipiti|^Brachiale/.test(m))return 'Bicipiti';if(/^Tricipiti/.test(m))return 'Tricipiti';return m}
 function nk(s){return String(s).toLowerCase().replace(/[’']/g,'').replace(/\s+/g,' ').trim()}
-function dbFind(n){for(var i=0;i<DBX.length;i++)if(DBX[i][0]==n)return DBX[i];return null}
+function dbFind(n){if(RIN&&RIN[n])n=RIN[n];for(var i=0;i<DBX.length;i++)if(DBX[i][0]==n)return DBX[i];return null}
 /* muscoli secondari dell'esercizio (dal database): ciascuno conta mezza serie. Si salta quello che coincide col principale */
 var SECW=.5;function exSec(e){var d=dbFind(e.b||e.name),g=grp(e.mu||''),c=exCo(e);return d&&d[7]?d[7].filter(function(x){return x!=g&&c.indexOf(x)<0}):[]}
 /* altri muscoli principali dell'esercizio (co-principali, dal database): ciascuno conta una serie piena. Si salta quello che coincide col principale */
@@ -1117,7 +1120,8 @@ function pad(n){return (n<10?'0':'')+n}
 function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 function dS(d){var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0].slice(2)}
 function dL(d){var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
-function norm(n){return n.replace(/\s*\(.*?\)\s*/g,' ').replace(/\s+/g,' ').trim()}
+function norm0(n){return n.replace(/\s*\(.*?\)\s*/g,' ').replace(/\s+/g,' ').trim()}
+function norm(n){var k=norm0(n);return (RINK&&RINK[k])||k}
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function newId(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function summ(sets){return sets.map(function(s){return s.skip?'—':(s.t=='w'?'R ':s.t=='f'?'C ':'')+(s.lb?s.lb+' lb':(s.w||'–'))+'/'+(s.r||'–')}).join(' ')}
@@ -1133,8 +1137,8 @@ function exMatches(v){var f=fold(v);if(f.length<2)return [];var w=f.split(' ');
 var FZP={con:1,a:1,al:1,alla:1,ai:1,agli:1,allo:1,un:1,una:1,su:1,di:1,da:1,in:1,e:1,il:1,la:1,le:1,lo:1,per:1,the:1,with:1},
  FZG={manubri:1,manubrio:1,cavi:1,cavo:1,corda:1,fune:1,disco:1,palla:1,bilanciere:1,macchina:1,machine:1,elastico:1,kettlebell:1,smith:1,panca:1,presa:1,corpo:1,libero:1,singolo:1,braccio:1,press:1};
 /* sinonimi italiano/inglese dei nomi più comuni: contano come nomi alternativi dell'esercizio del database */
-var FZA={'Chest manubri':['panca manubri','panca piana manubri','distensioni manubri','dumbbell bench press'],
- 'Chest manubri 45°':['panca inclinata manubri','distensioni inclinate manubri','incline dumbbell press'],
+var FZA={'Panca piana manubri':['chest manubri','panca manubri','panca piana manubri','distensioni manubri','dumbbell bench press'],
+ 'Panca inclinata manubri':['chest manubri 45°','panca inclinata manubri','distensioni inclinate manubri','incline dumbbell press'],
  'Panca piana bilanciere':['bench press','panca piana','distensioni bilanciere'],'Panca inclinata bilanciere':['incline bench press','panca inclinata'],
  'Lat machine':['lat pulldown','pulldown','tirata al petto'],'Pulley basso':['seated row','rematore ai cavi','pulley'],
  'Lento avanti manubri':['shoulder press manubri','military press manubri','spinte manubri'],'Military press':['lento avanti bilanciere','overhead press','lento in piedi'],
@@ -1144,10 +1148,29 @@ var FZA={'Chest manubri':['panca manubri','panca piana manubri','distensioni man
  'Sitting calf':['calf seduto','polpacci seduto'],'Bulgarian split squat':['squat bulgaro','affondi bulgari'],'Affondi camminati':['affondi','lunges'],
  'Hammer curl':['curl a martello','curl martello'],'Curl bilanciere EZ':['curl bilanciere','curl ez'],'Pushdown alla corda':['push down','pushdown','tricipiti ai cavi'],
  'Skull breaker':['skull crusher','french press bilanciere'],'Overhead extension':['estensioni sopra la testa','french press ai cavi'],
- 'Trazioni alla sbarra':['trazioni','pull up','pull-up'],'Dip alle parallele':['dip','dips'],'Push-up':['piegamenti','flessioni'],
+ 'Trazioni alla sbarra':['trazioni','pull up','pull-up'],'Dip alle parallele busto inclinato':['dip alle parallele','dip','dips'],'Push-up':['piegamenti','flessioni'],
  'Rematore con bilanciere':['rematore bilanciere','barbell row'],'Rematore manubrio a un braccio':['rematore manubrio','one arm row'],
- 'Shrugs con manubri':['scrollate','scrollate manubri'],'Cable crunch':['crunch ai cavi','crunch al cavo'],'Leg raises':['alzate gambe','sollevamento gambe'],
- 'Hip thrust':['ponte glutei bilanciere'],'Glute bridge':['ponte glutei'],'Stacco da terra':['stacco','deadlift'],'Hack squat':['hack']};
+ 'Shrugs con manubri':['scrollate','scrollate manubri'],'Cable crunch':['crunch ai cavi','crunch al cavo'],'Leg raise a terra':['leg raises','alzate gambe','sollevamento gambe'],
+ 'Hip thrust':['ponte glutei bilanciere'],'Glute bridge a terra':['glute bridge','ponte glutei'],'Stacco da terra':['stacco','deadlift'],'Hack squat':['hack'],
+ 'Alzata laterale sdraiato su un fianco':['alzate laterali su panca inclinata'],
+ 'Dip alle parallele busto dritto':['dip alle parallele (tricipiti)'],
+ 'Knee raise alla sedia verticale':['leg raises alla sedia romana'],
+ 'Iperestensioni a 45° con peso':['back extension 45° con peso'],
+ 'Glute bridge a terra con bilanciere':['glute bridge con bilanciere'],
+ 'Kickback glutei alla macchina':['kickback alla macchina'],
+ 'Kickback glutei ai cavi':['cable kickback glutei'],
+ 'Kickback glutei a busto inclinato':['reverse hyper ai cavi'],
+ 'Estensione sopra la testa con manubrio':['french press manubrio'],
+ 'Goblet squat con kettlebell':['squat con kettlebell'],
+ 'Saltelli sulle punte':['saltelli sul posto'],
+ 'Kickback tricipiti manubrio':['kickback manubrio'],
+ 'Kickback tricipiti ai cavi':['kickback ai cavi'],
+ 'Macchina abduttori':['abductor machine'],
+ 'Macchina adduttori':['adductor machine'],
+ 'Sollevamento delle punte':['tibialis raise'],
+ 'Goblet squat con manubrio':['goblet squat'],
+ 'Crunch bicicletta':['bicicletta'],
+ 'Iperestensioni a 45°':['hyperext']};
 function fzW(w){return FZP[w]?0:FZG[w]?.5:1}
 function fzTok(v){return fold(v).replace(/[^a-z0-9°]+/g,' ').trim().split(' ').filter(Boolean)}
 function fzLev(a,b){if(Math.abs(a.length-b.length)>1)return 2;var d=[],i,j;for(i=0;i<=b.length;i++)d[i]=i;
@@ -1223,7 +1246,7 @@ function sessionsOf(id){var p=prog(id);return p?p.sessions:[]}
 
 /* ---------- programmi: caricamento e salvataggio ---------- */
 function normProg(p){p.sessions=p.sessions||[];p.notes=typeof p.notes=='string'?p.notes:'';
- p.sessions.forEach(function(s){s.ex=s.ex||[];if(s.day==null)s.day=-1;if(s.time==null)s.time='';if(s.mob==null)s.mob='';s.ex.forEach(function(e){e.note=e.note||'';e.mu=muFix(e.mu);if(!e.mu)e.mu=guess(e.name);if(e.vars===undefined)e.vars=catVars(e.name)})})}
+ p.sessions.forEach(function(s){s.ex=s.ex||[];if(s.day==null)s.day=-1;if(s.time==null)s.time='';if(s.mob==null)s.mob='';s.ex.forEach(function(e){if(RIN[e.name])e.name=RIN[e.name];e.note=e.note||'';e.mu=muFix(e.mu);if(!e.mu)e.mu=guess(e.name);if(e.vars===undefined)e.vars=catVars(e.name)})})}
 function fromLegacy(o,base){
  base.forEach(function(p){if(o[p.id]&&o[p.id].length)p.sessions=o[p.id].map(function(s){var d=p.sessions.filter(function(x){return x.label==s.label})[0];return {label:s.label,day:d?d.day:-1,mob:d?d.mob:'',ex:s.ex}})});
  return base;
@@ -1320,7 +1343,7 @@ var MRKEY='nu_mu_rev_v1',MRV=null,MRASK=false;
 function mrDone(){try{return JSON.parse(localStorage.getItem(MRKEY)||'{}')||{}}catch(e){return {}}}
 function mrList(){var dn=mrDone(),out=[],seen={};
  PROGS.forEach(function(p){p.sessions.forEach(function(s){s.ex.forEach(function(e){var d=dbFind(e.name);if(!d||!d[8]||e.mu!==d[8]||d[1]==e.mu)return;
-  var k=e.name+'|'+d[8];if(dn[k]||seen[k])return;seen[k]=1;out.push({n:e.name,k:k,da:d[8],a:d[1]})})})});return out}
+  var k=e.name+'|'+d[8];if(dn[k]||(RINO[e.name]&&dn[RINO[e.name]+'|'+d[8]])||seen[k])return;seen[k]=1;out.push({n:e.name,k:k,da:d[8],a:d[1]})})})});return out}
 function muRevCheck(){if(MRASK||EDITP||TABNOW!='ps'||document.documentElement.classList.contains('locked'))return;var l=mrList();if(!l.length)return;
  var c=$('cfm');if(c&&c.className.indexOf('show')>=0)return;MRASK=true;MRV=l.map(function(){return 0});
  setTimeout(function(){var c=$('cfm');if(c&&c.className.indexOf('show')>=0){MRASK=false;return}

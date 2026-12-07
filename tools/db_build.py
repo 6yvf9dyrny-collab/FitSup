@@ -21,7 +21,7 @@ STORICI = [
 ('Chest manubri','Petto','Manubri','4x8','Spinta su panca piana, scapole addotte e gomiti a 45°.','M',0),
 ('Panca piana bilanciere','Petto','Bilanciere','4x6','Esercizio base di forza per il petto.','H',0),
 ('Chest press macchina','Petto','Macchina','3x10','Comoda per spingere vicino al cedimento in sicurezza.','M',0),
-('Chest manubri 45°','Petto alto','Manubri','3x8-10','Panca inclinata a 30-45° per la parte alta.','M',0),
+('Chest manubri 45°','Petto alto','Manubri','3x8-10','Panca inclinata a circa 30° per la parte alta.','M',0),
 ('Croci cavo alto','Petto basso','Cavi','3x12','Dall’alto verso il basso: parte bassa del petto.','I',0),
 ('Croci cavi bassi','Petto alto','Cavi','3x12','Dal basso verso l’alto: parte alta del petto.','I',0),
 ('Croci pec deck','Petto','Macchina','3x12','Isolamento con tensione costante.','I',0),
@@ -91,7 +91,7 @@ STORICI = [
 ('Romanian deadlift','Femorali','Bilanciere','4x6','Cerniera dell’anca, bilanciere vicino alle gambe.','H',0),
 ('Stacco a gambe tese','Femorali','Manubri','3x8','Gambe quasi tese: più glutei e meno semitendinoso del rumeno.','M',0),
 ('Nordic curl','Femorali','Corpo libero','3xMAX','Scendi lentamente, aiutati con le mani.','I',0),
-('Hip thrust','Glutei','Bilanciere','4x8','Pausa in alto, mento verso il petto.','M',0),
+('Hip thrust','Glutei','Bilanciere','4x8','Schiena sulla panca, pausa in alto, mento verso il petto.','M',0),
 ('Abductor machine','Glutei','Macchina','3x15','Lavora il medio gluteo.','I',0),
 ('Affondi indietro','Glutei','Manubri','3x10','Busto leggermente in avanti.','M',1),
 ('Glute bridge','Glutei','Corpo libero','3x12','Spingi sui talloni, contrai in alto.','I',0),
@@ -441,11 +441,11 @@ MOB_PER_ESERCIZIO = [
   'mob': ['Band pull-apart', 'Scap push-up', 'Extrarotazione con elastico', 'Thread the needle']},
  {'per': 'i rematori', 're': r'rematore|row|pulley|face pull|scrollat|shrug', 'no': '',
   'mob': ['Scapular CARs', 'Rotazioni toraciche in quadrupedia', 'Cat-camel']},
- {'per': 'curl e braccia', 're': r'curl|french|skull|push.?down|kickback|polso|wrist|farmer|hammer', 'no': r'leg|femoral|gamba|nordic',
+ {'per': 'curl e braccia', 're': r'curl|french|skull|push.?down|kickback|estension[ei] sopra la testa|polso|wrist|farmer|hammer', 'no': r'leg|femoral|gamba|nordic|glute',
   'mob': ['Mobilità dei polsi', 'Pronazione e supinazione con peso']},
  {'per': 'polpacci e salti', 're': r'calf|polpacc|saltell|box jump|jump', 'no': '',
   'mob': ['Ankle circles', 'Knee-to-wall', 'Ankle CARs']},
- {'per': 'l’addome', 're': r'crunch|plank|addom|russian|leg raise|ab wheel|windmill|turkish|hollow', 'no': '',
+ {'per': 'l’addome', 're': r'crunch|plank|addom|russian|leg raise|knee raise|ab wheel|windmill|turkish|hollow', 'no': '',
   'mob': ['Dead bug', 'Bird dog', 'Cat-camel']},
 ]
 
@@ -470,6 +470,37 @@ ROUTINE = [
 # ---------------------------------------------------------------- muscoli secondari (proposta HyperResearch)
 # tools/tassonomia-muscoli.json: per ogni esercizio i muscoli secondari e i cambi di muscolo principale.
 # Nell'app ogni secondario vale mezza serie sulla zona della mappa a cui appartiene.
+# Nomi cambiati (secondo studio, P4: nomi ambigui o in inglese). Il nome vecchio resta qui per sempre:
+# l'app lo usa per aggiornare le schede salvate e per tenere insieme storico e record (stessa chiave di prima).
+# Niente parentesi nei nomi nuovi: l'app le ignora nel confronto tra nomi.
+RINOMINATI = {
+    'Chest manubri': 'Panca piana manubri',
+    'Chest manubri 45°': 'Panca inclinata manubri',
+    'Dip alle parallele': 'Dip alle parallele busto inclinato',
+    'Dip alle parallele (tricipiti)': 'Dip alle parallele busto dritto',
+    'Kickback ai cavi': 'Kickback tricipiti ai cavi',
+    'Kickback manubrio': 'Kickback tricipiti manubrio',
+    'Cable kickback glutei': 'Kickback glutei ai cavi',
+    'Kickback alla macchina': 'Kickback glutei alla macchina',
+    'Reverse hyper ai cavi': 'Kickback glutei a busto inclinato',
+    'Hyperext': 'Iperestensioni a 45°',
+    'Back extension 45° con peso': 'Iperestensioni a 45° con peso',
+    'Glute bridge': 'Glute bridge a terra',
+    'Glute bridge con bilanciere': 'Glute bridge a terra con bilanciere',
+    'Leg raises': 'Leg raise a terra',
+    'Leg raises alla sedia romana': 'Knee raise alla sedia verticale',
+    'Abductor machine': 'Macchina abduttori',
+    'Adductor machine': 'Macchina adduttori',
+    'French press manubrio': 'Estensione sopra la testa con manubrio',
+    'Goblet squat': 'Goblet squat con manubrio',
+    'Squat con kettlebell': 'Goblet squat con kettlebell',
+    'Alzate laterali su panca inclinata': 'Alzata laterale sdraiato su un fianco',
+    'Tibialis raise': 'Sollevamento delle punte',
+    'Saltelli sul posto': 'Saltelli sulle punte',
+    'Bicicletta': 'Crunch bicicletta',
+}
+RINOMINATI_INV = {v: k for k, v in RINOMINATI.items()}
+
 ZONA_GRUPPO = {'petto': 'Petto', 'dorsali': 'Schiena', 'trapezio': 'Trapezio', 'dentato': 'Dentato',
  'bicipiti': 'Bicipiti', 'tricipiti': 'Tricipiti', 'avambracci': 'Avambracci', 'addome': 'Addome',
  'lombari': 'Lombari', 'glutei': 'Glutei', 'quadricipiti': 'Quadricipiti', 'femorali': 'Femorali',
@@ -516,9 +547,15 @@ def carica_tassonomia():
 
 def main():
     princ, sec, co, cap = carica_tassonomia()
-    ex = [(e[0], princ.get(e[0], e[1]), *e[2:]) for e in [*STORICI, *NUOVI]]
+    # la tassonomia può avere ancora il nome vecchio (si rigenera dal database): si cerca con il nuovo e poi con il vecchio
+    def tx(d, n, dflt=None):
+        return d[n] if n in d else d.get(RINOMINATI_INV.get(n, ''), dflt)
+    sorgente = [(RINOMINATI.get(e[0], e[0]), *e[1:]) for e in [*STORICI, *NUOVI]]
+    for v in RINOMINATI.values():
+        if sum(1 for e in sorgente if e[0] == v) != 1: print('nome nuovo non trovato o doppio:', v); sys.exit(1)
+    ex = [(e[0], tx(princ, e[0], e[1]), *e[2:]) for e in sorgente]
     # muscolo che aveva prima del cambio: l'app chiede se tenerlo negli esercizi delle schede già create
-    vecchio = {e[0]: e[1] for e in [*STORICI, *NUOVI] if princ.get(e[0], e[1]) != e[1]}
+    vecchio = {e[0]: e[1] for e in sorgente if tx(princ, e[0], e[1]) != e[1]}
     grp = lambda m: 'Petto' if m.startswith('Petto') else 'Bicipiti' if m.startswith(('Bicipiti', 'Brachiale')) else 'Tricipiti' if m.startswith('Tricipiti') else m
     err = []
     names = collections.Counter(nk(e[0]) for e in ex)
@@ -549,16 +586,17 @@ def main():
         print('\n'.join(err)); sys.exit(1)
     out = {
         'versione': 1,
-        'nota': 'Database di FitSup. rec = recupero consigliato in secondi; uni = 1 se si esegue un lato alla volta; co = altri muscoli principali (una serie piena ciascuno); sec = muscoli secondari (mezza serie ciascuno sulla mappa); prima = muscolo principale prima della revisione; cap = [principale, co-principali, secondari] con gli id dei sotto-muscoli di tools/tassonomia-muscoli.json (vista di dettaglio della mappa). Generato da tools/db_build.py.',
+        'nota': 'Database di FitSup. rec = recupero consigliato in secondi; uni = 1 se si esegue un lato alla volta; co = altri muscoli principali (una serie piena ciascuno); sec = muscoli secondari (mezza serie ciascuno sulla mappa); prima = muscolo principale prima della revisione; rinominati = nome vecchio → nome nuovo (l’app aggiorna le schede e tiene lo storico sul nome vecchio); cap = [principale, co-principali, secondari] con gli id dei sotto-muscoli di tools/tassonomia-muscoli.json (vista di dettaglio della mappa). Generato da tools/db_build.py.',
         'esercizi': [{'nome': e[0], 'muscolo': e[1], 'attrezzo': e[2], 'serie': e[3], 'descrizione': e[4],
                       'rec': REC[e[5]], **({'uni': 1} if e[6] else {}),
                       **({'prima': o} if (o := vecchio.get(e[0])) else {}),
-                      **({'co': c} if (c := [m for m in co.get(e[0], []) if m != grp(e[1])]) else {}),
-                      **({'sec': z} if (z := [m for m in sec.get(e[0], []) if m != grp(e[1])]) else {}),
-                      **({'cap': c} if (c := cap.get(e[0])) else {})} for e in ex],
+                      **({'co': c} if (c := [m for m in tx(co, e[0], []) if m != grp(e[1])]) else {}),
+                      **({'sec': z} if (z := [m for m in tx(sec, e[0], []) if m != grp(e[1])]) else {}),
+                      **({'cap': c} if (c := tx(cap, e[0])) else {})} for e in ex],
         'mobilita': [{'nome': m[0], 'zona': m[1], 'gruppo': m[2], 'dose': m[3], 'descrizione': m[4],
                       'tipo': mob_tipo(m), 'punti': MOB_PUNTI[m[0]]} for m in mob],
         'mobilita_per_esercizio': MOB_PER_ESERCIZIO,
+        'rinominati': RINOMINATI,
         'routine': [{'nome': r[0], 'descrizione': r[1], 'gruppo': r[2], 'esercizi': r[3]} for r in ROUTINE],
     }
     path = os.path.join(ROOT, 'public', 'esercizi.json')
