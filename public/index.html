@@ -844,7 +844,8 @@ textarea.parin{min-height:84px;resize:vertical}
 #pr .emini .emed.ml0{box-shadow:inset 0 0 0 1px #B87333}#pr .emini .emed.ml1{box-shadow:inset 0 0 0 1px #C9CED6}#pr .emini .emed.ml2{box-shadow:inset 0 0 0 1px var(--gold)}
 .summed{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 12px;margin:0 0 10px;border-radius:14px;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--card));color:inherit;cursor:pointer}
 .summed>span:first-child{font-size:24px}.summed span{display:flex;flex-direction:column;min-width:0;flex:1}.summed small{color:var(--mute);font-size:13px}.summed em{font-style:normal;font-size:12px;color:var(--acc-tx)}
-.hofc{font-size:15px;margin:16px 0 8px;display:flex;justify-content:space-between;align-items:baseline}.hofc .tg{margin:0;font-weight:400}
+.hoftab{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px 0 4px}.hoftab::-webkit-scrollbar{display:none}.hoftab button{flex:none}.hoftab small{opacity:.7;font-weight:400;margin-left:2px;font-variant-numeric:tabular-nums}
+.hofpg{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;gap:0}.hofpg::-webkit-scrollbar{display:none}.hofp{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
 .hofi{margin:0 0 10px}.hof{list-style:none;margin:0;padding:0;display:grid;gap:8px}.hof li{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .hof li.off{opacity:.5;border-color:transparent}.hof li.off .hofm{filter:grayscale(1)}.hofm{font-size:26px;line-height:1;width:36px;text-align:center;flex:none}
 .hofx{display:flex;flex-direction:column;min-width:0}.hofx small{color:var(--mute);font-size:13px;line-height:1.35}.hofx .hofs{color:var(--acc-tx);margin-top:2px}.hof li.off .hofs{color:var(--mute)}
@@ -3018,15 +3019,23 @@ function medProg(md,j,M){var t=md.t[j],x=Math.min(M.v[md.k],t);return md.f?md.f(
 function medHof(){var M=medScan(),n=Object.keys(M.got).length,tot=MEDS.reduce(function(a,md){return a+md.t.length},0),nx=medNext(M),bw=medBW();
  var h='<p class="tg hofi">'+n+' su '+tot+' medaglie. Si sbloccano da sole con quello che salvi.</p>';
  if(nx)h+='<div class="hofn"><span class="tg">Prossima medaglia</span><b><i aria-hidden="true">'+nx.md.i+'</i>'+esc(medName(nx.md,nx.j))+'</b><small>'+esc(nx.md.o(nx.md.t[nx.j]))+'</small><span class="hofbar" aria-hidden="true"><b style="width:'+Math.round(nx.p*100)+'%"></b></span><small class="hofs">'+medProg(nx.md,nx.j,M)+'</small></div>';
- h+=MEDC.map(function(cg){var L=MEDS.filter(function(md){return md.c==cg[0]}),gn=0,tn=0;L.forEach(function(md){md.t.forEach(function(t,j){tn++;if(M.got[md.k+':'+j])gn++})});
-  return '<h3 class="hofc">'+cg[1]+' <span class="tg">'+gn+' su '+tn+'</span></h3><ul class="hof">'+L.map(function(md){var gj=-1;md.t.forEach(function(t,j){if(M.got[md.k+':'+j])gj=j});var nj=gj+1<md.t.length?gj+1:-1,g=gj>=0?M.got[md.k+':'+gj]:null;
+ if(HOFP<0)HOFP=nx?Math.max(0,MEDC.map(function(c){return c[0]}).indexOf(nx.md.c)):0;
+ var tb='',pg=MEDC.map(function(cg,ci){var L=MEDS.filter(function(md){return md.c==cg[0]}),gn=0,tn=0;L.forEach(function(md){md.t.forEach(function(t,j){tn++;if(M.got[md.k+':'+j])gn++})});
+  tb+='<button type="button" role="tab" data-hofp="'+ci+'" aria-selected="'+(ci==HOFP)+'" class="'+(ci==HOFP?'on':'')+'">'+cg[1]+' <small>'+gn+'/'+tn+'</small></button>';
+  return '<section class="hofp" role="tabpanel" aria-label="'+cg[1]+', '+gn+' su '+tn+'"><ul class="hof">'+L.map(function(md){var gj=-1;md.t.forEach(function(t,j){if(M.got[md.k+':'+j])gj=j});var nj=gj+1<md.t.length?gj+1:-1,g=gj>=0?M.got[md.k+':'+gj]:null;
   var st=nj>=0?(md.bw&&!bw?'Scrivi qui sotto il tuo peso per sbloccarla.':md.o(md.t[nj])):md.t.length>1?'Tutti i livelli sbloccati.':md.o(md.t[0]);
   return '<li class="'+(gj>=0?'on':'off')+'"><span class="hofm" aria-hidden="true">'+md.i+'</span><span class="hofx"><b>'+esc(md.n)+'</b><small>'+esc(st)+'</small>'
    +(md.t.length>1?'<span class="hoft">'+md.t.map(function(t,j){var x=M.got[md.k+':'+j];return '<span class="hl'+j+(x?' on':'')+'" title="'+esc(medName(md,j))+(x&&x.date?', '+esc(dNice(x.date)):'')+'">'+MEDL[j]+'</span>'}).join('')+'</span>':'')
    +'<small class="hofs">'+(g?'Sbloccata'+(g.date?' '+esc(dNice(g.date)):'')+(nj>=0?' · prossimo livello: '+medProg(md,nj,M):''):(md.bw&&!bw?'':medProg(md,0,M)))+'</small>'
    +(md.bw?'<span class="hofw"><label>Il tuo peso<input type="text" inputmode="decimal" id="hofBw" value="'+(bw?fmt(bw):'')+'" placeholder="kg" aria-label="Il tuo peso corporeo in kg"></label><button class="btns" type="button" data-hofbw="1">Salva</button></span>':'')
-   +'</span></li>'}).join('')+'</ul>'}).join('');
- cfmOpen('Hall of Fame',h,null)}
+   +'</span></li>'}).join('')+'</ul></section>'}).join('');
+ h+='<div class="chips hoftab" role="tablist" aria-label="Categorie">'+tb+'</div><div class="hofpg" id="hofPg">'+pg+'</div>';
+ cfmOpen('Hall of Fame',h,null);
+ var P=$('hofPg');if(!P)return;var go=function(){P.scrollLeft=HOFP*P.clientWidth};go();requestAnimationFrame(go);
+ P.addEventListener('scroll',function(){var i=Math.round(P.scrollLeft/(P.clientWidth||1));if(i!=HOFP)hofSel(i)},{passive:true})}
+var HOFP=-1;
+function hofSel(i){HOFP=i;[].forEach.call(document.querySelectorAll('[data-hofp]'),function(x,k){x.classList.toggle('on',k==i);x.setAttribute('aria-selected',k==i);if(k==i&&x.scrollIntoView)x.scrollIntoView({block:'nearest',inline:'nearest'})})}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-hofp]');if(!b)return;var P=$('hofPg');var i=+b.getAttribute('data-hofp');hofSel(i);if(P)P.scrollLeft=i*P.clientWidth});
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-hof],[data-hofbw]');if(!b)return;
  if(b.hasAttribute('data-hofbw')){var w=medKg(($('hofBw')||{}).value);try{if(w>=30&&w<=300)localStorage.setItem('nu_pesocorp_v1',String(w));else localStorage.removeItem('nu_pesocorp_v1')}catch(e){}renderE()}
  medHof()});
@@ -3919,7 +3928,7 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
  {v:'2026-12-s',d:'2026-12-07',it:[
   ['🏠','Oggi come home','Prima di iniziare, Oggi mostra i tuoi numeri e le scorciatoie; «Inizia allenamento» ti chiede quale giorno della scheda fare.'],
-  ['🏅','Medaglie e Hall of Fame','In Progressi, «Ultimo allenamento» mostra la medaglia sbloccata in quell’allenamento: toccala per aprire la Hall of Fame. Le medaglie hanno tre livelli (bronzo, argento, oro) e premiano anche forza, costanza, mobilità e nuovi esercizi; in cima vedi la prossima da sbloccare.'],
+  ['🏅','Medaglie e Hall of Fame','In Progressi, «Ultimo allenamento» mostra la medaglia sbloccata in quell’allenamento: toccala per aprire la Hall of Fame. Le medaglie hanno tre livelli (bronzo, argento, oro) e premiano anche forza, costanza, mobilità e nuovi esercizi; in cima vedi la prossima da sbloccare. Sono divise in categorie: scorri di lato per passare da una all’altra.'],
   ['🗓️','Settimana e durata più chiare','In Progressi «Settimana» conta gli allenamenti da lunedì a domenica; la durata si legge in ore e minuti.']]},
  {v:'2026-12-p',d:'2026-12-06',it:[
   ['📅','Progressi rinnovato','Calendario in evidenza, serie per muscolo della settimana e ultimo allenamento; i record sono in oro.'],
