@@ -1,0 +1,95 @@
+{
+  "manifest_version": 1,
+  "vault_tag": "exercise-muscle-audit-second-a83884",
+  "profile": "full",
+  "profile_steps": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16"
+  ],
+  "status": "running",
+  "started_at": "2026-12-06T13:51:29.534326+00:00",
+  "updated_at": "2026-12-06T15:11:09.008804+00:00",
+  "budget_usd": null,
+  "max_sources": null,
+  "max_notes": null,
+  "counts_force_cleared": 0,
+  "counts_clear_baselines": {},
+  "blocked_on": null,
+  "steps": {
+    "1": {
+      "status": "done",
+      "started_at": "2026-12-06T13:51:29.788536+00:00",
+      "finished_at": "2026-12-06T14:30:54.695485+00:00"
+    },
+    "2": {
+      "status": "done",
+      "started_at": "2026-12-06T14:30:54.946913+00:00",
+      "finished_at": "2026-12-06T14:48:39.212430+00:00"
+    },
+    "3": {
+      "status": "done",
+      "started_at": "2026-12-06T14:48:39.510787+00:00",
+      "finished_at": "2026-12-06T14:49:25.809501+00:00"
+    },
+    "4": {
+      "status": "done",
+      "started_at": "2026-12-06T14:49:26.095861+00:00",
+      "finished_at": "2026-12-06T14:51:12.477199+00:00"
+    },
+    "5": {
+      "status": "done",
+      "started_at": "2026-12-06T14:51:12.778302+00:00",
+      "finished_at": "2026-12-06T15:01:56.149462+00:00"
+    },
+    "6": {
+      "status": "done",
+      "started_at": "2026-12-06T15:05:41.066901+00:00",
+      "finished_at": "2026-12-06T15:05:41.369501+00:00"
+    },
+    "7": {
+      "status": "done",
+      "started_at": "2026-12-06T15:06:16.531788+00:00",
+      "finished_at": "2026-12-06T15:06:16.832241+00:00"
+    },
+    "8": {
+      "status": "done",
+      "started_at": "2026-12-06T15:06:24.750209+00:00",
+      "finished_at": "2026-12-06T15:10:42.402107+00:00"
+    },
+    "9": {
+      "status": "done",
+      "started_at": "2026-12-06T15:10:47.120021+00:00",
+      "finished_at": "2026-12-06T15:11:02.113475+00:00"
+    },
+    "10": {
+      "status": "running",
+      "started_at": "2026-12-06T15:11:09.008221+00:00"
+    }
+  },
+  "chapters": {},
+  "spend": {
+    "estimated_usd": 0.0,
+    "sources_fetched": 102,
+    "notes_written": 108,
+    "agents_spawned": 0
+  },
+  "levers": {
+    "register": "analyze",
+    "inference_depth": "standard",
+    "domain_notes": "Sourcing: scholarly APIs first (OpenAlex, PubMed/Europe PMC, CORE) for regional hypertrophy (MRI/ultrasound) trials, EMG studies with MVIC normalization, and systematic reviews/meta-analyses on exercise-specific muscle activation; then anatomy/biomechanics references (joint moments, muscle moment arms) and ExRx-style kinesiology catalogs only as weak support. Evidence norms: measured growth outranks EMG; replicated, normalized EMG outranks single studies; biomechanical joint-moment reasoning decides the prime mover when data are absent; vendor/fitness-blog claims are not evidence. Recency: prefer 2015\u20132026 for hypertrophy and EMG work, but classic anatomy texts remain valid."
+  }
+}

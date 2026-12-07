@@ -1,0 +1,19 @@
+[
+ {
+  "claim": "In MVIC the biceps shows higher sEMG RMS than brachioradialis",
+  "stance": "supports",
+  "stance_target": "muscle activation/hypertrophy by variant",
+  "evidence_type": "empirical",
+  "scope_conditions": "see summary",
+  "quoted_support": "the RMS values (mean and peak) of the bilateral biceps were significantly higher than those of the brachioradialis (p < 0.01)",
+  "numbers": [
+   "n=15 stroke"
+  ],
+  "entities": [
+   "biceps brachii",
+   "brachioradialis"
+  ],
+  "confidence": "medium",
+  "source_note_id": "the-effects-of-the-biceps-brachii-and-brachioradialis-on-elbow-flexor-muscle-str"
+ }
+]

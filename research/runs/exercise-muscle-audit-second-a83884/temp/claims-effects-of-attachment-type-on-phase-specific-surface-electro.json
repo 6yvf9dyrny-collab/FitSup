@@ -1,0 +1,41 @@
+[
+ {
+  "claim": "Front lat pulldown attachment (straight, wide V, cambered, rope) at 70% attachment-specific 1RM did not consistently change LD sEMG.",
+  "stance": "neutral",
+  "stance_target": "attachment choice and lats",
+  "evidence_type": "empirical",
+  "scope_conditions": "",
+  "quoted_support": "No consistent between-condition difference was found for latissimus dorsi sEMG amplitude",
+  "numbers": [
+   "n=16",
+   "70% 1RM"
+  ],
+  "entities": [
+   "Lu 2026"
+  ],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "effects-of-attachment-type-on-phase-specific-surface-electro"
+ },
+ {
+  "claim": "Wide V handle raised biceps brachii sEMG 11.0-15.7 %MVIC in lifting; rope raised posterior deltoid +8.0 %MVIC vs cambered bar.",
+  "stance": "supports",
+  "stance_target": "biceps/posterior deltoid as secondary movers in pulldown",
+  "evidence_type": "empirical",
+  "scope_conditions": "",
+  "quoted_support": "mean differences = 11.0 to 15.7 %MVIC; all p < 0.001",
+  "numbers": [
+   "11.0-15.7 %MVIC",
+   "8.0 %MVIC"
+  ],
+  "entities": [
+   "biceps brachii",
+   "posterior deltoid"
+  ],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "effects-of-attachment-type-on-phase-specific-surface-electro"
+ }
+]

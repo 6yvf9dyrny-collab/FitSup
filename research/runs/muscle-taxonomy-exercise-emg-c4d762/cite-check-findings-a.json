@@ -1,0 +1,11 @@
+[
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "Le regole sono quattro: nome da palestra solo se corrisponde a una struttura reale (Petto alto = fascio clavicolare); nessun nome per regioni che non sono unità funzionali, quindi niente «addome alto/basso», perché il retto si attiva in modo simile nelle due zone in tutti e sei gli esercizi studiati [[efetchfcgi-2]]; niente anglicismi («lats», «delts») in lista; etichetta «enfasi» quando il sotto-muscolo è una preferenza e non un isolamento, come «Retto femorale (enfasi)» nella leg extension, dove i vasti crescono comunque [[exercise-selection-differentially-influences-lower-body-regional-muscle-developm]].",
+  "cited_note_id": "exercise-selection-differentially-influences-lower-body-regional-muscle-developm",
+  "correct_note_id": "regional-and-muscle-specific-hypertrophy-of-the-quadriceps-femoris-flywheel",
+  "evidence": "Abstract-only note supports leg extension favouring rectus femoris growth (P .910-.990) but says nothing about the vasti growing anyway; its point estimates favour leg press for VL.",
+  "suggested_fix": "Keep the cite for 'Retto femorale (enfasi)'; for 'i vasti crescono comunque' cite the MRI knee-extension note (VL 10/11%, VM 6/8%, VI 5/5%, RF 17/17%) or soften. Verify exact note id via note list (id guessed from summary)."
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "claim": "Barbell pullover emphasized pectoralis major more than latissimus dorsi in EMG (MVIC-normalized).",
+  "stance": "refutes",
+  "stance_target": "pullover as lat prime mover",
+  "evidence_type": "empirical",
+  "scope_conditions": "free-weight barbell pullover, young men",
+  "quoted_support": "the barbell pullover exercise emphasized the muscle action of the pectoralis major more than that of the latissimus dorsi",
+  "numbers": [
+   "n=8",
+   "30% body weight",
+   "1x10"
+  ],
+  "entities": [
+   "Marchetti",
+   "Uchida"
+  ],
+  "time_period": "",
+  "region": "",
+  "confidence": "low",
+  "source_note_id": "effects-of-the-pullover-exercise-on-the-pectoralis-major-and-latissimus-dorsi-mu"
+ }
+]

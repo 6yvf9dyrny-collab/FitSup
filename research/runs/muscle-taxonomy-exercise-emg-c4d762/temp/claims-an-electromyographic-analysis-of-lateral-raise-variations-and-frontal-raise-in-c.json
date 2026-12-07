@@ -1,0 +1,26 @@
+[
+ {
+  "claim": "Lateral raise with internal humeral rotation maximally activates posterior deltoid, upper trapezius and triceps vs other LR variants.",
+  "stance": "supports",
+  "stance_target": "exercise-muscle region mapping",
+  "evidence_type": "empirical",
+  "scope_conditions": "surface EMG, resistance-trained",
+  "quoted_support": "Humerus rotates internally, greater activation of posterior deltoid, triceps brachii, and upper trapezius occurs.",
+  "numbers": [],
+  "entities": [],
+  "confidence": "medium",
+  "source_note_id": "an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-c"
+ },
+ {
+  "claim": "Medial deltoid is most active in neutral lateral raise; frontal raise mainly anterior deltoid and pectoralis major.",
+  "stance": "supports",
+  "stance_target": "exercise-muscle region mapping",
+  "evidence_type": "empirical",
+  "scope_conditions": "surface EMG, resistance-trained",
+  "quoted_support": "Frontal raise mainly activates anterior deltoid and pectoralis major.",
+  "numbers": [],
+  "entities": [],
+  "confidence": "medium",
+  "source_note_id": "an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-c"
+ }
+]

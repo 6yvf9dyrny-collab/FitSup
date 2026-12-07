@@ -1,0 +1,61 @@
+{
+  "sub_questions": [
+    "Per ciascuno dei 250 esercizi del database (research/esercizi-da-verificare.md) il muscolo principale è corretto secondo le evidenze?",
+    "Il sotto-muscolo/capo principale indicato (e gli eventuali altri principali) è corretto o sostenibile dalle prove?",
+    "I muscoli secondari e i sotto-muscoli secondari sono corretti? Ci sono secondari mancanti o superflui?",
+    "Verdetto per ogni esercizio: corretto / da correggere / incerto, con correzione proposta e grado di evidenza",
+    "Quali sono gli errori evidenti nel database attuale?",
+    "Quali nomi di esercizi sono ambigui (stesso nome per movimenti diversi, nome che non indica il muscolo o l'attrezzo)?",
+    "In quali casi le regole o le attribuzioni del primo studio (tassonomia 17 gruppi / 43 sotto-muscoli) vanno riviste alla luce di prove nuove o rilette?",
+    "Quale gerarchia di prove si usa per decidere (ipertrofia RM/ecografia > EMG ben normalizzata > revisioni sistematiche > biomeccanica/momento articolare > anatomia)?"
+  ],
+  "entities": [
+    {"name": "250 esercizi del database FitSup", "type": "category", "required_fields": ["muscolo principale", "sotto-muscolo principale", "altri principali", "sotto-muscoli secondari", "muscoli secondari", "verdetto", "correzione proposta", "grado di evidenza"]},
+    {"name": "Famiglie di esercizi per gruppo: Petto, Spalle, Dorsali/Schiena, Trapezio e romboidi, Dentato, Bicipiti, Tricipiti, Avambracci, Addome, Lombari, Glutei, Quadricipiti, Femorali, Adduttori, Polpacci, Tibiali, Flessori dell'anca", "type": "category", "required_fields": ["verdetti per esercizio", "correzioni"]},
+    {"name": "Primo studio (final_report_muscle-taxonomy-exercise-emg-c4d762)", "type": "document", "required_fields": ["regole da confermare", "regole da rivedere"]},
+    {"name": "Tipi di evidenza: studi di ipertrofia con RM/ecografia, EMG ben normalizzata, revisioni sistematiche, biomeccanica/momento articolare, testi di anatomia", "type": "category", "required_fields": ["peso nella decisione"]}
+  ],
+  "required_formats": [
+    "report in italiano semplice",
+    "tabella completa delle correzioni proposte (ogni esercizio da correggere o incerto: nome, attuale, proposta, grado di evidenza, motivo)",
+    "verdetto per ogni esercizio (corretto / da correggere / incerto); i corretti possono essere raggruppati per famiglia ma ognuno deve risultare coperto"
+  ],
+  "required_sections": [
+    "Errori evidenti",
+    "Secondari mancanti o superflui",
+    "Nomi ambigui",
+    "Casi in cui il primo studio va rivisto",
+    "Tabella completa delle correzioni proposte"
+  ],
+  "required_section_headings": [
+    "## 1. Metodo: come sono stati verificati i muscoli",
+    "## 2. Verdetti in sintesi",
+    "## 3. Verifica esercizio per esercizio, per gruppo muscolare",
+    "## 4. Errori evidenti",
+    "## 5. Secondari mancanti o superflui",
+    "## 6. Nomi ambigui",
+    "## 7. Dove il primo studio va rivisto",
+    "## 8. Tabella completa delle correzioni proposte"
+  ],
+  "time_horizons": [],
+  "time_periods": [],
+  "scope_conditions": [
+    "esattamente i 250 esercizi presenti in research/esercizi-da-verificare.md, con i loro campi attuali",
+    "tassonomia di riferimento: 17 gruppi e 43 sotto-muscoli del primo studio (rivedibile dove le prove lo chiedono)",
+    "studio indipendente: non dare per buone le conclusioni del primo studio, ricontrollarle",
+    "contesto: app di palestra; il muscolo principale è il motore primario del movimento"
+  ],
+  "pipeline_tier": "full",
+  "response_format": "structured",
+  "citation_style": "wikilink",
+  "levers": {
+    "register": "analyze",
+    "register_confidence": "high",
+    "domain_notes": "Sourcing: scholarly APIs first (OpenAlex, PubMed/Europe PMC, CORE) for regional hypertrophy (MRI/ultrasound) trials, EMG studies with MVIC normalization, and systematic reviews/meta-analyses on exercise-specific muscle activation; then anatomy/biomechanics references (joint moments, muscle moment arms) and ExRx-style kinesiology catalogs only as weak support. Evidence norms: measured growth outranks EMG; replicated, normalized EMG outranks single studies; biomechanical joint-moment reasoning decides the prime mover when data are absent; vendor/fitness-blog claims are not evidence. Recency: prefer 2015–2026 for hypertrophy and EMG work, but classic anatomy texts remain valid.",
+    "inference_depth": "standard",
+    "rationale": {
+      "register": "query asks to verify and judge correctness of each assignment — evaluation-shaped",
+      "inference_depth": "rich literature for major lifts; many isolation/machine variants will rely on biomechanical inference — revisit at loci analysis"
+    }
+  }
+}

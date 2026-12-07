@@ -1,0 +1,20 @@
+[
+ {
+  "claim": "Isometric ball squeeze (45 deg hip flexion) gave higher AL sEMG than the Copenhagen adduction; peak values did not differ significantly (conference abstract, n=9 footballers).",
+  "evidence_type": "empirical",
+  "quoted_support": "isometric ball squeezes produced larger average AL activity than the Copenhagen adduction exercise (p<0.046)",
+  "numbers": [
+   "n=9",
+   "33% vs 26% of peak sEMG",
+   "p<0.046"
+  ],
+  "confidence": "low",
+  "scope_conditions": "male football players, only AL recorded, conference abstract",
+  "source_note_id": "adductor-longus-activation-during-two-common-hip-adduction-exercises-british-jou",
+  "stance": "supports",
+  "stance_target": "muscle attribution",
+  "entities": [],
+  "time_period": "",
+  "region": ""
+ }
+]

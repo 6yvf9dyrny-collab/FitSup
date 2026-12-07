@@ -1,0 +1,23 @@
+[
+ {
+  "claim": "Shoulder-flexed (preacher) vs shoulder-extended (Bayesian) cable curl produced similar biceps and brachialis hypertrophy at all regions",
+  "stance": "supports",
+  "stance_target": "muscle activation/hypertrophy by variant",
+  "evidence_type": "empirical",
+  "scope_conditions": "see summary",
+  "quoted_support": "Similar increases in muscle thickness were observed for all analyzed sites in both conditions, that is, no regional hypertrophy was observed.",
+  "numbers": [
+   "n=15",
+   "10 weeks",
+   "PREA 6/7/7%",
+   "BAYE 9/9/9%",
+   "brachialis 10% vs 8%"
+  ],
+  "entities": [
+   "biceps brachii",
+   "brachioradialis"
+  ],
+  "confidence": "medium",
+  "source_note_id": "comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-resis"
+ }
+]

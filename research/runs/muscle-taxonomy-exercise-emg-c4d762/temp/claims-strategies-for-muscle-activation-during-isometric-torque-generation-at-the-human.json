@@ -1,0 +1,20 @@
+[
+ {
+  "claim": "Supination raises biceps EMG while brachialis and brachioradialis EMG decrease modestly",
+  "stance": "supports",
+  "stance_target": "muscle activation/hypertrophy by variant",
+  "evidence_type": "empirical",
+  "scope_conditions": "see summary",
+  "quoted_support": "When forearm supination torques were superimposed on a background of elbow flexion torque, biceps brachii activity increased substantially, as expected; however, brachioradialis and brachialis EMG levels decreased modestly",
+  "numbers": [
+   "n=14",
+   "isometric"
+  ],
+  "entities": [
+   "biceps brachii",
+   "brachioradialis"
+  ],
+  "confidence": "medium",
+  "source_note_id": "strategies-for-muscle-activation-during-isometric-torque-generation-at-the-human"
+ }
+]

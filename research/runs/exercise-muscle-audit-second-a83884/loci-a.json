@@ -1,0 +1,84 @@
+{
+ "analyst_id": "a",
+ "loci": [
+  {
+   "name": "squat-leglpress-gluteus-adductor-hamstring-secondaries",
+   "flavor": "dialectical",
+   "one_line": "In squat/leg press/lunge/step-up families (about 30 DB rows), which of gluteo_grande, grande_adduttore, femorali, soleo and erettori deserve to stay as secondaries, given MRI growth vs EMG?",
+   "rationale": "DB rows 61-67, 82, 191-204 list gluteo_grande + grande_adduttore (+ soleo, erettori) as secondaries, and leg press row 64 also lists retto_femorale. Contradiction graph: EMG says hip thrust >> squat for gluteus, but Plotkin 2023 MRI (frontiers-hip-thrust-and-back-squat...) shows similar gluteus maximus growth, with 0 hamstring growth and medius/minimus not growing. Kubo (effects-of-squat-training-with-different-depths) shows adductor and vasti growth with depth but no hamstring change. Kinoshita 2026 MRI: leg press grows gluteus maximus +15% and adductor magnus +6%. EMG notes (the-activation-of-gluteal-thigh..., comparison-of-thigh-muscle-activations...) list hamstrings and gluteus medius as active. The corpus does not say how to rank secondaries (trained vs stabiliser) nor whether depth/stance (sumo, lunge, step-up) changes the gluteus medius or adductor call.",
+   "corpus_evidence": ["frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper","effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur","hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise","a-comparison-of-gluteus-maximus-biceps-femoris-and-vastus-lateralis-electromyogr","the-activation-of-gluteal-thigh-and-lower-back-muscles-in-different-squat-variat","comparison-of-thigh-muscle-activations-in-single-leg-exercises-bench-squat-step","hip-muscle-activation-during-the-lunge-single-leg-squat-and-step-up-and-over-exe"],
+   "opposing_positions": [
+    {"position": "EMG/catalogue view: squat family recruits gluteus (incl. medius), hamstrings and soleus as meaningful synergists; keep them as secondaries", "sources": ["the-activation-of-gluteal-thigh-and-lower-back-muscles-in-different-squat-variat","comparison-of-thigh-muscle-activations-in-single-leg-exercises-bench-squat-step","hip-muscle-activation-during-the-lunge-single-leg-squat-and-step-up-and-over-exe"]},
+    {"position": "MRI growth view: only vasti, gluteus maximus and adductor magnus grow; hamstrings, RF, medius/minimus do not; hip thrust does not beat squat for gluteus max", "sources": ["frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper","effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur","hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise"]}
+   ],
+   "suggested_starting_urls": ["https://www.frontiersin.org/articles/10.3389/fphys.2023.1279170/full"],
+   "suggested_searches": ["Kubo squat depth adductor magnus hypertrophy MRI","leg press vs squat gluteus maximus hypertrophy MRI Kinoshita","lunge step-up gluteus medius normalized EMG MVIC","sumo vs conventional squat adductor magnus EMG","barbell hip thrust vs squat gluteus maximus muscle volume randomized"]
+  },
+  {
+   "name": "rectus-femoris-vs-vasti-and-sissy-leg-extension-hip-angle",
+   "flavor": "dialectical",
+   "one_line": "Is retto_femorale a principal (or merely secondary) in leg press, sissy squat, Spanish squat, leg extension and hack/pendulum, and how does hip angle change the call?",
+   "rationale": "DB row 68 Sissy squat sets sub-muscle = retto_femorale, row 205 Spanish squat has retto_femorale as secondary, row 64/196 leg press lists RF as secondary. Contradiction graph (rf-in-compound-legs): inclined leg press EMG shows RF active, but Kinoshita 2026 MRI shows leg extension RF +13% vs leg press +1%; Kubo shows squat does not grow RF; Larsen 2025 (full-article-the-effects-of-hip-flexion-angle...) verified RF grows more at 40 deg reclined hip than 90 deg. No source in corpus tested the sissy squat or Spanish squat directly, so the DB RF call for these is extrapolation.",
+   "corpus_evidence": ["hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise","full-article-the-effects-of-hip-flexion-angle-on-quadriceps-femoris-muscle-hyper","unique-activation-of-the-quadriceps-femoris-during-single-and-multi-joint-exerci","muscle-activation-and-kinematic-analysis-during-the-inclined-leg-press-exercise","effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur","full-article-knee-flexion-range-of-motion-does-not-influence-muscle-hypertrophy"],
+   "opposing_positions": [
+    {"position": "RF is a working quadriceps head in compound knee extension (EMG active) and sissy/Spanish squat stretch it", "sources": ["muscle-activation-and-kinematic-analysis-during-the-inclined-leg-press-exercise","unique-activation-of-the-quadriceps-femoris-during-single-and-multi-joint-exerci"]},
+    {"position": "RF grows only with leg extension, more with hip flexion reclined; leg press/squat grow vasti, so RF is not a secondary there", "sources": ["hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise","full-article-the-effects-of-hip-flexion-angle-on-quadriceps-femoris-muscle-hyper","effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur"]}
+   ],
+   "suggested_starting_urls": [],
+   "suggested_searches": ["sissy squat rectus femoris EMG","Spanish squat quadriceps EMG patellar tendinopathy vastus","leg extension seat backrest angle rectus femoris hypertrophy","hack squat vs leg press quadriceps EMG vastus lateralis rectus femoris","quadriceps regional hypertrophy proximal distal leg extension"]
+  },
+  {
+   "name": "hamstring-heads-curl-nordic-hinge-swing",
+   "flavor": "dialectical",
+   "one_line": "Which hamstring sub-muscle (semitendinoso, bic_femorale, semimembranoso) is correct for seated/lying/standing leg curl, Nordic, GHR, RDL/stiff-leg/good morning and kettlebell swing, and is the DB default of semitendinoso for every curl wrong?",
+   "rationale": "DB rows 69, 70, 208, 209, 213 set semitendinoso as sub-muscle for all leg curls, 73/210 for Nordic and GHR, while 59, 71, 72, 206, 211 use generic 'femorali' and the kettlebell swing is filed as Femorali with gluteus secondary. Contradiction graph (hamstring-heads-by-exercise): Maeo 2021/2024 MRI (hamstrings-hypertrophy-is-specific..., greater-hamstrings-muscle-hypertrophy...) says seated (hip flexed) curl grows semimembranoso and BF long head more than prone, Nordic grows semitendinoso + BF short head; Bourne 2017 (impact-of-exercise-selection...) says hip extension 45 deg selects BF long head; Zebis EMG digest (thieme...) says leg curl favours BF and kettlebell swing semitendinoso. Heads conflict across sources and the DB seems to apply one rule to all curls. Kettlebell swing and hinge hamstring-vs-gluteus primacy (DB 211 Femorali primary, 120 Stacco glutei) are unresolved.",
+   "corpus_evidence": ["hamstrings-hypertrophy-is-specific-to-the-medicine-science-in-sports-exercise","greater-hamstrings-muscle-hypertrophy-but-similar-medicine-science-in-sports-exe","impact-of-exercise-selection-on-hamstring-muscle-activation-british-journal-of-s","thieme-e-journals-sportverletzung-sportschaden-abstract","hamstring-muscle-architecture-and-microstructure-changes-following-nordic-hamstr","an-electromyographic-analysis-of-romanian-step-romanian-and-stiff-leg-deadlift-i","region-specific-hamstring-activation-and-its-dissociation-from-subjective-contra","antagonist-muscle-co-activation-during-kettlebell-single-arm-swing-exercise","differences-in-muscle-activation-of-hip-extensors-and-erector-spinae-during-the"],
+   "opposing_positions": [
+    {"position": "Head selectivity follows hip angle and movement: hip-flexed curl -> BF long head + semimembranoso; Nordic -> semitendinoso + BF short head; hip extension -> BF long head", "sources": ["hamstrings-hypertrophy-is-specific-to-the-medicine-science-in-sports-exercise","greater-hamstrings-muscle-hypertrophy-but-similar-medicine-science-in-sports-exe","impact-of-exercise-selection-on-hamstring-muscle-activation-british-journal-of-s"]},
+    {"position": "Leg curl favours biceps femoris and kettlebell swing the semitendinoso (EMG digest); head attribution is stable per exercise class", "sources": ["thieme-e-journals-sportverletzung-sportschaden-abstract"]}
+   ],
+   "suggested_starting_urls": [],
+   "suggested_searches":["Maeo seated leg curl prone leg curl hamstring hypertrophy MRI","Nordic hamstring exercise semitendinosus hypertrophy MRI","glute ham raise hamstring EMG gastrocnemius","kettlebell swing hamstring gluteus maximus EMG normalized","stiff-leg deadlift hip extension hamstring hypertrophy long head MRI"]
+  },
+  {
+   "name": "hip-extension-primary-glutes-vs-hamstrings-vs-erectors",
+   "flavor": "convergent",
+   "one_line": "For deadlift, rack pull, trap bar, hyperextension, 45 deg back extension, reverse hyperextension, good morning, pull-through, kickback, superman: who is the prime mover (gluteo_grande, femorali, erettori, vasti) and is the category assignment (Glutei vs Femorali vs Lombari vs Quadricipiti) defensible?",
+   "rationale": "DB 120/121 file deadlift and rack pull under Glutei, 212 trap bar under Quadricipiti, 59 good morning under Femorali, 58/190 hyperextension under Lombari with gluteo_grande only secondary, 188 reverse hyper under Glutei, 211 swing under Femorali. Corpus has EMG only: differences-in-muscle-activation-of-hip-extensors-and-erector-spinae-during-the (good morning), electromyographic-analysis-of-the-back-muscles-during-various-back-exercises, frontiers-effects-of-loading-positions..., RDL EMG study. Hyperextension toes-out/knee position and trunk angle shift gluteus vs erector; no MRI exists. Joint-moment reasoning (hip vs knee vs lumbar extension moments in deadlift variants) is not in the corpus and decides these prime-mover calls.",
+   "corpus_evidence": ["differences-in-muscle-activation-of-hip-extensors-and-erector-spinae-during-the","electromyographic-analysis-of-the-back-muscles-during-various-back-exercises","frontiers-effects-of-loading-positions-on-the-activation-of-trunk-and-hip-muscle","an-electromyographic-analysis-of-romanian-step-romanian-and-stiff-leg-deadlift-i","effects-of-band-resisted-abduction-on-muscle-activity-between-the-barbell-hip-th"],
+   "suggested_starting_urls": [],
+   "suggested_searches":["deadlift joint moments hip knee lumbar conventional vs trap bar","trap bar vs conventional deadlift quadriceps hip extensor EMG kinetics","back extension 45 degree gluteus maximus erector spinae EMG trunk angle","reverse hyperextension EMG gluteus erector","deadlift hypertrophy MRI muscles that grow"]
+  },
+  {
+   "name": "gluteus-medius-abduction-and-hip-thrust-variants",
+   "flavor": "convergent",
+   "one_line": "Are the abductor machine, side-lying/band abduction, kickback and single-leg hip thrust correctly attributed to gluteo_medio vs gluteo_grande vs TFL, and does the hip thrust belong to gluteo_grande with femorali/adduttori/vasti secondaries?",
+   "rationale": "DB 75 Abductor machine = gluteo_medio with gluteo_grande, piccolo, TFL secondary; 74/214-217 hip thrust lists femorali, grande_adduttore, vasti as secondary though Plotkin 2023 shows hip thrust adductor/vasti effects unclear and the gluteus medius not growing. Corpus has Moore 2019 / rehabilitation studies (rehabilitation-exercises-for-the-gluteus-medius-muscle-segments, strengthening-the-gluteus-medius-using-various..., electromyographic-analysis-of-gluteus-medius-and-gluteus-maximus-during-rehabili) showing segment-specific activation and seated-with-hip-flexion abduction recruiting upper gluteus maximus; none measures growth. Hip position (flexed vs neutral) decides medius vs maximus for the seated machine and this is unresolved.",
+   "corpus_evidence": ["rehabilitation-exercises-for-the-gluteus-medius-muscle-segments-an-electromyogra","strengthening-the-gluteus-medius-using-various-strength-conditioning-journal","electromyographic-analysis-of-gluteus-medius-and-gluteus-maximus-during-rehabili","effects-of-band-resisted-abduction-on-muscle-activity-between-the-barbell-hip-th","frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper","frontiers-the-impact-of-resistance-training-on-gluteus-maximus-hypertrophy-a-sys"],
+   "suggested_starting_urls": [],
+   "suggested_searches":["seated hip abduction machine gluteus maximus gluteus medius EMG hip flexion","cable kickback gluteus maximus EMG normalized","single-leg hip thrust gluteus medius EMG","hip thrust adductor magnus hamstring activation EMG","gluteus maximus upper lower portion exercises EMG"]
+  },
+  {
+   "name": "calf-standing-vs-seated-and-adductor-copenhagen",
+   "flavor": "convergent",
+   "one_line": "Do calf rows (standing, seated, leg-press calf, donkey) and adductor rows (machine, Copenhagen plank, sumo) have the right gastrocnemius/soleus and adductor sub-muscle?",
+   "rationale": "DB 83-85 map standing calf and leg-press calf to gastrocnemio and seated to soleo, with the other as secondary. The width corpus has no calf study (searched titles: none), so the knee-angle gastrocnemius/soleus rule rests on weak catalogue knowledge; mentions of seated vs standing calf hypertrophy (orchestrator note idea) need evidence. For adductors, effect-of-hip-angle-on-neuromuscular-activation-of-the-adductor-longus-and-adduc and adductor-longus-activation-during-two-common-hip-adduction-exercises support adductor magnus as hip extensor, longus as flexor-side, so 80 Adductor machine 'adduttori' generic and 81 Copenhagen = adduttore_lungo need checking (magnus involvement; gluteo_grande secondary of the machine looks unsupported).",
+   "corpus_evidence": ["effect-of-hip-angle-on-neuromuscular-activation-of-the-adductor-longus-and-adduc","adductor-longus-activation-during-two-common-hip-adduction-exercises-british-jou","effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur"],
+   "suggested_starting_urls": [],
+   "suggested_searches":["seated vs standing calf raise gastrocnemius soleus hypertrophy","soleus gastrocnemius EMG knee flexion calf raise","Copenhagen adduction exercise EMG adductor longus magnus","hip adduction machine adductor magnus longus EMG","calf raise leg press vs standing gastrocnemius"]
+  },
+  {
+   "name": "trunk-core-prime-mover-and-ambiguous-names",
+   "flavor": "convergent",
+   "one_line": "For plank, side plank, Pallof press, mountain climber, suitcase carry, farmer walk, bird dog, superman and ab wheel, is the filed prime mover (addome/retto_addome/obliqui/erettori) correct and are 'addome' and 'obliqui' sub-muscle labels ambiguous (external vs internal oblique, transverse)?",
+   "rationale": "DB 55 Plank uses sub-muscle 'addome' (not a sub-muscle), 57/170/181/187 use 'obliqui' without separating external vs internal. Corpus: surface-electromyographic-analysis-of-core-trunk-and-hip-muscles-during-selected-rehabilit, comparing-the-electromyography-activity-of-core-muscles-during-side-plank..., electromyographic-comparison-of-a-variety-of-abdominal-exercises-to-the-traditional-crunch, determining-the-stabilizing-role-of-individual-spine; B6 notes crunch upper=lower rectus, side plank = external oblique + gluteus medius, ab wheel < crunch for rectus. Unresolved: anti-rotation (Pallof) and loaded carries as abdominal vs lumbar quadratus prime movers; mountain climber ileopsoas; trunk exercises shift to erectors in bird dog/superman. Needs normalized EMG with oblique subdivision.",
+   "corpus_evidence": ["surface-electromyographic-analysis-of-core-trunk-and-hip-muscles-during-selected-rehabilit","comparing-the-electromyography-activity-of-core-muscles-during-side-plank-exerci","electromyographic-comparison-of-a-variety-of-abdominal-exercises-to-the-traditional-crunch","side-to-side-difference-in-electromyographic-activity-of-abd","determining-the-stabilizing-role-of-individual-spine","effect-of-backward-versus-forward-lunge-exercises-on-trunk-muscle-activities-in"],
+   "suggested_starting_urls": [],
+   "suggested_searches":["Pallof press EMG external oblique internal oblique","suitcase carry quadratus lumborum EMG","mountain climber EMG rectus abdominis hip flexor","bird dog superman erector spinae multifidus EMG","plank rectus abdominis external oblique EMG normalized MVIC"]
+  }
+ ],
+ "skip_loci": [
+  {"slug":"upper-body-regional-pec-and-pullover","reason":"Outside analyst a emphasis (lower body/trunk); analyst b likely covers."},
+  {"slug":"crunch-upper-vs-lower-rectus","reason":"Already answered by electromyographic-comparison-of-a-variety-of-abdominal-exercises (upper=lower within error); folded into the trunk locus."}
+ ]
+}

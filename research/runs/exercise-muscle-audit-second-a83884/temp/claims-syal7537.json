@@ -1,0 +1,20 @@
+[
+ {
+  "claim": "In isometric pullover vs pulldown at 5 shoulder angles, LD iEMG varied only with angle, with no exercise x angle interaction, while PM had a significant interaction.",
+  "stance": "neutral",
+  "stance_target": "pullover vs pulldown muscle emphasis",
+  "evidence_type": "empirical",
+  "scope_conditions": "isometric only",
+  "quoted_support": "For iEMG LD, there was a significant main effect for joint positions (p < 0.001). There was no significant interaction between exercises and joint positions.",
+  "numbers": [
+   "n=15"
+  ],
+  "entities": [
+   "Teixeira 2022"
+  ],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "syal7537"
+ }
+]

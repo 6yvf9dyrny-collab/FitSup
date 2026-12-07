@@ -1,0 +1,21 @@
+[
+ {
+  "claim": "Adductor longus (AL) is recruited specifically at the extended hip during hip flexion, whereas adductor magnus (AM) is recruited at all hip angles during hip extension (i.e. AM is the hip-extensor adductor, AL the flexor-side adductor).",
+  "evidence_type": "empirical",
+  "quoted_support": "the AL muscle is recruited specifically at the hip-extended position during hip flexion, and ... the AM muscle is recruited regardless of the hip position during hip extension.",
+  "numbers": [
+   "n=15 men",
+   "angles -20,0,20,40,60,80 deg",
+   "AL>AM at -20 deg flexion (P<0.05)",
+   "AM>AL in extension (P<0.01)"
+  ],
+  "confidence": "medium",
+  "source_note_id": "effect-of-hip-angle-on-neuromuscular-activation-of-the-adductor-longus-and-adduc",
+  "stance": "supports",
+  "stance_target": "muscle attribution",
+  "scope_conditions": "healthy adults, sEMG",
+  "entities": [],
+  "time_period": "",
+  "region": ""
+ }
+]

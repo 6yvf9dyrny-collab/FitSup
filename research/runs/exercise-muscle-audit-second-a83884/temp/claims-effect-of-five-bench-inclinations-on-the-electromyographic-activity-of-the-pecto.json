@@ -1,0 +1,58 @@
+[
+ {
+  "claim": "Clavicular pectoralis major EMG peaks at a 30-degree incline bench press, while sternal and costal portions peak at 0 degrees.",
+  "stance": "supports",
+  "stance_target": "incline press = upper chest; flat = mid/lower chest",
+  "evidence_type": "empirical",
+  "scope_conditions": "30 trained adults, free barbell, 60% 1RM, MVIC-normalized",
+  "quoted_support": "The results showed that the maximal EMG activity for PMUP occurred at a bench inclination of 30°. PMMP and PMLP showed higher EMG activity at a 0° bench inclination.",
+  "numbers": [
+   "PMUP ~30% MVIC at 30deg",
+   "PMMP/PMLP ~27% MVIC at 0deg",
+   "n=30"
+  ],
+  "entities": [
+   "pectoralis major",
+   "clavicular",
+   "sternal",
+   "costal"
+  ],
+  "confidence": "medium",
+  "source_note_id": "effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto"
+ },
+ {
+  "claim": "Anterior deltoid activity rises with incline and is highest at 60 degrees; triceps medial head stays flat (~15% MVIC) at all angles.",
+  "stance": "supports",
+  "stance_target": "anterior deltoid secondary rising with incline; triceps secondary on all press variants",
+  "evidence_type": "empirical",
+  "scope_conditions": "same",
+  "quoted_support": "AD had the highest EMG activity at 60°. TB showed similar EMG activities at all bench inclinations.",
+  "numbers": [
+   "AD ~26% MVIC at 0deg",
+   "TB ~15% MVIC"
+  ],
+  "entities": [
+   "anterior deltoid",
+   "triceps brachii medial head"
+  ],
+  "confidence": "medium",
+  "source_note_id": "effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto"
+ },
+ {
+  "claim": "Inclines above 45 degrees reduce pectoralis major contribution and raise deltoid activation.",
+  "stance": "supports",
+  "stance_target": "high-incline press is shoulder-dominant",
+  "evidence_type": "empirical",
+  "scope_conditions": "same",
+  "quoted_support": "Inclinations greater than 45° produce significantly higher activation of the anterior deltoid and decrease the muscular performance of the pectoralis major.",
+  "numbers": [
+   "45deg",
+   "60deg"
+  ],
+  "entities": [
+   "anterior deltoid"
+  ],
+  "confidence": "medium",
+  "source_note_id": "effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto"
+ }
+]

@@ -1,0 +1,77 @@
+[
+ {
+  "claim": "Overhead elbow extension grows the triceps long head more than pushdown",
+  "sources": [
+   "full-article-triceps-brachii-hypertrophy-is-substantially-greater-after-elbow-ex"
+  ],
+  "independence": 1.0,
+  "note": "single strong MRI study"
+ },
+ {
+  "claim": "Squats grow vasti but not rectus femoris; knee-extension isolation grows rectus femoris",
+  "sources": [
+   "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+   "inhomogeneous-quadriceps-femoris-hypertrophy-in-medicine-science-in-sports-exerc",
+   "singlejoint-eccentric-knee-extension-training-preferentially-trains-the-rectus-f",
+   "regional-and-muscle-specific-adaptations-in-knee-extensor-hypertrophy-using-flyw",
+   "full-article-the-effects-of-hip-flexion-angle-on-quadriceps-femoris-muscle-hyper"
+  ],
+  "independence": 5.0
+ },
+ {
+  "claim": "Deep squats grow gluteus maximus and adductors more than shallow squats",
+  "sources": [
+   "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+   "effect-of-range-of-motion-in-heavy-load-squatting-on-muscle-and-tendon-adaptatio",
+   "does-squat-depth-matter-for-growth-stronger-by-science",
+   "squats-are-secretly-an-adductor-exercise-stronger-by-science"
+  ],
+  "independence": 3.0
+ },
+ {
+  "claim": "Leg curls preferentially load semitendinosus; seated curl grows biarticular hamstrings more",
+  "sources": [
+   "greater-hamstrings-muscle-hypertrophy-but-similar-damage-protection-after-traini",
+   "highdensity-electromyography-activity-in-various-hamstring-exercises-hegyi-2019",
+   "mri-based-regional-muscle-use-during-hamstring-strengthening-exercises-in-elite",
+   "nonuniform-changes-in-mri-measurements-of-the-thigh-muscles-after-two-hamstring"
+  ],
+  "independence": 4.0
+ },
+ {
+  "claim": "Upper/lower rectus abdominis are not independently activated",
+  "sources": [
+   "efetchfcgi-2",
+   "an-electromyographic-analysis-of-commercial-and-common-abdominal-exercises-impli",
+   "electromyographic-analysis-of-traditional-and-nontraditional-abdominal-exercises"
+  ],
+  "independence": 3.0
+ },
+ {
+  "claim": "Grip width/type in lat pulldown changes lat activation little",
+  "sources": [
+   "electromyographic-analysis-of-back-muscle-activation-during-lat-pulldown-exercis",
+   "variations-in-muscle-activation-levels-during-traditional-latissimus-dorsi-weigh",
+   "electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan"
+  ],
+  "independence": 3.0
+ },
+ {
+  "claim": "Push-up plus maximises serratus anterior with low upper trapezius",
+  "sources": [
+   "relative-balance-of-serratus-anterior-and-upper-trapezius-muscle-activity-during",
+   "surface-emg-during-the-push-up-plus-exercise-on-a-stable-support-or-swiss-ball-s",
+   "surface-electromyographic-analysis-of-exercises-for-the-trapezius-and-serratus-a"
+  ],
+  "independence": 3.0
+ },
+ {
+  "claim": "Bench press angle ~30\u00b0 maximises clavicular pec; steeper shifts to anterior deltoid",
+  "sources": [
+   "effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto",
+   "influence-of-bench-angle-on-upper-extremity-muscular-activation-during-bench-pre",
+   "nonuniform-excitation-of-the-pectoralis-major-muscle-during-flat-and-inclined-be"
+  ],
+  "independence": 3.0
+ }
+]

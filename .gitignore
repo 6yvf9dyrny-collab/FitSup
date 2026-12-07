@@ -5,8 +5,10 @@ node_modules/
 ios/build/
 ios/**/xcuserdata/
 *.xcuserstate
-research/
 .hyperresearch/
 .claude/skills/hyperresearch*/
 dist/
 .dev.vars
+# Indice locale di hyperresearch: si rigenera con "hyperresearch sync"
+research/index/
+research/temp/

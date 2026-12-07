@@ -1,0 +1,57 @@
+[
+ {
+  "claim": "Leg press and squat grow the vasti, gluteus maximus and adductors (magnus); not the rectus femoris or hamstrings",
+  "sources": [
+   "hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise",
+   "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+   "frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper"
+  ],
+  "independence_sum": 3.0
+ },
+ {
+  "claim": "Leg extension grows the rectus femoris more than multi-joint exercises; more with reclined hip",
+  "sources": [
+   "hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise",
+   "full-article-the-effects-of-hip-flexion-angle-on-quadriceps-femoris-muscle-hyper",
+   "unique-activation-of-the-quadriceps-femoris-during-single-and-multi-joint-exerci"
+  ],
+  "independence_sum": 3.0
+ },
+ {
+  "claim": "Nordic favours semitendinosus/BF short head; hip-flexed leg curl favours BF long head/semimembranosus",
+  "sources": [
+   "hamstrings-hypertrophy-is-specific-to-the-medicine-science-in-sports-exercise",
+   "greater-hamstrings-muscle-hypertrophy-but-similar-medicine-science-in-sports-exe",
+   "hamstring-muscle-architecture-and-microstructure-changes-following-nordic-hamstr",
+   "impact-of-exercise-selection-on-hamstring-muscle-activation-british-journal-of-s"
+  ],
+  "independence_sum": 3.5
+ },
+ {
+  "claim": "Upper and lower rectus abdominis cannot be selectively trained",
+  "sources": [
+   "electromyographic-comparison-of-a-variety-of-abdominal-exercises-to-the-traditio",
+   "side-to-side-difference-in-electromyographic-activity-of-abd",
+   "efetchfcgi-2"
+  ],
+  "independence_sum": 3.0
+ },
+ {
+  "claim": "Triceps is a strong secondary (near co-primary) in pressing and push-ups",
+  "sources": [
+   "electromyographic-comparison-of-traditional-and-suspension-push-ups",
+   "a-systematic-review-of-surface-electromyography-analyses-of-the-bench-press-move",
+   "shoulder-electromyography-activity-during-push-up-variations-a-scoping-review-ka"
+  ],
+  "independence_sum": 3.0
+ },
+ {
+  "claim": "EMG amplitude does not reliably predict regional hypertrophy",
+  "sources": [
+   "frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper",
+   "region-specific-hamstring-activation-and-its-dissociation-from-subjective-contra",
+   "interpreting-signal-amplitudes-in-surface-electromyography-studies-in-sport-an-2"
+  ],
+  "independence_sum": 3.0
+ }
+]

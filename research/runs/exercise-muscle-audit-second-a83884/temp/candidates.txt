@@ -1,0 +1,82 @@
+2022 | The Effects of Offset Loading Versus Traditional Loading in the Bench Press Exercise on Muscle Thickness and Strength in | https://doi.org/10.1007/s42978-022-00200-1
+2025 | Dumbbell versus cable lateral raises for lateral deltoid hypertrophy: an experimental study | https://doi.org/10.3389/fphys.2025.1611468
+2019 | The effects of exercise variation in muscle thickness, maximal strength and motivation in resistance trained men | https://doi.org/10.1371/journal.pone.0226989
+2026 | Dumbbell Bench Press and Dumbbell Fly Elicit Similar Pectoralis Major Muscle Hypertrophy in Recreationally Trained Men | https://doi.org/10.1519/jsc.0000000000005739
+2013 | Effect of Hand Position on EMG Activity of the Posterior Shoulder Musculature During a Horizontal Abduction Exercise | https://doi.org/10.1519/jsc.0b013e318281e1e9
+2026 | Technique or body proportions? Segment lengths, execution variants and muscle activation in the seated cable row | https://doi.org/10.21203/rs.3.rs-11221301/v1
+2022 | Front vs Back and Barbell vs Machine Overhead Press: An Electromyographic Analysis and Implications For Resistance Train | https://doi.org/10.3389/fphys.2022.825880
+2013 | Electromyographic Comparison of Traditional and Suspension Push-Ups | https://doi.org/10.2478/hukin-2013-0070
+2025 | Electromyographic comparison of infraspinatus, anterior, and posterior deltoid fibres during belly press exercise and tr | https://doi.org/10.1016/j.asmart.2025.08.004
+2019 | Electromyography activation of shoulder and trunk muscles is greater during closed chain compared to open chain exercise | https://doi.org/10.1016/j.jelekin.2019.05.007
+2015 | Single vs. Multi-Joint Resistance Exercises: Effects on Muscle Strength and Hypertrophy | https://doi.org/10.5812/asjsm.24057
+2016 | Intramuscular Activation of Scapular Stabilizing Muscles During Shrug Exercise and PNF Scapular Pattern Exercise | https://doi.org/10.21598/jkpnfa.2016.14.2.113
+1995 | Normalizing upper trapezius EMG amplitude: Comparison of different procedures | https://doi.org/10.1016/1050-6411(95)00011-9
+2021 | Shoulder electromyography activity during push-up variations: a scoping review | https://doi.org/10.1177/17585732211019373
+2018 | Peer Review #1 of "Differences in electromyographic activity of biceps brachii and brachioradialis while performing thre | https://doi.org/10.7287/peerj.5165v0.1/reviews/1
+2025 | Sex Differences in Regional Muscle Hypertrophy and Elbow Flexion and Extension Strength | https://doi.org/10.26773/smj.251012
+2024 | Specific Exercise, but Not Training Program, Affects Regional Hypertrophy: A Case Study of Preacher Curl | https://doi.org/10.21134/eurjhm.2024.53.6
+2018 | Peer Review #2 of "Differences in electromyographic activity of biceps brachii and brachioradialis while performing thre | https://doi.org/10.7287/peerj.5165v0.1/reviews/2
+2011 | Electromyographic analysis of the triceps brachii muscle during a variety of triceps exercises | http://digital.library.wisc.edu/1793/53487
+2009 | Electromyographic investigation of the upper and lower rectus abdominis, external abdominal oblique, and rectus femoris  | https://doi.org/10.5432/jjpehss.a540108
+2013 | Electromyographic comparison of a variety of abdominal exercises to the traditional crunch | http://digital.library.wisc.edu/1793/67303
+2022 | Electromyographic Comparison of an Abdominal Rise on a Ball with a Traditional Crunch | https://doi.org/10.3390/s22051979
+2003 | EMG and Motion Analysis of Swiss Ball Abdominal Exercises and Pilates Multi-Chair Exercises | https://commons.und.edu/pt-grad/10
+2022 | Side-To-Side Difference in Electromyographic Activity of Abdominal Muscles during Asymmetric Exercises | https://doi.org/10.52082/jssm.2022.493
+2015 | Comparison of the thicknesses of the transversus abdominis and internal abdominal obliques during plank exercises on dif | https://doi.org/10.1589/jpts.27.169
+2011 | Influence of Internal and External Stabilization Methods During Prone Hip Extension on the Selective Activation of the G | http://kiss.kstudy.com/thesis/thesis-view.asp?key=2945537
+2016 | Effects of trajectory exercise using a laser pointer on electromyographic activities of the gluteus maximus and erector  | https://doi.org/10.1589/jpts.28.632
+2001 | Timing of Activation of the Erector Spinae and Hamstrings During a Trunk Flexion and Extension Task | https://doi.org/10.1097/00007632-200102150-00019
+2009 | The relationship between flexibility and EMG activity pattern of the erector spinae muscles during trunk flexion–extensi | https://doi.org/10.1016/j.jelekin.2008.02.004
+2015 | A Comparison of Gluteus Maximus, Biceps Femoris, and Vastus Lateralis Electromyographic Activity in the Back Squat and B | https://doi.org/10.1123/jab.2014-0301
+2023 | Electromyographic activation levels of gluteus maximus, hamstrings and quadriceps in squat and hip thrust exercises: a s | http://dx.doi.org/10.34119/bjhrv6n4-311
+2024 | Addition of The Barbell Hip Thrust Elicits Greater Increases in Gluteus Maximus Muscle Thickness in Untrained Young Wome | https://doi.org/10.47206/ijsc.v4i1.284
+2026 | Electromyographic activity of the gluteus maximus during exercises of the Pilates method versus squat exercise | https://doi.org/10.20338/bjmb.v19i1.489
+2023 | Addition of the barbell hip thrust is effective for enhancing gluteus maximus hypertrophy in young women | https://doi.org/10.21203/rs.3.rs-2882506/v1
+2026 | Activation of the gluteus maximus and multifidus muscles in bridge and hip thrust exercise variations | https://doi.org/10.1080/09593985.2026.2714954
+2019 | Rehabilitation Exercises for the Gluteus Medius Muscle Segments: An Electromyography Study | https://doi.org/10.1123/jsr.2018-0340
+2019 | Electromyographic (EMG) Activity of the Gluteus Medius during Various Hip Exercises | https://commons.und.edu/pt-grad/673
+2020 | Effects of Log-Rolling Position on Hip-Abductor Muscle Activation During Side-Lying Hip-Abduction Exercise in Participan | https://doi.org/10.4085/306-20
+2024 | effects of hip flexion angle on quadriceps femoris muscle hypertrophy in the leg extension exercise | https://doi.org/10.51224/srxiv.407
+2021 | Quadriceps femoris cross-sectional area and specific leg strength: relationship between different muscles and squat vari | https://doi.org/10.7717/peerj.12435
+2021 | Peer Review #2 of "Quadriceps femoris cross-sectional area and specific leg strength: relationship between different mus | https://doi.org/10.7287/peerj.12435v0.3/reviews/2
+2025 | Knee flexion range of motion does not influence muscle hypertrophy of the quadriceps femoris during leg press training i | https://doi.org/10.1080/02640414.2025.2481534
+2026 | Effects of Isolated Eccentric Squat Training at Different Velocities on Countermovement Jump Performance, Quadriceps Fun | https://doi.org/10.1519/jsc.0000000000005516
+2019 | Does Squat Depth and Width Influence Quadriceps Muscle Activation?: 195 Board #33 May 29 9:30 AM - 11:00 AM | https://doi.org/10.1249/01.mss.0000560606.63778.58
+2019 | Electromyographic Evaluation of Quadriceps During Eccentric Decline Squat | https://doi.org/10.31525/ct1-nct04204460
+2021 | Peer Review #1 of "Quadriceps femoris cross-sectional area and specific leg strength: relationship between different mus | https://doi.org/10.7287/peerj.12435v0.2/reviews/1
+2020 | Muscle Activation and Kinematic Analysis during the Inclined Leg Press Exercise in Young Females | https://doi.org/10.3390/ijerph17228698
+2026 | Kinesiological Analysis of Quadriceps and Hamstring Muscle Activation During the Single-Leg Squat Test in Healthy Non-ex | https://doi.org/10.7759/cureus.118972
+2009 | Hip-Muscle Activation during the Lunge, Single-Leg Squat, and Step-Up-and-Over Exercises | https://doi.org/10.1123/jsr.18.1.91
+2021 | Comparison of thigh muscle activations in single leg exercises: bench squat, step-up, airborne lunge | https://doi.org/10.15561/26649837.2021.0601
+2026 | Whole-repetition quadriceps sEMG during flywheel squat and leg press: a randomized crossover study | https://doi.org/10.3389/fphys.2026.1982568
+2025 | Targeted muscle activation in Bulgarian split squat variations: effects of trunk position and suspension-based execution | https://doi.org/10.1186/s13102-025-01306-z
+2025 | Effects of rear-foot instability devices on lower-limb muscle activation during the Bulgarian split squat in male footba | https://doi.org/10.1038/s41598-025-32203-7
+2026 | Region-specific hamstring activation and its dissociation from subjective contraction sensation during leg curl exercise | https://doi.org/10.1186/s13102-026-01910-7
+2022 | An Electromyographic Analysis of Romanian, Step-Romanian, and Stiff-Leg Deadlift: Implication for Resistance Training | https://doi.org/10.3390/ijerph19031903
+2020 | The effects of stance width on muscle activation and performance during Romanian deadlift exercise | https://doi.org/10.1088/1742-6596/1529/2/022026
+2021 | Hamstring activation in variants of the Romanian Deadlift: A functional Mri and surface EMG study | https://doi.org/10.5204/thesis.eprints.208155
+2024 | Minimal Role of Hamstring Hypertrophy in Strength Transfer Between Nordic Hamstring and Stiff-Leg Deadlift: A Blinded Ra | https://doi.org/10.1101/2024.12.17.24319207
+2026 | Hypertrophic Effects of Single- versus Multi-Joint Exercise: A Direct Comparison between Knee Extension and Leg Press | https://doi.org/10.1249/mss.0000000000003957
+2016 | ADDUCTOR LONGUS ACTIVATION DURING TWO COMMON HIP ADDUCTION EXERCISES | https://doi.org/10.1136/bjsports-2016-096952.28
+2019 | Effect of hip angle on neuromuscular activation of the adductor longus and adductor magnus muscles during isometric hip  | https://doi.org/10.1007/s00421-019-04150-5
+1993 | Intramuscular pressure and electromyography as indexes of force during isokinetic exercise | https://doi.org/10.1152/jappl.1993.74.6.2634
+2005 | 1A-04 Changes in twitch torque, mechanomyography and electromyography of the tibialis anterior muscle following postacti | http://ci.nii.ac.jp/naid/110004026699
+1995 | Efficacy of rowing, backward wheeling and isolated scapular retractor exercise as remedial strength activities for wheel | https://doi.org/10.1038/sc.1995.32
+2017 | Electromyographic analysis of the back muscles during various back exercises | http://digital.library.wisc.edu/1793/76924
+2021 | Regional Electromyography of the Infraspinatus and Supraspinatus Muscles During Standing Isometric External Rotation Exe | https://doi.org/10.1177/19417381211043849
+2013 | Comparing surface and indwelling electromyographic signals of the supraspinatus and infraspinatus muscles during submaxi | https://doi.org/10.1016/j.jelekin.2013.08.002
+2019 | Effect of Wiper Exercise and External Rotation Exercise in Side-lying on the Muscle Activity and Thickness of the Infras | https://doi.org/10.31838/ijpr/2019.11.04.055
+2024 | Electromyographic signals during pullover exercise variants, and relationships between strength and throwing performance | https://doi.org/10.36905/jses.2024.02.03
+2016 | Electromyographic assessment of pullover exercise variations and javelin throw on nine upper-body muscles | https://hdl.handle.net/10289/13942
+2020 | Comparison of shoulder and trunk muscle activation between different pullover exercises | https://doi.org/10.33155/j.ramd.2020.03.004
+2011 | Effects of the Pullover Exercise on the Pectoralis Major and Latissimus Dorsi Muscles as Evaluated by EMG | https://doi.org/10.1123/jab.27.4.380
+2019 | Impact of Fat Grip Attachments on Muscular Strength and Neuromuscular Activation During Resistance Exercise | https://doi.org/10.1519/jsc.0000000000002954
+2024 | Comparación de la actividad electromiográfica de los músculos implicados en el remo horizontal de polea baja con diferen | https://doi.org/10.47197/retos.v61.107771
+2015 | Electromyography Analysis: Comparison of Maximum Voluntary Contraction Methods for Anterior Deltoid and Trapezius Muscle | https://doi.org/10.1016/j.promfg.2015.07.475
+2025 | Differences in Muscle Activation of Hip Extensors and Erector Spinae during the Good Morning Exercise for Selective Acti | https://doi.org/10.21598/jkpnfa.2025.23.2.283
+2023 | Effects of loading positions on the activation of trunk and hip muscles during flywheel and dumbbell single-leg Romanian | https://doi.org/10.3389/fphys.2023.1264604
+2026 | The effects of the conventional deadlift and Romanian deadlift on muscle activation and joint angles at a submaximal int | https://doi.org/10.19164/gjsscmr.v2i1.1595
+2021 | Antagonist Muscle Co-Activation during Kettlebell Single Arm Swing Exercise | https://doi.org/10.3390/app11094033
+2016 | A Comparison of Onset Time and Muscle Activation of Hip Extensors During Dead-lift, Squat and Kettlebell Swing Exercises | http://dspace.kci.go.kr/handle/kci/1672412
+2025 | Comparison of Trunk and Hip Muscle Activation Between One-Handed and Two-Handed Front Swings in Kettlebell Experts | https://doi.org/10.47684/jcd.2025.05.27.5.203
+2019 | Biomechanical Comparisons of Kettlebell Two-arm Swings according to Somatosensory Interventions for Beginners: Focusing  | http://koreascience.or.kr/journal/view.jsp?kj=OOOSBL&py=2019&vnc=v29n2&sp=89

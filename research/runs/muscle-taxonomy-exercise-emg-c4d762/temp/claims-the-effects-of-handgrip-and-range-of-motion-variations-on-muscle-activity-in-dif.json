@@ -1,0 +1,14 @@
+[
+ {
+  "claim": "In dumbbell rear delt raise mean EMG was greater in medial than posterior deltoid, questioning rear-raise specificity (single study, n=14).",
+  "stance": "supports",
+  "stance_target": "exercise-muscle region mapping",
+  "evidence_type": "empirical",
+  "scope_conditions": "surface EMG, resistance-trained",
+  "quoted_support": "For the DRDR exercise, the mean activity was greater in medial deltoid, and HG con showed the highest activity (24.47%).",
+  "numbers": [],
+  "entities": [],
+  "confidence": "medium",
+  "source_note_id": "the-effects-of-handgrip-and-range-of-motion-variations-on-muscle-activity-in-dif"
+ }
+]

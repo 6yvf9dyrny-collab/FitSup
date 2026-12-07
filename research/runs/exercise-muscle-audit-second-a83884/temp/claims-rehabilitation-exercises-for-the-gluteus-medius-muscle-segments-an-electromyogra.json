@@ -1,0 +1,22 @@
+[
+ {
+  "claim": "Fine-wire EMG: single-leg squat, resisted hip abduction-extension, side-lie abduction and single-leg bridge activate gluteus medius segments highly; side-lie clam is ineffective.",
+  "stance": "supports",
+  "stance_target": "Glute med targeted by abduction/single-leg stance, not clam; segments differ",
+  "evidence_type": "empirical",
+  "scope_conditions": "10 healthy adults, fine-wire, MVIC normalised",
+  "quoted_support": "Open-chain hip abduction and single-limb support exercises appear to be effective options for recruiting the individual GMed segments ... However, the side-lie clam does not appear to be effective at recruiting the GMed segments",
+  "numbers": [
+   "ant: SL squat 48%, SL bridge 44%, resisted abd-ext 41% MVIC",
+   "post: abd-ext 69%, SL squat 48%, side-lie abd 43%",
+   "middle: none high"
+  ],
+  "entities": [
+   "gluteus medius anterior/middle/posterior"
+  ],
+  "time_period": "",
+  "region": "",
+  "confidence": "high",
+  "source_note_id": "rehabilitation-exercises-for-the-gluteus-medius-muscle-segments-an-electromyogra"
+ }
+]

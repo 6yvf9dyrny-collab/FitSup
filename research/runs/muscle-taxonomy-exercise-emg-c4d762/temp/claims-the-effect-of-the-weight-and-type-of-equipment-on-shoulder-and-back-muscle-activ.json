@@ -1,0 +1,14 @@
+[
+ {
+  "claim": "Kettlebell vs dumbbell overhead press show no significant muscle activation difference (preliminary).",
+  "stance": "supports",
+  "stance_target": "exercise-muscle region mapping",
+  "evidence_type": "empirical",
+  "scope_conditions": "surface EMG, resistance-trained",
+  "quoted_support": "No significant differences were found in the activation of assessed muscles when comparing dumbbell to kettlebell press trials with the same load",
+  "numbers": [],
+  "entities": [],
+  "confidence": "medium",
+  "source_note_id": "the-effect-of-the-weight-and-type-of-equipment-on-shoulder-and-back-muscle-activ"
+ }
+]

@@ -1,0 +1,41 @@
+[
+ {
+  "claim": "In the traditional push-up, triceps (74.3% MVC) and pectoralis major (63.6%) and anterior deltoid (58.9%) are all strongly active; triceps is highest in %MVC.",
+  "stance": "neutral",
+  "stance_target": "push-up primary = chest with triceps/deltoid secondary",
+  "evidence_type": "empirical",
+  "scope_conditions": "21 healthy adults, 4 reps, surface EMG, %MVC",
+  "quoted_support": "The electromyographic activities during the traditional push-up were as follows: pectoralis major (2.66 ± 1.05 mV, 63.62 ± 16.4 %MVC), anterior deltoid (4.01 ± 1.27 mV, 58.91 ± 20.3 %MVC), and triceps brachii (3.91 ± 1.36 mV, 74.32 ± 16.9 %MVC).",
+  "numbers": [
+   "63.62",
+   "58.91",
+   "74.32",
+   "n=21"
+  ],
+  "entities": [
+   "pectoralis major",
+   "anterior deltoid",
+   "triceps brachii"
+  ],
+  "confidence": "medium",
+  "source_note_id": "electromyographic-comparison-of-traditional-and-suspension-push-ups"
+ },
+ {
+  "claim": "Suspension push-up raises activation of pec, deltoid and triceps vs floor push-up (triceps 105.8% MVC).",
+  "stance": "supports",
+  "stance_target": "unstable push-up variants raise triceps/deltoid demand",
+  "evidence_type": "empirical",
+  "scope_conditions": "same",
+  "quoted_support": "The mean peak and normalized electromyographic values were significantly higher for all 3 muscles during the suspension push-up compared to the traditional push-up (p < 0.05).",
+  "numbers": [
+   "69.54",
+   "81.13",
+   "105.83"
+  ],
+  "entities": [
+   "suspension push-up"
+  ],
+  "confidence": "medium",
+  "source_note_id": "electromyographic-comparison-of-traditional-and-suspension-push-ups"
+ }
+]

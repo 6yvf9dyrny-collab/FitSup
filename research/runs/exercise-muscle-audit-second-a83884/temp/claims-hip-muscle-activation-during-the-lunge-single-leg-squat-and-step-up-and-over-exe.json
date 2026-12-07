@@ -1,0 +1,25 @@
+[
+ {
+  "claim": "In 44 healthy adults, RF, gluteus maximus and dominant gluteus medius activation (sEMG, %reference contraction) increased from step-up-and-over to lunge to single-leg squat; adductor longus showed no progression.",
+  "stance": "supports",
+  "stance_target": "lunge/single-leg squat load glutes and RF; adductor secondary",
+  "evidence_type": "empirical",
+  "scope_conditions": "healthy adults, bodyweight",
+  "quoted_support": "The RF, GMAX, and GMed_D were activated in a progression from least to greatest during the SUO, LUN, and SLSQ.",
+  "numbers": [
+   "n=44",
+   "22 women, 22 men"
+  ],
+  "entities": [
+   "Boudreau",
+   "gluteus maximus",
+   "gluteus medius",
+   "rectus femoris",
+   "adductor longus"
+  ],
+  "time_period": "2009",
+  "region": "USA",
+  "confidence": "medium",
+  "source_note_id": "hip-muscle-activation-during-the-lunge-single-leg-squat-and-step-up-and-over-exe"
+ }
+]

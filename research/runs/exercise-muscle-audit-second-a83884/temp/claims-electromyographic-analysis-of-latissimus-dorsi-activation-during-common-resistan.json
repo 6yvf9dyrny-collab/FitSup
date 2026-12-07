@@ -1,0 +1,96 @@
+[
+ {
+  "claim": "Across pulldown, row, pull-up and pullover, the pullover preferentially activates pectoralis major rather than selectively the latissimus dorsi (EMG).",
+  "stance": "refutes",
+  "stance_target": "pullover as lat-primary exercise",
+  "evidence_type": "empirical",
+  "scope_conditions": "",
+  "quoted_support": "the pullover appeared to preferentially activate the pectoralis major rather than selectively target the LD",
+  "numbers": [
+   "23 studies"
+  ],
+  "entities": [
+   "pullover",
+   "pectoralis major",
+   "latissimus dorsi"
+  ],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan"
+ },
+ {
+  "claim": "Grip width has no consistent effect on LD EMG in lat pulldown; early wide-grip advantage (n=10) not replicated in n=15 and n=40 studies.",
+  "stance": "neutral",
+  "stance_target": "grip width in pulldown",
+  "evidence_type": "empirical",
+  "scope_conditions": "",
+  "quoted_support": "grip width is not sufficiently supported as a determinant of LD EMG amplitude in this exercise",
+  "numbers": [
+   "n=10",
+   "n=15",
+   "n=40"
+  ],
+  "entities": [
+   "Signorile 2002",
+   "Andersen 2014",
+   "Buonsenso 2025"
+  ],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan"
+ },
+ {
+  "claim": "Anterior pulldown gave greater LD and pectoralis major EMG than behind-the-neck; posterior gave more posterior deltoid and biceps.",
+  "stance": "supports",
+  "stance_target": "front pulldown over behind-neck for lats",
+  "evidence_type": "empirical",
+  "scope_conditions": "",
+  "quoted_support": "greater LD and pectoralis major EMG amplitude during the concentric phase, compared with the posterior (behind-the-neck) variant",
+  "numbers": [
+   "n=24"
+  ],
+  "entities": [
+   "Sperandei 2009"
+  ],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan"
+ },
+ {
+  "claim": "Pull-up grips show broadly similar LD activation; supinated grips raise biceps and pectoralis major, pronated raise lower trapezius.",
+  "stance": "neutral",
+  "stance_target": "pull-up grip variants",
+  "evidence_type": "empirical",
+  "scope_conditions": "",
+  "quoted_support": "Pull-up variations showed broadly similar LD activation across grip configurations",
+  "numbers": [
+   "21 men, 4 women"
+  ],
+  "entities": [
+   "Youdas 2010"
+  ],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan"
+ },
+ {
+  "claim": "Review is EMG-only, acute amplitude, not hypertrophy.",
+  "stance": "neutral",
+  "stance_target": "evidence level",
+  "evidence_type": "empirical",
+  "scope_conditions": "",
+  "quoted_support": "these findings reflect acute EMG amplitude rather than longitudinal training outcomes",
+  "numbers": [],
+  "entities": [
+   "JFMK 2026"
+  ],
+  "time_period": "",
+  "region": "",
+  "confidence": "high",
+  "source_note_id": "electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan"
+ }
+]

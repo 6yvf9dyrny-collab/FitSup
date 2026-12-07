@@ -1,0 +1,41 @@
+[
+ {
+  "claim": "In the seated cable row, eccentric latissimus activation rises from maintained scapular adduction (32.1 %MVC) to no adduction (35.6) to kyphotic thoracic position (42.0).",
+  "stance": "neutral",
+  "stance_target": "seated row muscle attribution",
+  "evidence_type": "empirical",
+  "scope_conditions": "30 trained adults, 6RM, sEMG",
+  "quoted_support": "Latissimus dorsi activation did not differ concentrically (p = 0.196) but increased eccentrically from ADP (32.1%MVC) to NAP (35.6) to KTP (42.0; p < 0.001, ηp² = 0.285)",
+  "numbers": [
+   "32.1",
+   "35.6",
+   "42.0",
+   "n=30"
+  ],
+  "entities": [
+   "latissimus dorsi",
+   "seated cable row"
+  ],
+  "time_period": "2026",
+  "region": "Italy",
+  "confidence": "medium",
+  "source_note_id": "technique-or-body-proportions-segment-lengths-execution-variants-and-muscle-acti"
+ },
+ {
+  "claim": "Maintained scapular adduction increases middle trapezius activation; kyphotic position reduces posterior deltoid.",
+  "stance": "supports",
+  "stance_target": "middle trapezius as co-primary in horizontal rows",
+  "evidence_type": "empirical",
+  "scope_conditions": "preprint, not peer reviewed",
+  "quoted_support": "ADP increased middle trapezius and KTP reduced posterior deltoid activation in both phases.",
+  "numbers": [],
+  "entities": [
+   "middle trapezius",
+   "posterior deltoid"
+  ],
+  "time_period": "2026",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "technique-or-body-proportions-segment-lengths-execution-variants-and-muscle-acti"
+ }
+]

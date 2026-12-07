@@ -1,0 +1,19 @@
+[
+ {
+  "claim": "Review of EMG: heavy compound lifts (squat, deadlift, step-up) and bodyweight/accessory exercises give Gmed activation from high (41-60% MVIC) to very high (>60% MVIC); Gmed is hip abductor and its rank list is built on MVIC-normalized EMG, not hypertrophy.",
+  "evidence_type": "expert-opinion",
+  "quoted_support": "these tables provide practitioners a choice of exercises that range in Gmed activity from a high level of activation (41–60% MVIC) to a very high level of activation (>60% MVIC)",
+  "numbers": [
+   "41-60% MVIC",
+   "&gt;60% MVIC"
+  ],
+  "confidence": "medium",
+  "scope_conditions": "narrative review; tables are images not captured",
+  "source_note_id": "strengthening-the-gluteus-medius-using-various-strength-conditioning-journal",
+  "stance": "supports",
+  "stance_target": "muscle attribution",
+  "entities": [],
+  "time_period": "",
+  "region": ""
+ }
+]

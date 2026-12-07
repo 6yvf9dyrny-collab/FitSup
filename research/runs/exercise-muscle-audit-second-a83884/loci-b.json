@@ -1,0 +1,92 @@
+{
+ "analyst_id": "b",
+ "loci": [
+  {
+   "name": "pec-regional-incline-decline-fly",
+   "flavor": "dialectical",
+   "one_line": "Are the clavicular (alto) vs sternal (medio/basso) pec labels for incline, decline, flat press and fly defensible, or only the incline-upper link?",
+   "rationale": "EMG on five bench inclinations (effect-of-five-bench-inclinations...) and Chaves US (note 12) support incline=upper; the bench-press EMG meta-analysis (electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben) finds no significant clavicular rise and doubts electrode separation; DB press vs DB fly grow the pec similarly (dumbbell-bench-press-and-dumbbell-fly...). Decline=lower is weak. Decides sub-muscle for ~10-15 chest rows (incline, decline, fly, cable crossover, push-up).",
+   "corpus_evidence": ["effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto","12","electromyographical-activity-of-the-pectoralis-journal-of-strength-and-condition","electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben","dumbbell-bench-press-and-dumbbell-fly-elicit-journal-of-strength-conditioning-re","a-systematic-review-of-surface-electromyography-analyses-of-the-bench-press-move"],
+   "opposing_positions": [
+    {"position": "Incline ~30 deg raises clavicular pec (EMG + US growth), decline raises sternal/lower", "sources": ["effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto","12","electromyographical-activity-of-the-pectoralis-journal-of-strength-and-condition"]},
+    {"position": "Meta-analysis/heterogeneous EMG: no reliable regional split; press and fly grow pec equally; decline-lower unsupported", "sources": ["electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben","dumbbell-bench-press-and-dumbbell-fly-elicit-journal-of-strength-conditioning-re"]}
+   ],
+   "suggested_starting_urls": [],
+   "suggested_searches": ["Chaves 2020 incline bench press regional pectoralis major hypertrophy ultrasound","Dell'Avanzi 2026 dumbbell fly press pectoralis hypertrophy","pectoralis major sternal clavicular regional hypertrophy MRI decline press","cable crossover pectoralis major EMG sternocostal clavicular"]
+  },
+  {
+   "name": "rows-lat-vs-midtrap-prime",
+   "flavor": "dialectical",
+   "one_line": "In horizontal/chest-supported/T-bar/cable rows and pulldowns, who is the main muscle (dorsale vs trapezio medio/romboidi) and which belong in 'altri principali'?",
+   "rationale": "Lat EMG study (electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan) supports lats; Spanish row EMG, segment-length study and back-muscle EMG (comparacion..., technique-or-body-proportions..., electromyographic-analysis-of-the-back-muscles...) find mid-trapezius highest and lat grip-insensitive. Orchestrator notes: rows = mid trap co-primary, biceps secondary grip-dependent. EMG only both sides; no growth data, so joint-moment (shoulder extension vs scapular retraction) reasoning needed. Affects most of the back rows in the DB.",
+   "corpus_evidence": ["electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan","comparación-de-la-actividad-electromiográfica-de-los-músculos-implicados-en-el-r","technique-or-body-proportions-segment-lengths-execution-variants-and-muscle-acti","electromyographic-analysis-of-the-back-muscles-during-various-back-exercises","grip-width-and-forearm-orientation-effects-on-journal-of-strength-and-conditioni"],
+   "opposing_positions": [
+    {"position": "Latissimus dorsi is the prime mover of rows and pulldowns", "sources": ["electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan"]},
+    {"position": "Mid-trapezius/rhomboids equal or exceed lat in horizontal rows; grip barely changes lat", "sources": ["comparación-de-la-actividad-electromiográfica-de-los-músculos-implicados-en-el-r","technique-or-body-proportions-segment-lengths-execution-variants-and-muscle-acti","electromyographic-analysis-of-the-back-muscles-during-various-back-exercises"]}
+   ],
+   "suggested_starting_urls": [],
+   "suggested_searches": ["Lehman 2004 inclusion of elbow flexors rows latissimus EMG","Youdas 2010 lat pulldown EMG grip","seated cable row lat versus middle trapezius normalized EMG MVIC","chest-supported row scapular retraction hypertrophy trapezius rhomboid","Fenwick 2009 pulldown row EMG latissimus"]
+  },
+  {
+   "name": "pullover-and-straight-arm-pulldown",
+   "flavor": "convergent",
+   "one_line": "Should pullover (dumbbell/machine/cable) and straight-arm pulldown be labelled dorsale or petto, and is a lat sub-label defensible?",
+   "rationale": "Pullover EMG (effects-of-the-pullover-exercise-on-the-pectoralis-major-and-latissimus-dorsi-mu, syal7537) favours pec over lat with angle dependence, but the DB likely follows the catalogue (lats). Small-n EMG only; variant (bent-arm DB pullover vs straight-arm cable) and moment-arm reasoning unresolved.",
+   "corpus_evidence": ["effects-of-the-pullover-exercise-on-the-pectoralis-major-and-latissimus-dorsi-mu","syal7537","electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan","an-electromyographic-analysis-of-muscle-activation-in-the-latissimus-dorsi-pecto"],
+   "suggested_starting_urls": [],
+   "suggested_searches": ["straight-arm pulldown latissimus dorsi EMG","pullover shoulder extension moment arm latissimus pectoralis","Marchetti pullover pectoralis latissimus EMG","dumbbell pullover long head triceps activation"]
+  },
+  {
+   "name": "elbow-flexor-regional-and-brachialis-secondary",
+   "flavor": "dialectical",
+   "one_line": "Do curl variants justify capo lungo/breve labels, and are brachiale/brachioradiale correct secondaries (hammer, preacher, incline, reverse curl)?",
+   "rationale": "Preferential hypertrophy studies (full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex, specific-exercise-but-not-training-program...) report preacher=distal/brachialis, incline=biceps, while shoulder-angle trials with matched profile (frontiers-the-effects-of-shoulder-extension-angle..., comparison-between-shoulder-flexed-and-extended..., similar-regional-hypertrophy...) find no regional difference. Orchestrator notes: Larsen 2026/Attarieh null for heads; Kobayashi 2026 incline curl biceps, preacher brachialis+brachioradialis. Decides whether head sub-labels on curls should be dropped.",
+   "corpus_evidence": ["full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex","specific-exercise-but-not-training-program-affects-regional-hypertrophy-a-case-s","frontiers-the-effects-of-shoulder-extension-angle-on-elbow-flexor-hypertrophy-in","comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-res-2","similar-regional-hypertrophy-of-the-elbow-flexor-muscles-in-response-to-low-load"],
+   "opposing_positions": [
+    {"position": "Exercise choice shifts growth among biceps, brachialis, brachioradialis (preacher distal, incline proximal)", "sources": ["full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex","specific-exercise-but-not-training-program-affects-regional-hypertrophy-a-case-s"]},
+    {"position": "No regional difference once resistance profile matched; biceps treated as a whole", "sources": ["frontiers-the-effects-of-shoulder-extension-angle-on-elbow-flexor-hypertrophy-in","comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-res-2","similar-regional-hypertrophy-of-the-elbow-flexor-muscles-in-response-to-low-load"]}
+   ],
+   "suggested_starting_urls": [],
+   "suggested_searches":["Kobayashi 2024 2026 elbow flexor incline preacher MRI","Kassiano 2025 biceps brachii regional hypertrophy","hammer curl brachioradialis brachialis EMG normalized","reverse curl brachioradialis forearm extensors EMG"]
+  },
+  {
+   "name": "triceps-heads-overhead-and-pressing",
+   "flavor": "convergent",
+   "one_line": "Is the long-head label for overhead extensions supported, and which triceps heads/secondaries are correct for pushdown, skullcrusher, dips, close-grip bench, push-up?",
+   "rationale": "Only a triceps EMG variety study (electromyographic-analysis-of-the-triceps-brachii-muscle-during-a-variety-of-tri) and push-up scoping review are in the corpus, with no hypertrophy evidence for the shoulder-flexed long-head effect (Maeo-type MRI/US). The width sweep gap leaves ~15 triceps rows unverified; also pec vs triceps balance in dips/close-grip/push-up (notes: push-up triceps approx pec).",
+   "corpus_evidence": ["electromyographic-analysis-of-the-triceps-brachii-muscle-during-a-variety-of-tri","shoulder-electromyography-activity-during-push-up-variations-a-scoping-review-ka","electromyographic-comparison-of-traditional-and-suspension-push-ups","effect-of-hand-position-on-emg-activity-of-the-journal-of-strength-and-condition"],
+   "suggested_starting_urls": [],
+   "suggested_searches":["Maeo overhead triceps extension long head hypertrophy MRI","triceps brachii regional hypertrophy elbow extension shoulder flexed","dips triceps pectoralis EMG normalized","close-grip bench triceps EMG lateral long head"]
+  },
+  {
+   "name": "deltoid-heads-raises-and-overhead-press",
+   "flavor": "dialectical",
+   "one_line": "Which deltoid head and which secondaries (pettorale clavicolare, trapezio, tricipite) are right for front/lateral/rear raises, face pull, upright row, overhead press variants?",
+   "rationale": "Cable vs dumbbell lateral raise US trial (frontiers-dumbbell-versus-cable-lateral-raises...) supports lateral/medial deltoid growth; EMG (an-electromyographic-analysis-of-lateral-raise-variations..., comparison-of-peak-force-and-myoelectric-activity...) shows rotation shifts to anterior/posterior; overhead press EMG (frontiers-front-vs-back-and-barbell-vs-machine-overhead-press) lacks growth data and incline >45 deg shifts to anterior deltoid. Complementary evidence, unclear what to label.",
+   "corpus_evidence": ["frontiers-dumbbell-versus-cable-lateral-raises-for-lateral-deltoid-hypertrophy-a","an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-2","comparison-of-peak-force-and-myoelectric-activity-of-the-anterior-and-middle-del","frontiers-front-vs-back-and-barbell-vs-machine-overhead-press-an-electromyograph","regional-electromyography-of-the-infraspinatus-and-supraspinatus-muscles-during"],
+   "opposing_positions": [
+    {"position": "Lateral raise = medial deltoid regardless of implement; head labels follow plane", "sources": ["frontiers-dumbbell-versus-cable-lateral-raises-for-lateral-deltoid-hypertrophy-a"]},
+    {"position": "Humeral rotation and plane shift the work to anterior or posterior; presses mix heads and include pec/triceps", "sources": ["an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-2","comparison-of-peak-force-and-myoelectric-activity-of-the-anterior-and-middle-del"]}
+   ],
+   "suggested_starting_urls": [],
+   "suggested_searches":["Coratella 2020 lateral raise frontal raise EMG deltoid","face pull posterior deltoid EMG infraspinatus rhomboids","upright row deltoid trapezius EMG","overhead press anterior deltoid hypertrophy MRI"]
+  },
+  {
+   "name": "emg-vs-growth-sublabel-defensibility",
+   "flavor": "dialectical",
+   "one_line": "What evidence rule should decide when a sub-muscle label is kept, softened to the whole muscle, or marked uncertain (EMG regional vs measured regional growth)?",
+   "rationale": "The glute graph cluster (hip thrust high EMG vs MRI RCT similar growth to squat: a-comparison-of-gluteus-maximus..., frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper) and pec/biceps/hamstring clusters show EMG regional claims often fail to match growth. The report needs an explicit, replicable decision rule and consistency across body parts, also checking whether the first study's 43 sub-muscles over-split. Cross-cutting methodological question.",
+   "corpus_evidence": ["a-comparison-of-gluteus-maximus-biceps-femoris-and-vastus-lateralis-electromyogr","frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper","addition-of-the-barbell-hip-thrust-elicits-greater-increases-in-gluteus-maximus","electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben","hamstrings-hypertrophy-is-specific-to-the-medicine-science-in-sports-exercise","region-specific-hamstring-activation-and-its-dissociation-from-subjective-contra"],
+   "opposing_positions": [
+    {"position": "Regional EMG differences are valid proxies for regional emphasis", "sources": ["a-comparison-of-gluteus-maximus-biceps-femoris-and-vastus-lateralis-electromyogr","addition-of-the-barbell-hip-thrust-elicits-greater-increases-in-gluteus-maximus"]},
+    {"position": "EMG does not predict regional growth; only measured hypertrophy (MRI/US) supports sub-muscle labels", "sources": ["frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper","electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben","hamstrings-hypertrophy-is-specific-to-the-medicine-science-in-sports-exercise"]}
+   ],
+   "suggested_starting_urls": [],
+   "suggested_searches":["EMG predicts muscle hypertrophy correlation resistance training review","Vigotsky EMG amplitude hypertrophy interpretation","regional muscle hypertrophy resistance training systematic review","Maeo Nordic leg curl semitendinosus hypertrophy MRI"]
+  }
+ ],
+ "skip_loci": [
+  {"slug":"shrug-trapezius-upper","reason":"Shrug=upper trapezius is consistent across the corpus and notes; no disagreement."},
+  {"slug":"forearm-grip-extensors","reason":"Little corpus evidence (fat grip note only); better as a low-effort check inside the rows/biceps locus."}
+ ]
+}

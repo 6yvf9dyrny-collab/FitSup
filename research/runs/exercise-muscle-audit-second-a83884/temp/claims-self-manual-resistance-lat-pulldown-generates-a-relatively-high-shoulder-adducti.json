@@ -1,0 +1,21 @@
+[
+ {
+  "claim": "Machine lat pulldown (75% 1RM) elicited greater LD EMG than towel self-resistance pulldown, which loaded posterior deltoid and triceps.",
+  "stance": "supports",
+  "stance_target": "LD is prime mover of machine pulldown",
+  "evidence_type": "empirical",
+  "scope_conditions": "",
+  "quoted_support": "Mean rectified EMG of LD was significantly greater during machine lat pulldown than SMRT lat pulldown",
+  "numbers": [
+   "n=11",
+   "~70% MVC moments"
+  ],
+  "entities": [
+   "Tanimoto 2025"
+  ],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "self-manual-resistance-lat-pulldown-generates-a-relatively-high-shoulder-adducti"
+ }
+]

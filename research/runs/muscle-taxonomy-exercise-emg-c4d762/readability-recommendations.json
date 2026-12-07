@@ -1,0 +1,244 @@
+{
+  "recommendations": [
+    {
+      "id": "rec-1",
+      "category": "break-paragraph",
+      "severity": "major",
+      "section": "## 6. Core: addome, obliqui, erettori spinali",
+      "current": "per isolarlo [[quantification-of-lumbar-stability-by-using-2-different-abdominal-activation-str]]. Gli erettori sono principali solo dove muovono la colonna",
+      "recommended": "per isolarlo [[quantification-of-lumbar-stability-by-using-2-different-abdominal-activation-str]].\n\nGli erettori sono principali solo dove muovono la colonna",
+      "rationale": "This paragraph runs to roughly 1,900 characters. Splitting it at the move from obliques and transverse abdominis to the erectors gives two paragraphs that each cover one topic."
+    },
+    {
+      "id": "rec-2",
+      "category": "break-paragraph",
+      "severity": "major",
+      "section": "## 5. Esercizi per gli arti inferiori: quadricipiti, femorali, glutei, adduttori, polpacci",
+      "current": "[[muscle-forces-and-fascicle-behavior-during-three-hamstring-exercises-van-hooren]]. La distribuzione della crescita",
+      "recommended": "[[muscle-forces-and-fascicle-behavior-during-three-hamstring-exercises-van-hooren]].\n\nLa distribuzione della crescita",
+      "rationale": "The hip-hinge paragraph in 5.2 is roughly 1,900 characters. Splitting it separates the conflicting evidence from the variability caveat and the classification decisions that follow."
+    },
+    {
+      "id": "rec-3",
+      "category": "break-paragraph",
+      "severity": "major",
+      "section": "## 3. Esercizi di spinta: petto, spalle, tricipiti",
+      "current": "resta moderato. La tirata al mento con cavo passa",
+      "recommended": "resta moderato.\n\nLa tirata al mento con cavo passa",
+      "rationale": "The deltoid paragraph in 3.2 is about 1,700 characters. Splitting it separates the EMG findings for the deltoid portions from the two reassignments (upright row and external rotation)."
+    },
+    {
+      "id": "rec-4",
+      "category": "break-paragraph",
+      "severity": "moderate",
+      "section": "## 4. Esercizi di tirata: dorsale, trapezio, romboidi, deltoide posteriore, bicipiti, avambracci",
+      "current": "[[comparison-of-different-rowing-exercises-trunk-muscle-activation-and-lumbar-spin]]. La regola è:",
+      "recommended": "[[comparison-of-different-rowing-exercises-trunk-muscle-activation-and-lumbar-spin]].\n\nLa regola è:",
+      "rationale": "This paragraph is about 1,500 characters. Starting a new paragraph at the bold elbow rule sets the rule apart from the evidence and moves it to the head of its paragraph."
+    },
+    {
+      "id": "rec-5",
+      "category": "break-paragraph",
+      "severity": "moderate",
+      "section": "## 3. Esercizi di spinta: petto, spalle, tricipiti",
+      "current": "da qui la riga discordante. In panca piana",
+      "recommended": "da qui la riga discordante.\n\nIn panca piana",
+      "rationale": "This paragraph covers three exercises in about 1,400 characters. Splitting it after the decline-bench verdict separates the decline discussion from the flat-bench and pullover material."
+    },
+    {
+      "id": "rec-6",
+      "category": "make-list",
+      "severity": "moderate",
+      "section": "## 2. Nomi italiani per l'utente e corrispondenze anatomiche",
+      "current": "Le regole sono quattro: nome da palestra solo se corrisponde a una struttura reale (Petto alto = fascio clavicolare); nessun nome per regioni che non sono unità funzionali, quindi niente «addome alto/basso», perché il retto si attiva in modo simile nelle due zone in tutti e sei gli esercizi studiati [[efetchfcgi-2]]. Niente anglicismi («lats», «delts») in lista; etichetta «enfasi» quando il sotto-muscolo è una preferenza e non un isolamento, come «Retto femorale (enfasi)» nella leg extension [[exercise-selection-differentially-influences-lower-body-regional-muscle-developm]], dove i vasti crescono comunque [[regional-and-muscle-specific-adaptations-in-knee-extensor-hypertrophy-using-flyw]]. Per i ruoli conviene il lessico di ExRx",
+      "recommended": "Le regole sono quattro:\n\n- **Nome da palestra solo se corrisponde a una struttura reale** (Petto alto = fascio clavicolare).\n- **Nessun nome per regioni che non sono unità funzionali**, quindi niente «addome alto/basso», perché il retto si attiva in modo simile nelle due zone in tutti e sei gli esercizi studiati [[efetchfcgi-2]].\n- **Niente anglicismi** («lats», «delts») in lista.\n- **Etichetta «enfasi»** quando il sotto-muscolo è una preferenza e non un isolamento, come «Retto femorale (enfasi)» nella leg extension [[exercise-selection-differentially-influences-lower-body-regional-muscle-developm]], dove i vasti crescono comunque [[regional-and-muscle-specific-adaptations-in-knee-extensor-hypertrophy-using-flyw]].\n\nPer i ruoli conviene il lessico di ExRx",
+      "rationale": "The prose announces four rules and then lists them with semicolons. A bulleted list makes each naming rule easy to find, and the word count stays the same."
+    },
+    {
+      "id": "rec-7",
+      "category": "make-list",
+      "severity": "moderate",
+      "section": "## 4. Esercizi di tirata: dorsale, trapezio, romboidi, deltoide posteriore, bicipiti, avambracci",
+      "current": "Gli esercizi scapolari hanno picchi più specifici: la scrollata per il trapezio alto [[surface-electromyographic-analysis-of-exercises-for-the-trapezius-and-serratus-a]], prone row, prone cobra ed esercizi proni o sul fianco per il basso [[selective-recruitment-of-the-lower-fibers-of-the-trapezius-muscle-pubmed]] [[rehabilitation-of-scapular-muscle-balance-ann-m-cools-vincent-dewitte-frederick]], il push-up plus per il dentato (fino al 123% MVIC, rapporto trapezio/dentato sotto 0,2) [[relative-balance-of-serratus-anterior-and-upper-trapezius-muscle-activity-during]]. Ma in otto varianti",
+      "recommended": "Gli esercizi scapolari hanno picchi più specifici:\n\n- **Trapezio alto:** la scrollata [[surface-electromyographic-analysis-of-exercises-for-the-trapezius-and-serratus-a]].\n- **Trapezio basso:** prone row, prone cobra ed esercizi proni o sul fianco [[selective-recruitment-of-the-lower-fibers-of-the-trapezius-muscle-pubmed]] [[rehabilitation-of-scapular-muscle-balance-ann-m-cools-vincent-dewitte-frederick]].\n- **Dentato:** il push-up plus (fino al 123% MVIC, rapporto trapezio/dentato sotto 0,2) [[relative-balance-of-serratus-anterior-and-upper-trapezius-muscle-activity-during]].\n\nMa in otto varianti",
+      "rationale": "This is a pairing of muscle portion to best exercise in three parts. A labelled list is easier to scan and saves about 4 words."
+    },
+    {
+      "id": "rec-8",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 3. Esercizi di spinta: petto, spalle, tricipiti",
+      "current": "[[full-terms-conditions-of-access-and-use-can-be-found-at]]; uno studio più vecchio",
+      "recommended": "[[full-terms-conditions-of-access-and-use-can-be-found-at]]. Uno studio più vecchio",
+      "rationale": "The decline-bench sentence holds three studies and is about 500 characters long. Splitting it after the first citation keeps the decision apart from the conflicting evidence."
+    },
+    {
+      "id": "rec-9",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 3. Esercizi di spinta: petto, spalle, tricipiti",
+      "current": "[[effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto]]; con l'HD-EMG",
+      "recommended": "[[effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto]]. Con l'HD-EMG",
+      "rationale": "The opening sentence of 3.1 chains three methods with semicolons. Splitting it after the first one breaks up an overlong sentence."
+    },
+    {
+      "id": "rec-10",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 3. Esercizi di spinta: petto, spalle, tricipiti",
+      "current": "(l'etichetta vale quindi per chi non è avanzato); oltre i 45° sale soprattutto il deltoide anteriore [[shoulder-muscle-activation-of-novice-and-resistance-trained-women-during-variati]]; dopo 12 settimane",
+      "recommended": "(l'etichetta vale quindi per chi non è avanzato). Oltre i 45° sale soprattutto il deltoide anteriore [[shoulder-muscle-activation-of-novice-and-resistance-trained-women-during-variati]]. Dopo 12 settimane",
+      "rationale": "One sentence joins three unrelated findings (elite athletes, angles above 45°, pec deck) with semicolons. Giving each finding its own sentence makes them easier to follow."
+    },
+    {
+      "id": "rec-11",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 4. Esercizi di tirata: dorsale, trapezio, romboidi, deltoide posteriore, bicipiti, avambracci",
+      "current": "della spalla (Lusk 2010 trova anzi meno dorsale con presa supina: la riga poggia su R1, non sulla parità EMG).",
+      "recommended": "della spalla. Lusk 2010 trova anzi meno dorsale con presa supina: la riga poggia su R1, non sulla parità EMG.",
+      "rationale": "A 100-character parenthetical containing its own colon makes the chin-up sentence hard to parse. Promoting it to a sentence of its own fixes that."
+    },
+    {
+      "id": "rec-12",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 4. Esercizi di tirata: dorsale, trapezio, romboidi, deltoide posteriore, bicipiti, avambracci",
+      "current": "[[high-density-surface-electromyography-excitation-of-prime-movers-in-the-narrow-v]]; retrarre volontariamente",
+      "recommended": "[[high-density-surface-electromyography-excitation-of-prime-movers-in-the-narrow-v]]. Retrarre volontariamente",
+      "rationale": "The opening sentence of 4.2 joins three separate studies with semicolons. Splitting after the first one breaks up a sentence of over 400 characters."
+    },
+    {
+      "id": "rec-13",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 5. Esercizi per gli arti inferiori: quadricipiti, femorali, glutei, adduttori, polpacci",
+      "current": "[[muscle-activation-during-various-hamstring-journal-of-strength-and-conditioning]], ma nello stacco a gambe tese",
+      "recommended": "[[muscle-activation-during-various-hamstring-journal-of-strength-and-conditioning]]. Ma nello stacco a gambe tese",
+      "rationale": "The first sentence of the hip-hinge paragraph lists five studies in roughly 900 characters. Breaking it at the turn to contrary evidence starts to make it manageable."
+    },
+    {
+      "id": "rec-14",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 5. Esercizi per gli arti inferiori: quadricipiti, femorali, glutei, adduttori, polpacci",
+      "current": "[[electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re]], e nel Nordic i picchi",
+      "recommended": "[[electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re]]. Nel Nordic i picchi",
+      "rationale": "This is the second split point in the same five-study sentence. With it, the Nordic force-model finding becomes its own sentence."
+    },
+    {
+      "id": "rec-15",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 5. Esercizi per gli arti inferiori: quadricipiti, femorali, glutei, adduttori, polpacci",
+      "current": "[[mri-based-regional-muscle-use-during-hamstring-strengthening-exercises-in-elite]]; nel Nordic l'HD-EMG dà il semitendinoso molto sopra il capo lungo (d = 1,06) [[regiondependent-hamstrings-activity-in-nordic-hamstring-exercise-and-stiffleg-de]]; il leg curl da seduti",
+      "recommended": "[[mri-based-regional-muscle-use-during-hamstring-strengthening-exercises-in-elite]]. Nel Nordic l'HD-EMG dà il semitendinoso molto sopra il capo lungo (d = 1,06) [[regiondependent-hamstrings-activity-in-nordic-hamstring-exercise-and-stiffleg-de]]. Il leg curl da seduti",
+      "rationale": "The knee-flexion sentence in 5.2 joins three studies with semicolons. Giving each study its own sentence keeps each statistic tied to its source."
+    },
+    {
+      "id": "rec-16",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 5. Esercizi per gli arti inferiori: quadricipiti, femorali, glutei, adduttori, polpacci",
+      "current": "[[full-article-the-effects-of-hip-flexion-angle-on-quadriceps-femoris-muscle-hyper]], e in soggetti allenati",
+      "recommended": "[[full-article-the-effects-of-hip-flexion-angle-on-quadriceps-femoris-muscle-hyper]]. In soggetti allenati",
+      "rationale": "The leg-extension sentence in 5.1 runs to about 550 characters across three studies. Splitting it before the trained-subjects finding shortens it."
+    },
+    {
+      "id": "rec-17",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 5. Esercizi per gli arti inferiori: quadricipiti, femorali, glutei, adduttori, polpacci",
+      "current": "vedono crescere i vasti; Kojic 2022",
+      "recommended": "vedono crescere i vasti. Kojic 2022",
+      "rationale": "Putting the Kojic caveat in its own sentence separates it from the evidence-level verdict for leg extension and squat."
+    },
+    {
+      "id": "rec-18",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 5. Esercizi per gli arti inferiori: quadricipiti, femorali, glutei, adduttori, polpacci",
+      "current": "[[barbell-hip-thrust-muscular-activation-and-performance-a-systematic-review-pmc]], ma l'RCT con RM su 34 soggetti",
+      "recommended": "[[barbell-hip-thrust-muscular-activation-and-performance-a-systematic-review-pmc]]. Ma l'RCT con RM su 34 soggetti",
+      "rationale": "Splitting here sets the EMG-versus-MRI contrast, the main point of 5.3, at the start of its own sentence."
+    },
+    {
+      "id": "rec-19",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 5. Esercizi per gli arti inferiori: quadricipiti, femorali, glutei, adduttori, polpacci",
+      "current": "è un esercizio di glutei: con schiena neutra",
+      "recommended": "è un esercizio di glutei. Con schiena neutra",
+      "rationale": "The deadlift definition sentence stacks a semicolon, a colon and a parenthetical. Splitting it after the two-definition contrast makes the biomechanical justification its own sentence."
+    },
+    {
+      "id": "rec-20",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 6. Core: addome, obliqui, erettori spinali",
+      "current": "[[efetchfcgi-2]]; roll-out e pike",
+      "recommended": "[[efetchfcgi-2]]. Roll-out e pike",
+      "rationale": "The opening sentence of section 6 joins the upper-versus-lower rectus finding to the roll-out ranking. Each deserves its own sentence."
+    },
+    {
+      "id": "rec-21",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 6. Core: addome, obliqui, erettori spinali",
+      "current": "[[quantitative-intramuscular-myoelectric-activity-of-lumbar-portions-of-psoas-and]], e il knee raise",
+      "recommended": "[[quantitative-intramuscular-myoelectric-activity-of-lumbar-portions-of-psoas-and]]. Il knee raise",
+      "rationale": "Splitting the psoas sentence before the knee-raise finding shortens a sentence of about 350 characters."
+    },
+    {
+      "id": "rec-22",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 6. Core: addome, obliqui, erettori spinali",
+      "current": "[[impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec]]: Hyperext e back extension",
+      "recommended": "[[impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec]]. Hyperext e back extension",
+      "rationale": "In the Roman-chair sentence, the classification verdict is attached to the two-study evidence by a colon. Giving the verdict its own sentence makes it stand out."
+    },
+    {
+      "id": "rec-23",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 3. Esercizi di spinta: petto, spalle, tricipiti",
+      "current": "[[effects-of-grip-variation-on-biceps-brachii-and-brachioradialis-electromyographi]]: restano discordanti, e nell",
+      "recommended": "[[effects-of-grip-variation-on-biceps-brachii-and-brachioradialis-electromyographi]]. Restano discordanti, e nell",
+      "rationale": "Separating the 'discordant' verdict from the eccentric-phase evidence breaks up a sentence of about 450 characters. (Section label correction: this sentence is in 4.3, under section 4.)"
+    },
+    {
+      "id": "rec-24",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 7. Dove l'evidenza è debole o discordante",
+      "current": "come brachiale e trasverso, e una coppia di elettrodi campiona poco",
+      "recommended": "come brachiale e trasverso. Una coppia di elettrodi, inoltre, campiona poco",
+      "rationale": "The cross-talk sentence joins two separate EMG limitations and is about 380 characters long. Splitting it gives each limitation its own sentence, with no change in word count."
+    },
+    {
+      "id": "rec-25",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 7. Dove l'evidenza è debole o discordante",
+      "current": "per poche settimane; l'esperienza cambia i risultati",
+      "recommended": "per poche settimane. L'esperienza cambia i risultati",
+      "rationale": "The opening sentence of 7.3 chains three unrelated limitations with semicolons. Splitting it after the sample-profile limitation shortens it."
+    }
+  ],
+  "summary": {
+    "total_recommendations": 25,
+    "by_category": {
+      "merge-paragraphs": 0,
+      "break-paragraph": 5,
+      "make-list": 2,
+      "make-table": 0,
+      "bold-keyterms": 0,
+      "split-sentence": 18,
+      "remove-hr": 0,
+      "add-whitespace": 0
+    },
+    "highest_severity": "major",
+    "expected_net_char_delta": 90
+  }
+}

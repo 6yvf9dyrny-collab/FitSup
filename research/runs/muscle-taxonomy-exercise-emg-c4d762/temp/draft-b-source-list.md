@@ -1,0 +1,55 @@
+# Draft B — must_read_note_ids (n=50)
+Angle: Steelman-contrarian: sostiene seriamente che la granularità richiesta (capi, fasci, porzioni) è in gran parte non dimostrabile con l'EMG di superficie, e che un'app dovrebbe mostrare meno dettaglio; esamina limiti dell'EMG, cross-talk, normalizzazione, studi di crescita discordanti.
+
+- interim-report-hinge-squat-primary-mover: Interim report — hinge-squat-primary-mover
+- interim-report-upper-limb-regional-claims: Interim report — upper-limb-regional-claims
+- interim-report-trunk-core-evidence: Interim report — trunk-core-evidence
+- interim-report-lower-limb-regional-limits: Interim report — lower-limb-regional-limits
+- interim-report-back-scapular-muscles: Interim report — back-scapular-muscles
+- interim-report-emg-vs-hypertrophy-evidence-hierarchy: Interim report — emg-vs-hypertrophy-evidence-hierarchy
+- medial-and-lateral-gastrocnemius-activation-journal-of-strength-and-conditioning: Medial and Lateral Gastrocnemius Activation... : Journal of Strength and Conditioning Rese
+- vastus-lateralis-and-vastus-intermedius-as-predictors-of-quadriceps-femoris-musc: Vastus Lateralis and Vastus Intermedius as Predictors of Quadriceps Femoris Muscle Hypertr
+- squats-are-secretly-an-adductor-exercise-stronger-by-science: Squats Are Secretly an Adductor Exercise • Stronger by Science
+- biceps-brachii-and-brachioradialis-excitation-in-biceps-curl-exercise-differen-2: Biceps Brachii and Brachioradialis Excitation in Biceps Curl Exercise: Different Handgrips
+- non-uniform-excitation-of-pectoralis-major-induced-by-changes-in-bench-press-inc: Non-uniform excitation of pectoralis major induced by changes in bench press inclination l
+- regiondependent-hamstrings-activity-in-nordic-hamstring-exercise-and-stiffleg-de: Region‐dependent hamstrings activity in Nordic hamstring exercise and stiff‐leg deadlift d
+- biceps-femoris-activation-during-hamstring-strength-exercises-a-systematic-revie: Biceps Femoris Activation during Hamstring Strength Exercises: A Systematic Review
+- muscle-forces-and-fascicle-behavior-during-three-hamstring-exercises-van-hooren: Muscle forces and fascicle behavior during three hamstring exercises - Van Hooren - 2022 -
+- electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re: Electromyographic activity in deadlift exercise and its variants. A systematic review | PL
+- electromyographic-comparison-of-barbell-deadlift-journal-of-strength-and-conditi: Electromyographic Comparison of Barbell Deadlift,... : Journal of Strength and Conditionin
+- variations-in-muscle-activation-levels-during-traditional-latissimus-dorsi-weigh: Variations in muscle activation levels during traditional latissimus dorsi weight training
+- surface-electromyographic-activation-patterns-and-journal-of-strength-and-condit: Surface Electromyographic Activation Patterns and... : Journal of Strength and Conditionin
+- electromyographic-analysis-of-back-muscle-activation-during-lat-pulldown-exercis: Electromyographic Analysis of Back Muscle Activation During Lat Pulldown Exercise: Effects
+- barbell-hip-thrust-muscular-activation-and-performance-a-systematic-review-pmc: Barbell Hip Thrust, Muscular Activation and Performance: A Systematic Review - PMC
+- frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper: Frontiers | Hip thrust and back squat training elicit similar gluteus muscle hypertrophy a
+- comparison-between-back-squat-romanian-deadlift-journal-of-strength-and-conditio: Comparison Between Back Squat, Romanian Deadlift,... : Journal of Strength and Conditionin
+- gluteus-maximus-activation-during-common-strength-and-hypertrophy-exercises-a-sy: Gluteus Maximus Activation during Common Strength and Hypertrophy Exercises: A Systematic 
+- rehabilitation-of-scapular-muscle-balance-ann-m-cools-vincent-dewitte-frederick: Rehabilitation of Scapular Muscle Balance - Ann M. Cools, Vincent Dewitte, Frederick Lansz
+- surface-emg-during-the-push-up-plus-exercise-on-a-stable-support-or-swiss-ball-s: Surface EMG during the Push-up plus Exercise on a Stable Support or Swiss          Ball: S
+- conscious-correction-of-scapular-orientation-in-overhead-athletes-performing-sel: Conscious Correction of Scapular Orientation in Overhead Athletes Performing Selected Shou
+- nonuniform-excitation-of-the-pectoralis-major-muscle-during-flat-and-inclined-be: Non‐uniform excitation of the pectoralis major muscle during flat and inclined bench press
+- selective-recruitment-of-the-lower-fibers-of-the-trapezius-muscle-pubmed: Selective recruitment of the lower fibers of the trapezius muscle - PubMed
+- influence-of-bench-angle-on-upper-extremity-muscular-activation-during-bench-pre: Influence of bench angle on upper extremity muscular activation during bench press exercis
+- distinct-activation-patterns-of-the-clavicular-and-sternal-regions-of-the-pector: Distinct activation patterns of the clavicular and sternal regions of the pectoralis major
+- frontiers-comparison-of-joint-and-muscle-biomechanics-in-maximal-flywheel-squat: Frontiers | Comparison of Joint and Muscle Biomechanics in Maximal Flywheel Squat and Leg 
+- the-activation-of-gluteal-thigh-and-lower-back-muscles-in-different-squat-variat: The Activation of Gluteal, Thigh, and Lower Back Muscles in Different Squat Variations Per
+- longing-for-a-longitudinal-proxy-acutely-measured-surface-emg-amplitude-is-not-a: Longing for a Longitudinal Proxy: Acutely Measured Surface EMG Amplitude is not a Validate
+- interpreting-signal-amplitudes-in-surface-electromyography-studies-in-sport-an-2: Interpreting Signal Amplitudes in Surface Electromyography Studies in Sport and Rehabilita
+- does-squat-depth-matter-for-growth-stronger-by-science: Does squat depth matter for growth? • Stronger by Science
+- beyond-exercise-labels-a-critical-review-of-constraint-and-phase-dependent-biome: Beyond Exercise Labels: A Critical Review of Constraint- and Phase-Dependent Biomechanics 
+- an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-c: An Electromyographic Analysis of Lateral Raise Variations and Frontal Raise in Competitive
+- different-shoulder-exercises-affect-the-activation-of-deltoid-portions-in-resist: Different Shoulder Exercises Affect the Activation of Deltoid Portions in Resistance-Train
+- high-density-surface-electromyography-excitation-in-front-vs-back-overhead-press: High-Density Surface Electromyography Excitation in Front 
+vs. Back Overhead Press Prime M
+- the-effects-of-handgrip-and-range-of-motion-variations-on-muscle-activity-in-dif: The effects of handgrip and range of motion variations on muscle activity in different del
+- an-electromyographic-analysis-of-commercial-and-common-abdominal-exercises-impli: An electromyographic analysis of commercial and common abdominal exercises: implications f
+- efetchfcgi: efetch.fcgi
+- biceps-brachii-and-brachioradialis-excitation-in-biceps-curl-exercise-different: Biceps Brachii and Brachioradialis Excitation in Biceps Curl Exercise: Different Handgrips
+- muscle-activity-of-bulgarian-squat-effects-of-additional-vibration-suspension-an: Muscle activity of Bulgarian squat. Effects of additional vibration, suspension and unstab
+- frontiers-triceps-surae-muscle-hypertrophy-is-greater-after-standing-versus-seat: Frontiers | Triceps surae muscle hypertrophy is greater after standing versus seated calf-
+- exercise-selection-differentially-influences-lower-body-regional-muscle-developm: Exercise Selection Differentially Influences Lower Body Regional Muscle Development | Jour
+- automated-analysis-of-pectoralis-major-thickness-in-pec-fly-exercises-evolving-f: Automated analysis of pectoralis major thickness in pec-fly exercises: evolving from manua
+- regional-hypertrophy-the-effect-of-exercises-at-long-and-short-muscle-lengths-in: Regional Hypertrophy: The Effect of Exercises at Long 
+and Short Muscle Lengths in Recreat
+- frontiers-the-effects-of-shoulder-extension-angle-on-elbow-flexor-hypertrophy-in: Frontiers | The effects of shoulder extension angle on elbow flexor hypertrophy in the cab
+- full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex: Full article: Exercise-specific preferential hypertrophy of individual elbow flexor muscle

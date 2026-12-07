@@ -1,0 +1,26 @@
+[
+ {
+  "claim": "Fat grips lowered 1RM by 41.1% (deadlift), 30.0% (bent-over row), 23.7% (upright row), 5.4% (curl) and raised forearm/trapezius/medial deltoid EMG while lowering biceps/triceps.",
+  "stance": "neutral",
+  "stance_target": "grip thickness effect",
+  "evidence_type": "empirical",
+  "scope_conditions": "15 trained men, acute",
+  "quoted_support": "Electromyography muscle activity was significantly increased in the forearm and shoulder muscles, but significantly decreased in the upper arm muscles with the use of FG during deadlift, bent-over row, and pull-ups.",
+  "numbers": [
+   "-41.1%",
+   "-30.0%",
+   "-23.7%",
+   "-5.4%",
+   "11.1 vs 3.4 pull-ups"
+  ],
+  "entities": [
+   "Fat Gripz",
+   "trapezius",
+   "biceps brachii"
+  ],
+  "time_period": "2021",
+  "region": "USA",
+  "confidence": "medium",
+  "source_note_id": "impact-of-fat-grip-attachments-on-muscular-journal-of-strength-and-conditioning"
+ }
+]

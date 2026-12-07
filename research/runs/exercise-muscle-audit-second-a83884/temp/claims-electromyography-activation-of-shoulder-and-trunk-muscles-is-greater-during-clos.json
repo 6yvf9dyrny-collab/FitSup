@@ -1,0 +1,24 @@
+[
+ {
+  "claim": "Closed-chain upper-limb exercises (push-up, chin-up, inverted row, dips) gave higher infraspinatus, lower trapezius, erector spinae and external oblique activation than matched open-chain exercises.",
+  "stance": "neutral",
+  "stance_target": "scapular muscle recruitment by exercise",
+  "evidence_type": "empirical",
+  "scope_conditions": "22 adults, 5RM, MVIC-normalized sEMG",
+  "quoted_support": "The INF, LT, ES, and EO had greater activation during both concentric (p = 0.03) and eccentric (p < 0.01) phases of CC versus OC exercises.",
+  "numbers": [
+   "n=22",
+   "LT concentric CC 94.2 vs OC 64.0"
+  ],
+  "entities": [
+   "lower trapezius",
+   "middle trapezius",
+   "serratus anterior",
+   "infraspinatus"
+  ],
+  "time_period": "2019",
+  "region": "USA",
+  "confidence": "high",
+  "source_note_id": "electromyography-activation-of-shoulder-and-trunk-muscles-is-greater-during-clos"
+ }
+]

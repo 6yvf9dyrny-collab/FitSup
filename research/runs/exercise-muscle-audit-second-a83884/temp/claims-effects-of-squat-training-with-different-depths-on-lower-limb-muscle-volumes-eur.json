@@ -1,0 +1,21 @@
+[
+ {
+  "claim": "Squat training grows vasti-dominated knee extensors, glute max and adductors, but not rectus femoris or hamstrings (MRI); full squat gives more glute max/adductor growth.",
+  "stance": "supports",
+  "stance_target": "squat secondaries: glute max, adductor magnus; RF and hamstrings not trained",
+  "evidence_type": "empirical",
+  "scope_conditions": "",
+  "quoted_support": "whereas that of rectus femoris and hamstring muscles did not change in either group. The volumes of adductor and gluteus maximus muscles significantly increased in FST (6.2 ± 2.6% and 6.7 ± 3.5%) and HST (2.7 ± 3.1% and 2.2 ± 2.6%).",
+  "numbers": [
+   "n=17",
+   "+4.9% FST",
+   "+4.6% HST",
+   "10 wk"
+  ],
+  "entities": [],
+  "time_period": "",
+  "region": "",
+  "confidence": "high",
+  "source_note_id": "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur"
+ }
+]

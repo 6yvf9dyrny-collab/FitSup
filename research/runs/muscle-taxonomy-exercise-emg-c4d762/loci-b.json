@@ -1,0 +1,75 @@
+{
+ "analyst_id": "b",
+ "loci": [
+  {
+   "name": "emg-amplitude-vs-regional-hypertrophy-decision-rule",
+   "flavor": "dialectical",
+   "one_line": "Quale gerarchia di evidenza usare per assegnare 'sotto-muscolo piu coinvolto' quando sEMG acuta e ipertrofia regionale (MRI/US) divergono (glutei hip thrust vs squat, pettorale clavicolare, quadricipite)?",
+   "rationale": "Le revisioni sEMG su hip thrust/glutei (barbell-hip-thrust-...-pmc, gluteus-maximus-activation-during-common-...) sostengono hip thrust > squat; l'RCT MRI (frontiers-hip-thrust-and-back-squat-...) trova ipertrofia simile e due review metodologiche (longing-for-a-longitudinal-proxy..., interpreting-signal-amplitudes...) negano che l'ampiezza acuta predica la crescita. Serve una regola esplicita e riproducibile per i 250 esercizi, con livelli di confidenza.",
+   "corpus_evidence": ["barbell-hip-thrust-muscular-activation-and-performance-a-systematic-review-pmc","gluteus-maximus-activation-during-common-strength-and-hypertrophy-exercises-a-sy","frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper","longing-for-a-longitudinal-proxy-acutely-measured-surface-emg-amplitude-is-not-a","interpreting-signal-amplitudes-in-surface-electromyography-studies-in-sport-an-2","beyond-exercise-labels-a-critical-review-of-constraint-and-phase-dependent-biome","frontiers-the-impact-of-resistance-training-on-gluteus-maximus-hypertrophy-a-sys"],
+   "opposing_positions": [
+    {"position": "L'ampiezza sEMG normalizzata e un indicatore pratico valido per scegliere esercizi per muscolo/regione", "sources": ["barbell-hip-thrust-muscular-activation-and-performance-a-systematic-review-pmc","gluteus-maximus-activation-during-common-strength-and-hypertrophy-exercises-a-sy","effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto"]},
+    {"position": "L'sEMG acuta non e un proxy longitudinale; contano MRI/US e lunghezza muscolare", "sources": ["longing-for-a-longitudinal-proxy-acutely-measured-surface-emg-amplitude-is-not-a","interpreting-signal-amplitudes-in-surface-electromyography-studies-in-sport-an-2","frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper"]}
+   ],
+   "suggested_starting_urls": [],
+   "suggested_searches": ["surface EMG amplitude predicts hypertrophy critique","hip thrust vs squat gluteus maximus MRI hypertrophy randomized","gluteus maximus upper lower regions EMG hip extension exercises","muscle length stretch-mediated hypertrophy regional training"]
+  },
+  {
+   "name": "hinge-squat-primary-mover-definition",
+   "flavor": "dialectical",
+   "one_line": "Muscolo principale di stacco, RDL, squat (profondita) e leg press: glutei, femorali, erettori, quadricipite o adduttore magno? Come gestire la definizione 'prime mover vs stabilizzatore'?",
+   "rationale": "La review sullo stacco (electromyographic-activity-in-deadlift-...) mostra erettori/quadricipite con EMG piu alto, mentre ExRx e la review sui glutei danno il grande gluteo come target; Stronger by Science sostiene che lo squat sia un esercizio di adduttori e squat depth studies (effects-of-squat-training-with-different-depths..., does-squat-depth-matter...) danno risultati su glutei/quadricipite. La definizione di 'principale' e in parte convenzionale e influenza decine di esercizi.",
+   "corpus_evidence": ["electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re","electromyographic-comparison-of-barbell-deadlift-journal-of-strength-and-conditi","exrxnet-muscle-directory","squats-are-secretly-an-adductor-exercise-stronger-by-science","hip-adductor-muscle-forces-during-strength-medicine-science-in-sports-exercise","effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur","does-squat-depth-matter-for-growth-stronger-by-science","comparison-between-back-squat-romanian-deadlift-journal-of-strength-and-conditio","does-back-squat-exercise-lead-to-regional-hypertrophy-among-quadriceps-femoris-m"],
+   "opposing_positions": [
+    {"position": "Stacco/squat: erettori, quadricipite e adduttore magno mostrano il maggior carico/attivazione; i glutei non sono necessariamente il motore principale", "sources": ["electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re","squats-are-secretly-an-adductor-exercise-stronger-by-science","hip-adductor-muscle-forces-during-strength-medicine-science-in-sports-exercise"]},
+    {"position": "Convenzione/tassonomia: grande gluteo e quadricipite come target, altri come sinergisti", "sources": ["exrxnet-muscle-directory","gluteus-maximus-activation-during-common-strength-and-hypertrophy-exercises-a-sy"]}
+   ],
+   "suggested_starting_urls": ["https://www.strongerbyscience.com/squats-adductors/"],
+   "suggested_searches":["adductor magnus squat hip extensor moment arm","leg press gluteus maximus EMG depth","Romanian deadlift vs conventional deadlift hamstring glute EMG MRI","hip extension moment contribution gluteus maximus adductor magnus hamstrings squat musculoskeletal model"]
+  },
+  {
+   "name": "upper-body-regional-claims-pec-biceps-triceps-delt",
+   "flavor": "dialectical",
+   "one_line": "Quali attribuzioni regionali nella parte alta (pettorale clavicolare, capo lungo/breve del bicipite, capo lungo del tricipite, deltoide posteriore/laterale, brachioradiale) reggono con evidenza di ipertrofia e quali sono solo EMG debole?",
+   "rationale": "Pettorale: incline cresce piu l'alto pettorale (fdnb1158, non-uniform-excitation...) ma pec deck cresce uguale (pectoralis-clavicular-and-sternocostal-thicknesses...) e negli atleti d'elite nessuna differenza (the-effects-of-bench-press-variations...). Bicipite: incline vs preacher (regional-hypertrophy-the-effect-of-exercises-at-long-and-short...) contro comparison-between-shoulder-flexed-and-extended...; nessuno misura i capi separatamente. Tricipite: overhead cresce di piu (triceps-brachii-hypertrophy-is-substantially-greater-after-elbow-ext...). Brachioradiale: segnali opposti su presa supina (strategies-for-muscle-activation... vs biceps-brachii-and-brachioradialis-excitation...). Deltoide posteriore: rear raise vs medio (the-effects-of-handgrip-and-range-of-motion...).",
+   "corpus_evidence": ["fdnb1158","non-uniform-excitation-of-pectoralis-major-induced-by-changes-in-bench-press-inc","pectoralis-clavicular-and-sternocostal-thicknesses-increase-similarly-in-respons","the-effects-of-bench-press-variations-in-competitive-athletes-on-muscle-activity","regional-hypertrophy-the-effect-of-exercises-at-long-and-short-muscle-lengths-in","comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-resis","full-article-triceps-brachii-hypertrophy-is-substantially-greater-after-elbow-ex","strategies-for-muscle-activation-during-isometric-torque-generation-at-the-human","biceps-brachii-and-brachioradialis-excitation-in-biceps-curl-exercise-different","the-effects-of-handgrip-and-range-of-motion-variations-on-muscle-activity-in-dif","electromyographic-analysis-of-the-rotator-cuff-and-deltoid-musculature-during-co"],
+   "opposing_positions": [
+    {"position": "Variazioni (inclinazione, lunghezza muscolare, posizione della spalla, presa) spostano la crescita/attivazione regionale", "sources": ["fdnb1158","non-uniform-excitation-of-pectoralis-major-induced-by-changes-in-bench-press-inc","regional-hypertrophy-the-effect-of-exercises-at-long-and-short-muscle-lengths-in","full-article-triceps-brachii-hypertrophy-is-substantially-greater-after-elbow-ex"]},
+    {"position": "La specificita regionale e minima o non dimostrata (pec deck, atleti elite, preacher vs Bayesian)", "sources": ["pectoralis-clavicular-and-sternocostal-thicknesses-increase-similarly-in-respons","the-effects-of-bench-press-variations-in-competitive-athletes-on-muscle-activity","comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-resis","placing-greater-torque-at-shorter-or-longer-muscle-lengths-effects-of-cable-vs-b"]}
+   ],
+   "suggested_starting_urls": [],
+   "suggested_searches":["incline vs flat bench press upper pectoralis hypertrophy ultrasound","triceps long head overhead extension hypertrophy MRI","biceps long head short head regional hypertrophy","posterior deltoid reverse fly EMG fine-wire","brachialis brachioradialis hammer curl EMG hypertrophy"]
+  },
+  {
+   "name": "back-scapular-lat-trap-rhomboid-serratus",
+   "flavor": "convergent",
+   "one_line": "Quale evidenza esiste per distinguere dorsale, trapezio sup/medio/inf, romboidi, dentato anteriore e grande rotondo in trazioni, rematori, pulldown, pullover, shrug e face pull?",
+   "rationale": "Il corpus ha molti EMG su lat pulldown e dorsale (electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan, variations-in-muscle-activation-levels-during-traditional-latissimus...) e su trapezio/dentato in contesto riabilitativo (surface-electromyographic-analysis-of-exercises-for-the-trapezius-and-serratus-a, selective-recruitment-of-the-lower-fibers-of-the-trapezius, relative-balance-of-serratus-anterior...), ma quasi nulla su romboidi e grande rotondo, nessuna ipertrofia regionale, e il pullover e classificato in modo contrastante (comparison-of-electromyographic-activity-during-barbell-pullover... vs ExRx). Le attribuzioni di romboidi/trapezio medio per rematori sono quindi in gran parte inferenze.",
+   "corpus_evidence": ["electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan","variations-in-muscle-activation-levels-during-traditional-latissimus-dorsi-weigh","comparison-of-electromyographic-activity-during-barbell-pullover-and-straight-ar","surface-electromyographic-analysis-of-exercises-for-the-trapezius-and-serratus-a","selective-recruitment-of-the-lower-fibers-of-the-trapezius-muscle-pubmed","relative-balance-of-serratus-anterior-and-upper-trapezius-muscle-activity-during","kinetic-chain-influences-on-upper-and-lower-trapezius-muscle-activation-during-e","the-effect-of-the-weight-and-type-of-equipment-on-shoulder-and-back-muscle-activ","comparison-of-different-rowing-exercises-trunk-muscle-activation-and-lumbar-spin"],
+   "suggested_starting_urls": [],
+   "suggested_searches":["rhomboid EMG rowing exercises","middle trapezius EMG seated row chest-supported row","teres major latissimus pull-up EMG","lat pulldown grip width EMG systematic review","face pull rear deltoid lower trapezius EMG","shrug upper trapezius EMG"]
+  },
+  {
+   "name": "trunk-core-erectors-abdominals-evidence",
+   "flavor": "convergent",
+   "one_line": "Che evidenza sostiene le attribuzioni su retto addominale (sup/inf), obliqui, trasverso ed erettori spinali (vs multifido/quadrato dei lombi) per crunch, plank, leg raise, back extension, rotazioni?",
+   "rationale": "Il corpus ha EMG addominali (electromyographic-analysis-of-traditional-and-nontraditional-abdominal-exercises, an-electromyographic-analysis-of-commercial-and-common-abdominal-exercises-impli) e lombari (electromyographic-analysis-of-the-lumbar-extensor-muscles-during-dynamic-exercis, single-leg-roman-chair-hold-...), ma il retto 'superiore/inferiore' e la separazione trasverso/obliqui sono spesso non risolvibili con sEMG; e assente ipertrofia longitudinale. Serve stabilire cosa possa davvero essere dichiarato per i ~20-30 esercizi core.",
+   "corpus_evidence": ["electromyographic-analysis-of-traditional-and-nontraditional-abdominal-exercises","an-electromyographic-analysis-of-commercial-and-common-abdominal-exercises-impli","electromyographic-analysis-of-the-lumbar-extensor-muscles-during-dynamic-exercis","single-leg-roman-chair-hold-is-more-effective-journal-of-strength-and-conditioni","erector-spinae-muscles-wikipedia","comparison-of-different-strongman-events-trunk-muscle-activation-and-lumbar-spin"],
+   "suggested_starting_urls": [],
+   "suggested_searches":["upper vs lower rectus abdominis activation myth EMG","transversus abdominis surface EMG validity fine-wire","hanging leg raise rectus abdominis obliques EMG","back extension erector spinae gluteus hamstrings EMG","ab wheel rollout EMG"]
+  },
+  {
+   "name": "lower-leg-quad-hamstring-calf-regional-limits",
+   "flavor": "convergent",
+   "one_line": "Quali capi del quadricipite (retto femorale vs vasti), femorali (ST/BF capo lungo vs breve) e polpacci (gastrocnemio vs soleo) possono essere assegnati con confidenza ai singoli esercizi (leg extension, leg curl seduto/sdraiato, stacco rumeno, calf standing/seated)?",
+   "rationale": "Femorali: convergenza multi-metodo (mri-based-regional-muscle-use-..., regiondependent-hamstrings-activity-..., nonuniform-changes-in-mri...) ma variabilita individuale (individual-distribution-of-muscle-hypertrophy-among-hamstring-muscle-heads...). Quadricipite: inhomogeneous-quadriceps-femoris-hypertrophy e the-effects-of-hip-flexion-angle... mostrano crescita regionale (retto femorale nella leg extension) ma pochi esercizi coperti. Polpacci: gastrocnemio si, soleo seduto non dimostrato (introduction, influence-of-knee-flexion-angle-and-age-on...). Va definito il livello di confidenza per ogni attribuzione.",
+   "corpus_evidence": ["mri-based-regional-muscle-use-during-hamstring-strengthening-exercises-in-elite","regiondependent-hamstrings-activity-in-nordic-hamstring-exercise-and-stiffleg-de","nonuniform-changes-in-mri-measurements-of-the-thigh-muscles-after-two-hamstring","individual-distribution-of-muscle-hypertrophy-among-hamstring-muscle-heads-addin","inhomogeneous-quadriceps-femoris-hypertrophy-in-medicine-science-in-sports-exerc","full-article-the-effects-of-hip-flexion-angle-on-quadriceps-femoris-muscle-hyper","singlejoint-eccentric-knee-extension-training-preferentially-trains-the-rectus-f","influence-of-knee-flexion-angle-and-age-on-journal-of-strength-and-conditioning","introduction"],
+   "suggested_starting_urls": [],
+   "suggested_searches":["seated vs standing calf raise soleus gastrocnemius hypertrophy","seated leg curl vs lying leg curl hypertrophy hamstrings","leg extension rectus femoris vastus lateralis hypertrophy regional","hack squat leg press quadriceps regional EMG"]
+  }
+ ],
+ "skip_loci": [
+  {"slug":"gluteus-medius-minimus","reason":"Coperto dai note gluteal-muscle-activation-during-common-therapeutic-exercises e activation-levels-of-gluteus-medius...; poche risposte attese da una indagine di profondita, assorbito nel locus 1."},
+  {"slug":"forearm-flexors-extensors","reason":"Corpus ha solo effects-of-forearm-rotation-on-wrist-flexor-and-extensor...; pochi esercizi nel database, basso impatto."}
+ ]
+}

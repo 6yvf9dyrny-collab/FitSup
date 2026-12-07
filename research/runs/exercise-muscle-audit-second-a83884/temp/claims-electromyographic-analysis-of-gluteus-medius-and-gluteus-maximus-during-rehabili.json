@@ -1,0 +1,26 @@
+[
+ {
+  "claim": "Gmed %MVIC: side plank abduction (bottom leg) 103%, top leg 89%, single-limb squat 82%, clamshell progression 4 77%, front plank with hip extension 75%; Gmax: front plank hip extension 106%, gluteal squeeze 81%.",
+  "evidence_type": "empirical",
+  "quoted_support": "side plank abduction with dominant leg on bottom (103%MVIC), side plank abduction with dominant leg on top (89%MVIC), single limb squat (82%MVIC), clamshell (hip clam) progression 4 (77%MVIC)",
+  "numbers": [
+   "n=26 enrolled, 24 analyzed",
+   "18 exercises",
+   "103%",
+   "89%",
+   "82%",
+   "77%",
+   "75%",
+   "106%",
+   "81%"
+  ],
+  "confidence": "medium",
+  "scope_conditions": "bodyweight rehab exercises, sEMG, healthy adults",
+  "source_note_id": "electromyographic-analysis-of-gluteus-medius-and-gluteus-maximus-during-rehabili",
+  "stance": "supports",
+  "stance_target": "muscle attribution",
+  "entities": [],
+  "time_period": "",
+  "region": ""
+ }
+]

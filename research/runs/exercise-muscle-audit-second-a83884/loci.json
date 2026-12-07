@@ -1,0 +1,119 @@
+{
+ "loci": [
+  {
+   "name": "leg-compounds-vasti-rf-glutes-adductors-hamstrings",
+   "one_line": "Squat, leg press, affondi, step-up, sissy/Spanish squat, leg extension: quali muscoli e capi sono principali/secondari secondo crescita misurata vs EMG (vasti vs retto femorale; grande gluteo e grande adduttore; femorali da togliere?)",
+   "flavor": "dialectical",
+   "importance": 10,
+   "uncertainty": 6,
+   "disagreement": 8,
+   "decision_impact": 10,
+   "source_budget": 10,
+   "merged_from": [
+    "a:squat-leglpress-gluteus-adductor-hamstring-secondaries",
+    "a:rectus-femoris-vs-vasti-and-sissy-leg-extension-hip-angle",
+    "b:emg-vs-growth-sublabel-defensibility (lower half)"
+   ],
+   "composite_score": 34,
+   "rationale": "Merged from analysts' loci; covers DB rows of these families; see contradiction-graph clusters."
+  },
+  {
+   "name": "posterior-chain-hamstring-heads-and-hinge-primaries",
+   "one_line": "Leg curl seduto/sdraiato, Nordic, RDL, good morning, stacchi, iperestensioni, pull-through, swing: capo dei femorali e muscolo principale (glutei vs femorali vs erettori)",
+   "flavor": "dialectical",
+   "importance": 9,
+   "uncertainty": 7,
+   "disagreement": 7,
+   "decision_impact": 9,
+   "source_budget": 8,
+   "merged_from": [
+    "a:hamstring-heads-curl-nordic-hinge-swing",
+    "a:hip-extension-primary-glutes-vs-hamstrings-vs-erectors"
+   ],
+   "composite_score": 32,
+   "rationale": "Merged from analysts' loci; covers DB rows of these families; see contradiction-graph clusters."
+  },
+  {
+   "name": "pec-regional-and-pullover",
+   "one_line": "Panca inclinata/declinata, croci, dips, pullover: petto alto/basso difendibile? pullover è petto o dorsale?",
+   "flavor": "dialectical",
+   "importance": 8,
+   "uncertainty": 7,
+   "disagreement": 7,
+   "decision_impact": 7,
+   "source_budget": 6,
+   "merged_from": [
+    "b:pec-regional-incline-decline-fly",
+    "b:pullover-and-straight-arm-pulldown"
+   ],
+   "composite_score": 29,
+   "rationale": "Merged from analysts' loci; covers DB rows of these families; see contradiction-graph clusters."
+  },
+  {
+   "name": "back-and-shoulders-rows-pulldowns-deltoid-heads",
+   "one_line": "Rematori (dorsale vs trapezio medio/romboidi), lat machine e trazioni, alzate frontali/laterali/posteriori, lento avanti/dietro: muscolo e capo principali",
+   "flavor": "dialectical",
+   "importance": 8,
+   "uncertainty": 6,
+   "disagreement": 6,
+   "decision_impact": 7,
+   "source_budget": 6,
+   "merged_from": [
+    "b:rows-lat-vs-midtrap-prime",
+    "b:deltoid-heads-raises-and-overhead-press"
+   ],
+   "composite_score": 27,
+   "rationale": "Merged from analysts' loci; covers DB rows of these families; see contradiction-graph clusters."
+  },
+  {
+   "name": "arms-elbow-flexors-and-triceps-heads",
+   "one_line": "Curl (bicipite vs brachiale/brachioradiale per variante), estensioni sopra la testa vs pushdown (capo lungo del tricipite)",
+   "flavor": "dialectical",
+   "importance": 7,
+   "uncertainty": 6,
+   "disagreement": 6,
+   "decision_impact": 6,
+   "source_budget": 5,
+   "merged_from": [
+    "b:elbow-flexor-regional-and-brachialis-secondary",
+    "b:triceps-heads-overhead-and-pressing"
+   ],
+   "composite_score": 25,
+   "rationale": "Merged from analysts' loci; covers DB rows of these families; see contradiction-graph clusters."
+  },
+  {
+   "name": "calves-adductors-trunk-and-ambiguous-names",
+   "one_line": "Calf in piedi vs seduto (gastrocnemio/soleo), adduttori (macchina, Copenhagen), tronco (plank, Pallof, carry, crunch) e nomi ambigui nel DB",
+   "flavor": "synthesis",
+   "importance": 7,
+   "uncertainty": 5,
+   "disagreement": 3,
+   "decision_impact": 6,
+   "source_budget": 5,
+   "merged_from": [
+    "a:calf-standing-vs-seated-and-adductor-copenhagen",
+    "a:trunk-core-prime-mover-and-ambiguous-names"
+   ],
+   "composite_score": 21,
+   "rationale": "Merged from analysts' loci; covers DB rows of these families; see contradiction-graph clusters."
+  }
+ ],
+ "skip_loci": [
+  {
+   "slug": "upper-body-regional-pec-and-pullover",
+   "reason": "Outside analyst a emphasis (lower body/trunk); analyst b likely covers."
+  },
+  {
+   "slug": "crunch-upper-vs-lower-rectus",
+   "reason": "Already answered by electromyographic-comparison-of-a-variety-of-abdominal-exercises (upper=lower within error); folded into the trunk locus."
+  },
+  {
+   "slug": "shrug-trapezius-upper",
+   "reason": "Shrug=upper trapezius is consistent across the corpus and notes; no disagreement."
+  },
+  {
+   "slug": "forearm-grip-extensors",
+   "reason": "Little corpus evidence (fat grip note only); better as a low-effort check inside the rows/biceps locus."
+  }
+ ]
+}

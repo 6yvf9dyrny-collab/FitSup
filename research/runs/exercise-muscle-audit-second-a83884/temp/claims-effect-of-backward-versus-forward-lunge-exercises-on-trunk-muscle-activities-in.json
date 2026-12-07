@@ -1,0 +1,23 @@
+[
+ {
+  "claim": "Erector spinae activity is higher in backward than forward lunge, and exceeds rectus abdominis in backward lunge (n=12, %RVIC).",
+  "stance": "supports",
+  "stance_target": "trunk extensors are secondary stabilizers in lunges",
+  "evidence_type": "empirical",
+  "scope_conditions": "12 healthy hospital staff; only RA and ES measured",
+  "quoted_support": "The activity of the erector spinae was significantly higher than that of the rectus abdominis during the backward lunge, and erector spinae activity was significantly higher during the ascending and descending motions of the backward compared to forward lunge.",
+  "numbers": [
+   "forward ascent RA 54.75 %RVIC",
+   "forward ascent ES 52.09 %RVIC",
+   "n=12"
+  ],
+  "entities": [
+   "erector spinae",
+   "rectus abdominis"
+  ],
+  "time_period": "2021",
+  "region": "Korea",
+  "confidence": "low",
+  "source_note_id": "effect-of-backward-versus-forward-lunge-exercises-on-trunk-muscle-activities-in"
+ }
+]

@@ -1,0 +1,21 @@
+[
+ {
+  "claim": "Flywheel squat vs leg press: no clear difference in RF, VL, VM sEMG; point estimates favour leg press for RF and flywheel for VM.",
+  "stance": "neutral",
+  "stance_target": "quad activation similar squat vs leg press",
+  "evidence_type": "empirical",
+  "scope_conditions": "flywheel, resistance-trained men",
+  "quoted_support": "Flywheel-minus-leg-press differences were −9.90 percentage points for RF (95% CI [−20.81, 1.01], adjusted p = .192), 2.58 for VL (95% CI [−7.33, 12.49], adjusted p = .588), and 8.57 for VM (95% CI [−2.76, 19.89], adjusted p = .192).",
+  "numbers": [
+   "n=18",
+   "-9.90 pp RF",
+   "+2.58 pp VL",
+   "+8.57 pp VM"
+  ],
+  "entities": [],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "whole-repetition-quadriceps-semg-during-flywheel-squat-and-leg-press-a-randomize"
+ }
+]

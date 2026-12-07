@@ -1,0 +1,20 @@
+[
+ {
+  "claim": "Lat dominance: greatest latissimus dorsi %MVC in pull-ups and chin-ups; mid trapezius greatest in I-Y-T raises, bent-over, seated and inverted rows; lower trapezius greatest with I-Y-T; infraspinatus high in pull-ups, chin-ups, I-Y-T, bent-over, inverted rows.",
+  "evidence_type": "empirical",
+  "quoted_support": "Greatest activation of the latissimus dorsi was found with pull-ups and chin-ups.",
+  "numbers": [
+   "n=19 males",
+   "5 reps at 70% 1RM or bodyweight",
+   "8 exercises"
+  ],
+  "confidence": "low",
+  "scope_conditions": "master's thesis, males, no erector spinae result in abstract",
+  "source_note_id": "electromyographic-analysis-of-the-back-muscles-during-various-back-exercises",
+  "stance": "supports",
+  "stance_target": "muscle attribution",
+  "entities": [],
+  "time_period": "",
+  "region": ""
+ }
+]

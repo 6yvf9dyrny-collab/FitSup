@@ -1,0 +1,19 @@
+[
+ {
+  "claim": "Chaves 2020: incline bench press produced larger pectoralis major thickness gain only at the 2nd intercostal space (upper) site vs horizontal/combined; strength did not differ.",
+  "stance": "supports",
+  "stance_target": "incline = upper chest regional hypertrophy",
+  "evidence_type": "empirical",
+  "scope_conditions": "47 untrained men, 8 wk, 1x/wk, ultrasound; abstract-level",
+  "quoted_support": "The largest gain was at the second intercostal space of the pectoralis major, where the incline group improved more than the horizontal and combination groups.",
+  "numbers": [
+   "n=47",
+   "8 wk"
+  ],
+  "entities": [
+   "pectoralis major"
+  ],
+  "confidence": "medium",
+  "source_note_id": "12"
+ }
+]

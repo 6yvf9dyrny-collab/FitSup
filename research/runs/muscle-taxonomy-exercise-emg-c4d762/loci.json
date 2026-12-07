@@ -1,0 +1,208 @@
+{
+ "loci": [
+  {
+   "name": "emg-vs-hypertrophy-evidence-hierarchy",
+   "one_line": "Quale regola di evidenza usare quando EMG acuta e crescita regionale (RM/ecografia) divergono, per assegnare forte/moderata/debole/discordante ai 250 esercizi?",
+   "flavor": "dialectical",
+   "importance": 9,
+   "uncertainty": 7,
+   "disagreement": 8,
+   "decision_impact": 9,
+   "source_budget": 8,
+   "merged_from": [
+    "a:emg-vs-hypertrophy-evidence-hierarchy",
+    "b:emg-amplitude-vs-regional-hypertrophy-decision-rule"
+   ],
+   "composite_score": 33,
+   "rationale_parts": [
+    "Side A (hip thrust review, glute-max EMG review, five bench inclinations) ranks exercises by normalized amplitude; side B (Vigotsky 'Longing for a longitudinal proxy', 'Interpreting signal amplitudes', Frontiers hip thrust vs squat MRI, 'Beyond exercise labels') shows acute sEMG is not a validated proxy and MRI finds similar glute growth. Corpus does not give a rule for tiering confidence per exercise, which the report needs to flag 'evidenza debole/discordante'.",
+    "Le revisioni sEMG su hip thrust/glutei (barbell-hip-thrust-...-pmc, gluteus-maximus-activation-during-common-...) sostengono hip thrust > squat; l'RCT MRI (frontiers-hip-thrust-and-back-squat-...) trova ipertrofia simile e due review metodologiche (longing-for-a-longitudinal-proxy..., interpreting-signal-amplitudes...) negano che l'ampiezza acuta predica la crescita. Serve una regola esplicita e riproducibile per i 250 esercizi, con livelli di confidenza."
+   ],
+   "suggested_searches": [
+    "Vigotsky surface EMG amplitude hypertrophy prediction critique",
+    "Plotkin hip thrust squat gluteus hypertrophy RCT",
+    "Contreras hip thrust EMG vs growth rebuttal",
+    "regional hypertrophy EMG agreement MRI concordance resistance exercise",
+    "surface EMG amplitude predicts hypertrophy critique",
+    "hip thrust vs squat gluteus maximus MRI hypertrophy randomized",
+    "gluteus maximus upper lower regions EMG hip extension exercises",
+    "muscle length stretch-mediated hypertrophy regional training"
+   ]
+  },
+  {
+   "name": "hinge-squat-primary-mover",
+   "one_line": "Muscolo principale e sotto-muscolo in stacco, trap bar, RDL, good morning, hip thrust, squat/leg press: EMG (erettori/quadricipiti) vs convenzione (glutei), motore vs stabilizzatore; femorali ST vs BF capo lungo; adduttori nello squat.",
+   "flavor": "dialectical",
+   "importance": 9,
+   "uncertainty": 8,
+   "disagreement": 7,
+   "decision_impact": 9,
+   "source_budget": 9,
+   "merged_from": [
+    "a:deadlift-hinge-primary-muscle-convention",
+    "b:hinge-squat-primary-mover-definition"
+   ],
+   "composite_score": 33,
+   "rationale_parts": [
+    "Deadlift SR and the JSCR barbell/hex comparison report erectors and quadriceps with highest normalized EMG; ExRx and the glute-max review frame glute max as target, hamstrings/erectors as synergists. Hamstring group is split further (ST vs BF long head). No hypertrophy data either way; partly definitional (prime mover vs stabilizer). Directly decides ~10-20 rows of the 250 exercises.",
+    "La review sullo stacco (electromyographic-activity-in-deadlift-...) mostra erettori/quadricipite con EMG piu alto, mentre ExRx e la review sui glutei danno il grande gluteo come target; Stronger by Science sostiene che lo squat sia un esercizio di adduttori e squat depth studies (effects-of-squat-training-with-different-depths..., does-squat-depth-matter...) danno risultati su glutei/quadricipite. La definizione di 'principale' e in parte convenzionale e influenza decine di esercizi."
+   ],
+   "suggested_searches": [
+    "Romanian deadlift hamstring vs gluteus hypertrophy MRI",
+    "stiff-leg deadlift hip extensor moment contributions glute max adductor magnus",
+    "deadlift musculoskeletal modeling muscle forces gluteus maximus hamstrings",
+    "good morning exercise EMG erector hamstrings",
+    "adductor magnus squat hip extensor moment arm",
+    "leg press gluteus maximus EMG depth",
+    "Romanian deadlift vs conventional deadlift hamstring glute EMG MRI",
+    "hip extension moment contribution gluteus maximus adductor magnus hamstrings squat musculoskeletal model"
+   ]
+  },
+  {
+   "name": "upper-limb-regional-claims",
+   "one_line": "Quali attribuzioni regionali reggono nell'arto superiore: fasci del pettorale (inclinata/piana/declinata/croci/pec deck), capi del bicipite, brachiale/brachioradiale e presa, capi del tricipite, deltoide posteriore nelle alzate.",
+   "flavor": "dialectical",
+   "importance": 8,
+   "uncertainty": 8,
+   "disagreement": 7,
+   "decision_impact": 8,
+   "source_budget": 9,
+   "merged_from": [
+    "a:pectoral-regions-incline-vs-pec-deck",
+    "a:biceps-heads-and-elbow-flexor-synergists",
+    "b:upper-body-regional-claims-pec-biceps-triceps-delt"
+   ],
+   "composite_score": 31,
+   "rationale_parts": [
+    "Acute EMG (Lauver, Rodriguez-Ridao, Stastny, Cabral) and one US RCT (fdnb1158) favour upper-pec bias on incline; the pec deck study finds clavicular and sternocostal thickness rise equally and elite-athlete EMG shows no angle effect. Different exercises and methods, never reconciled; abdominal (costal) head essentially unevidenced.",
+    "Incline vs preacher (regional hypertrophy long/short length) shows distal growth bias, while shoulder flexed vs extended and cable vs barbell studies find similar growth; none measure heads separately. Brachioradialis grip data conflict: Strategies (isometric) says supination lowers BR share, Biceps and BR excitation / Forearm rotation papers show higher BR with supination. coverage-gaps notes no MRI on brachialis/BR and no head-specific EMG.",
+    "Pettorale: incline cresce piu l'alto pettorale (fdnb1158, non-uniform-excitation...) ma pec deck cresce uguale (pectoralis-clavicular-and-sternocostal-thicknesses...) e negli atleti d'elite nessuna differenza (the-effects-of-bench-press-variations...). Bicipite: incline vs preacher (regional-hypertrophy-the-effect-of-exercises-at-long-and-short...) contro comparison-between-shoulder-flexed-and-extended...; nessuno misura i capi separatamente. Tricipite: overhead cresce di piu (triceps-brachii-hypertrophy-is-substantially-greater-after-elbow-ext...). Brachioradiale: segnali opposti su presa supina (strategies-for-muscle-activation... vs biceps-brachii-and-brachioradialis-excitation...). Deltoide posteriore: rear raise vs medio (the-effects-of-handgrip-and-range-of-motion...)."
+   ],
+   "suggested_searches": [
+    "Pectoralis major regional hypertrophy incline decline ultrasound",
+    "pectoralis major sternocostal abdominal portion decline press EMG",
+    "Costa fly vs press pectoralis clavicular thickness",
+    "pectoralis major innervation compartments anatomy Fung",
+    "Hammer curl brachialis brachioradialis MRI T2 elbow flexors",
+    "biceps long head short head EMG preacher incline curl",
+    "Oliveira Bayesian curl elbow flexor hypertrophy",
+    "brachialis cross-sectional area neutral grip training",
+    "incline vs flat bench press upper pectoralis hypertrophy ultrasound",
+    "triceps long head overhead extension hypertrophy MRI",
+    "biceps long head short head regional hypertrophy",
+    "posterior deltoid reverse fly EMG fine-wire",
+    "brachialis brachioradialis hammer curl EMG hypertrophy"
+   ]
+  },
+  {
+   "name": "back-scapular-muscles",
+   "one_line": "Dorsale, grande rotondo, trapezio sup/medio/inf, romboidi, dentato: come le varianti di tirata/rematore (presa, traiettoria dei gomiti) e il pullover distribuiscono il lavoro.",
+   "flavor": "synthesis",
+   "importance": 8,
+   "uncertainty": 6,
+   "disagreement": 5,
+   "decision_impact": 7,
+   "source_budget": 6,
+   "merged_from": [
+    "a:scapular-back-muscles-trapezius-rhomboids-lats",
+    "b:back-scapular-lat-trap-rhomboid-serratus"
+   ],
+   "composite_score": 26,
+   "rationale_parts": [
+    "Corpus has Ekstrom/Cools/Youdas-type trapezius/serratus EMG, lat pulldown HDEMG, and pullover vs straight-arm comparison (pec favoured) contradicting ExRx's lat classification, but rhomboids have almost no direct EMG, rowing mappings rely on trunk-load studies, and lower trap evidence rests on prone-arm positions that do not transfer to gym cables/machines.",
+    "Il corpus ha molti EMG su lat pulldown e dorsale (electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan, variations-in-muscle-activation-levels-during-traditional-latissimus...) e su trapezio/dentato in contesto riabilitativo (surface-electromyographic-analysis-of-exercises-for-the-trapezius-and-serratus-a, selective-recruitment-of-the-lower-fibers-of-the-trapezius, relative-balance-of-serratus-anterior...), ma quasi nulla su romboidi e grande rotondo, nessuna ipertrofia regionale, e il pullover e classificato in modo contrastante (comparison-of-electromyographic-activity-during-barbell-pullover... vs ExRx). Le attribuzioni di romboidi/trapezio medio per rematori sono quindi in gran parte inferenze."
+   ],
+   "suggested_searches": [
+    "rhomboid EMG seated row cable row",
+    "face pull EMG rear deltoid lower trapezius",
+    "shrug upper trapezius EMG dumbbell vs barbell",
+    "serratus anterior EMG gym exercises punch cable",
+    "rhomboid EMG rowing exercises",
+    "middle trapezius EMG seated row chest-supported row",
+    "teres major latissimus pull-up EMG",
+    "lat pulldown grip width EMG systematic review",
+    "face pull rear deltoid lower trapezius EMG",
+    "shrug upper trapezius EMG"
+   ]
+  },
+  {
+   "name": "lower-limb-regional-limits",
+   "one_line": "Retto femorale vs vasti, femorali per regione, gastrocnemio vs soleo: cosa è dimostrato con RM e cosa no (leg press, hack, affondi, calf seduto).",
+   "flavor": "synthesis",
+   "importance": 7,
+   "uncertainty": 4,
+   "disagreement": 4,
+   "decision_impact": 6,
+   "source_budget": 4,
+   "merged_from": [
+    "a:quadriceps-adductor-squat-regional",
+    "b:lower-leg-quad-hamstring-calf-regional-limits"
+   ],
+   "composite_score": 21,
+   "rationale_parts": [
+    "Regional hypertrophy of quads (back squat, flywheel, hip-flexion-angle leg extension, rectus femoris eccentric knee extension) plus depth studies and the SbS 'squats are an adductor exercise' piece point at rectus femoris vs vasti and adductor magnus involvement, but exercise-by-exercise mapping (leg press, hack, lunge, Bulgarian) is not resolved and adductor evidence is only 3 sources.",
+    "Femorali: convergenza multi-metodo (mri-based-regional-muscle-use-..., regiondependent-hamstrings-activity-..., nonuniform-changes-in-mri...) ma variabilita individuale (individual-distribution-of-muscle-hypertrophy-among-hamstring-muscle-heads...). Quadricipite: inhomogeneous-quadriceps-femoris-hypertrophy e the-effects-of-hip-flexion-angle... mostrano crescita regionale (retto femorale nella leg extension) ma pochi esercizi coperti. Polpacci: gastrocnemio si, soleo seduto non dimostrato (introduction, influence-of-knee-flexion-angle-and-age-on...). Va definito il livello di confidenza per ogni attribuzione."
+   ],
+   "suggested_searches": [
+    "leg press hack squat vastus lateralis rectus femoris hypertrophy MRI",
+    "adductor magnus hypertrophy squat depth",
+    "lunge split squat gluteus maximus quadriceps EMG systematic review",
+    "leg extension rectus femoris vastus intermedius ultrasound regional growth",
+    "seated vs standing calf raise soleus gastrocnemius hypertrophy",
+    "seated leg curl vs lying leg curl hypertrophy hamstrings",
+    "leg extension rectus femoris vastus lateralis hypertrophy regional",
+    "hack squat leg press quadriceps regional EMG"
+   ]
+  },
+  {
+   "name": "trunk-core-evidence",
+   "one_line": "Retto (alto/basso), obliqui, trasverso, erettori, quadrato dei lombi: cosa si può affermare per crunch, leg raise, plank, carry, iperestensioni.",
+   "flavor": "technical",
+   "importance": 6,
+   "uncertainty": 5,
+   "disagreement": 3,
+   "decision_impact": 5,
+   "source_budget": 4,
+   "merged_from": [
+    "b:trunk-core-erectors-abdominals-evidence"
+   ],
+   "composite_score": 19,
+   "rationale_parts": [
+    "Il corpus ha EMG addominali (electromyographic-analysis-of-traditional-and-nontraditional-abdominal-exercises, an-electromyographic-analysis-of-commercial-and-common-abdominal-exercises-impli) e lombari (electromyographic-analysis-of-the-lumbar-extensor-muscles-during-dynamic-exercis, single-leg-roman-chair-hold-...), ma il retto 'superiore/inferiore' e la separazione trasverso/obliqui sono spesso non risolvibili con sEMG; e assente ipertrofia longitudinale. Serve stabilire cosa possa davvero essere dichiarato per i ~20-30 esercizi core."
+   ],
+   "suggested_searches": [
+    "upper vs lower rectus abdominis activation myth EMG",
+    "transversus abdominis surface EMG validity fine-wire",
+    "hanging leg raise rectus abdominis obliques EMG",
+    "back extension erector spinae gluteus hamstrings EMG",
+    "ab wheel rollout EMG"
+   ]
+  }
+ ],
+ "skip_loci": [
+  {
+   "slug": "calf-knee-angle",
+   "reason": "Scope mismatch resolved in the graph itself: gastrocnemius growth higher standing, soleus specificity unsupported; only 2 sources and medium relevance, answerable at synthesis with a caveat."
+  },
+  {
+   "slug": "rear-delt-raise",
+   "reason": "Low decision relevance; technique-dependent (fine-wire vs surface), handled by confidence tag."
+  },
+  {
+   "slug": "hamstring-regional",
+   "reason": "Mostly consensus with caveats (multi-method MRI/T2 convergent); folded into the deadlift/hinge locus."
+  },
+  {
+   "slug": "abdominals-forearms-erectors",
+   "reason": "Adequate coverage; genuine gaps (erector hypertrophy, forearm) are data-absent, so extra searching unlikely to help; report should mark evidence as weak."
+  },
+  {
+   "slug": "gluteus-medius-minimus",
+   "reason": "Coperto dai note gluteal-muscle-activation-during-common-therapeutic-exercises e activation-levels-of-gluteus-medius...; poche risposte attese da una indagine di profondita, assorbito nel locus 1."
+  },
+  {
+   "slug": "forearm-flexors-extensors",
+   "reason": "Corpus ha solo effects-of-forearm-rotation-on-wrist-flexor-and-extensor...; pochi esercizi nel database, basso impatto."
+  }
+ ]
+}

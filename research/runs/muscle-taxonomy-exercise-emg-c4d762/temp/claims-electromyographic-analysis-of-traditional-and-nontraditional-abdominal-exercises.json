@@ -1,0 +1,34 @@
+[
+ {
+  "claim": "Hanging knee-up with straps, Power Wheel and inclined reverse crunch maximised rectus abdominis and oblique EMG.",
+  "stance": "supports",
+  "stance_target": "hanging leg/knee raises load abdominals strongly",
+  "evidence_type": "empirical",
+  "scope_conditions": "healthy young adults, small samples",
+  "quoted_support": "Upper and lower rectus abdominis, internal oblique, and latissimus dorsi muscle EMG activity were highest for the Power Wheel (pike, knee-up, and roll-out), hanging knee-up with straps, and reverse crunch inclined 30 degrees.",
+  "numbers": [
+   "n=21"
+  ],
+  "entities": [],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "electromyographic-analysis-of-traditional-and-nontraditional-abdominal-exercises"
+ },
+ {
+  "claim": "Rectus femoris activity was highest in Power Wheel pike/knee-up, inclined reverse crunch and bent-knee sit-up.",
+  "stance": "supports",
+  "stance_target": "hip flexor co-activation in sit-up and leg-raise variants",
+  "evidence_type": "empirical",
+  "scope_conditions": "healthy young adults, small samples",
+  "quoted_support": "Upper and lower rectus abdominis, internal oblique, and latissimus dorsi muscle EMG activity were highest for the Power Wheel (pike, knee-up, and roll-out), hanging knee-up with straps, and reverse crunch inclined 30 degrees.",
+  "numbers": [
+   "n=21"
+  ],
+  "entities": [],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "electromyographic-analysis-of-traditional-and-nontraditional-abdominal-exercises"
+ }
+]

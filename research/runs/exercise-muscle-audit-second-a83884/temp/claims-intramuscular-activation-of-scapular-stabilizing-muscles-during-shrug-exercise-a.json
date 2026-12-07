@@ -1,0 +1,21 @@
+[
+ {
+  "claim": "Shrug gives significantly higher upper trapezius activation than PNF scapular patterns, whereas PNF anterior elevation recruits more serratus anterior.",
+  "stance": "supports",
+  "stance_target": "upper trapezius prime mover in shrug",
+  "evidence_type": "empirical",
+  "scope_conditions": "13 young men, side-lying, sEMG MVIC",
+  "quoted_support": "The shrug exercise showed significantly higher UT activation compared to PNF anterior elevation and posterior elevation scapular patterns.",
+  "numbers": [
+   "n=13"
+  ],
+  "entities": [
+   "upper trapezius",
+   "serratus anterior"
+  ],
+  "time_period": "2016",
+  "region": "Korea",
+  "confidence": "medium",
+  "source_note_id": "intramuscular-activation-of-scapular-stabilizing-muscles-during-shrug-exercise-a"
+ }
+]
