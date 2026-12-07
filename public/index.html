@@ -972,7 +972,10 @@ function hintTab(id){var t=HINTS[id],sec=document.getElementById(id);if(!t||!sec
  var back=0;
  /* allenamento avviato («Avvia allenamento»): la barra resta nascosta finché non la richiami */
  function training(){try{var o=JSON.parse(localStorage.getItem('nu_avvio_v1')||'null');return !!(o&&o.t)}catch(e){return false}}
- function hide(h){h=!!h&&mob.matches;t.classList.toggle('hid',h);clearTimeout(back);if(h&&!training())back=setTimeout(function(){t.classList.remove('hid')},2000)}
+ /* nella home di Oggi la barra resta sempre visibile */
+ function home(){var b=document.getElementById('pgBody'),p=document.getElementById('pg');return !!(b&&p&&b.classList.contains('home')&&p.classList.contains('on'))}
+ window.navShow=function(){if(home()){clearTimeout(back);t.classList.remove('hid')}};
+ function hide(h){h=!!h&&mob.matches&&!home();t.classList.toggle('hid',h);clearTimeout(back);if(h&&!training())back=setTimeout(function(){t.classList.remove('hid')},2000)}
  var t0=Date.now();addEventListener('scroll',function(){var y=scrollY,d=y-ly;ly=y;if(!d||!mob.matches||Date.now()-t0<800)return;if(y<60){acc=0;hide(false);return}
   if((d>0)!==(acc>0))acc=0;acc+=d;if(acc>24)hide(true);else if(acc<-24)hide(false);else if(t.classList.contains('hid'))hide(true)},{passive:true});
  document.addEventListener('click',function(e){if(!mob.matches||e.detail>1||!e.target.closest('main'))return;
@@ -2603,10 +2606,10 @@ function homeHof(){var M;try{M=medScan()}catch(e){return ''}
   +(nx?'<span class="evn" aria-hidden="true"><small>Prossima: '+mco(nx.md,nx.j,'xs nx')+esc(medName(nx.md,nx.j))+'</small><span class="hofbar"><b style="width:'+Math.round(nx.p*100)+'%"></b></span></span>':'')+'</button>'}
 function renderStart(){var h=$('startB');if(!h)return;var pb=$('pgBody');if(pb)pb.classList.remove('home');if(editId){h.innerHTML='';return}
  var st=curStart(),dn=st?null:doneToday();
- if(dn){h.innerHTML=homeHtml(dn);if(pb)pb.classList.add('home');return}
+ if(dn){h.innerHTML=homeHtml(dn);if(pb)pb.classList.add('home');if(window.navShow)navShow();return}
  /* senza scheda non c'è niente da avviare: il tasto principale porta a sceglierne una */
  if(!st&&!PROGS.length){h.innerHTML='<button class="btnp btnw" type="button" data-goscheda="1">Scegli una scheda</button><p class="tg stg">Parti da un modello pronto o crea la tua: poi qui trovi gli esercizi da compilare.</p>';return}
- if(!st){h.innerHTML=homeHtml();if(pb)pb.classList.add('home');return}
+ if(!st){h.innerHTML=homeHtml();if(pb)pb.classList.add('home');if(window.navShow)navShow();return}
  var old=Date.now()-st.t>4*3600e3;
  h.innerHTML='<div class="runb'+(old?' old':'')+'"><span class="rbi" aria-hidden="true">'+(old?'!':'✓')+'</span><span class="rbt"><b>'+(old?'Allenamento ancora aperto':'Allenamento in corso')+'</b><span class="tg">'+(old?'avviato '+(st.date==today()?'oggi':dL(st.date))+' alle '+hhmm(st.t)+'. Hai finito? Tocca «Salva allenamento» in fondo, altrimenti annullalo.':(st.date==today()?'':dL(st.date)+' · ')+'dalle '+hhmm(st.t)+' · da '+durTxt(Date.now()-st.t))+'</span></span><button class="linkb" type="button" data-stop="1" aria-label="Annulla allenamento">Annulla</button></div>'}
 /* «Inizia allenamento»: prima si sceglie quale giorno della scheda fare, poi parte */
@@ -3975,7 +3978,8 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Oggi raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
- {v:'2026-12-v',d:'2026-12-07',it:[
+ {v:'2026-12-w',d:'2026-12-07',it:[
+  ['📌','Barra sempre visibile in Oggi','Nella home di Oggi la barra in basso non si nasconde più quando tocchi lo schermo.'],
   ['🥇','Livelli delle medaglie più chiari','Bronzo, argento e oro hanno ora un colore metallico e la lettera B, A o O: li vedi in Oggi, in Progressi e nella Hall of Fame.'],
   ['📅','Settimana piena su misura','La medaglia «Settimana piena» segue la tua scheda: la settimana è piena quando fai tutte le sedute previste. La medaglia «Ritorno» non c’è più.'],
   ['🔔','Campanella in Oggi','Le novità dell’ultimo mese ora le trovi nella campanella in alto in Oggi, accanto al «?».'],
