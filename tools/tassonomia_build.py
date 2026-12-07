@@ -109,6 +109,8 @@ VECCHIO = {
     "Lombari": ("lombari", None), "Quadricipiti": ("quadricipiti", None), "Femorali": ("femorali", None),
     "Glutei": ("glutei", None), "Adduttori": ("adduttori", None), "Polpacci": ("polpacci", None),
     "Altro": (None, None),
+    # etichette aggiunte dopo il secondo studio (P1): la cuffia non è un deltoide, i tibiali non sono «Altro»
+    "Cuffia dei rotatori": ("spalle", "cuffia"), "Tibiali": ("tibiali", None),
 }
 
 # ---------------------------------------------------------------- mappatura
@@ -502,6 +504,35 @@ REV8 = {
 for _k, _v in REV8.items():
     REV.setdefault(_k, {}).update(_v)
 
+# ---------------------------------------------------------------- secondo studio, priorità P1
+# research/notes/final_report_exercise-muscle-audit-second-a83884.md, §8: errori di dati e righe
+# gemelle incoerenti. Il numero della riga nel report è la chiave + 1.
+N_P1_BIC = "Bicipite intero: nessuno studio separa la crescita del capo lungo da quella del capo breve (risonanza ed ecografia). "
+N_P1_FRONTE = "Con il braccio davanti al busto (Scott, spider) cresce di più il brachiale (Kobayashi 2026, risonanza)."
+N_P1_DIETRO = "Con il braccio dietro il busto il capo lungo lavora più allungato, ma la crescita dei due capi non è mai stata separata."
+N_P1_GEMELLO = "Quadricipiti come la riga gemella «{}», per coerenza: il momento al ginocchio resta alto. Il grande gluteo lavora molto ed è il primo secondario (gli studi citati misurano solo la coscia)."
+REV_P1 = {
+    7: dict(p="petto", nota="Petto senza porzione: nessuno studio misura il fascio basso nel dip; la porzione bassa veniva solo dalla direzione delle fibre."),
+    17: dict(sec=["grande_rotondo", "tri_lungo", "petto"], nota="Petto tra i secondari senza porzione. Stesso gesto del «Pulldown a braccia tese»: valutare se unirli."),
+    30: dict(p="bicipiti", sec=CURL, ev=M, nota=N_P1_BIC + N_P1_DIETRO),
+    31: dict(p="bicipiti", sec=CURL, ev=M, nota=N_P1_BIC + N_P1_DIETRO),
+    149: dict(p="bicipiti", sec=CURL, ev=M, nota=N_P1_BIC + N_P1_DIETRO),
+    32: dict(p="bicipiti", sec=CURL, ev=M, nota=N_P1_BIC + N_P1_FRONTE),
+    33: dict(p="bicipiti", sec=CURL, ev=M, nota=N_P1_BIC + N_P1_FRONTE),
+    150: dict(p="bicipiti", sec=CURL, ev=D, nota=N_P1_BIC + N_P1_FRONTE),
+    42: dict(sec=["petto", "delt_ant"]),
+    75: dict(p="vasti", sec=["gluteo_grande", "grande_adduttore", "gluteo_medio"], ev=D, nota=N_P1_GEMELLO.format("Kettlebell goblet lunge")),
+    78: dict(p="vasti", sec=["gluteo_grande", "gluteo_medio", "grande_adduttore"], ev=D, nota=N_P1_GEMELLO.format("Step-up frontale alto")),
+    203: dict(nota="Quasi uguale a «Step-up» (anche lui Quadricipiti): valutare se unirli."),
+}
+for _k, _v in REV_P1.items():
+    REV.setdefault(_k, {}).update(_v)
+
+
+# righe con etichetta senza capo e codice di un capo che ha la sua etichetta: l'etichetta segue il codice
+ETICHETTA_CAPO = {v: k for k, v in VECCHIO.items() if v[1]}
+CAPO_IN_ETICHETTA = {41}
+
 
 def main():
     db = json.load(open(os.path.join(ROOT, "public", "esercizi.json"), encoding="utf-8"))
@@ -515,6 +546,7 @@ def main():
         r = REV.get(i, {})
         p = r.get("p", p); sec = r.get("sec", sec); ev = r.get("ev", ev); nota = r.get("nota", nota)
         co = r.get("co", [])
+        sec = [s for s in sec if s not in co]
         g = grp_of(p)
         for s in sec:
             grp_of(s)  # valida gli id
@@ -540,6 +572,8 @@ def main():
         if og != g:
             cambi.append({"nome": e["nome"], "tipo": "gruppo", "da": orig, "a": nuovo, "evidenza": ev, "motivo": nota})
         elif osub and osub != sub:
+            cambi.append({"nome": e["nome"], "tipo": "sotto_muscolo", "da": orig, "a": nuovo, "evidenza": ev, "motivo": nota})
+        elif not osub and sub and (g, sub) in ETICHETTA_CAPO and i in CAPO_IN_ETICHETTA:
             cambi.append({"nome": e["nome"], "tipo": "sotto_muscolo", "da": orig, "a": nuovo, "evidenza": ev, "motivo": nota})
     tax = [{"id": g, "nome": l, "sotto_muscoli": [{"id": s, "nome": n, "anatomia": a} for s, n, a in subs]} for g, l, subs in GRUPPI]
     res = {

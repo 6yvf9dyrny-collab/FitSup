@@ -1042,7 +1042,7 @@ var cur={plan:'',idx:0,date:''},editId=null,ITEMS=[];
 var FIL={view:'e',pr:'',sed:'',ex:'',vr:'',from:'',to:'',ord:'plan',met:'e1',q:'',mu:''},OPEN={},EXD={};
 var MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],GG=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
 var GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
-var MUSCOLI=['Petto','Petto alto','Petto basso','Schiena','Trapezio','Deltoidi anteriori','Deltoidi laterali','Deltoidi posteriori','Bicipiti','Bicipiti (capo lungo)','Bicipiti (capo breve)','Brachiale','Tricipiti','Tricipiti (capo lungo)','Avambracci','Dentato','Addome','Lombari','Quadricipiti','Femorali','Glutei','Adduttori','Polpacci','Altro'];
+var MUSCOLI=['Petto','Petto alto','Petto basso','Schiena','Trapezio','Deltoidi anteriori','Deltoidi laterali','Deltoidi posteriori','Cuffia dei rotatori','Bicipiti','Bicipiti (capo lungo)','Bicipiti (capo breve)','Brachiale','Tricipiti','Tricipiti (capo lungo)','Avambracci','Dentato','Addome','Lombari','Quadricipiti','Femorali','Glutei','Adduttori','Polpacci','Tibiali','Altro'];
 var VARC=[[/squat|leg press/i,[['Piedi bassi e stretti','Quadricipiti'],['Piedi medi','Quadricipiti'],['Piedi alti e larghi','Glutei'],['Piedi larghi, punte fuori','Adduttori']]],
  [/^chest|panca|distension/i,[['Panca piana','Petto'],['Inclinata 30-45°','Petto alto'],['Declinata','Petto basso']]],
  [/^croci/i,[['Cavo alto (verso il basso)','Petto basso'],['Cavo medio','Petto'],['Cavo basso (verso l’alto)','Petto alto']]],
@@ -1059,7 +1059,7 @@ function parseVars(t,e){var out=[];String(t||'').split(';').forEach(function(p){
   if(m)for(var j=0;j<MUSCOLI.length;j++)if(MUSCOLI[j].toLowerCase()==m.toLowerCase())mu=MUSCOLI[j];
   if(!mu){var g=guess(l);mu=g!='Altro'?g:(e.mu||'Altro')}
   if(l)out.push({l:l,mu:mu})});return out}
-var MUR=[['Avambracci',/wrist|kitty|avambrac/i],['Deltoidi posteriori',/reverse fly|face pull|posterior|rear delt/i],['Deltoidi laterali',/lateral|alzate lat/i],
+var MUR=[['Cuffia dei rotatori',/extrarot|intrarot|rotazione (esterna|interna)|external rot|internal rot|cuffia/i],['Tibiali',/tibial/i],['Avambracci',/wrist|kitty|avambrac/i],['Deltoidi posteriori',/reverse fly|face pull|posterior|rear delt/i],['Deltoidi laterali',/lateral|alzate lat/i],
  ['Deltoidi anteriori',/lento avanti|shoulder press|military|arnold|alzate fron/i],['Addome',/crunch|leg raise|dragon|plank|addom|ab wheel|sit-?up/i],['Dentato',/serratus|dentato/i],
  ['Polpacci',/calf|polpacc/i],['Adduttori',/adduct/i],['Glutei',/abduct|hip thrust|glute|gluteo/i],['Femorali',/leg curl|romanian|stacco rum|femoral|nordic/i],
  ['Quadricipiti',/squat|leg extension|leg press|affond|lunge|quadric/i],['Lombari',/hyperext|lombar|good morning/i],['Tricipiti',/skull|pushdown|overhead ext|french|tricip|dip|kickback/i],
@@ -1077,7 +1077,7 @@ var DBX=DBJ.esercizi.map(function(e){return [e.nome,e.muscolo,e.attrezzo,e.serie
 var MOBDB=(DBJ.mobilita||[]).map(function(m){return [m.nome,m.zona,m.gruppo,m.dose,m.descrizione,m.tipo||'',m.punti||[]]}),MOBR=DBJ.routine||[],
  MOBPER=(DBJ.mobilita_per_esercizio||[]).map(function(x){return {per:x.per,mob:x.mob||[],r:new RegExp(x.re,'i'),q:x.no?new RegExp(x.no,'i'):null}});
 var MAREE=['Spalle e scapole','Colonna toracica','Anche','Caviglie','Polsi e gomiti','Core e bacino','Collo'];
-var AREAMAP={'Quadricipiti':['Anche','Caviglie'],'Glutei':['Anche','Core e bacino'],'Femorali':['Anche'],'Adduttori':['Anche'],'Polpacci':['Caviglie'],'Petto':['Spalle e scapole','Colonna toracica'],'Deltoidi anteriori':['Spalle e scapole'],'Deltoidi laterali':['Spalle e scapole'],'Deltoidi posteriori':['Spalle e scapole'],'Dentato':['Spalle e scapole'],'Schiena':['Colonna toracica','Spalle e scapole'],'Trapezio':['Colonna toracica','Collo'],'Bicipiti':['Polsi e gomiti'],'Tricipiti':['Polsi e gomiti','Spalle e scapole'],'Avambracci':['Polsi e gomiti'],'Addome':['Core e bacino'],'Lombari':['Core e bacino','Colonna toracica']};
+var AREAMAP={'Quadricipiti':['Anche','Caviglie'],'Glutei':['Anche','Core e bacino'],'Femorali':['Anche'],'Adduttori':['Anche'],'Polpacci':['Caviglie'],'Petto':['Spalle e scapole','Colonna toracica'],'Deltoidi anteriori':['Spalle e scapole'],'Deltoidi laterali':['Spalle e scapole'],'Deltoidi posteriori':['Spalle e scapole'],'Cuffia dei rotatori':['Spalle e scapole'],'Tibiali':['Caviglie'],'Dentato':['Spalle e scapole'],'Schiena':['Colonna toracica','Spalle e scapole'],'Trapezio':['Colonna toracica','Collo'],'Bicipiti':['Polsi e gomiti'],'Tricipiti':['Polsi e gomiti','Spalle e scapole'],'Avambracci':['Polsi e gomiti'],'Addome':['Core e bacino'],'Lombari':['Core e bacino','Colonna toracica']};
 var TARGET={'Petto':[10,20],'Schiena':[10,20],'Trapezio':[4,12],'Deltoidi laterali':[8,16],'Deltoidi posteriori':[6,14],'Bicipiti':[8,16],'Tricipiti':[8,16],'Avambracci':[4,12],'Addome':[6,16],'Quadricipiti':[10,20],'Femorali':[8,16],'Glutei':[6,16],'Polpacci':[8,16]};
 var LOWER={'Quadricipiti':1,'Femorali':1,'Glutei':1,'Adduttori':1,'Polpacci':1,'Lombari':1};
 var TPLS=[
@@ -1866,7 +1866,7 @@ function mzKey(g){return MZ[g]?g:MZK[g]||''}
 /* etichetta dell'app → id della tassonomia (per gli esercizi fuori dal database) */
 var MZL={'Petto':'petto','Petto alto':'petto_alto','Petto basso':'petto_basso','Schiena':'dorsali','Trapezio':'trapezio','Deltoidi anteriori':'delt_ant','Deltoidi laterali':'delt_lat','Deltoidi posteriori':'delt_post',
  'Tricipiti':'tricipiti','Tricipiti (capo lungo)':'tri_lungo','Avambracci':'avambracci','Dentato':'dentato','Addome':'addome','Lombari':'lombari','Quadricipiti':'quadricipiti','Femorali':'femorali','Glutei':'glutei','Adduttori':'adduttori','Polpacci':'polpacci',
- 'Bicipiti':'bicipiti','Bicipiti (capo lungo)':'bic_lungo','Bicipiti (capo breve)':'bic_breve','Brachiale':'brachiale'};
+ 'Bicipiti':'bicipiti','Bicipiti (capo lungo)':'bic_lungo','Bicipiti (capo breve)':'bic_breve','Brachiale':'brachiale','Cuffia dei rotatori':'cuffia','Tibiali':'tibiale_ant'};
 /* sotto-muscolo → gruppo della tassonomia */
 var MZG={};Object.keys(MZ).forEach(function(z){MZ[z].heads.forEach(function(h){(h.t||[]).forEach(function(t){MZG[t]=h.tg})})});
 /* [principale, co-principali, secondari] dal database (cap) o, se l'esercizio non c'è o ha un altro muscolo, dall'etichetta */

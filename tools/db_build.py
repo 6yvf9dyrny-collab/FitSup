@@ -7,9 +7,9 @@ import json, re, sys, collections, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 MUSCOLI = ['Petto','Petto alto','Petto basso','Schiena','Trapezio','Deltoidi anteriori','Deltoidi laterali',
- 'Deltoidi posteriori','Bicipiti','Bicipiti (capo lungo)','Bicipiti (capo breve)','Brachiale','Tricipiti',
+ 'Deltoidi posteriori','Cuffia dei rotatori','Bicipiti','Bicipiti (capo lungo)','Bicipiti (capo breve)','Brachiale','Tricipiti',
  'Tricipiti (capo lungo)','Avambracci','Dentato','Addome','Lombari','Quadricipiti','Femorali','Glutei',
- 'Adduttori','Polpacci','Altro']
+ 'Adduttori','Polpacci','Tibiali','Altro']
 AREE = ['Spalle e scapole','Colonna toracica','Anche','Caviglie','Polsi e gomiti','Core e bacino','Collo']
 
 # recupero consigliato per categoria: H pesante multiarticolare, M multiarticolare, I isolamento, S piccoli muscoli/core
@@ -35,7 +35,7 @@ STORICI = [
 ('Low row 45°','Schiena','Cavi','3x10','Spessore della schiena, gomiti vicini al busto.','M',0),
 ('Pulley basso','Schiena','Cavi','3x10','Presa neutra, pausa di un secondo in contrazione.','M',0),
 ('T-bar row','Schiena','Bilanciere','3x8','Carico alto, busto stabile.','M',0),
-('Pullover ai cavi','Schiena','Cavi','3x12','Braccia quasi tese, isola il dorsale.','I',0),
+('Pullover ai cavi','Schiena','Cavi','3x12','Braccia quasi tese, porta le mani dall’alto fino alle cosce.','I',0),
 ('Shrugs con manubri','Trapezio','Manubri','3x12','Spalle verso le orecchie, senza ruotarle.','S',0),
 ('Lento avanti manubri','Deltoidi anteriori','Manubri','3x8','Seduto con schienale, gomiti leggermente avanti.','M',0),
 ('Military press','Deltoidi anteriori','Bilanciere','4x6','In piedi, addome contratto.','H',0),
@@ -89,7 +89,7 @@ STORICI = [
 ('Seated leg curl','Femorali','Macchina','3x10','Da seduti i femorali sono più allungati.','I',0),
 ('Lying leg curl','Femorali','Macchina','3x10','Bacino ben aderente alla panca.','I',0),
 ('Romanian deadlift','Femorali','Bilanciere','4x6','Cerniera dell’anca, bilanciere vicino alle gambe.','H',0),
-('Stacco a gambe tese','Femorali','Manubri','3x8','Gambe quasi tese, più femorali.','M',0),
+('Stacco a gambe tese','Femorali','Manubri','3x8','Gambe quasi tese: più glutei e meno semitendinoso del rumeno.','M',0),
 ('Nordic curl','Femorali','Corpo libero','3xMAX','Scendi lentamente, aiutati con le mani.','I',0),
 ('Hip thrust','Glutei','Bilanciere','4x8','Pausa in alto, mento verso il petto.','M',0),
 ('Abductor machine','Glutei','Macchina','3x15','Lavora il medio gluteo.','I',0),
@@ -474,10 +474,10 @@ ZONA_GRUPPO = {'petto': 'Petto', 'dorsali': 'Schiena', 'trapezio': 'Trapezio', '
  'bicipiti': 'Bicipiti', 'tricipiti': 'Tricipiti', 'avambracci': 'Avambracci', 'addome': 'Addome',
  'lombari': 'Lombari', 'glutei': 'Glutei', 'quadricipiti': 'Quadricipiti', 'femorali': 'Femorali',
  'adduttori': 'Adduttori', 'polpacci': 'Polpacci'}
-# spalle: un capo per zona; la cuffia dei rotatori va sulla zona più vicina (deltoide posteriore).
-# tibiali e flessori dell'anca non hanno ancora una zona sulla figura: non si contano.
+# spalle: un capo per zona. La cuffia dei rotatori ha una sua etichetta e non conta più come deltoide
+# posteriore (secondo studio, P1). Tibiali e flessori dell'anca non hanno ancora una zona sulla figura.
 ZONA_SOTTO = {'delt_ant': 'Deltoidi anteriori', 'delt_lat': 'Deltoidi laterali', 'delt_post': 'Deltoidi posteriori',
- 'cuffia': 'Deltoidi posteriori'}
+ 'cuffia': 'Cuffia dei rotatori', 'tibiale_ant': 'Tibiali'}
 
 def carica_tassonomia():
     t = json.load(open(os.path.join(ROOT, 'tools', 'tassonomia-muscoli.json'), encoding='utf-8'))

@@ -344,7 +344,9 @@
   "Glutei": "Glutei",
   "Adduttori": "Adduttori",
   "Polpacci": "Polpacci",
-  "Altro": "(da assegnare esercizio per esercizio)"
+  "Altro": "(da assegnare esercizio per esercizio)",
+  "Cuffia dei rotatori": "Spalle › Cuffia dei rotatori",
+  "Tibiali": "Tibiali"
  },
  "esercizi": [
   {
@@ -439,14 +441,14 @@
    "nome": "Dip alle parallele",
    "muscolo_attuale": "Petto basso",
    "gruppo": "petto",
-   "sotto_muscolo": "petto_basso",
+   "sotto_muscolo": null,
    "secondari": [
     "tricipiti",
     "delt_ant"
    ],
    "evidenza": "debole",
    "tipo_evidenza": "anatomia/biomeccanica",
-   "nota": "Il dip è un esercizio composto petto+tricipiti; l'EMG (McKenzie 2022) misura il tricipite ma non porzioni del pettorale. Fascio basso per direzione delle fibre: inferenza anatomica."
+   "nota": "Petto senza porzione: nessuno studio misura il fascio basso nel dip; la porzione bassa veniva solo dalla direzione delle fibre."
   },
   {
    "nome": "Push-up",
@@ -594,10 +596,11 @@
    "secondari": [
     "grande_rotondo",
     "tri_lungo",
-    "petto_medio"
+    "petto"
    ],
    "evidenza": "moderata",
-   "tipo_evidenza": "emg"
+   "tipo_evidenza": "emg",
+   "nota": "Petto tra i secondari senza porzione. Stesso gesto del «Pulldown a braccia tese»: valutare se unirli."
   },
   {
    "nome": "Shrugs con manubri",
@@ -765,55 +768,53 @@
    "nome": "Curl su panca inclinata",
    "muscolo_attuale": "Bicipiti (capo lungo)",
    "gruppo": "bicipiti",
-   "sotto_muscolo": "bic_lungo",
+   "sotto_muscolo": null,
    "secondari": [
-    "bic_breve",
-    "brachiale"
+    "brachiale",
+    "brachioradiale"
    ],
-   "evidenza": "discordante",
+   "evidenza": "moderata",
    "tipo_evidenza": "imaging",
-   "nota": "Enfasi sul capo lungo, prove deboli. Con il braccio dietro il busto il capo lungo lavora più allungato (modello biomeccanico 2026) e il curl su panca inclinata fa crescere il bicipite più del curl alla Scott (Kobayashi 2026, risonanza). Però la risonanza non separa i due capi e gli studi con ecografia non trovano differenze tra le zone del braccio (Zabaleta-Korta 2023, studio 2025)."
+   "nota": "Bicipite intero: nessuno studio separa la crescita del capo lungo da quella del capo breve (risonanza ed ecografia). Con il braccio dietro il busto il capo lungo lavora più allungato, ma la crescita dei due capi non è mai stata separata."
   },
   {
    "nome": "Bayesian curl ai cavi",
    "muscolo_attuale": "Bicipiti (capo lungo)",
    "gruppo": "bicipiti",
-   "sotto_muscolo": "bic_lungo",
+   "sotto_muscolo": null,
    "secondari": [
-    "bic_breve",
-    "brachiale"
+    "brachiale",
+    "brachioradiale"
    ],
-   "evidenza": "debole",
-   "tipo_evidenza": "anatomia/biomeccanica",
-   "nota": "Enfasi sul capo lungo, prove deboli. Con il braccio dietro il busto il capo lungo lavora più allungato (modello biomeccanico 2026) e il curl su panca inclinata fa crescere il bicipite più del curl alla Scott (Kobayashi 2026, risonanza). Però la risonanza non separa i due capi e gli studi con ecografia non trovano differenze tra le zone del braccio (Zabaleta-Korta 2023, studio 2025)."
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Bicipite intero: nessuno studio separa la crescita del capo lungo da quella del capo breve (risonanza ed ecografia). Con il braccio dietro il busto il capo lungo lavora più allungato, ma la crescita dei due capi non è mai stata separata."
   },
   {
    "nome": "Spider curl",
    "muscolo_attuale": "Bicipiti (capo breve)",
    "gruppo": "bicipiti",
-   "sotto_muscolo": "bic_breve",
+   "sotto_muscolo": null,
    "secondari": [
-    "bic_lungo",
     "brachiale",
     "brachioradiale"
    ],
-   "evidenza": "debole",
-   "tipo_evidenza": "anatomia/biomeccanica",
-   "nota": "Enfasi sul capo breve, prove deboli. Con il braccio davanti al busto il capo lungo è accorciato, quindi si presume più lavoro del capo breve, ma nessuno studio misura i due capi separatamente. Documentato invece: con il braccio davanti cresce di più il brachiale (Kobayashi 2026, risonanza)."
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Bicipite intero: nessuno studio separa la crescita del capo lungo da quella del capo breve (risonanza ed ecografia). Con il braccio davanti al busto (Scott, spider) cresce di più il brachiale (Kobayashi 2026, risonanza)."
   },
   {
    "nome": "Curl alla Scott",
    "muscolo_attuale": "Bicipiti (capo breve)",
    "gruppo": "bicipiti",
-   "sotto_muscolo": "bic_breve",
+   "sotto_muscolo": null,
    "secondari": [
-    "bic_lungo",
     "brachiale",
     "brachioradiale"
    ],
-   "evidenza": "discordante",
+   "evidenza": "moderata",
    "tipo_evidenza": "imaging",
-   "nota": "Enfasi sul capo breve, prove deboli. Con il braccio davanti al busto il capo lungo è accorciato, quindi si presume più lavoro del capo breve, ma nessuno studio misura i due capi separatamente. Documentato invece: con il braccio davanti cresce di più il brachiale (Kobayashi 2026, risonanza)."
+   "nota": "Bicipite intero: nessuno studio separa la crescita del capo lungo da quella del capo breve (risonanza ed ecografia). Con il braccio davanti al busto (Scott, spider) cresce di più il brachiale (Kobayashi 2026, risonanza)."
   },
   {
    "nome": "Hammer curl",
@@ -918,7 +919,7 @@
    "gruppo": "tricipiti",
    "sotto_muscolo": null,
    "secondari": [
-    "petto_basso",
+    "petto",
     "delt_ant"
    ],
    "evidenza": "debole",
@@ -1038,7 +1039,6 @@
    "gruppo": "addome",
    "sotto_muscolo": "retto_addome",
    "secondari": [
-    "ileopsoas",
     "retto_femorale",
     "obliqui"
    ],
@@ -1352,16 +1352,16 @@
   {
    "nome": "Affondi indietro",
    "muscolo_attuale": "Glutei",
-   "gruppo": "glutei",
-   "sotto_muscolo": "gluteo_grande",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
    "secondari": [
-    "vasti",
+    "gluteo_grande",
     "grande_adduttore",
     "gluteo_medio"
    ],
-   "evidenza": "discordante",
-   "tipo_evidenza": "misto",
-   "nota": "Negli affondi i quadricipiti restano molto coinvolti; il busto in avanti sposta il carico sui glutei."
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Quadricipiti come la riga gemella «Kettlebell goblet lunge», per coerenza: il momento al ginocchio resta alto. Il grande gluteo lavora molto ed è il primo secondario (gli studi citati misurano solo la coscia)."
   },
   {
    "nome": "Glute bridge",
@@ -1389,16 +1389,16 @@
   {
    "nome": "Step-up",
    "muscolo_attuale": "Glutei",
-   "gruppo": "glutei",
-   "sotto_muscolo": "gluteo_grande",
+   "gruppo": "quadricipiti",
+   "sotto_muscolo": "vasti",
    "secondari": [
-    "vasti",
+    "gluteo_grande",
     "gluteo_medio",
     "grande_adduttore"
    ],
-   "evidenza": "moderata",
-   "tipo_evidenza": "emg",
-   "nota": "Quasi uguale a «Step-up frontale alto»: valutare se unirli."
+   "evidenza": "debole",
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Quadricipiti come la riga gemella «Step-up frontale alto», per coerenza: il momento al ginocchio resta alto. Il grande gluteo lavora molto ed è il primo secondario (gli studi citati misurano solo la coscia)."
   },
   {
    "nome": "Adductor machine",
@@ -1675,7 +1675,6 @@
    "gruppo": "petto",
    "sotto_muscolo": "petto_medio",
    "secondari": [
-    "gran_dorsale",
     "tri_lungo",
     "grande_rotondo",
     "dentato_ant"
@@ -2341,28 +2340,27 @@
    "nome": "Drag curl",
    "muscolo_attuale": "Bicipiti (capo lungo)",
    "gruppo": "bicipiti",
-   "sotto_muscolo": "bic_lungo",
+   "sotto_muscolo": null,
    "secondari": [
-    "bic_breve",
-    "brachiale"
+    "brachiale",
+    "brachioradiale"
    ],
-   "evidenza": "debole",
-   "tipo_evidenza": "anatomia/biomeccanica",
-   "nota": "Enfasi sul capo lungo, prove deboli. Con il braccio dietro il busto il capo lungo lavora più allungato (modello biomeccanico 2026) e il curl su panca inclinata fa crescere il bicipite più del curl alla Scott (Kobayashi 2026, risonanza). Però la risonanza non separa i due capi e gli studi con ecografia non trovano differenze tra le zone del braccio (Zabaleta-Korta 2023, studio 2025)."
+   "evidenza": "moderata",
+   "tipo_evidenza": "emg",
+   "nota": "Bicipite intero: nessuno studio separa la crescita del capo lungo da quella del capo breve (risonanza ed ecografia). Con il braccio dietro il busto il capo lungo lavora più allungato, ma la crescita dei due capi non è mai stata separata."
   },
   {
    "nome": "Curl concentrato al cavo",
    "muscolo_attuale": "Bicipiti (capo breve)",
    "gruppo": "bicipiti",
-   "sotto_muscolo": "bic_breve",
+   "sotto_muscolo": null,
    "secondari": [
-    "bic_lungo",
     "brachiale",
     "brachioradiale"
    ],
    "evidenza": "debole",
    "tipo_evidenza": "anatomia/biomeccanica",
-   "nota": "Enfasi sul capo breve, prove deboli. Con il braccio davanti al busto il capo lungo è accorciato, quindi si presume più lavoro del capo breve, ma nessuno studio misura i due capi separatamente. Documentato invece: con il braccio davanti cresce di più il brachiale (Kobayashi 2026, risonanza)."
+   "nota": "Bicipite intero: nessuno studio separa la crescita del capo lungo da quella del capo breve (risonanza ed ecografia). Con il braccio davanti al busto (Scott, spider) cresce di più il brachiale (Kobayashi 2026, risonanza)."
   },
   {
    "nome": "Curl Zottman",
@@ -2651,7 +2649,6 @@
    "gruppo": "addome",
    "sotto_muscolo": "retto_addome",
    "secondari": [
-    "ileopsoas",
     "obliqui",
     "retto_femorale",
     "flessori_polso"
@@ -2669,7 +2666,6 @@
    "gruppo": "addome",
    "sotto_muscolo": "retto_addome",
    "secondari": [
-    "ileopsoas",
     "obliqui",
     "gran_dorsale",
     "flessori_polso"
@@ -2687,7 +2683,6 @@
    "gruppo": "addome",
    "sotto_muscolo": "retto_addome",
    "secondari": [
-    "ileopsoas",
     "obliqui"
    ],
    "evidenza": "moderata",
@@ -3033,7 +3028,7 @@
    ],
    "evidenza": "debole",
    "tipo_evidenza": "anatomia/biomeccanica",
-   "nota": "Quasi uguale a «Step-up» (classificato Glutei): valutare se unirli."
+   "nota": "Quasi uguale a «Step-up» (anche lui Quadricipiti): valutare se unirli."
   },
   {
    "nome": "Spanish squat con elastico",
@@ -3641,6 +3636,46 @@
  ],
  "cambi": [
   {
+   "nome": "Dip alle parallele",
+   "tipo": "sotto_muscolo",
+   "da": "Petto basso",
+   "a": "Petto",
+   "evidenza": "debole",
+   "motivo": "Petto senza porzione: nessuno studio misura il fascio basso nel dip; la porzione bassa veniva solo dalla direzione delle fibre."
+  },
+  {
+   "nome": "Curl su panca inclinata",
+   "tipo": "sotto_muscolo",
+   "da": "Bicipiti (capo lungo)",
+   "a": "Bicipiti",
+   "evidenza": "moderata",
+   "motivo": "Bicipite intero: nessuno studio separa la crescita del capo lungo da quella del capo breve (risonanza ed ecografia). Con il braccio dietro il busto il capo lungo lavora più allungato, ma la crescita dei due capi non è mai stata separata."
+  },
+  {
+   "nome": "Bayesian curl ai cavi",
+   "tipo": "sotto_muscolo",
+   "da": "Bicipiti (capo lungo)",
+   "a": "Bicipiti",
+   "evidenza": "moderata",
+   "motivo": "Bicipite intero: nessuno studio separa la crescita del capo lungo da quella del capo breve (risonanza ed ecografia). Con il braccio dietro il busto il capo lungo lavora più allungato, ma la crescita dei due capi non è mai stata separata."
+  },
+  {
+   "nome": "Spider curl",
+   "tipo": "sotto_muscolo",
+   "da": "Bicipiti (capo breve)",
+   "a": "Bicipiti",
+   "evidenza": "moderata",
+   "motivo": "Bicipite intero: nessuno studio separa la crescita del capo lungo da quella del capo breve (risonanza ed ecografia). Con il braccio davanti al busto (Scott, spider) cresce di più il brachiale (Kobayashi 2026, risonanza)."
+  },
+  {
+   "nome": "Curl alla Scott",
+   "tipo": "sotto_muscolo",
+   "da": "Bicipiti (capo breve)",
+   "a": "Bicipiti",
+   "evidenza": "moderata",
+   "motivo": "Bicipite intero: nessuno studio separa la crescita del capo lungo da quella del capo breve (risonanza ed ecografia). Con il braccio davanti al busto (Scott, spider) cresce di più il brachiale (Kobayashi 2026, risonanza)."
+  },
+  {
    "nome": "Chin-up",
    "tipo": "gruppo",
    "da": "Bicipiti",
@@ -3649,12 +3684,36 @@
    "motivo": "Lavora molto anche il bicipite (più che nelle trazioni prone), ma il gran dorsale resta il motore principale."
   },
   {
+   "nome": "French press manubrio",
+   "tipo": "sotto_muscolo",
+   "da": "Tricipiti",
+   "a": "Tricipiti › Tricipite capo lungo",
+   "evidenza": "moderata",
+   "motivo": "Braccia sopra la testa: capo lungo allungato. Maeo 2022 (risonanza): crescita del capo lungo circa 1,5 volte maggiore rispetto al pushdown."
+  },
+  {
    "nome": "Good morning",
    "tipo": "gruppo",
    "da": "Lombari",
    "a": "Femorali",
    "evidenza": "discordante",
    "motivo": "Cerniera d'anca con carico sulla schiena: femorali e glutei muovono, gli erettori tengono la colonna. Negli esercizi a cerniera dell'anca l'attivazione dei femorali è più uniforme che nel leg curl; gli esercizi di estensione d'anca fanno crescere di più il capo lungo del bicipite femorale (Bourne 2017, risonanza). Anche glutei e grande adduttore lavorano molto."
+  },
+  {
+   "nome": "Affondi indietro",
+   "tipo": "gruppo",
+   "da": "Glutei",
+   "a": "Quadricipiti › Vasti",
+   "evidenza": "debole",
+   "motivo": "Quadricipiti come la riga gemella «Kettlebell goblet lunge», per coerenza: il momento al ginocchio resta alto. Il grande gluteo lavora molto ed è il primo secondario (gli studi citati misurano solo la coscia)."
+  },
+  {
+   "nome": "Step-up",
+   "tipo": "gruppo",
+   "da": "Glutei",
+   "a": "Quadricipiti › Vasti",
+   "evidenza": "debole",
+   "motivo": "Quadricipiti come la riga gemella «Step-up frontale alto», per coerenza: il momento al ginocchio resta alto. Il grande gluteo lavora molto ed è il primo secondario (gli studi citati misurano solo la coscia)."
   },
   {
    "nome": "Squat sumo",
@@ -3711,6 +3770,22 @@
    "a": "Spalle › Cuffia dei rotatori",
    "evidenza": "moderata",
    "motivo": "Rotazione esterna a gomito al fianco: lavorano soprattutto infraspinato e piccolo rotondo (EMG riabilitativo)."
+  },
+  {
+   "nome": "Drag curl",
+   "tipo": "sotto_muscolo",
+   "da": "Bicipiti (capo lungo)",
+   "a": "Bicipiti",
+   "evidenza": "moderata",
+   "motivo": "Bicipite intero: nessuno studio separa la crescita del capo lungo da quella del capo breve (risonanza ed ecografia). Con il braccio dietro il busto il capo lungo lavora più allungato, ma la crescita dei due capi non è mai stata separata."
+  },
+  {
+   "nome": "Curl concentrato al cavo",
+   "tipo": "sotto_muscolo",
+   "da": "Bicipiti (capo breve)",
+   "a": "Bicipiti",
+   "evidenza": "debole",
+   "motivo": "Bicipite intero: nessuno studio separa la crescita del capo lungo da quella del capo breve (risonanza ed ecografia). Con il braccio davanti al busto (Scott, spider) cresce di più il brachiale (Kobayashi 2026, risonanza)."
   },
   {
    "nome": "Curl Zottman",
