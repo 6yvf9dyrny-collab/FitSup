@@ -8,12 +8,12 @@ tags:
 - shoulder
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:25:40.874991Z'
-updated: '2026-12-05T09:52:07.720258Z'
+updated: '2026-12-07T16:41:29.624340Z'
 source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7503819
 source_domain: pmc.ncbi.nlm.nih.gov
 fetched_at: '2026-12-05T08:25:40.763574Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: ground_truth
 content_type: policy

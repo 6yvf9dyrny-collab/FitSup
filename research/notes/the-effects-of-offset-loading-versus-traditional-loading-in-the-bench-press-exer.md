@@ -8,12 +8,12 @@ tags:
 - hypertrophy-ultrasound
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:39:27.903228Z'
-updated: '2026-12-06T14:44:56.530454Z'
+updated: '2026-12-07T16:42:01.603887Z'
 source: https://doi.org/10.1007/s42978-022-00200-1
 source_domain: doi.org
 fetched_at: '2026-12-06T14:39:27.781557Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

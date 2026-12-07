@@ -8,12 +8,12 @@ tags:
 - biceps
 - elbow-flexors
 created: '2026-12-05T08:26:47.763911Z'
-updated: '2026-12-05T09:52:07.769843Z'
+updated: '2026-12-07T16:42:01.604881Z'
 source: https://doi.org/10.1155/2022/1295908
 source_domain: doi.org
 fetched_at: '2026-12-05T08:26:47.663924Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

@@ -7,12 +7,12 @@ tags:
 - exercise-muscle-audit-second-a83884
 - exercise-emg
 created: '2026-12-06T15:09:19.064571Z'
-updated: '2026-12-06T15:09:57.754195Z'
+updated: '2026-12-07T16:42:01.524198Z'
 source: https://doi.org/10.1177/19417381261463404
 source_domain: doi.org
 fetched_at: '2026-12-06T15:09:05.804957Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
@@ -21,6 +21,9 @@ summary: 'Systematic review (14 RCTs, 382 pts, MRI/US): eccentric exercise most 
   changes BFlh fascicle length; volume/CSA findings heterogeneous; MRI detects MV/CSA
   more than US.'
 doi: 10.1177/19417381261463404
+citation_count: 1
+venue: Sports Health A Multidisciplinary Approach
+is_retracted: false
 ---
 
 [Skip to main content](https://journals.sagepub.com/doi/10.1177/19417381261463404#skipNavigationTo)

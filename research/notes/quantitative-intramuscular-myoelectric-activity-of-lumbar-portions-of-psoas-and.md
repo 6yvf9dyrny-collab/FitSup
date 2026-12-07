@@ -8,12 +8,12 @@ tags:
 - emg
 - core
 created: '2026-12-05T08:44:30.442999Z'
-updated: '2026-12-05T09:52:07.841622Z'
+updated: '2026-12-07T16:41:29.704080Z'
 source: https://europepmc.org/abstract/MED/9502361
 source_domain: europepmc.org
 fetched_at: '2026-12-05T08:44:30.379544Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: unknown
 content_type: unknown

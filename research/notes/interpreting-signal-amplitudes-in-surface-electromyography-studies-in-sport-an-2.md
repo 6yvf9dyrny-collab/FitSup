@@ -7,12 +7,12 @@ tags:
 - emg-limits
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:28:25.137450Z'
-updated: '2026-12-05T09:52:07.802964Z'
+updated: '2026-12-07T16:41:29.687349Z'
 source: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5758546/
 source_domain: www.ncbi.nlm.nih.gov
 fetched_at: '2026-12-05T08:28:25.081552Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: ground_truth
 content_type: policy

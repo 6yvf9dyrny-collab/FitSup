@@ -7,12 +7,12 @@ tags:
 - emg
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:41:30.230088Z'
-updated: '2026-12-06T14:44:58.011300Z'
+updated: '2026-12-07T16:42:01.590600Z'
 source: https://doi.org/10.1177/17585732211019373
 source_domain: doi.org
 fetched_at: '2026-12-06T14:40:23.989477Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
@@ -22,7 +22,7 @@ summary: 'Scoping review of 30 EMG studies (2000-2019) on push-up variations: tr
   highest in push-up plus and incline; upper trap low in standard. Weighted %MVIC,
   heterogeneous normalization; rehab focus, only 5 muscles (no deltoid breakdown).'
 doi: 10.1177/17585732211019373
-citation_count: 32
+citation_count: 33
 venue: Shoulder & Elbow
 is_retracted: false
 ---

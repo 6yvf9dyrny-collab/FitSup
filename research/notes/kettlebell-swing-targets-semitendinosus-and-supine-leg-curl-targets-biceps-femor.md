@@ -7,16 +7,22 @@ tags:
 - exercise-muscle-audit-second-a83884
 - locus-posterior-chain-hamstring-heads-and-hinge-primaries
 created: '2026-12-06T14:54:35.696159Z'
+updated: '2026-12-07T16:42:01.573703Z'
 source: https://doi.org/10.1136/bjsports-2011-090281
 source_domain: doi.org
 fetched_at: '2026-12-06T14:54:35.086943Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
 deprecated: false
+summary: down arrow icon left arrow icon right arrow icon left arrow icon article
+  info icon article alerts icon article stats ...
 doi: 10.1136/bjsports-2011-090281
+citation_count: 137
+venue: British Journal of Sports Medicine
+is_retracted: false
 ---
 
 down arrow icon left arrow icon right arrow icon left arrow icon article info icon article alerts icon article stats icon article text icon shopping basket icon checkbox unchecked checkbox checked citation tools icon close icon facebook icon google plus icon journals icon menu icon openaccess icon plus icon publish icon related icon responses icon rss icon search icon share icon sound cloud icon star icon twitter icon youtube icon BMJ logo

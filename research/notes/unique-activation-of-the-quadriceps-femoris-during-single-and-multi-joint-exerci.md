@@ -7,12 +7,12 @@ tags:
 - exercise-muscle-audit
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:41:08.897546Z'
-updated: '2026-12-06T14:45:10.506008Z'
+updated: '2026-12-07T16:42:01.609325Z'
 source: https://doi.org/10.1007/s00421-016-3363-5
 source_domain: doi.org
 fetched_at: '2026-12-06T14:41:08.776267Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
@@ -23,7 +23,7 @@ summary: 'Ema 2016 EJAP sEMG: RF activation higher in knee extension than leg pr
   fatigue unlike vasti (n=14). Mechanistic basis for RF sparing in leg press/squat.
   Abstract only.'
 doi: 10.1007/s00421-016-3363-5
-citation_count: 90
+citation_count: 91
 venue: European Journal of Applied Physiology
 is_retracted: false
 ---

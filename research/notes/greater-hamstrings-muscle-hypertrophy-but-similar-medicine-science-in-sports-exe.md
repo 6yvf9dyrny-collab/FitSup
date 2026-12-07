@@ -7,12 +7,12 @@ tags:
 - exercise-muscle-audit
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:42:53.712847Z'
-updated: '2026-12-06T14:44:59.909439Z'
+updated: '2026-12-07T16:42:01.559819Z'
 source: https://doi.org/10.1249/MSS.0000000000002523
 source_domain: doi.org
 fetched_at: '2026-12-06T14:42:53.627592Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
@@ -22,7 +22,7 @@ summary: 'Maeo 2021 MSSE (20 adults, within-subject, 12 wk, MRI): seated (hip-fl
   (BFsh) similar +10% vs +9%. Strong evidence that seated leg curl is superior and
   that BFsh grows equally in both.'
 doi: 10.1249/MSS.0000000000002523
-citation_count: 104
+citation_count: 103
 venue: Medicine & Science in Sports & Exercise
 is_retracted: false
 ---

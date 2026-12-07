@@ -5,7 +5,8 @@ tags:
 - exercise-muscle-audit-second-a83884
 - locus-pec-regional-and-pullover
 created: '2026-12-06T14:54:56.121187Z'
-status: draft
+updated: '2026-12-07T16:42:01.453482Z'
+status: evergreen
 type: interim
 deprecated: false
 summary: Pec regional (30° incline=petto_alto moderata; decline=petto_medio; dip/croci/push-up

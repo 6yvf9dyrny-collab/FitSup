@@ -5,12 +5,12 @@ tags:
 - exercise-muscle-audit-second-a83884
 - gap-fill
 created: '2026-12-06T15:08:52.363447Z'
-updated: '2026-12-06T15:09:18.797915Z'
+updated: '2026-12-07T16:42:01.500443Z'
 source: https://doi.org/10.3390/ijerph192013211
 source_domain: doi.org
 fetched_at: '2026-12-06T15:08:52.198367Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
@@ -20,6 +20,9 @@ summary: '13 trained men, 3D mocap + sEMG (time-normalised, not MVIC-normalised 
   bench, 1.04 bar, 1.05 ring); bar dip higher activations. Supports triceps as a prime
   mover in bar dips; does not resolve pec vs triceps ranking (raw mV, no MVIC).'
 doi: 10.3390/ijerph192013211
+citation_count: 10
+venue: International Journal of Environmental Research and Public Health
+is_retracted: false
 ---
 
 [Skip to Content](https://www.mdpi.com/1660-4601/19/20/13211#main)

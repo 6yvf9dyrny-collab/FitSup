@@ -6,16 +6,21 @@ tags:
 - exercise-muscle-audit-second-a83884
 - locus-posterior-chain-hamstring-heads-and-hinge-primaries
 created: '2026-12-06T14:54:14.781250Z'
+updated: '2026-12-07T16:42:01.543738Z'
 source: https://doi.org/10.1519/jsc.0000000000004049
 source_domain: doi.org
 fetched_at: '2026-12-06T14:54:14.703626Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
 deprecated: false
+summary: The Journal of Strength & Conditioning Research
 doi: 10.1519/jsc.0000000000004049
+citation_count: 5
+venue: The Journal of Strength and Conditioning Research
+is_retracted: false
 ---
 
 [Skip to Main Content](https://www.ovid.com/jnls/nsca-jscr/abstract/10.1519/jsc.0000000000004049~electromyographical-differences-between-the-hyperextension?redirectionsource=fulltextview#main-content)

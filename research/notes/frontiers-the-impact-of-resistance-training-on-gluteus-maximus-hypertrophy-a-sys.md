@@ -9,12 +9,12 @@ tags:
 - meta-analysis
 - exercise-muscle-audit-second-a83884
 created: '2026-12-05T08:26:07.382079Z'
-updated: '2026-12-06T14:45:18.014853Z'
+updated: '2026-12-07T16:42:01.555891Z'
 source: https://doi.org/10.3389/fphys.2025.1542334
 source_domain: doi.org
 fetched_at: '2026-12-05T08:26:07.297065Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

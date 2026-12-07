@@ -6,12 +6,12 @@ tags:
 - exercise-muscle-audit-second-a83884
 - emg
 created: '2026-12-06T15:08:42.679578Z'
-updated: '2026-12-06T15:10:12.970504Z'
+updated: '2026-12-07T16:42:01.505863Z'
 source: https://doi.org/10.3390/sports7070177
 source_domain: doi.org
 fetched_at: '2026-12-06T15:08:42.215595Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
@@ -22,6 +22,9 @@ summary: 'Schoenfeld 2019 narrative review: MJ vs SJ set-volume. Notes lat pulld
   MJ cannot be assumed to cover all muscles 1:1. Supports counting rows/pulldowns
   as lat (not biceps) work but gives no regional hypertrophy data.'
 doi: 10.3390/sports7070177
+citation_count: 42
+venue: Sports
+is_retracted: false
 ---
 
 [Skip to Content](https://www.mdpi.com/2075-4663/7/7/177#main)

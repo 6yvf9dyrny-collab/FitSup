@@ -6,12 +6,12 @@ tags:
 - exercise-muscle-audit-second-a83884
 - exercise-emg
 created: '2026-12-06T15:08:51.119132Z'
-updated: '2026-12-06T15:09:57.396596Z'
+updated: '2026-12-07T16:42:01.563713Z'
 source: https://doi.org/10.1249/mss.0000000000003701
 source_domain: doi.org
 fetched_at: '2026-12-06T15:08:50.477521Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
@@ -20,6 +20,9 @@ summary: 'RCT (n=32, 6 wk, ultrasound): eccentric RDL vs Nordic produced similar
   fascicle lengthening (+9%) and hamstring ACSA growth (+10%) of BFlh, semimembranosus,
   semitendinosus; no group differences. Supports RDL as hamstring (all three) exercise.'
 doi: 10.1249/mss.0000000000003701
+citation_count: 15
+venue: Medicine & Science in Sports & Exercise
+is_retracted: false
 ---
 
 [Skip to Main Content](https://www.ovid.com/jnls/acsm-msse/abstract/10.1249/mss.0000000000003701~hamstrings-muscle-architecture-and-morphology-following-6-wk?redirectionsource=fulltextview#main-content)

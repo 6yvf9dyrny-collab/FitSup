@@ -6,12 +6,12 @@ tags:
 - emg-mvic
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:40:58.905526Z'
-updated: '2026-12-06T14:44:55.556496Z'
+updated: '2026-12-07T16:42:01.541732Z'
 source: https://doi.org/10.2478/hukin-2013-0070
 source_domain: doi.org
 fetched_at: '2026-12-06T14:40:58.904948Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
@@ -22,7 +22,7 @@ summary: 'Snarr & Esco 2013 JHK: 21 men/women, push-up vs suspension push-up, EM
   active than pec in push-up: pec is primary by convention, triceps and deltoid co-primary/strong
   secondary. Small n, 4 reps, single normalization.'
 doi: 10.2478/hukin-2013-0070
-citation_count: 118
+citation_count: 121
 venue: Journal of Human Kinetics
 is_retracted: false
 oa_url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3916913/fullTextXML

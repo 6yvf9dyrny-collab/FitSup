@@ -7,12 +7,12 @@ tags:
 - hypertrophy-us
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:39:12.966166Z'
-updated: '2026-12-06T14:44:59.562629Z'
+updated: '2026-12-07T16:42:01.551094Z'
 source: https://doi.org/10.3389/fphys.2025.1611468
 source_domain: doi.org
 fetched_at: '2026-12-06T14:39:12.853751Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

@@ -5,13 +5,15 @@ id: high-density-surface-electromyography-excitation-of-prime-movers-in-the-narr
 tags:
 - muscle-taxonomy-exercise-emg-c4d762
 - locus-back-scapular-muscles
+- exercise-muscle-audit-second-a83884
+- post-critic-fill
 created: '2026-12-05T08:42:50.079351Z'
-updated: '2026-12-05T09:52:07.822776Z'
+updated: '2026-12-07T16:41:29.679931Z'
 source: https://doi.org/10.5114/jhk/209550
 source_domain: doi.org
 fetched_at: '2026-12-05T08:42:50.002990Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

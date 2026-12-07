@@ -5,12 +5,12 @@ id: investigating-the-impact-of-different-resisted-lateral-band-walking-strategi
 tags:
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:55:16.941040Z'
-updated: '2026-12-05T09:52:07.854878Z'
+updated: '2026-12-07T16:42:01.571902Z'
 source: https://doi.org/10.14474/ptrs.2023.12.1.1
 source_domain: doi.org
 fetched_at: '2026-12-05T08:55:16.862032Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

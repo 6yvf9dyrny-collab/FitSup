@@ -7,12 +7,12 @@ tags:
 - exercise-muscle-audit-second-a83884
 - lat-pulldown
 created: '2026-12-06T14:46:29.918979Z'
-updated: '2026-12-06T14:47:05.126159Z'
+updated: '2026-12-07T16:42:01.494343Z'
 source: https://doi.org/10.15758/jkak.2017.19.1.55
 source_domain: doi.org
 fetched_at: '2026-12-06T14:46:29.837319Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

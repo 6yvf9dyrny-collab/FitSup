@@ -10,12 +10,12 @@ tags:
 - lower-body
 - exercise-muscle-audit-second-a83884
 created: '2026-12-05T08:26:07.615118Z'
-updated: '2026-12-06T14:45:21.091907Z'
+updated: '2026-12-07T16:41:29.717533Z'
 source: https://doi.org/10.3390/ijerph18020772
 source_domain: doi.org
 fetched_at: '2026-12-05T08:26:07.519173Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

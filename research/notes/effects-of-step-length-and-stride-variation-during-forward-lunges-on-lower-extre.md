@@ -6,16 +6,21 @@ tags:
 - exercise-muscle-audit-second-a83884
 - locus-leg-compounds-vasti-rf-glutes-adductors-hamstrings
 created: '2026-12-06T14:54:04.721234Z'
+updated: '2026-12-07T16:42:01.531146Z'
 source: https://doi.org/10.3390/jfmk10010042
 source_domain: doi.org
 fetched_at: '2026-12-06T14:54:04.632159Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
 deprecated: false
+summary: JFMKJFMKJournal of Functional Morphology and Kinesiology
 doi: 10.3390/jfmk10010042
+citation_count: 14
+venue: Journal of Functional Morphology and Kinesiology
+is_retracted: false
 ---
 
 [Skip to Content](https://www.mdpi.com/2411-5142/10/1/42#main)

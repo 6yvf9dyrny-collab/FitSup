@@ -6,12 +6,12 @@ tags:
 - taxonomy
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:26:48.804689Z'
-updated: '2026-12-05T09:52:07.771575Z'
+updated: '2026-12-07T16:42:01.546246Z'
 source: https://exrx.net/Kinesiology/Glossary
 source_domain: exrx.net
 fetched_at: '2026-12-05T08:26:48.686087Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: unknown
 content_type: unknown

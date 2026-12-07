@@ -5,7 +5,8 @@ tags:
 - exercise-muscle-audit-second-a83884
 - locus-calves-adductors-trunk-and-ambiguous-names
 created: '2026-12-06T14:58:30.891317Z'
-status: draft
+updated: '2026-12-07T16:42:01.452434Z'
+status: evergreen
 type: interim
 deprecated: false
 summary: 'Calves/adductors/trunk audit: ~80% primaries correct; fixes: adductor sub-muscle

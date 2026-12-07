@@ -6,12 +6,12 @@ tags:
 - taxonomy
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:26:40.036940Z'
-updated: '2026-12-05T09:52:07.765478Z'
+updated: '2026-12-07T16:42:01.547070Z'
 source: https://exrx.net/Lists/Muscle
 source_domain: exrx.net
 fetched_at: '2026-12-05T08:26:39.913304Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: unknown
 content_type: unknown

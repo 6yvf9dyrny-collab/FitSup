@@ -5,7 +5,8 @@ tags:
 - exercise-muscle-audit-second-a83884
 - locus-leg-compounds-vasti-rf-glutes-adductors-hamstrings
 created: '2026-12-06T14:56:32.309126Z'
-status: draft
+updated: '2026-12-07T16:42:01.452963Z'
+status: evergreen
 type: interim
 deprecated: false
 summary: 'Squat/leg press/lunge: vasti + glute max + adductor magnus co-principal,

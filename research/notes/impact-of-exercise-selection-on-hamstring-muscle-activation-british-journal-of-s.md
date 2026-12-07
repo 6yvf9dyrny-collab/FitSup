@@ -6,12 +6,12 @@ tags:
 - exercise-muscle-audit-second-a83884
 - hamstrings
 created: '2026-12-06T14:46:15.998705Z'
-updated: '2026-12-06T14:47:03.853753Z'
+updated: '2026-12-07T16:42:01.566637Z'
 source: https://doi.org/10.1136/bjsports-2015-095739
 source_domain: doi.org
 fetched_at: '2026-12-06T14:46:14.958926Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

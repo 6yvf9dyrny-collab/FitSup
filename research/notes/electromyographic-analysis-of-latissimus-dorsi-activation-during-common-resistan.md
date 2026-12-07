@@ -8,12 +8,12 @@ tags:
 - latissimus-dorsi
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:26:38.781461Z'
-updated: '2026-12-05T09:52:07.764585Z'
+updated: '2026-12-07T16:41:29.655248Z'
 source: https://doi.org/10.3390/jfmk11030315
 source_domain: doi.org
 fetched_at: '2026-12-05T08:26:38.685350Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

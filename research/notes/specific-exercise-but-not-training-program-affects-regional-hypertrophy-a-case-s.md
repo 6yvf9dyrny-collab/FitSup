@@ -8,12 +8,12 @@ tags:
 - biceps
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:39:15.769301Z'
-updated: '2026-12-06T14:45:04.494678Z'
+updated: '2026-12-07T16:42:01.593411Z'
 source: https://doi.org/10.21134/eurjhm.2024.53.6
 source_domain: doi.org
 fetched_at: '2026-12-06T14:39:15.577922Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

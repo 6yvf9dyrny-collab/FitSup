@@ -6,12 +6,12 @@ tags:
 - source-hub
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:27:20.879174Z'
-updated: '2026-12-05T09:52:07.787120Z'
+updated: '2026-12-07T16:42:01.515381Z'
 source: https://en.wikipedia.org/wiki/Deltoid_muscle
 source_domain: en.wikipedia.org
 fetched_at: '2026-12-05T08:27:20.785650Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: article

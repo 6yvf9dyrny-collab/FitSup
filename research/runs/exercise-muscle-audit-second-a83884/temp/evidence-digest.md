@@ -275,3 +275,9 @@
 - **Does incline press target the clavicular pec and decline the lower pec?**
   - A: Incline ~30° raises clavicular pec; decline raises sternal/lower ['effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto', '12', 'electromyographical-activity-of-the-pectoralis-journal-of-strength-and-condition']
   - B: Meta-analysis: incline does not significantly raise clavicular EMG; electrodes may not separate portions; flat vs fly grow pec similarly without regional split ['electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben', 'dumbbell-bench-press-and-dumbbell-fly-elicit-journal-of-strength-conditioning-re']
+
+### Post-critic gap fill
+- Calves: [[frontiers-triceps-surae-muscle-hypertrophy-is-greater-after-standing-versus-seat]] — standing calf raise grows the gastrocnemius much more than seated; the soleus grows little and similarly in both (figures in the note and in interim-report-calves-adductors-trunk-and-ambiguous-names).
+- Triceps: [[full-article-triceps-brachii-hypertrophy-is-substantially-greater-after-elbow-ex]] — overhead elbow extension grows the long head more than pushdown (cite directly, not via the first study).
+- Rows: [[high-density-surface-electromyography-excitation-of-prime-movers-in-the-narrow-v]] — HD-sEMG narrow vs wide grip seated row.
+- Barbalho 2020 squat vs hip thrust ([[thieme-e-journals-international-journal-of-sports-medicine-abstract]]): no retraction notice found (Crossref, Europe PMC, 2026-12-07).

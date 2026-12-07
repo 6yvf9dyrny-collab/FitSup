@@ -9,12 +9,12 @@ tags:
 - exercise-muscle-audit
 - exercise-muscle-audit-second-a83884
 created: '2026-12-05T08:25:41.313120Z'
-updated: '2026-12-06T14:45:10.885872Z'
+updated: '2026-12-07T16:41:29.650436Z'
 source: https://doi.org/10.1007/s00421-019-04181-y
 source_domain: doi.org
 fetched_at: '2026-12-05T08:25:41.190130Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

@@ -8,12 +8,12 @@ tags:
 - emg-mvic
 - exercise-muscle-audit-second-a83884
 created: '2026-12-05T08:25:52.838837Z'
-updated: '2026-12-06T14:44:55.882094Z'
+updated: '2026-12-07T16:41:29.643802Z'
 source: https://doi.org/10.3390/ijerph17197339
 source_domain: doi.org
 fetched_at: '2026-12-05T08:25:52.624119Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
@@ -25,7 +25,7 @@ summary: 'Rodriguez-Ridao 2020 IJERPH: 30 trained adults, free-weight bench pres
   (~15% MVIC) at all angles. Incline >45 deg shifts load to deltoid. Limitation: single
   relative intensity, uncontrolled velocity, dominant side, surface EMG crosstalk.'
 doi: 10.3390/ijerph17197339
-citation_count: 60
+citation_count: 62
 venue: International Journal of Environmental Research and Public Health
 is_retracted: false
 ---

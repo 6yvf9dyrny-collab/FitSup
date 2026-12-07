@@ -6,12 +6,12 @@ tags:
 - muscle-taxonomy-exercise-emg-c4d762
 - abs
 created: '2026-12-05T08:26:06.228090Z'
-updated: '2026-12-05T09:52:07.738643Z'
+updated: '2026-12-07T16:42:01.492021Z'
 source: https://pubmed.ncbi.nlm.nih.gov/16494072/
 source_domain: pubmed.ncbi.nlm.nih.gov
 fetched_at: '2026-12-05T08:25:58.228051Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: ground_truth
 content_type: paper

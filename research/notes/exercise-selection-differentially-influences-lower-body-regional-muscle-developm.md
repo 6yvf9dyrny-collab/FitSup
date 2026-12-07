@@ -5,12 +5,12 @@ id: exercise-selection-differentially-influences-lower-body-regional-muscle-deve
 tags:
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:53:41.939925Z'
-updated: '2026-12-05T09:52:07.847165Z'
+updated: '2026-12-07T16:41:29.662832Z'
 source: https://doi.org/10.1007/s42978-024-00299-4
 source_domain: doi.org
 fetched_at: '2026-12-05T08:53:41.872508Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

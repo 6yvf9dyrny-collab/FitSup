@@ -7,12 +7,12 @@ tags:
 - off-topic-for-chest
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:39:48.532629Z'
-updated: '2026-12-06T14:44:56.860186Z'
+updated: '2026-12-07T16:42:01.602909Z'
 source: https://doi.org/10.1371/journal.pone.0226989
 source_domain: doi.org
 fetched_at: '2026-12-06T14:39:48.417546Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

@@ -1,0 +1,136 @@
+{
+  "critic_type": "width",
+  "vault_tag": "exercise-muscle-audit-second-a83884",
+  "draft_path": "research/notes/final_report_exercise-muscle-audit-second-a83884.md",
+  "summary": "The draft covers every noun phrase in the query (250 exercises, principal / sub-muscle / secondaries, verdicts, evidence grade, obvious errors, missing or superfluous secondaries, ambiguous names, first study to revise, full table) and all 8 required headings. The gaps are evidence chains the corpus holds but the draft never cites. Three are growth studies, which the query ranks as the strongest evidence: Illera 2018 MRI flywheel squat, Barbalho 2020 squat vs hip thrust in trained women, and Morin 2025 Nordic vs stiff-leg deadlift. A full cluster of side-plank and core EMG notes is also unused, including a PROSPERO systematic review. So is the hinge-variant EMG cluster (Dicus 2023, Cuthbert 2021, Sorensen 2021) that the posterior-chain interim used. Each fix is a sentence or a citation swap, so the report stays under the 5,800-word ceiling (it is at 5,040 now).",
+  "findings": [
+    {
+      "id": "W1",
+      "severity": "major",
+      "location": "Sintesi (\"mentre il retto femorale non cresce\"); §3.J (\"retto femorale fuori dai multi-articolari\"); §5.A bullet 2; §7.B row \"Grande gluteo e grande adduttore solo secondari\"",
+      "issue": "The draft says flatly that the rectus femoris does not grow with squat or leg press. It then removes RF from the secondaries of #61, #64, #196 and #203. But the corpus holds an MRI growth study it never cites: Illera-Dominguez 2018, flywheel squat, n=10, 4 weeks, quadriceps +8.6%. In that study RF volume rose significantly, together with VM, VL+VI, the adductors (ADD) and BFL. The leg-compounds interim also flags Kojic 2022 (ultrasound, 7 weeks) as mildly contradicting the idea that RF is spared. The same study adds MRI support for adductor growth in the squat, which the draft grades only 'debole-moderata'.",
+      "evidence": "[[frontiers-early-functional-and-morphological-muscle-adaptations-during-short-ter]] (Results: 'Significant increases in RF, VM, VL+VI, ADD, and BFL volume were detected from PRE to IN and from PRE to POST'); temp/interim-report-leg-compounds.md line 76 ('Kojic 2022 (US, 7 wk) mildly contradicts RF sparing'); temp/source-tensions.json entry 'Rectus femoris: EMG-active in squat but does not grow'.",
+      "recommendation": "In §3.J, after the Kubo bullet, add one sentence: one MRI study on the flywheel squat (short, n=10) did find RF growth, so the right wording is 'cresce poco e in modo incostante', not 'non cresce'. Change the Sintesi phrase to match. Keep RF out of the co-principals. For removing RF from the secondaries (#61, #64, #196, #203), either keep the 'moderata' grade with this caveat or downgrade it. Also cite Illera as a third growth study for the adductors in the squat (grande_adduttore 'debole-moderata' to 'moderata' in §7.B). Net cost is about 40 words."
+    },
+    {
+      "id": "W2",
+      "severity": "major",
+      "location": "§3.I Glutei (\"Con due studi di crescita la prova è forte\"); §1.E Limiti (\"giovani poco allenati\"); §7.B row \"Hip thrust «discordante»\"",
+      "issue": "The draft never cites a growth study that directly compares back squat and hip thrust in WELL-TRAINED women (Barbalho 2020, IJSM, 12 weeks, ultrasound). The squat grew the gluteus maximus more (9.4% vs 3.7%) and the quadriceps much more (12.2% vs 2%). This bears on three of the draft's claims. (a) It is the only trained-population growth study for the glutes, which answers the limitation stated in §1.E. (b) It supports making gluteus maximus a co-principal in the squats (#62, #63, #82). (c) It qualifies the 'forte' grade for hip thrust as a gluteal exercise: the hip thrust still grows the gluteus more than the quadriceps (3.7% vs 2%), so the gluteus as principal holds, but the size of the effect is contested.",
+      "evidence": "[[thieme-e-journals-international-journal-of-sports-medicine-abstract]] (abstract, doi 10.1055/a-1082-1126: 'improvements in BS group were higher than in HT group on quadriceps femoris (12.2% for BS and 2% for HT) and gluteus maximus MT (9.4% for BS and 3.7% for HT)'). The note has no summary and appears in no interim report: it was fetched and dropped. CAUTION: several papers by this first author (Barbalho) were retracted in 2021-22 over data irregularities. Check this paper's retraction status (sources score / Retraction Watch) before citing it.",
+      "recommendation": "If the paper is not retracted, add one sentence to §3.I after the Plotkin/Kassiano sentence: in trained women the squat grew the gluteus more than the hip thrust (9.4% vs 3.7%). The gluteus stays principal of the hip thrust, but the hip thrust is not superior to the squat. Cite it as extra support for gluteo_grande co-principal in the #62/#63/#82 table rows. If it is retracted, mention in §1.E in one clause that it was excluded. About 35 words."
+    },
+    {
+      "id": "W3",
+      "severity": "major",
+      "location": "§3.K Femorali; table row #72 (Stacco a gambe tese); §7.B rows \"Stacco rumeno «debole»\" and \"Un solo bicipite femorale\"",
+      "issue": "The draft does not use a blinded RCT that measures hamstring growth for two exercises in the database. Morin 2025 (JSCR, n=36, 9 weeks, 3D ultrasound) found whole-hamstring growth of +11.4% with the Nordic and +7.0% with the stiff-leg deadlift. Each grew a different part: the Nordic the semitendinosus (+24.3%), the stiff-leg deadlift the semimembranosus (+11.2%). As a result: (a) #72 is graded and corrected only on Coratella's EMG, although direct growth data exist and back Femorali as principal at 'moderata'; (b) the semitendinosus sub-muscle of the Nordic (#73) now has two growth studies (Maeo 2024 + Morin), which is 'forte' by the draft's own scale; (c) the argument for splitting the hamstring sub-muscles in §7.B gains one more growth study showing that different exercises grow different parts. The posterior-chain interim used Morin; the synthesis dropped it. A 2026 systematic review on hamstring morphology (14 RCTs, MRI/ultrasound) is also unused, although the query names systematic reviews explicitly.",
+      "evidence": "[[minimal-role-of-hamstring-hypertrophy-in-strength-journal-of-strength-conditioni]] (abstract: 'NHE: 11.4 ± 6.5%, and SDL: 7.0 ± 8.1% ... selective hypertrophy of ST (24.3 ± 10.8%) and SM (11.2 ± 12.7%), respectively'); temp/interim-report-posterior-chain.md lines 16, 42-43 (rows #72 and #73 cite Morin); [[effect-of-hamstring-exercises-on-morphological-parameters-of-the-hamstring-muscl]] (SR, 14 RCTs: eccentric work most consistently lengthens BFlh fascicles; volume/CSA results heterogeneous).",
+      "recommendation": "In §3.K, add Morin to the stiff-leg sentence: 'lo stacco a gambe tese fa crescere i femorali del 7%, soprattutto il semimembranoso, e il Nordic soprattutto il semitendinoso (+24%)'. Add it as a source on the #72 row; the description fix stays, and Morin is consistent with 'meno semitendinoso'. In §7.B add Morin to the 'Stacco rumeno «debole» -> moderata' row. Optionally cite the 2026 SR once in §3.K as the systematic-review anchor. About 40 words."
+    },
+    {
+      "id": "W4",
+      "severity": "major",
+      "location": "§3.H Addome (side-plank sentence); table row #181 Plank laterale",
+      "issue": "Row #181 proposes 'Gluteo_medio primo' with grade 'moderata', but its only source measures rectus abdominis and external oblique, not the gluteus medius. The corpus has a whole unused side-plank and core cluster that supports the correction. Youdas 2014 (n=25, MVIC-normalised) found gluteus medius above 69% MVIC in every side-bridge variant and external oblique at 62.8%. Boren 2011 found gluteus medius at 103% and 89% MVIC in side plank with abduction, the highest of 18 exercises. Under the draft's own rule (several concordant EMG studies plus a mechanical reason = moderata), gluteus medius could also be offered as an optional co-principal. The same cluster holds Fidale 2019, a PROSPERO systematic review of rectus-abdominis EMG. It finds no firm support for an upper/lower RA split and the best RA results in the front plank, which backs two draft claims that now rest on single studies (retto alto = basso; plank RA high).",
+      "evidence": "[[surface-electromyographic-analysis-of-core-trunk-and-hip-muscles-during-selected]] (Youdas 2014: 'gluteus medius >69% MVIC in all side-bridges', EO 62.8%, RA 43.9% in rotational side bridge); [[electromyographic-analysis-of-gluteus-medius-and-gluteus-maximus-during-rehabili]] (Boren 2011: side plank abduction Gmed 103%/89% MVIC); [[electromyographic-activity-of-the-rectus-abdominis-muscle-during-physical-condit]] (Fidale 2019 SR, 13 studies); also unused: [[side-to-side-difference-in-electromyographic-activity-of-abd]], [[electromyographic-comparison-of-an-abdominal-rise-on-a-ball-with-a-traditional-c]], [[comparing-the-electromyography-activity-of-core-muscles-during-side-plank-exerci]].",
+      "recommendation": "Replace or extend the #181 source with Youdas 2014 + Boren 2011, and change the correction to 'Gluteo_medio primo secondario (o co-principale facoltativo); retto_addome ultimo o via'. In §3.H, add half a sentence after the side-plank figures: 'mentre il medio gluteo supera il 69% MVIC in tutte le varianti'. Add Fidale's SR as a second citation to the 'retto alto e basso non si separano' sentence. About 30 words."
+    },
+    {
+      "id": "W5",
+      "severity": "minor",
+      "location": "§3.I Glutei (pull-through sentence); §3.H (iperestensioni); table rows #58, #190, #211, #226",
+      "issue": "The hinge-variant EMG cluster used in the posterior-chain interim was dropped, so several hinge verdicts rest on mechanical reasoning alone. (a) Pull-through (#218): the draft argues only from the cable's line of pull. Dicus 2023 measured that moving from RDL to cable pull-through lowers ES (-11%), BF (-13.1%) and ST (-6.8%), with no reported drop in the gluteus maximus, which is direct EMG support for 'Glutei'. (b) Hyperextension vs reverse hyper (#58, #190, #188, #226): Cuthbert 2021 (SENIAM, MVIC-normalised) found the reverse hyper 34-71% higher than the hyperextension in ES, GMax and BF; Dicus found reverse hyper > RDL in GMax (+19.5%), BF and ST. This is relevant to the 'Femorali + Glutei' proposal and to the #226 renaming. (c) Kettlebell swing #211: Sorensen 2021 independently replicated Zebis (swing and RDL favour the semitendinosus), which the draft's treatment of Zebis as 'lo studio contrario' overlooks.",
+      "evidence": "[[zaoj6139]] (Dicus 2023 IJES abstract); [[electromyographical-differences-between-the-journal-of-strength-conditioning-res]] (Cuthbert 2021 JSCR abstract); [[medio-lateral-hamstring-muscle-activity-in-unilateral-vs-bilateral-strength-exer]] (Sorensen 2021, n=23: swing delta 13 points, RDL delta 20-24 favour ST); temp/interim-report-posterior-chain.md lines 13-15, 46, 56-57.",
+      "recommendation": "In §3.I, append a citation and clause to the pull-through sentence: 'e rispetto al rumeno abbassa erettori e femorali (−11%, −13%)' [[zaoj6139]]. Add Cuthbert as a source on #226 (or #58/#190) and Sorensen on #211. No new paragraph; about 25 words."
+    },
+    {
+      "id": "W6",
+      "severity": "minor",
+      "location": "§4 row \"Descrizioni non provate\" (#64 «piedi alti = glutei», #61 «i piedi cambiano il muscolo»); table rows #61, #64",
+      "issue": "The draft calls the foot-position claims 'non provate' with no source, as if evidence were simply missing. The corpus holds a direct test: an inclined leg press study (n=10 trained women, %MVC) varied foot rotation (0-45 degrees) and stance width (100-150% of hip width) and found no difference in VMO, VL, RF or gluteus medius. A second unused trial (ultrasound, n=23 trained, 8 weeks) found that leg-press depth (100 vs about 154 degrees of knee flexion) does not change quadriceps growth. That is relevant if FitSup's descriptions also mention depth. These sources turn 'non provato' into 'smentito dall'EMG' (weak, but evidence), and the gluteus-maximus part of 'piedi alti = glutei' remains untested.",
+      "evidence": "[[muscle-activation-and-kinematic-analysis-during-the-inclined-leg-press-exercise]] ('no differences between stance/rotation conditions'); [[full-article-knee-flexion-range-of-motion-does-not-influence-muscle-hypertrophy]] (Bayesian null for ROM on quadriceps thickness); temp/evidence-digest.md line 4.",
+      "recommendation": "Add the inclined-leg-press note as the source in the §4 'Descrizioni non provate' row and on the #61/#64 table rows, with a 3-5 word qualifier such as 'EMG: piedi senza effetto sui quadricipiti'. Optionally cite the ROM trial. About 15 words."
+    },
+    {
+      "id": "W7",
+      "severity": "minor",
+      "location": "§3.J Quadricipiti (lunge rule sentence); rows #67 Bulgarian split squat, #82 Squat sumo, #63 Front squat",
+      "issue": "The draft applies 'una sola regola' to all lunge and split-squat variants and marks #67 correct without a note. The corpus has two Bulgarian split squat EMG studies. One (n=21, MVIC-normalised) found that 40 degrees of trunk flexion raises gluteus maximus and biceps femoris without changing VL/VM, so the database description, which does not specify trunk position, leaves the muscle emphasis open. The leg-compounds interim recommended this note for #67. Coratella 2021 (squat variants, bodybuilders) is also unused: a wide stance raises adductor longus and VL, which justifies keeping adductor_longus as a secondary of #82, and the front squat raises GMax/GMed compared with the back squat.",
+      "evidence": "[[targeted-muscle-activation-in-bulgarian-split-squat-variations-effects-of-trunk]]; [[muscle-activity-of-bulgarian-squat-effects-of-additional-vibration-suspension-an]]; [[the-activation-of-gluteal-thigh-and-lower-back-muscles-in-different-squat-variat]]; temp/interim-report-leg-compounds.md lines 40 and 44.",
+      "recommendation": "Append one clause to the §3.J lunge-rule sentence: 'nel Bulgarian split squat il busto inclinato in avanti sposta lavoro su grande gluteo e femorali [[targeted-...]]: conviene dirlo nella descrizione del #67'. Optionally cite Coratella 2021 on the #82 row to justify keeping adductor_longus. About 30 words."
+    },
+    {
+      "id": "W8",
+      "severity": "minor",
+      "location": "§3.B Spalle (Extrarotazione sentence); table row #143",
+      "issue": "The correction for #143 (graded moderata) and the §3.B claim that the infraspinatus drives external rotation rest on one surface-EMG study. The corpus also holds a fine-wire (intramuscular) EMG study, Whittaker 2022 (n=20). The inferior infraspinatus peaked at 59.8% MVIC, which confirms the infraspinatus as the external-rotation mover with better electrodes. It is cheap corroboration for a row the draft itself calls one of the easiest data fixes.",
+      "evidence": "[[regional-electromyography-of-the-infraspinatus-and-supraspinatus-muscles-during]] (fine-wire EMG, inferior infraspinatus 59.8% MVIC at 90 degrees scaption; supraspinatus 61.6% in abduction).",
+      "recommendation": "Add Whittaker 2022 as a second citation in the §3.B sentence on #143 ('confermato anche con elettrodi ad ago'). About 6 words."
+    },
+    {
+      "id": "B1",
+      "severity": "minor",
+      "location": "§2 \"Sei conclusioni contano più dei numeri\" (points 1, 4, 5); closing paragraph of §4; §7.A last bullet",
+      "issue": "Several theses are stated three times with similar wording. 'La colonna «altri principali» è il difetto più grande / usata in 5 righe sempre con lo stesso codice ripetuto' appears in the Sintesi, §2 point 1, §4 (row 'Codice contato due volte') and §7.A bullet 5. 'Le righe gemelle sono l'errore più dannoso... falsa il bilanciamento' appears in the Sintesi, §2 point 5 and again in the closing paragraph of §4. The biceps-heads removal appears in the Sintesi, §2 point 4, §3.E, §5.A, §7.A and §7.C. The report is not badly bloated at 5,040 words, but cutting these repeats would pay for the additions W1-W8 (about 220 words) within the 5,800-word ceiling.",
+      "evidence": "Draft lines 3, 81, 85, 184, 188, 199, 239, 243, 266.",
+      "recommendation": "(1) Delete the first sentence of the §4 closing paragraph ('Le righe gemelle sono l'errore più dannoso...'), which repeats §2 point 5 verbatim in substance. (2) Shorten §2 points 4 and 5 to one clause each, since §3.E, §5 and §4 give the detail. (3) In §7.A, reduce the 'campo co-principale' bullet to a pointer ('vedi §4, codice contato due volte'). This saves about 80-100 words."
+    }
+  ],
+  "unused_vault_notes": {
+    "substantive_and_relevant": [
+      "frontiers-early-functional-and-morphological-muscle-adaptations-during-short-ter (Illera 2018 MRI flywheel squat - RF, ADD, BFL grew)",
+      "thieme-e-journals-international-journal-of-sports-medicine-abstract (Barbalho 2020 IJSM squat vs hip thrust, trained women, US - verify retraction status)",
+      "minimal-role-of-hamstring-hypertrophy-in-strength-journal-of-strength-conditioni (Morin 2025 RCT Nordic vs SLDL growth)",
+      "effect-of-hamstring-exercises-on-morphological-parameters-of-the-hamstring-muscl (2026 SR, hamstring morphology)",
+      "medio-lateral-hamstring-muscle-activity-in-unilateral-vs-bilateral-strength-exer (Sorensen 2021)",
+      "zaoj6139 (Dicus 2023 RDL vs reverse hyper vs pull-through)",
+      "electromyographical-differences-between-the-journal-of-strength-conditioning-res (Cuthbert 2021 hyperextension vs reverse hyper)",
+      "region-specific-hamstring-activation-and-its-dissociation-from-subjective-contra (2026 T2 MRI leg curl, ST highest at all hip angles)",
+      "differences-in-muscle-activation-of-hip-extensors-and-erector-spinae-during-the (Ju 2025 good morning, #59)",
+      "electromyographic-activity-of-the-rectus-abdominis-muscle-during-physical-condit (Fidale 2019 SR)",
+      "surface-electromyographic-analysis-of-core-trunk-and-hip-muscles-during-selected (Youdas 2014 side bridge)",
+      "electromyographic-analysis-of-gluteus-medius-and-gluteus-maximus-during-rehabili (Boren 2011)",
+      "strengthening-the-gluteus-medius-using-various-strength-conditioning-journal (Stastny 2016 review)",
+      "side-to-side-difference-in-electromyographic-activity-of-abd (Kawama 2022)",
+      "electromyographic-comparison-of-an-abdominal-rise-on-a-ball-with-a-traditional-c (Dolenec 2022)",
+      "comparing-the-electromyography-activity-of-core-muscles-during-side-plank-exerci",
+      "muscle-activation-and-kinematic-analysis-during-the-inclined-leg-press-exercise (foot position null)",
+      "full-article-knee-flexion-range-of-motion-does-not-influence-muscle-hypertrophy (leg press ROM null, US)",
+      "targeted-muscle-activation-in-bulgarian-split-squat-variations-effects-of-trunk",
+      "muscle-activity-of-bulgarian-squat-effects-of-additional-vibration-suspension-an",
+      "the-activation-of-gluteal-thigh-and-lower-back-muscles-in-different-squat-variat (Coratella 2021)",
+      "peerj-quadriceps-femoris-cross-sectional-area-and-specific-leg-strength-relation (RF CSA not associated with squat 1RM - supports draft)",
+      "whole-repetition-quadriceps-semg-during-flywheel-squat-and-leg-press-a-randomize",
+      "regional-electromyography-of-the-infraspinatus-and-supraspinatus-muscles-during (Whittaker 2022 fine-wire)",
+      "comparison-of-peak-force-and-myoelectric-activity-of-the-anterior-and-middle-del (front vs lateral raise do not separate heads; #22/#132)",
+      "specific-exercise-but-not-training-program-affects-regional-hypertrophy-a-case-s (Longrak 2024 preacher curl distal biceps MRI)",
+      "self-manual-resistance-lat-pulldown-generates-a-relatively-high-shoulder-adducti (Tanimoto 2025 - supports LD in pulldown)",
+      "an-electromyographic-analysis-of-muscle-activation-in-the-latissimus-dorsi-pecto (front vs behind-neck pulldown)",
+      "open-accessjournals-list-of-open-access-journals-juniper-publishers (pull-up vs pulldown, weak)",
+      "electromyography-activation-of-shoulder-and-trunk-muscles-is-greater-during-clos (Pozzi 2019)",
+      "electromyographic-comparison-of-traditional-and-suspension-push-ups (Snarr 2013)",
+      "electromyographical-activity-of-the-pectoralis-journal-of-strength-and-condition (Glass & Armstrong 1997)",
+      "acute-muscle-excitation-response-across-various-bench-press-ranges-of-motion-sci",
+      "the-effects-of-offset-loading-versus-traditional-loading-in-the-bench-press-exer",
+      "effect-of-backward-versus-forward-lunge-exercises-on-trunk-muscle-activities-in"
+    ],
+    "peripheral_or_junk": [
+      "thieme-e-journals-sportverletzung-sportschaden-abstract (secondary digest of Zebis - correctly superseded)",
+      "frontiers-correction-hip-thrust-and-back-squat-training-elicit-similar-gluteus-m (correction notice, data unchanged)",
+      "impact-of-fat-grip-attachments-on-muscular-journal-of-strength-and-conditioning",
+      "muscle-activation-with-swinging-loads-in-bench-press-plos-one",
+      "the-effects-of-exercise-variation-in-muscle-thickness-maximal-strength-and-motiv",
+      "effects-of-band-resisted-abduction-on-muscle-activity-between-the-barbell-hip-th",
+      "dissertation-or-thesis-a-comparison-of-gluteus-medius-gluteus-maximus-and-hamstr",
+      "케틀벨-숙련자의-한-팔과-두-팔-프론트-스윙-시-몸통-및-엉덩이-근육-활성도-비교-논문-dbpia",
+      "determining-the-stabilizing-role-of-individual-spine (thin)",
+      "867 (poster, no results)",
+      "differences-in-the-muscle-activities-of-the-quadriceps-femoris-and-hamstrings-wh (cookie wall captured, body unverified)",
+      "lower-body-aquatic-training-prescription-for-journal-of-strength-conditioning-re (off-topic)",
+      "patterns-of-weight-loss-and-supplement-consumption-of-male-wrestlers-in-tehran-b (off-topic)",
+      "error-doi-not-found-3 (junk)",
+      "429-too-many-requests-ncbi-7 (junk)"
+    ]
+  }
+}

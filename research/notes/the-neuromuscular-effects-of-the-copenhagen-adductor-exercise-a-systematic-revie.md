@@ -7,12 +7,12 @@ tags:
 - emg-hypertrophy
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:26:37.814147Z'
-updated: '2026-12-05T09:52:07.762405Z'
+updated: '2026-12-07T16:41:29.721944Z'
 source: https://doi.org/10.26603/001c.27975
 source_domain: doi.org
 fetched_at: '2026-12-05T08:26:37.730432Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

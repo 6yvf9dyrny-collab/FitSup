@@ -5,17 +5,26 @@ id: minimal-role-of-hamstring-hypertrophy-in-strength-journal-of-strength-condit
 tags:
 - exercise-muscle-audit-second-a83884
 - locus-posterior-chain-hamstring-heads-and-hinge-primaries
+- hamstrings
+- mri-hypertrophy
 created: '2026-12-06T14:55:12.817155Z'
+updated: '2026-12-07T16:42:01.576555Z'
 source: https://doi.org/10.1519/jsc.0000000000005159
 source_domain: doi.org
 fetched_at: '2026-12-06T14:55:12.669135Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
 deprecated: false
+summary: 'Morin 2025, RCT in cieco (n=36, 9 settimane, eco 3D): Nordic fa crescere
+  soprattutto il semitendinoso (+24%), lo stacco a gambe tese il semimembranoso (+11%);
+  la crescita spiega poco il trasferimento di forza'
 doi: 10.1519/jsc.0000000000005159
+citation_count: 2
+venue: The Journal of Strength and Conditioning Research
+is_retracted: false
 ---
 
 [Skip to Main Content](https://www.ovid.com/jnls/nsca-jscr/abstract/10.1519/jsc.0000000000005159~minimal-role-of-hamstring-hypertrophy-in-strength-transfer?redirectionsource=fulltextview#main-content)

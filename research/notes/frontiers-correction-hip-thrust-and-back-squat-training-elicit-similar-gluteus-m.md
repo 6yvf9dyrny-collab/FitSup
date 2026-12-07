@@ -7,12 +7,12 @@ tags:
 - correction-notice
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:39:15.181616Z'
-updated: '2026-12-06T14:45:19.262455Z'
+updated: '2026-12-07T16:42:01.550187Z'
 source: https://doi.org/10.3389/fphys.2026.1987823
 source_domain: doi.org
 fetched_at: '2026-12-06T14:39:15.002280Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

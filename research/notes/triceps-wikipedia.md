@@ -5,12 +5,12 @@ tags:
 - muscle-taxonomy-exercise-emg-c4d762
 - source-hub
 created: '2026-12-05T08:26:47.715409Z'
-updated: '2026-12-05T09:52:07.769050Z'
+updated: '2026-12-07T16:42:01.608490Z'
 source: https://en.wikipedia.org/wiki/Triceps
 source_domain: en.wikipedia.org
 fetched_at: '2026-12-05T08:26:47.603372Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: article

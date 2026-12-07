@@ -9,12 +9,12 @@ tags:
 - biceps
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:42:16.090734Z'
-updated: '2026-12-06T14:45:03.292198Z'
+updated: '2026-12-07T16:42:01.510373Z'
 source: https://pmc.ncbi.nlm.nih.gov/articles/PMC11906226/
 source_domain: pmc.ncbi.nlm.nih.gov
 fetched_at: '2026-12-06T14:42:16.030398Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: ground_truth
 content_type: policy

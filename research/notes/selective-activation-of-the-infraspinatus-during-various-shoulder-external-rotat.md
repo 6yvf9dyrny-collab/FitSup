@@ -6,12 +6,12 @@ tags:
 - exercise-muscle-audit-second-a83884
 - emg
 created: '2026-12-06T15:09:58.174984Z'
-updated: '2026-12-06T15:10:13.684766Z'
+updated: '2026-12-07T16:42:01.588681Z'
 source: https://doi.org/10.1589/jpts.24.581
 source_domain: doi.org
 fetched_at: '2026-12-06T15:09:58.120433Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
@@ -22,6 +22,9 @@ summary: Kim 2012, n=32 surface EMG infraspinatus vs posterior deltoid in 4 exte
   mover of ER, posterior deltoid as a relevant secondary (not normalized to MVIC ratio-based;
   small single study).
 doi: 10.1589/jpts.24.581
+citation_count: 21
+venue: Journal of Physical Therapy Science
+is_retracted: false
 ---
 
 Journal of Physical Therapy Science

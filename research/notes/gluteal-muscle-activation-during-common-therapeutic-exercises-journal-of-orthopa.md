@@ -5,12 +5,12 @@ id: gluteal-muscle-activation-during-common-therapeutic-exercises-journal-of-ort
 tags:
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:55:34.959608Z'
-updated: '2026-12-05T09:52:07.855971Z'
+updated: '2026-12-07T16:42:01.558920Z'
 source: https://doi.org/10.2519/jospt.2009.2796
 source_domain: doi.org
 fetched_at: '2026-12-05T08:55:34.886363Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

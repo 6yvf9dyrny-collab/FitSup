@@ -7,12 +7,12 @@ tags:
 - latissimus-dorsi
 - lat-pulldown
 created: '2026-12-05T08:54:50.138985Z'
-updated: '2026-12-05T09:52:07.853906Z'
+updated: '2026-12-07T16:42:01.529046Z'
 source: https://doi.org/10.52082/jssm.2026.934
 source_domain: doi.org
 fetched_at: '2026-12-05T08:54:50.068046Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

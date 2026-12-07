@@ -6,7 +6,7 @@ tags:
 - lats-pulldown
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:41:09.540532Z'
-updated: '2026-12-06T14:45:13.573544Z'
+updated: '2026-12-07T16:41:29.398944Z'
 source: https://doi.org/10.1186/1758-2555-3-4
 source_domain: doi.org
 fetched_at: '2026-12-06T14:41:09.455889Z'
@@ -16,8 +16,10 @@ type: note
 tier: institutional
 content_type: paper
 deprecated: false
+summary: Suggested by electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan
+  — cited as primary EMG ...
 doi: 10.1186/1758-2555-3-4
-citation_count: 93
+citation_count: 100
 venue: Sports Medicine Arthroscopy Rehabilitation Therapy & Technology
 is_retracted: false
 ---

@@ -8,12 +8,12 @@ tags:
 - emg
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:41:40.131556Z'
-updated: '2026-12-06T14:45:08.579371Z'
+updated: '2026-12-07T16:42:01.560737Z'
 source: https://doi.org/10.1519/JSC.0b013e3181ddb0ab
 source_domain: doi.org
 fetched_at: '2026-12-06T14:41:39.902627Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

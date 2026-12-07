@@ -3,17 +3,26 @@ title: Thieme E-Journals - International Journal of Sports Medicine / Abstract
 id: thieme-e-journals-international-journal-of-sports-medicine-abstract
 tags:
 - exercise-muscle-audit-second-a83884
+- hypertrophy-ultrasound
+- glutes
 created: '2026-12-06T15:09:36.313737Z'
+updated: '2026-12-07T16:42:01.606902Z'
 source: https://doi.org/10.1055/a-1082-1126
 source_domain: doi.org
 fetched_at: '2026-12-06T15:09:36.240404Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
 deprecated: false
+summary: 'Barbalho 2020: 12 settimane di back squat vs hip thrust in donne allenate;
+  lo squat fa crescere più dell''hip thrust sia il quadricipite (12,2% vs 2%) sia
+  il grande gluteo (9,4% vs 3,7%), spessore ecografico'
 doi: 10.1055/a-1082-1126
+citation_count: 29
+venue: International Journal of Sports Medicine
+is_retracted: false
 ---
 
 [Browse content index](https://www.thieme-connect.de/products/all/content-index)

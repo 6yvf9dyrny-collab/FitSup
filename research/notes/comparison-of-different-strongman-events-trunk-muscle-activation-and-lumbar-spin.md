@@ -7,12 +7,12 @@ tags:
 - emg
 - abstract-only
 created: '2026-12-05T08:34:02.478282Z'
-updated: '2026-12-05T09:52:07.813463Z'
+updated: '2026-12-07T16:41:29.634327Z'
 source: https://europepmc.org/article/MED/19528856
 source_domain: europepmc.org
 fetched_at: '2026-12-05T08:34:02.407286Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: unknown
 content_type: unknown

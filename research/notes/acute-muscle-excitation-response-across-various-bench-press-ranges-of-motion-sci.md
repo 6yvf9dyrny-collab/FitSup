@@ -6,12 +6,12 @@ tags:
 - exercise-muscle-audit-second-a83884
 - gap-fill
 created: '2026-12-06T15:09:04.540325Z'
-updated: '2026-12-06T15:09:19.187595Z'
+updated: '2026-12-07T16:42:01.489297Z'
 source: https://doi.org/10.1038/s41598-025-98354-9
 source_domain: doi.org
 fetched_at: '2026-12-06T15:09:04.394907Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
@@ -21,6 +21,9 @@ summary: 19 men, 10RM bench press in full/upper-half/lower-half ROM; sEMG of pec
   ROM gives highest TB mean (long and lateral heads higher peak); partial ROMs raise
   PM and AD vs full. Relevant to pec vs triceps contribution by ROM.
 doi: 10.1038/s41598-025-98354-9
+citation_count: 7
+venue: Scientific Reports
+is_retracted: false
 ---
 
 ## Your privacy, your choice

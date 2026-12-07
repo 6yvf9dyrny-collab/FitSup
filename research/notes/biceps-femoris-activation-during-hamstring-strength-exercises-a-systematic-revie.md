@@ -7,12 +7,12 @@ tags:
 - emg
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:26:09.481879Z'
-updated: '2026-12-05T09:52:07.744670Z'
+updated: '2026-12-07T16:42:01.502233Z'
 source: https://doi.org/10.3390/ijerph18168733
 source_domain: doi.org
 fetched_at: '2026-12-05T08:26:09.399428Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

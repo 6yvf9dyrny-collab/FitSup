@@ -8,12 +8,12 @@ tags:
 - pectoralis-major
 - cc-4
 created: '2026-12-05T08:54:04.208136Z'
-updated: '2026-12-05T09:52:07.850915Z'
+updated: '2026-12-07T16:42:01.497308Z'
 source: https://doi.org/10.1155/2019/6212039
 source_domain: doi.org
 fetched_at: '2026-12-05T08:54:04.137816Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

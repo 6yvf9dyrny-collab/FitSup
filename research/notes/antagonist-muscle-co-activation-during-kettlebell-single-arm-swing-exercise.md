@@ -6,12 +6,12 @@ tags:
 - kettlebell
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:39:37.261949Z'
-updated: '2026-12-06T14:45:16.915671Z'
+updated: '2026-12-07T16:42:01.498438Z'
 source: https://doi.org/10.3390/app11094033
 source_domain: doi.org
 fetched_at: '2026-12-06T14:39:37.145415Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

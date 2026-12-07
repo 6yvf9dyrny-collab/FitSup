@@ -6,12 +6,12 @@ tags:
 - locus-calves-adductors-trunk-and-ambiguous-names
 - core-emg
 created: '2026-12-06T14:54:02.644925Z'
-updated: '2026-12-06T14:54:46.243547Z'
+updated: '2026-12-07T16:42:01.514559Z'
 source: https://doi.org/10.3390/ijerph17124306
 source_domain: doi.org
 fetched_at: '2026-12-06T14:54:02.540808Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
@@ -21,6 +21,9 @@ summary: PRISMA review (2012-2020) of EMG of RA, IO, EO, TrA, multifidus, erecto
   ~78%; curl-up RA 81% MVIC; back extension ES ~63%; TA sparse (side-lying sling lumbar
   setting 58.65%).
 doi: 10.3390/ijerph17124306
+citation_count: 233
+venue: International Journal of Environmental Research and Public Health
+is_retracted: false
 ---
 
 [Skip to Content](https://www.mdpi.com/1660-4601/17/12/4306#main)

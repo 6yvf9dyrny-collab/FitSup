@@ -7,12 +7,12 @@ tags:
 - trapezius
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:29:25.841241Z'
-updated: '2026-12-05T09:52:07.804894Z'
+updated: '2026-12-07T16:41:29.689586Z'
 source: https://pubmed.ncbi.nlm.nih.gov/?term=10.1016/j.jsams.2012.04.008
 source_domain: pubmed.ncbi.nlm.nih.gov
 fetched_at: '2026-12-05T08:29:13.135074Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: ground_truth
 content_type: paper

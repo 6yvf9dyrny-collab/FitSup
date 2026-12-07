@@ -6,12 +6,12 @@ tags:
 - muscle-taxonomy-exercise-emg-c4d762
 - triceps-emg-fatigue
 created: '2026-12-05T08:25:59.272335Z'
-updated: '2026-12-05T09:52:07.734741Z'
+updated: '2026-12-07T16:42:01.554835Z'
 source: https://doi.org/10.3389/fphys.2020.00112
 source_domain: doi.org
 fetched_at: '2026-12-05T08:25:59.154081Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

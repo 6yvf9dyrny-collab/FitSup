@@ -7,12 +7,12 @@ tags:
 - gluteus-medius
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:40:26.539552Z'
-updated: '2026-12-06T14:45:14.647153Z'
+updated: '2026-12-07T16:42:01.595276Z'
 source: https://doi.org/10.1519/ssc.0000000000000221
 source_domain: doi.org
 fetched_at: '2026-12-06T14:40:26.434789Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

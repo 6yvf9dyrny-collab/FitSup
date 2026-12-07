@@ -6,12 +6,12 @@ tags:
 - italian-names
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:27:02.643102Z'
-updated: '2026-12-05T09:52:07.779618Z'
+updated: '2026-12-07T16:42:01.582044Z'
 source: https://it.wikipedia.org/wiki/Muscolo_quadricipite_femorale
 source_domain: it.wikipedia.org
 fetched_at: '2026-12-05T08:27:02.561353Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: article

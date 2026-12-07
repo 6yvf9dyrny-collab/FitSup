@@ -9,12 +9,12 @@ tags:
 - lat-pulldown
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:40:36.710921Z'
-updated: '2026-12-06T14:45:09.348581Z'
+updated: '2026-12-07T16:42:01.589618Z'
 source: https://doi.org/10.3390/biomechanics5020033
 source_domain: doi.org
 fetched_at: '2026-12-06T14:40:36.620130Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

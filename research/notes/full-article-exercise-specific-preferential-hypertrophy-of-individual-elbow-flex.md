@@ -7,12 +7,12 @@ tags:
 - locus-upper-limb-regional-claims
 - exercise-muscle-audit-second-a83884
 created: '2026-12-05T08:43:28.075929Z'
-updated: '2026-12-06T14:46:35.384837Z'
+updated: '2026-12-07T16:41:29.668868Z'
 source: https://doi.org/10.1080/02640414.2026.2741751
 source_domain: doi.org
 fetched_at: '2026-12-05T08:43:28.003538Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

@@ -7,12 +7,12 @@ tags:
 - locus-calves-adductors-trunk-and-ambiguous-names
 - core-emg
 created: '2026-12-06T14:54:10.896644Z'
-updated: '2026-12-06T14:54:46.633229Z'
+updated: '2026-12-07T16:42:01.535129Z'
 source: https://doi.org/10.5114/hm/207654
 source_domain: doi.org
 fetched_at: '2026-12-06T14:54:10.820682Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
@@ -22,6 +22,9 @@ summary: 30 healthy males, side bridge neutral/hip flexion/hip extension x resti
   TrA/IO 14.4-18.3 (RE) vs 8.3-16.6 (ME). Hip position no effect; expiration drives
   RA/EO.
 doi: 10.5114/hm/207654
+citation_count: 6
+venue: Human Movement
+is_retracted: false
 ---
 
 We process personal data collected when visiting the website. The function of obtaining information about users and their behavior is carried out by voluntarily entered information in forms and saving cookies in end devices. Data, including cookies, are used to provide services, improve the user experience and to analyze the traffic in accordance with the [Privacy policy](https://www.editorialsystem.com/Privacy-policy/ "Privacy policy - Opens in a new window"). Data are also collected and processed by Google Analytics tool ([more](https://www.google.com/intl/eng/policies/privacy/partners/ "Google - Opens in a new window")).You can change cookies settings in your browser. Restricted use of cookies in the browser configuration may affect some functionalities of the website.

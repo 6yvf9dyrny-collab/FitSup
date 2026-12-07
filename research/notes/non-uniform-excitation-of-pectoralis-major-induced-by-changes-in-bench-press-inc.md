@@ -8,12 +8,12 @@ tags:
 - emg
 - abstract-only
 created: '2026-12-05T08:33:51.178026Z'
-updated: '2026-12-05T09:52:07.809575Z'
+updated: '2026-12-07T16:41:29.695673Z'
 source: https://europepmc.org/article/MED/36334406
 source_domain: europepmc.org
 fetched_at: '2026-12-05T08:33:51.109902Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: unknown
 content_type: unknown

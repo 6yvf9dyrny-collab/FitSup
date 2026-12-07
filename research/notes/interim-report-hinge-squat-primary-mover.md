@@ -5,8 +5,8 @@ tags:
 - muscle-taxonomy-exercise-emg-c4d762
 - locus-hinge-squat-primary-mover
 created: '2026-12-05T08:46:59.339487Z'
-updated: '2026-12-05T09:52:07.718508Z'
-status: review
+updated: '2026-12-07T16:41:29.620276Z'
+status: evergreen
 type: interim
 deprecated: false
 summary: 'Hinge/squat primary mover: define by net joint moment + load share, demote
@@ -29,7 +29,7 @@ The deadlift systematic review [[electromyographic-activity-in-deadlift-exercise
 - Camara 2016 [[search-2]] (note: a HEX bar, not a trap bar in the strict sense; 20 men, equal 1RM 181.4 vs 181.1 kg): VL higher with hex bar (concentric 1.199 vs 0.968; eccentric 0.879 vs 0.559); BF higher with straight bar concentric; ES higher with straight bar eccentric. Supports "hex = more quad, less hamstring/erector" but the effect is on relative sharing, not a change of prime mover.
 - Fletcher 2025 [[differences-in-muscle-activation-and-joint-kinematics-between-deadlift-styles-wh]] (n=12, 90% 1RM; CDL, SDL, hex): hex bar showed generally greater EMG across muscles, partly "possibly due to the greater absolute load"; BF higher in CDL (large effect vs HBD). Abstract-only note.
 - Hanen 2025 [[frontiers-biomechanical-analysis-of-conventional-and-sumo-deadlift]] (n=30 lifters, 85% 1RM): "CDL generated higher hip extension moments"; BF and thoracic ES higher in CDL; VL higher in SDL only in phase 1 (lift-off). Joint-moment data (not only EMG) say conventional is hip-dominant, sumo more knee/frontal-plane.
-- Conventional vs Romanian 2018 [[an-electromyographic-and-kinetic-comparison-of-conventional-and-romanian-deadlifts]] (n=21, 70% RDL 1RM): RF 58.6 vs 25.3 %peak and GM 51.5 vs 46.9 %peak, conventional greater; knee net joint torque only in conventional. RDL = hip-only.
+- Conventional vs Romanian 2018 [[an-electromyographic-and-kinetic-comparison-of-conventional-and-romanian-deadlif]] (n=21, 70% RDL 1RM): RF 58.6 vs 25.3 %peak and GM 51.5 vs 46.9 %peak, conventional greater; knee net joint torque only in conventional. RDL = hip-only.
 - McAllister 2014 [[muscle-activation-during-various-hamstring-journal-of-strength-and-conditioning]] (n=12, 85% 1RM; leg curl, good morning, glute-ham raise, RDL): "the ST is substantially more active than the BF among all exercises"; hamstring activity maximal in RDL and GHR. Vigotsky 2015 [[peerj-effects-of-load-on-good-morning-kinematics-and-emg-activity]] notes McAllister's EMG was not normalized; its own data show good morning moves through large hip flexion with spine flexion/extension, and hamstring/ES IEMG rises with load (not saturating) - i.e. both hamstrings and erectors are heavily loaded; no study reports glutes in GM beyond GMed.
 - Del Monte 2020 [[hamstring-myoelectrical-activity-during-three-journal-of-strength-and-conditioni]]: hip-hinge kettlebell swing gave greater medial hamstring + BF sEMG than squat-swing (diff 3.92, 95% CI 1.53-6.32, p=0.002); medial hamstrings > BF (p=0.022). No glute comparison in that abstract.
 

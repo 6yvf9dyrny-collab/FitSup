@@ -5,12 +5,12 @@ tags:
 - muscle-taxonomy-exercise-emg-c4d762
 - emg
 created: '2026-12-05T08:33:15.827927Z'
-updated: '2026-12-05T09:52:07.805720Z'
+updated: '2026-12-07T16:41:29.714375Z'
 source: https://www.strongerbyscience.com/squats-adductors/
 source_domain: www.strongerbyscience.com
 fetched_at: '2026-12-05T08:33:15.753840Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: unknown
 content_type: unknown

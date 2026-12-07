@@ -1,0 +1,84 @@
+{
+  "critic_type": "instruction",
+  "summary": {
+    "structural_mirror": "PASS: the 8 H2 headings match required_section_headings exactly, in order and wording.",
+    "decomposition_check": "PASS: decomposition captures every atomic item of the query (250 exercises, the fields, the 3-way verdict, correction + evidence grade, errori evidenti, secondari mancanti/superflui, nomi ambigui, revisione del primo studio, italiano semplice, tabella completa). No narrowing found.",
+    "verdict_coverage": "PASS: programmatic check. The 141 numbers in the section 3 'Corrette' lists plus the 109 rows in the section 8 table = exactly 1..250, with no duplicates and no overlap. Section 8 verdict counts (56 correggere, 53 incerto) match section 2. Each 'Corrette' sub-list contains only rows of the matching database group. No row is missing from both sections 3 and 8.",
+    "citation_density": "PASS: 141 wikilinks / 5,040 words = 28 per 1,000 words overall; 48 / 4,010 = 12 per 1,000 words in the body excluding the section 8 table.",
+    "split_design_judgement": "Listing the 'corretto' rows by number in section 3 and the 109 non-correct rows in section 8 does satisfy 'tabella completa delle correzioni proposte' (every proposed correction is in the table) and 'verdetto per ogni esercizio' (every row gets a verdict). It does not yet satisfy 'con ... il grado di evidenza' for the 141 correct rows. See finding 1."
+  },
+  "findings": [
+    {
+      "severity": "major",
+      "atomic_item": "dare per ogni esercizio un verdetto (corretto / da correggere / incerto) con la correzione proposta e il grado di evidenza",
+      "failure_mode": "under-covered",
+      "location": "Section 3, every '**Corrette:** ...' line (3A to 3L). For example '**Corrette:** 10, 11, 12, 13, 14, 15, 16, 17, 37, 104, ...'",
+      "issue": "The prompt asks for an evidence grade for every exercise. The 109 rows in section 8 each have one, but the 141 'corretto' rows get only a bare number list with no grade. Only Glutei says so explicitly ('Con due studi di crescita la prova è forte'). For Dorsali, Trapezio, Avambracci and others the reader has to infer the grade from the prose.",
+      "requires_orchestrator_restructure": false,
+      "recommendation": "Add the grade on each 'Corrette' line, split it where a group mixes grades, and use the section 1C scale. For example, 3C: 'Corrette (grado debole, sola EMG/biomeccanica): 10, 11, ...'; 3I: 'Corrette — forte (glute bridge/hip thrust family, two RM studies): …; debole (abduzioni, kickback): …'; 3K: 'Corrette — moderata/forte (RM): 59, 69, 70, 71, 73, 206, 208, 209, 210, 213'. Section 1E already says that nothing in the groups without growth studies goes above 'moderata', so those lines should read 'debole' or 'moderata', never unlabelled. This adds about 3 to 8 words per line, well within the word budget."
+    },
+    {
+      "severity": "major",
+      "atomic_item": "tabella completa delle correzioni proposte (ogni esercizio da correggere o incerto: nome, attuale, proposta, grado di evidenza, motivo)",
+      "failure_mode": "wrong-format",
+      "location": "Section 8 table header '|Pr.|#|Esercizio|Attuale|Verdetto|Correzione proposta|Grado|Fonte|'",
+      "issue": "The decomposition's required format names a 'motivo' (reason) for each row. The table has no reason field, and the 20 rows sourced '—' have no visible reason at all: #57 Pallof 'Togliere gluteo_medio', #222 Frog pump, #60 Superman, #126/#137, #167, #168, #238, #242-#246, #250. A user reading only the table cannot tell why a change is proposed.",
+      "requires_orchestrator_restructure": false,
+      "recommendation": "Do not add a column, which would push the table toward the word cap. Add a 3-8 word reason to the 'Correzione proposta' cell, at least for every row whose Fonte is '—' and every 'correggere' row whose reason is not spelled out in sections 3-7. Examples: #57 '… (stabilizzatore, non sinergista)'; #126/#137 '… (bicipite solo stabilizza)'; #191-#201 '… (soleo: nessun lavoro rilevante)'; #222 '… (mai studiato; analogia con glute bridge)'. Budget: about 960 words of headroom, and this needs about 300-500."
+    },
+    {
+      "severity": "major",
+      "atomic_item": "dare per ogni esercizio un verdetto (corretto / da correggere / incerto) con la correzione proposta",
+      "failure_mode": "vague-recommendation",
+      "location": "Section 8 rows #141 'Unire al #27 o distinguere nome e descrizione', #226 'È un kickback: unire o rinominare', #193 'valutare unione con #192'; Section 4 row 'Rematore alto al cavo … | Unire o distinguere'",
+      "issue": "The prompt asks for 'la correzione proposta'. For these duplicate rows the draft offers two options instead of committing to one, even though its own evidence, identical codes in #141 and #27, points to a single answer. Under the analyze register, hedging where the evidence supports a decision is a finding.",
+      "requires_orchestrator_restructure": false,
+      "recommendation": "Pick one fix for each duplicate, consistent with section 6. Section 6 already gives 'Goblet squat (manubrio / kettlebell)' for #192/#193, so make #193 'unire al #192'. For #226, section 6 already proposes «Kickback glutei a busto inclinato», so make the cell 'Rinominare «Kickback glutei a busto inclinato»' and drop 'unire o'. For #141/#27, choose either merge, or keep both with the distinguishing name given in section 6 ('Rematore alto al cavo, gomiti larghi', with trap_medio/romboidi as first secondaries). Use the same wording in the section 4 table row."
+    },
+    {
+      "severity": "minor",
+      "atomic_item": "segnalare in particolare errori evidenti",
+      "failure_mode": "under-covered",
+      "location": "Section 2, point 2: 'Il principale è giusto quasi ovunque: due cambi di merito (#76, #79), due proposte incerte (#223, #229) e cinque gruppi scritti male (#86, #143, #35, #153, #154).'",
+      "issue": "The list of rows whose main muscle changes is incomplete. Section 8 row #224 Curtsy lunge ('come #223', so Quadricipiti) and the conditional move of #58/#190 to 'Femorali + Glutei' are also changes to the main muscle, but point 2 leaves them out. That undercounts the main-muscle changes the user asked to have flagged.",
+      "requires_orchestrator_restructure": false,
+      "recommendation": "Change point 2 to 'tre proposte incerte (#223, #224, #229)' and add a short clause for #58/#190, for example 'e due righe che passano a Femorali + Glutei se la schiena resta neutra (#58, #190)'."
+    },
+    {
+      "severity": "minor",
+      "atomic_item": "casi in cui il primo studio va rivisto",
+      "failure_mode": "under-covered",
+      "location": "Section 7A: 'Dei 27 cambi proposti dal primo studio …, 19 sono nel database.'",
+      "issue": "The text says 8 of the first study's changes never reached the database, but the bullets below list 5 items. The reader cannot match the count to the list, which weakens the 'primo studio va rivisto' answer.",
+      "requires_orchestrator_restructure": false,
+      "recommendation": "Make the count and the bullets agree. Either say how the 8 map onto the 5 bullets (for example 'i capi del bicipite contano come N cambi'), or name the missing ones. Do not change the 27/19 figures unless the first-study report supports a different count."
+    },
+    {
+      "severity": "minor",
+      "atomic_item": "Quale gerarchia di prove si usa per decidere (ipertrofia RM/ecografia > EMG ben normalizzata > revisioni sistematiche > biomeccanica/momento articolare > anatomia)?",
+      "failure_mode": "wrong-order",
+      "location": "Section 1A, numbered list: '2. Revisioni sistematiche e meta-analisi … 3. EMG ben normalizzata e replicata.'",
+      "issue": "The prompt (and decomposition) list the evidence types as ipertrofia, EMG ben normalizzata, revisioni sistematiche, biomeccanica, anatomia. The draft swaps EMG and systematic reviews without saying why.",
+      "requires_orchestrator_restructure": false,
+      "recommendation": "Keep the draft's order, which is defensible, but add one sentence to item 2 explaining why reviews rank above a single EMG study (they pool many EMG studies, so they outweigh any one of them), so the reader sees the departure from the prompt's list is deliberate."
+    },
+    {
+      "severity": "major",
+      "atomic_item": "readability-structural: report in italiano semplice",
+      "failure_mode": "missing-definitions",
+      "location": "Section 3A ('l'inclinata riduce lo sternale senza alzare … il fascio alto … la declinata aumenta lo sternale, non il fascio basso'); 3B ('infraspinato'); 3K ('capo breve', 'Nordic'); 3H ('flessori dell'anca' vs code ileopsoas); 3D ('push-up plus')",
+      "issue": "The prompt asks for 'italiano semplice'. Several anatomical terms appear without definition and are not mapped to the database codes the user works with. For example, 'sternale' is never linked to petto_medio/petto_basso, which makes the key 'petto basso non regge' argument hard to follow. 'Infraspinato' is not tied to the code 'cuffia', and 'push-up plus' is never explained.",
+      "requires_orchestrator_restructure": false,
+      "recommendation": "On first use, add short parentheticals: 'fascio sternale (la parte centrale e bassa del petto, codici petto_medio/petto_basso)', 'fascio alto (clavicolare, petto_alto)', 'infraspinato (un muscolo della cuffia dei rotatori, codice cuffia)', 'push-up plus (push-up con spinta finale delle scapole in avanti)', 'capo breve del bicipite femorale'. About 40 words in total."
+    },
+    {
+      "severity": "minor",
+      "atomic_item": "readability-structural: controllare esercizio per esercizio",
+      "failure_mode": "under-covered",
+      "location": "Section 3, '**Corrette:**' lines, which give row numbers only",
+      "issue": "Going 'esercizio per esercizio', the 141 correct rows appear only as numbers. To learn which exercises they are, the user has to cross-reference research/esercizi-da-verificare.md. This is acceptable under the word cap, but less readable.",
+      "requires_orchestrator_restructure": false,
+      "recommendation": "If word budget remains after findings 1-2, add one short anchor phrase per line naming the exercise families covered, for example 'Corrette: 10-17, 104-119… (lat machine, trazioni, rematori a presa prona, pulley)'. Do not list all 141 names. Skip this if the budget is tight; it has lower priority than findings 1 and 2."
+    }
+  ]
+}

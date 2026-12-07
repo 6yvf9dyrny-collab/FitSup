@@ -6,12 +6,12 @@ tags:
 - back
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:39:55.744023Z'
-updated: '2026-12-06T14:45:15.364308Z'
+updated: '2026-12-07T16:42:01.536873Z'
 source: http://digital.library.wisc.edu/1793/76924
 source_domain: digital.library.wisc.edu
 fetched_at: '2026-12-06T14:39:55.661855Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: unknown
 content_type: unknown

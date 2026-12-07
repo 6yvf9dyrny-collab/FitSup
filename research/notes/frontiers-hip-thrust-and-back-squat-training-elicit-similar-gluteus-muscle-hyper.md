@@ -9,12 +9,12 @@ tags:
 - mri-hypertrophy
 - exercise-muscle-audit-second-a83884
 created: '2026-12-05T08:25:59.541085Z'
-updated: '2026-12-06T14:45:18.853574Z'
+updated: '2026-12-07T16:41:29.665862Z'
 source: https://doi.org/10.3389/fphys.2023.1279170
 source_domain: doi.org
 fetched_at: '2026-12-05T08:25:59.425995Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

@@ -15,11 +15,17 @@ Guida per il Claude che continua lo studio su un altro computer.
 
 ## A che punto è
 
+**Studio completato il 7/12/2026.** Tutti i 16 passi sono fatti e il controllo finale (`run finish`) è superato.
+
+- Report finale: `research/notes/final_report_exercise-muscle-audit-second-a83884.md` (5.703 parole). Verdetti: 141 corretto, 57 da correggere, 52 incerto.
+- Prossimo passo: leggere il report e poi applicare le correzioni al database in `public/index.html`, in una PR a parte.
+
+Il resto di questa guida serve solo se bisogna rifare o controllare un passo.
+
 | Passo | Stato |
 |---|---|
-| 1–9 (scomposizione, raccolta fonti, contraddizioni, loci, 6 indagini, riconciliazione, tensioni, critica del corpus, digest delle prove) | **fatti** |
-| 10 (tre bozze in parallelo) | **interrotto**: i 3 draft-orchestrator si sono fermati per il limite d'uso prima di scrivere |
-| 11–16 (sintesi, critici, gap-fetch, patcher, cite-check, rifinitura, leggibilità) | da fare |
+| 1–9 (scomposizione, raccolta fonti, contraddizioni, loci, 6 indagini, riconciliazione, tensioni, critica del corpus, digest delle prove) | fatti |
+| 10–16 (tre bozze, sintesi, critici, gap-fetch, patcher, cite-check, rifinitura, leggibilità) | fatti il 7/12/2026 |
 
 Gli angoli e le liste di fonti del passo 10 sono già pronti, quindi non vanno ricalcolati:
 

@@ -5,13 +5,15 @@ id: full-article-triceps-brachii-hypertrophy-is-substantially-greater-after-elbo
 tags:
 - muscle-taxonomy-exercise-emg-c4d762
 - triceps-hypertrophy-mri
+- exercise-muscle-audit-second-a83884
+- post-critic-fill
 created: '2026-12-05T08:27:39.500549Z'
-updated: '2026-12-05T09:52:07.793752Z'
+updated: '2026-12-07T16:41:29.671028Z'
 source: https://www.tandfonline.com/doi/full/10.1080/17461391.2022.2100279
 source_domain: www.tandfonline.com
 fetched_at: '2026-12-05T08:27:39.390124Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: unknown
 content_type: unknown
@@ -21,7 +23,7 @@ summary: 'Maeo 2022 EJSS, within-subject RCT, n=21, 12 wk cable elbow extension 
   +10.5% lateral+medial, +19.9% vs +13.9% whole TB, with 34-39% lower loads. Strong
   evidence for overhead (long-muscle-length) extension favouring long head.'
 doi: 10.1080/17461391.2022.2100279
-citation_count: 62
+citation_count: 61
 venue: European Journal of Sport Science
 is_retracted: false
 ---

@@ -1,0 +1,334 @@
+{
+  "recommendations": [
+    {
+      "id": "rec-1",
+      "category": "break-paragraph",
+      "severity": "moderate",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### C. Dorsali, oggi «Schiena» (28 righe)",
+      "current": ". Per i rematori la tesi del trapezio medio ha un argomento serio",
+      "recommended": ".\n\nPer i rematori la tesi del trapezio medio ha un argomento serio",
+      "rationale": "The longest prose paragraph in the report (about 1,500 characters with links) moves from lat machine and pull-ups to rows here, so splitting it gives each topic its own block. Word-neutral."
+    },
+    {
+      "id": "rec-2",
+      "category": "break-paragraph",
+      "severity": "moderate",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### J. Quadricipiti (30 righe)",
+      "current": ". Alla lettera, la regola della crescita",
+      "recommended": ".\n\nAlla lettera, la regola della crescita",
+      "rationale": "Separates the mechanism and its three rules from the leg-press and belt-squat caveats, which are a different sub-point. Word-neutral."
+    },
+    {
+      "id": "rec-3",
+      "category": "break-paragraph",
+      "severity": "moderate",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### I. Glutei (25 righe)",
+      "current": ". Il medio gluteo nelle abduzioni",
+      "recommended": ".\n\nIl medio gluteo nelle abduzioni",
+      "rationale": "Splits the hip-thrust evidence from the other glute exercises (abductions, pull-through, deadlifts), so the paragraph turns into two blocks of about 600 characters. Word-neutral."
+    },
+    {
+      "id": "rec-4",
+      "category": "break-paragraph",
+      "severity": "moderate",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### K. Femorali (13 righe)",
+      "current": ". Lo studio contrario di Zebis",
+      "recommended": ".\n\nLo studio contrario di Zebis",
+      "rationale": "Separates the MRI evidence for the semitendinosus from the rebuttal of the opposing Zebis study, which is a natural move from evidence to discussion. Word-neutral."
+    },
+    {
+      "id": "rec-5",
+      "category": "break-paragraph",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### L. Adduttori (7), polpacci (9) e tibiali (1)",
+      "current": ". Il calf in piedi fa crescere",
+      "recommended": ".\n\nIl calf in piedi fa crescere",
+      "rationale": "The paragraph covers two different muscle groups (adductors, then calves and tibialis), so a break at the change of group helps the reader find each one. Word-neutral."
+    },
+    {
+      "id": "rec-6",
+      "category": "break-paragraph",
+      "severity": "minor",
+      "section": "## 1. Metodo › ### A. Quali prove contano di più",
+      "current": "l'EMG resta un'indicazione utile. Una seconda regola vale ovunque:",
+      "recommended": "l'EMG resta un'indicazione utile.\n\nUna seconda regola vale ovunque:",
+      "rationale": "The paragraph sets out two separate methodological rules (growth beats EMG; do not compare %MVIC across muscles), and giving each its own paragraph makes both easier to spot. Word-neutral."
+    },
+    {
+      "id": "rec-7",
+      "category": "break-paragraph",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### E. Bicipiti, compreso il gruppo «Brachiale» (19 righe)",
+      "current": ". La posizione della spalla sposta quindi pochi punti",
+      "recommended": ".\n\nLa posizione della spalla sposta quindi pochi punti",
+      "rationale": "Breaks at the move from evidence (MRI studies) to interpretation and decision (heads return to «bicipiti», brachialis, hammer curl). Word-neutral."
+    },
+    {
+      "id": "rec-8",
+      "category": "break-paragraph",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### A. Petto (26 righe)",
+      "current": ". L'unico studio di crescita (47 non allenati",
+      "recommended": ".\n\nL'unico studio di crescita (47 non allenati",
+      "rationale": "Separates the EMG data from the growth data and the final verdict on «petto alto/basso». Word-neutral."
+    },
+    {
+      "id": "rec-9",
+      "category": "break-paragraph",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### B. Spalle (30 righe)",
+      "current": "il laterale resta secondario. Le righe da correggere sono quasi tutte di dati; nell'Extrarotazione",
+      "recommended": "il laterale resta secondario.\n\nLe righe da correggere sono quasi tutte di dati. Nell'Extrarotazione",
+      "rationale": "The external-rotation case (rotator cuff) is a different topic from the deltoid heads, so it gets its own paragraph, and the semicolon becomes a full stop. Word-neutral."
+    },
+    {
+      "id": "rec-10",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### C. Dorsali, oggi «Schiena» (28 righe)",
+      "current": "per non gonfiare il volume; la stessa soglia tiene secondario",
+      "recommended": "per non gonfiare il volume. La stessa soglia tiene secondario",
+      "rationale": "This roughly 250-character sentence joins two separate points with a semicolon. Word-neutral."
+    },
+    {
+      "id": "rec-11",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### J. Quadricipiti (30 righe)",
+      "current": "un esercizio da glutei; ma le percentuali",
+      "recommended": "un esercizio da glutei. Ma le percentuali",
+      "rationale": "This roughly 235-character sentence splits naturally between the hypothesis and its objection. Word-neutral."
+    },
+    {
+      "id": "rec-12",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### J. Quadricipiti (30 righe)",
+      "current": "(+4,4-6,2% contro +5,0-7,2%); nella leg extension, in volume assoluto",
+      "recommended": "(+4,4-6,2% contro +5,0-7,2%). Nella leg extension, in volume assoluto",
+      "rationale": "A sentence of about 280 characters crowded with figures. The absolute leg-extension volumes read better as a sentence of their own. Word-neutral."
+    },
+    {
+      "id": "rec-13",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### J. Quadricipiti (30 righe)",
+      "current": "con il grande gluteo primo secondario: il passo lungo alza",
+      "recommended": "con il grande gluteo primo secondario. Il passo lungo alza",
+      "rationale": "Leaves the rule for lunges standing alone before the evidence that qualifies it. Word-neutral."
+    },
+    {
+      "id": "rec-14",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### J. Quadricipiti (30 righe)",
+      "current": "(grado debole), e il gluteo in «altri principali» resta un'opzione.",
+      "recommended": "(grado debole). Il gluteo in «altri principali» resta un'opzione.",
+      "rationale": "A roughly 200-character sentence ends with an option worth its own short sentence (-1 word)."
+    },
+    {
+      "id": "rec-15",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### I. Glutei (25 righe)",
+      "current": ": l'hip thrust resta un esercizio da glutei, ma non il migliore",
+      "recommended": ". L'hip thrust resta un esercizio da glutei, ma non il migliore",
+      "rationale": "Separates the conclusion from the long sentence that reports the contrary study. Word-neutral."
+    },
+    {
+      "id": "rec-16",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### I. Glutei (25 righe)",
+      "current": "dove lavora il gluteo, e rispetto al rumeno abbassa",
+      "recommended": "dove lavora il gluteo. Rispetto al rumeno abbassa",
+      "rationale": "This roughly 220-character sentence on the pull-through splits between the mechanism and the EMG data (-1 word)."
+    },
+    {
+      "id": "rec-17",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### K. Femorali (13 righe)",
+      "current": "molto attivo nel curl; l'EMG ad alta densità",
+      "recommended": "molto attivo nel curl. L'EMG ad alta densità",
+      "rationale": "Separates the methodological limit of the Zebis study from the evidence that refutes it. Word-neutral."
+    },
+    {
+      "id": "rec-18",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### L. Adduttori (7), polpacci (9) e tibiali (1)",
+      "current": ": Copenhagen, cavi ed elastico vanno al gruppo intero",
+      "recommended": ". Copenhagen, cavi ed elastico vanno al gruppo intero",
+      "rationale": "The practical decision comes at the end of a roughly 230-character sentence. As its own sentence it is easier to spot. Word-neutral."
+    },
+    {
+      "id": "rec-19",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### A. Petto (26 righe)",
+      "current": ": il problema è solo il nome comune.",
+      "recommended": ". Il problema è solo il nome comune.",
+      "rationale": "This roughly 270-character sentence has two colons. Splitting it before the conclusion makes it easier to follow. Word-neutral."
+    },
+    {
+      "id": "rec-20",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### F. Tricipiti (19 righe)",
+      "current": "ma è un confronto tra muscoli, e dentro lo stesso muscolo",
+      "recommended": "ma è un confronto tra muscoli. Dentro lo stesso muscolo",
+      "rationale": "This roughly 230-character sentence on close-grip bench splits between the objection and the within-muscle evidence (-1 word)."
+    },
+    {
+      "id": "rec-21",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### D. Trapezio e romboidi (4 righe), dentato (4 righe)",
+      "current": ", e il dentato è massimo nel push-up plus",
+      "recommended": ". Il dentato è massimo nel push-up plus",
+      "rationale": "One sentence covers two different muscles (trapezius and serratus), so it is split into one sentence per muscle (-1 word)."
+    },
+    {
+      "id": "rec-22",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 5. Secondari mancanti o superflui › ### A. Superflui",
+      "current": "ma il capo lavora davvero: con l'omero neutro",
+      "recommended": "ma il capo lavora davvero. Con l'omero neutro",
+      "rationale": "This roughly 200-character sentence has a clear claim-then-data hinge. Word-neutral."
+    },
+    {
+      "id": "rec-23",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 5. Secondari mancanti o superflui › ### A. Superflui",
+      "current": "): va aggiunto come secondario facoltativo, di grado debole.",
+      "recommended": "). Va aggiunto come secondario facoltativo, di grado debole.",
+      "rationale": "The operational recommendation becomes its own sentence instead of trailing a long parenthesis. Word-neutral."
+    },
+    {
+      "id": "rec-24",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 1. Metodo › ### E. Limiti",
+      "current": "step-up: lì nessun verdetto supera",
+      "recommended": "step-up. Lì nessun verdetto supera",
+      "rationale": "This roughly 200-character sentence lists ten exercises and then states a consequence. Separating the two makes the limit clearer. Word-neutral."
+    },
+    {
+      "id": "rec-25",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 1. Metodo › ### D. Controllo dei codici",
+      "current": "(«petto», «bicipiti», «addome»…): non è un errore, vuol dire «tutto il muscolo»",
+      "recommended": "(«petto», «bicipiti», «addome»…). Non è un errore: vuol dire «tutto il muscolo»",
+      "rationale": "Splits a 170-character sentence with a chain of colon and commas into finding and interpretation. Word-neutral."
+    },
+    {
+      "id": "rec-26",
+      "category": "split-sentence",
+      "severity": "minor",
+      "section": "## 7. Dove il primo studio va rivisto › ### D. Che cosa aspettarsi nei prossimi anni",
+      "current": "sull'arto inferiore; rematori, spalle, core e adduttori",
+      "recommended": "sull'arto inferiore. Rematori, spalle, core e adduttori",
+      "rationale": "Two opposite findings (strong corrections exist / no studies) read more clearly as two sentences. Word-neutral."
+    },
+    {
+      "id": "rec-27",
+      "category": "make-list",
+      "severity": "minor",
+      "section": "## 7. Dove il primo studio va rivisto › ### C. Regole confermate",
+      "current": "Restano valide: il sotto-muscolo solo dove le prove separano le porzioni, il capo lungo del tricipite sopra la testa, il gastrocnemio nei calf in piedi, il retto dell'addome senza divisione alto/basso, il semitendinoso in tutti i curl e i pesi del volume (1 ai principali, ½ ai secondari).",
+      "recommended": "Restano valide:\n\n- sotto-muscolo solo dove le prove separano le porzioni;\n- capo lungo del tricipite sopra la testa;\n- gastrocnemio nei calf in piedi;\n- retto dell'addome senza divisione alto/basso;\n- semitendinoso in tutti i curl;\n- pesi del volume (1 ai principali, ½ ai secondari).",
+      "rationale": "A 6-item enumeration in a single sentence, which reads better as a list and mirrors §7.A and §7.B. Dropping the articles keeps it word-negative (-1 word: 48 to 47)."
+    },
+    {
+      "id": "rec-28",
+      "category": "bold-keyterms",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### H. Addome (23 righe) e lombari (4 righe)",
+      "current": "Il caso più discusso sono le iperestensioni (#58, #190).",
+      "recommended": "Il caso più discusso sono **le iperestensioni (#58, #190)**.",
+      "rationale": "The key case of the section (a possible move to Femorali) is easy to miss inside the Addome/lombari subsection. Word-neutral."
+    },
+    {
+      "id": "rec-29",
+      "category": "bold-keyterms",
+      "severity": "minor",
+      "section": "## 5. Secondari mancanti o superflui › ### A. Superflui",
+      "current": "Un caso a parte è il deltoide posteriore nelle alzate laterali.",
+      "recommended": "Un caso a parte è **il deltoide posteriore nelle alzate laterali**.",
+      "rationale": "The prose paragraph comes right after a bolded list, and bolding its subject matches the visual pattern. Word-neutral."
+    },
+    {
+      "id": "rec-30",
+      "category": "bold-keyterms",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### A. Petto (26 righe)",
+      "current": "Il pullover con manubrio (#102) resta al petto",
+      "recommended": "**Il pullover con manubrio (#102)** resta al petto",
+      "rationale": "This paragraph covers a specific exercise with a naming problem, and bolding makes it scannable among the group's paragraphs. Word-neutral."
+    },
+    {
+      "id": "rec-31",
+      "category": "bold-keyterms",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### F. Tricipiti (19 righe)",
+      "current": "La panca presa stretta (#45) resta incerta",
+      "recommended": "**La panca presa stretta (#45)** resta incerta",
+      "rationale": "Highlights the only uncertain row discussed in the triceps section. Word-neutral."
+    },
+    {
+      "id": "rec-32",
+      "category": "bold-keyterms",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### K. Femorali (13 righe)",
+      "current": "Lo stacco a gambe tese (#72) ha la descrizione al contrario",
+      "recommended": "**Lo stacco a gambe tese (#72)** ha la descrizione al contrario",
+      "rationale": "Marks an obvious data error (description reversed) inside the text, consistent with §4. Word-neutral."
+    },
+    {
+      "id": "rec-33",
+      "category": "bold-keyterms",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### K. Femorali (13 righe)",
+      "current": "Lo stacco rumeno fa crescere i femorali del 10% circa",
+      "recommended": "**Lo stacco rumeno** fa crescere i femorali del 10% circa",
+      "rationale": "The paragraph opens on a new exercise (deadlifts after the curls), and bolding signals the change of topic. Word-neutral."
+    },
+    {
+      "id": "rec-34",
+      "category": "bold-keyterms",
+      "severity": "minor",
+      "section": "## 3. Verifica esercizio per esercizio, per gruppo muscolare › ### J. Quadricipiti (30 righe)",
+      "current": "Gli affondi seguono una sola regola",
+      "recommended": "**Gli affondi** seguono una sola regola",
+      "rationale": "Signals the change of topic (from squats and presses to lunges and step-ups) in the longest group section. Word-neutral."
+    },
+    {
+      "id": "rec-35",
+      "category": "bold-keyterms",
+      "severity": "minor",
+      "section": "## 1. Metodo › ### A. Quali prove contano di più",
+      "current": "La crescita vince sull'EMG perché",
+      "recommended": "**La crescita vince sull'EMG** perché",
+      "rationale": "This is the central methodological rule of the whole study. Bolding it lets the reader find it right away. Word-neutral."
+    }
+  ],
+  "summary": {
+    "total_recommendations": 35,
+    "by_category": {
+      "merge-paragraphs": 0,
+      "break-paragraph": 9,
+      "make-list": 1,
+      "make-table": 0,
+      "bold-keyterms": 8,
+      "split-sentence": 17,
+      "remove-hr": 0,
+      "add-whitespace": 0
+    },
+    "highest_severity": "moderate",
+    "expected_net_char_delta": 35
+  }
+}

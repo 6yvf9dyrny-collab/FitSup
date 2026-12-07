@@ -9,12 +9,12 @@ tags:
 - emg
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:41:54.700836Z'
-updated: '2026-12-06T14:45:06.804476Z'
+updated: '2026-12-07T16:42:01.544677Z'
 source: https://pmc.ncbi.nlm.nih.gov/articles/PMC8240816/
 source_domain: pmc.ncbi.nlm.nih.gov
 fetched_at: '2026-12-06T14:41:54.528092Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: ground_truth
 content_type: policy

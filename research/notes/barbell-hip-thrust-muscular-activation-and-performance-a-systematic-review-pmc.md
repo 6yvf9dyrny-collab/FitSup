@@ -7,12 +7,12 @@ tags:
 - glute
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:25:49.055212Z'
-updated: '2026-12-05T09:52:07.726003Z'
+updated: '2026-12-07T16:42:01.499265Z'
 source: https://pmc.ncbi.nlm.nih.gov/articles/PMC6544005/
 source_domain: pmc.ncbi.nlm.nih.gov
 fetched_at: '2026-12-05T08:25:48.946687Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: ground_truth
 content_type: policy

@@ -5,12 +5,12 @@ tags:
 - muscle-taxonomy-exercise-emg-c4d762
 - source-hub
 created: '2026-12-05T08:26:54.932001Z'
-updated: '2026-12-05T09:52:07.775083Z'
+updated: '2026-12-07T16:42:01.503254Z'
 source: https://en.wikipedia.org/wiki/Biceps
 source_domain: en.wikipedia.org
 fetched_at: '2026-12-05T08:26:54.800133Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: article

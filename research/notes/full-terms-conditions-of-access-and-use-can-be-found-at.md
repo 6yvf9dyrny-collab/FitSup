@@ -7,12 +7,12 @@ tags:
 - pectoralis-major
 - decline-bench
 created: '2026-12-05T08:54:14.046481Z'
-updated: '2026-12-05T09:52:07.852050Z'
+updated: '2026-12-07T16:42:01.557952Z'
 source: https://air.unimi.it/retrieve/dfa8b99f-2b6e-748b-e053-3a05fe0a3a96/EJSS_Bench%20Press%20EMG_Coratella%202019_.pdf
 source_domain: air.unimi.it
 fetched_at: '2026-12-05T08:54:14.046113Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

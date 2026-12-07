@@ -7,12 +7,12 @@ tags:
 - muscle-taxonomy-exercise-emg-c4d762
 - locus-upper-limb-regional-claims
 created: '2026-12-05T08:44:15.403622Z'
-updated: '2026-12-05T09:52:07.837955Z'
+updated: '2026-12-07T16:41:29.626762Z'
 source: https://doi.org/10.1186/s42492-024-00159-6
 source_domain: doi.org
 fetched_at: '2026-12-05T08:44:15.341801Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

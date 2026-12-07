@@ -5,12 +5,12 @@ tags:
 - exercise-muscle-audit-second-a83884
 - core
 created: '2026-12-06T14:42:21.358382Z'
-updated: '2026-12-06T14:42:36.650974Z'
+updated: '2026-12-07T16:42:01.516283Z'
 source: https://doi.org/10.1097/00007632-200406010-00016
 source_domain: doi.org
 fetched_at: '2026-12-06T14:42:21.271671Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
@@ -19,7 +19,7 @@ summary: 'Kavcic, Grenier, McGill 2004 Spine: only abstract/paywall page capture
   (thin); known result: no single torso muscle is the stabilizer; role varies by task
   (multi-muscle). Needs full-text if used.'
 doi: 10.1097/00007632-200406010-00016
-citation_count: 337
+citation_count: 340
 venue: Spine
 is_retracted: false
 ---

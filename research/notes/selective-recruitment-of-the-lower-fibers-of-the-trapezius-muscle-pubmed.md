@@ -7,12 +7,12 @@ tags:
 - scapular
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:27:37.861975Z'
-updated: '2026-12-05T09:52:07.792796Z'
+updated: '2026-12-07T16:41:29.710438Z'
 source: https://pubmed.ncbi.nlm.nih.gov/?term=10.1016/j.jelekin.2010.11.006
 source_domain: pubmed.ncbi.nlm.nih.gov
 fetched_at: '2026-12-05T08:27:37.786641Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: ground_truth
 content_type: paper

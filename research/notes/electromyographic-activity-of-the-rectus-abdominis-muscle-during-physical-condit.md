@@ -6,12 +6,12 @@ tags:
 - exercise-muscle-audit-second-a83884
 - emg
 created: '2026-12-06T15:09:02.645175Z'
-updated: '2026-12-06T15:10:13.326497Z'
+updated: '2026-12-07T16:42:01.534134Z'
 source: https://doi.org/10.22161/ijaers.6757
 source_domain: doi.org
 fetched_at: '2026-12-06T15:09:00.999868Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
@@ -21,6 +21,9 @@ summary: Fidale 2019 PROSPERO systematic review, 13 studies, MVIC-normalized EMG
   of bias prevent definitive rankings; ventral plank gave best RA results. Low-grade
   evidence for upper/lower RA distinctions (no firm support).
 doi: 10.22161/ijaers.6757
+citation_count: 0
+venue: International Journal of Advanced Engineering Research and Science
+is_retracted: false
 ---
 
 *   * [Track Your Paper](https://ijaers.com/track-paper/)

@@ -1,0 +1,1837 @@
+{
+  "report": "/Users/vincenzo/Desktop/siti-personal/scheda_nuovo_utente/research/notes/final_report_exercise-muscle-audit-second-a83884.md",
+  "summary": {
+    "total": 168,
+    "supported_mechanical": 0,
+    "dangling": 14,
+    "needs_llm": 154
+  },
+  "sampled_for_llm": [
+    {
+      "sentence": "Nell'hip thrust il vasto laterale ha un'EMG simile a quella dello squat (99,5% contro 110% MVIC) [[a-comparison-of-gluteus-maximus-biceps-femoris-and-vastus-lateralis-electromyogr]], eppure in 9 settimane lo squat fa crescere i quadricipiti molto più dell'hip thrust [[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]].",
+      "marker": "[[a-comparison-of-gluteus-maximus-biceps-femoris-and-vastus-lateralis-electromyogr]]",
+      "note_id": "a-comparison-of-gluteus-maximus-biceps-femoris-and-vastus-lateralis-electromyogr",
+      "numbers": [
+        "99,5%",
+        "110%",
+        "9"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Nell'hip thrust il vasto laterale ha un'EMG simile a quella dello squat (99,5% contro 110% MVIC) [[a-comparison-of-gluteus-maximus-biceps-femoris-and-vastus-lateralis-electromyogr]], eppure in 9 settimane lo squat fa crescere i quadricipiti molto più dell'hip thrust [[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]].",
+      "marker": "[[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]]",
+      "note_id": "frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper",
+      "numbers": [
+        "99,5%",
+        "110%",
+        "9"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Si confronta invece lo stesso muscolo tra esercizi diversi, come fa lo studio che misura ogni muscolo della schiena in otto esercizi [[electromyographic-analysis-of-the-back-muscles-during-various-back-exercises]].",
+      "marker": "[[electromyographic-analysis-of-the-back-muscles-during-various-back-exercises]]",
+      "note_id": "electromyographic-analysis-of-the-back-muscles-during-various-back-exercises",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Alcuni studi chiave sono stati letti solo nel riassunto, tra cui quello sullo squat a diverse profondità [[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]] e quello di Zebis sui femorali [[kettlebell-swing-targets-semitendinosus-and-supine-leg-curl-targets-biceps-femor]].",
+      "marker": "[[kettlebell-swing-targets-semitendinosus-and-supine-leg-curl-targets-biceps-femor]]",
+      "note_id": "kettlebell-swing-targets-semitendinosus-and-supine-leg-curl-targets-biceps-femor",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "A 30° di inclinazione il fascio alto (clavicolare, codice petto_alto) ha il picco di EMG, oltre i 45° prevale il deltoide anteriore [[effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto]].",
+      "marker": "[[effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto]]",
+      "note_id": "effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto",
+      "numbers": [
+        "30",
+        "45"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "La meta-analisi di 23 studi trova però che l'inclinata riduce il fascio sternale (la parte centrale e bassa, codici petto_medio e petto_basso) senza alzare in modo significativo il fascio alto, e che la declinata aumenta lo sternale, non il fascio basso [[electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben]].",
+      "marker": "[[electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben]]",
+      "note_id": "electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben",
+      "numbers": [
+        "23"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "L'unico studio di crescita (47 non allenati, letto nel riassunto) dà più crescita alta con l'inclinata in un sito su tre [[12]]; croci e panca crescono allo stesso modo in ogni sito [[dumbbell-bench-press-and-dumbbell-fly-elicit-journal-of-strength-conditioning-re]]. «Petto alto» regge quindi solo per le spinte a circa 30°, con prova moderata; «petto basso» non regge come principale in nessuna riga.",
+      "marker": "[[12]]",
+      "note_id": "12",
+      "numbers": [
+        "47",
+        "12",
+        "30"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "L'unico studio di crescita (47 non allenati, letto nel riassunto) dà più crescita alta con l'inclinata in un sito su tre [[12]]; croci e panca crescono allo stesso modo in ogni sito [[dumbbell-bench-press-and-dumbbell-fly-elicit-journal-of-strength-conditioning-re]]. «Petto alto» regge quindi solo per le spinte a circa 30°, con prova moderata; «petto basso» non regge come principale in nessuna riga.",
+      "marker": "[[dumbbell-bench-press-and-dumbbell-fly-elicit-journal-of-strength-conditioning-re]]",
+      "note_id": "dumbbell-bench-press-and-dumbbell-fly-elicit-journal-of-strength-conditioning-re",
+      "numbers": [
+        "47",
+        "12",
+        "30"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Il pullover con manubrio (#102) resta al petto: confrontando lo stesso muscolo, il pettorale lavora di più nel pullover libero, mentre dorsale e tricipite hanno il massimo nel pulldown a braccia tese, che quindi resta ai dorsali (#18, #106) [[comparison-of-electromyographic-activity-during-barbell-pullover-and-straight-ar]].",
+      "marker": "[[comparison-of-electromyographic-activity-during-barbell-pullover-and-straight-ar]]",
+      "note_id": "comparison-of-electromyographic-activity-during-barbell-pullover-and-straight-ar",
+      "numbers": [
+        "102",
+        "18,",
+        "106"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Le alzate laterali sono l'unico esercizio di spalla con crescita misurata: il deltoide laterale cresce del 3,3-4,6% con manubri e con cavi, senza differenze tra i due [[frontiers-dumbbell-versus-cable-lateral-raises-for-lateral-deltoid-hypertrophy-a]].",
+      "marker": "[[frontiers-dumbbell-versus-cable-lateral-raises-for-lateral-deltoid-hypertrophy-a]]",
+      "note_id": "frontiers-dumbbell-versus-cable-lateral-raises-for-lateral-deltoid-hypertrophy-a",
+      "numbers": [
+        "3,3",
+        "4,6%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "La rotazione dell'omero sposta però il lavoro tra i capi: ruotato in fuori domina l'anteriore (~80%), ruotato in dentro il posteriore (~85%) [[an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-2]].",
+      "marker": "[[an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-2]]",
+      "note_id": "an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-2",
+      "numbers": [
+        "80%",
+        "85%",
+        "2"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Nelle spinte sopra la testa anteriore e laterale lavorano insieme (33% e 28% MVIC) [[different-shoulder-exercises-affect-the-activation-of-deltoid-portions-in-resist]], e dietro la nuca salgono laterale e posteriore [[frontiers-front-vs-back-and-barbell-vs-machine-overhead-press-an-electromyograph]], ma senza crescita misurata il laterale resta secondario (soglia in 3.C).",
+      "marker": "[[different-shoulder-exercises-affect-the-activation-of-deltoid-portions-in-resist]]",
+      "note_id": "different-shoulder-exercises-affect-the-activation-of-deltoid-portions-in-resist",
+      "numbers": [
+        "33%",
+        "28%",
+        "3."
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Nelle spinte sopra la testa anteriore e laterale lavorano insieme (33% e 28% MVIC) [[different-shoulder-exercises-affect-the-activation-of-deltoid-portions-in-resist]], e dietro la nuca salgono laterale e posteriore [[frontiers-front-vs-back-and-barbell-vs-machine-overhead-press-an-electromyograph]], ma senza crescita misurata il laterale resta secondario (soglia in 3.C).",
+      "marker": "[[frontiers-front-vs-back-and-barbell-vs-machine-overhead-press-an-electromyograph]]",
+      "note_id": "frontiers-front-vs-back-and-barbell-vs-machine-overhead-press-an-electromyograph",
+      "numbers": [
+        "33%",
+        "28%",
+        "3."
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Le righe da correggere sono quasi tutte di dati; nell'Extrarotazione (#143) il motore è l'infraspinato, un muscolo della cuffia dei rotatori (codice cuffia) [[selective-activation-of-the-infraspinatus-during-various-shoulder-external-rotat]], confermato anche con elettrodi ad ago [[regional-electromyography-of-the-infraspinatus-and-supraspinatus-muscles-during]].",
+      "marker": "[[selective-activation-of-the-infraspinatus-during-various-shoulder-external-rotat]]",
+      "note_id": "selective-activation-of-the-infraspinatus-during-various-shoulder-external-rotat",
+      "numbers": [
+        "143"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Le righe da correggere sono quasi tutte di dati; nell'Extrarotazione (#143) il motore è l'infraspinato, un muscolo della cuffia dei rotatori (codice cuffia) [[selective-activation-of-the-infraspinatus-during-various-shoulder-external-rotat]], confermato anche con elettrodi ad ago [[regional-electromyography-of-the-infraspinatus-and-supraspinatus-muscles-during]].",
+      "marker": "[[regional-electromyography-of-the-infraspinatus-and-supraspinatus-muscles-during]]",
+      "note_id": "regional-electromyography-of-the-infraspinatus-and-supraspinatus-muscles-during",
+      "numbers": [
+        "143"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Il gran dorsale resta principale di lat machine, trazioni e rematori: nelle tirate lavora più del bicipite [[calculating-set-volume-for-the-limb-muscles-with-the-performance-of-multi-joint]], e la presa prona lo attiva più della supina a ogni larghezza [[grip-width-and-forearm-orientation-effects-on-journal-of-strength-and-conditioni]].",
+      "marker": "[[calculating-set-volume-for-the-limb-muscles-with-the-performance-of-multi-joint]]",
+      "note_id": "calculating-set-volume-for-the-limb-muscles-with-the-performance-of-multi-joint",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Per i rematori la tesi del trapezio medio ha un argomento serio: confrontando lo stesso muscolo tra otto esercizi, il trapezio medio ha i valori più alti nei rematori e il dorsale nelle trazioni [[electromyographic-analysis-of-the-back-muscles-during-various-back-exercises]].",
+      "marker": "[[electromyographic-analysis-of-the-back-muscles-during-various-back-exercises]]",
+      "note_id": "electromyographic-analysis-of-the-back-muscles-during-various-back-exercises",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Nel rematore seduto la presa stretta alza il dorsale del 23,7%, quella larga il trapezio del 17-19% con un carico più leggero [[high-density-surface-electromyography-excitation-of-prime-movers-in-the-narrow-v]].",
+      "marker": "[[high-density-surface-electromyography-excitation-of-prime-movers-in-the-narrow-v]]",
+      "note_id": "high-density-surface-electromyography-excitation-of-prime-movers-in-the-narrow-v",
+      "numbers": [
+        "23,7%",
+        "17",
+        "19%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "La scrollata dà l'attivazione più alta del trapezio alto [[intramuscular-activation-of-scapular-stabilizing-muscles-during-shrug-exercise-a]], e il dentato è massimo nel push-up plus (con spinta finale delle scapole in avanti) e nel push-up inclinato [[shoulder-electromyography-activity-during-push-up-variations-a-scoping-review-ka]].",
+      "marker": "[[shoulder-electromyography-activity-during-push-up-variations-a-scoping-review-ka]]",
+      "note_id": "shoulder-electromyography-activity-during-push-up-variations-a-scoping-review-ka",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Nello studio con RM più preciso il curl inclinato fa crescere un po' di più il bicipite (+22,1% contro +18,9%), lo Scott il brachiale (+21,1% contro +17,1%) e il brachioradiale (+17,6% contro +13,5%), con crescita totale uguale [[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]].",
+      "marker": "[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]",
+      "note_id": "full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex",
+      "numbers": [
+        "22,1%",
+        "18,9%",
+        "21,1%",
+        "17,1%",
+        "17,6%",
+        "13,5%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Gli studi che usano lo stesso profilo di resistenza non trovano differenze tra spalla flessa ed estesa [[comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-res-2]], nemmeno nel brachiale tra Scott e curl Bayesian [[comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-resis]].",
+      "marker": "[[comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-res-2]]",
+      "note_id": "comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-res-2",
+      "numbers": [
+        "2"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Gli studi che usano lo stesso profilo di resistenza non trovano differenze tra spalla flessa ed estesa [[comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-res-2]], nemmeno nel brachiale tra Scott e curl Bayesian [[comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-resis]].",
+      "marker": "[[comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-resis]]",
+      "note_id": "comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-resis",
+      "numbers": [
+        "2"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Qui c'è la prova di sotto-muscolo più forte del braccio: con il braccio sopra la testa il capo lungo cresce del 28,5% contro il 19,6% a braccio neutro, pur con carichi più leggeri del 34-39% [[full-article-triceps-brachii-hypertrophy-is-substantially-greater-after-elbow-ex]].",
+      "marker": "[[full-article-triceps-brachii-hypertrophy-is-substantially-greater-after-elbow-ex]]",
+      "note_id": "full-article-triceps-brachii-hypertrophy-is-substantially-greater-after-elbow-ex",
+      "numbers": [
+        "28,5%",
+        "19,6%",
+        "34",
+        "39%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Push-up stretto, kickback e dip danno l'EMG del tricipite più alta [[electromyographic-analysis-of-the-triceps-brachii-muscle-during-a-variety-of-tri]], e nel dip alla panca prevale il tricipite [[bench-bar-and-ring-dips-do-kinematics-and-muscle-activity-differ]].",
+      "marker": "[[electromyographic-analysis-of-the-triceps-brachii-muscle-during-a-variety-of-tri]]",
+      "note_id": "electromyographic-analysis-of-the-triceps-brachii-muscle-during-a-variety-of-tri",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "La panca presa stretta (#45) resta incerta: in panca pettorale e tricipite hanno EMG simile [[a-systematic-review-of-surface-electromyography-analyses-of-the-bench-press-move]], ma è un confronto tra muscoli, e dentro lo stesso muscolo la presa larga usa più il pettorale [[electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben]], quindi la stretta lo usa meno.",
+      "marker": "[[a-systematic-review-of-surface-electromyography-analyses-of-the-bench-press-move]]",
+      "note_id": "a-systematic-review-of-surface-electromyography-analyses-of-the-bench-press-move",
+      "numbers": [
+        "45"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "La panca presa stretta (#45) resta incerta: in panca pettorale e tricipite hanno EMG simile [[a-systematic-review-of-surface-electromyography-analyses-of-the-bench-press-move]], ma è un confronto tra muscoli, e dentro lo stesso muscolo la presa larga usa più il pettorale [[electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben]], quindi la stretta lo usa meno.",
+      "marker": "[[electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben]]",
+      "note_id": "electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben",
+      "numbers": [
+        "45"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Il retto dell'addome arriva all'81% MVIC nel curl-up e al 78% nel plank, ma resta intorno al 21% nei sollevamenti delle gambe, dove lavorano i flessori dell'anca [[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]].",
+      "marker": "[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]",
+      "note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+      "numbers": [
+        "81%",
+        "78%",
+        "21%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Retto alto e basso si attivano allo stesso modo (69,6% contro 67,1%) e non si separano [[electromyographic-comparison-of-a-variety-of-abdominal-exercises-to-the-traditio]], come conferma una revisione sistematica sul retto [[electromyographic-activity-of-the-rectus-abdominis-muscle-during-physical-condit]].",
+      "marker": "[[electromyographic-comparison-of-a-variety-of-abdominal-exercises-to-the-traditio]]",
+      "note_id": "electromyographic-comparison-of-a-variety-of-abdominal-exercises-to-the-traditio",
+      "numbers": [
+        "69,6%",
+        "67,1%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Retto alto e basso si attivano allo stesso modo (69,6% contro 67,1%) e non si separano [[electromyographic-comparison-of-a-variety-of-abdominal-exercises-to-the-traditio]], come conferma una revisione sistematica sul retto [[electromyographic-activity-of-the-rectus-abdominis-muscle-during-physical-condit]].",
+      "marker": "[[electromyographic-activity-of-the-rectus-abdominis-muscle-during-physical-condit]]",
+      "note_id": "electromyographic-activity-of-the-rectus-abdominis-muscle-during-physical-condit",
+      "numbers": [
+        "69,6%",
+        "67,1%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Nel plank laterale il retto lavora poco (5,7-6,8% MVIC) [[electromyographic-analysis-of-abdominal-muscle-activation-during-side-bridge-var]], mentre il medio gluteo supera il 69% MVIC in tutte le varianti [[surface-electromyographic-analysis-of-core-trunk-and-hip-muscles-during-selected]].",
+      "marker": "[[electromyographic-analysis-of-abdominal-muscle-activation-during-side-bridge-var]]",
+      "note_id": "electromyographic-analysis-of-abdominal-muscle-activation-during-side-bridge-var",
+      "numbers": [
+        "5,7",
+        "6,8%",
+        "69%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Nel plank laterale il retto lavora poco (5,7-6,8% MVIC) [[electromyographic-analysis-of-abdominal-muscle-activation-during-side-bridge-var]], mentre il medio gluteo supera il 69% MVIC in tutte le varianti [[surface-electromyographic-analysis-of-core-trunk-and-hip-muscles-during-selected]].",
+      "marker": "[[surface-electromyographic-analysis-of-core-trunk-and-hip-muscles-during-selected]]",
+      "note_id": "surface-electromyographic-analysis-of-core-trunk-and-hip-muscles-during-selected",
+      "numbers": [
+        "5,7",
+        "6,8%",
+        "69%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Con la schiena neutra, come chiede la descrizione, la colonna resta ferma e il movimento è un'estensione d'anca, che attiva in modo selettivo i femorali lunghi [[impact-of-exercise-selection-on-hamstring-muscle-activation-british-journal-of-s]].",
+      "marker": "[[impact-of-exercise-selection-on-hamstring-muscle-activation-british-journal-of-s]]",
+      "note_id": "impact-of-exercise-selection-on-hamstring-muscle-activation-british-journal-of-s",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Lo conferma una RM: in 10 settimane l'estensione d'anca a 45° fa crescere il capo lungo del bicipite femorale più del Nordic (d=1,03), e anche il semitendinoso [[impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec]] (studio letto nel riassunto; glutei ed erettori non misurati).",
+      "marker": "[[impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec]]",
+      "note_id": "impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec",
+      "numbers": [
+        "10",
+        "45",
+        "1,03"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "L'hip thrust fa crescere il grande gluteo in RM quanto lo squat [[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]]; aggiunto a leg press e stacco a gambe tese lo porta da +6,0% a +9,3%, anche se quel gruppo faceva più serie [[addition-of-the-barbell-hip-thrust-elicits-greater-increases-in-gluteus-maximus]].",
+      "marker": "[[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]]",
+      "note_id": "frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper",
+      "numbers": [
+        "6,0%",
+        "9,3%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "L'hip thrust fa crescere il grande gluteo in RM quanto lo squat [[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]]; aggiunto a leg press e stacco a gambe tese lo porta da +6,0% a +9,3%, anche se quel gruppo faceva più serie [[addition-of-the-barbell-hip-thrust-elicits-greater-increases-in-gluteus-maximus]].",
+      "marker": "[[addition-of-the-barbell-hip-thrust-elicits-greater-increases-in-gluteus-maximus]]",
+      "note_id": "addition-of-the-barbell-hip-thrust-elicits-greater-increases-in-gluteus-maximus",
+      "numbers": [
+        "6,0%",
+        "9,3%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Un solo studio su donne allenate, letto nel riassunto, trova però che lo squat fa crescere il gluteo più dell'hip thrust (9,4% contro 3,7%) [[thieme-e-journals-international-journal-of-sports-medicine-abstract]]: l'hip thrust resta un esercizio da glutei, ma non il migliore.",
+      "marker": "[[thieme-e-journals-international-journal-of-sports-medicine-abstract]]",
+      "note_id": "thieme-e-journals-international-journal-of-sports-medicine-abstract",
+      "numbers": [
+        "9,4%",
+        "3,7%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Il pull-through resta ai glutei anche se lo stacco rumeno è ai femorali: il cavo carica l'anca vicino all'estensione completa, dove lavora il gluteo, e rispetto al rumeno abbassa erettori e femorali (−11% e −13%) [[zaoj6139]].",
+      "marker": "[[zaoj6139]]",
+      "note_id": "zaoj6139",
+      "numbers": [
+        "11%",
+        "13%",
+        "6139"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Il retto femorale cresce solo dell'1,1%, non significativo, contro il 13,2% della leg extension, mentre i vasti crescono in modo simile con i due esercizi (+4,4-6,2% contro +5,0-7,2%); nella leg extension, in volume assoluto, i vasti guadagnano circa 89 cm³ e il retto circa 31 [[hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise]].",
+      "marker": "[[hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise]]",
+      "note_id": "hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise",
+      "numbers": [
+        "1,1%",
+        "13,2%",
+        "4,4",
+        "6,2%",
+        "5,0",
+        "7,2%",
+        "89",
+        "31"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "- **Squat completo contro mezzo squat, 10 settimane.** Nel completo crescono adduttori (+6,2%) e grande gluteo (+6,7%), nel mezzo squat solo +2,7% e +2,2%; retto femorale e femorali non cambiano in nessuno dei due [[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]].",
+      "marker": "[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]",
+      "note_id": "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+      "numbers": [
+        "10",
+        "6,2%",
+        "6,7%",
+        "2,7%",
+        "2,2%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Attraversa anca e ginocchio: quando l'anca si estende insieme al ginocchio, le due azioni si contrastano e il muscolo lavora poco [[unique-activation-of-the-quadriceps-femoris-during-single-and-multi-joint-exerci]].",
+      "marker": "[[unique-activation-of-the-quadriceps-femoris-during-single-and-multi-joint-exerci]]",
+      "note_id": "unique-activation-of-the-quadriceps-femoris-during-single-and-multi-joint-exerci",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Due studi brevi trovano invece crescita del retto con lo squat (ecografia, 7 settimane [[does-back-squat-exercise-lead-to-regional-hypertrophy-among-quadriceps-femoris-m]]; RM, squat con volano, 4 settimane [[frontiers-early-functional-and-morphological-muscle-adaptations-during-short-ter]]): la regola resta, con grado moderato.",
+      "marker": "[[does-back-squat-exercise-lead-to-regional-hypertrophy-among-quadriceps-femoris-m]]",
+      "note_id": "does-back-squat-exercise-lead-to-regional-hypertrophy-among-quadriceps-femoris-m",
+      "numbers": [
+        "7",
+        "4"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Due studi brevi trovano invece crescita del retto con lo squat (ecografia, 7 settimane [[does-back-squat-exercise-lead-to-regional-hypertrophy-among-quadriceps-femoris-m]]; RM, squat con volano, 4 settimane [[frontiers-early-functional-and-morphological-muscle-adaptations-during-short-ter]]): la regola resta, con grado moderato.",
+      "marker": "[[frontiers-early-functional-and-morphological-muscle-adaptations-during-short-ter]]",
+      "note_id": "frontiers-early-functional-and-morphological-muscle-adaptations-during-short-ter",
+      "numbers": [
+        "7",
+        "4"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Il belt squat resta incerto, perché una versione a 90° di ginocchio non ha fatto crescere il gluteo [[frontiers-the-impact-of-resistance-training-on-gluteus-maximus-hypertrophy-a-sys]].",
+      "marker": "[[frontiers-the-impact-of-resistance-training-on-gluteus-maximus-hypertrophy-a-sys]]",
+      "note_id": "frontiers-the-impact-of-resistance-training-on-gluteus-maximus-hypertrophy-a-sys",
+      "numbers": [
+        "90"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Gli affondi seguono una sola regola, Quadricipiti › vasti con il grande gluteo primo secondario: il passo lungo alza il lavoro del gluteo [[effects-of-step-length-and-stride-variation-during-forward-lunges-on-lower-extre]], ma senza crescita misurata non ne fa un co-principale.",
+      "marker": "[[effects-of-step-length-and-stride-variation-during-forward-lunges-on-lower-extre]]",
+      "note_id": "effects-of-step-length-and-stride-variation-during-forward-lunges-on-lower-extre",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Da seduti cresce di più tutto il gruppo (+14% contro +9%), e la differenza sta nei biarticolari, i muscoli che attraversano anca e ginocchio (capo lungo del bicipite femorale +14% contro +7%) [[greater-hamstrings-muscle-hypertrophy-but-similar-medicine-science-in-sports-exe]].",
+      "marker": "[[greater-hamstrings-muscle-hypertrophy-but-similar-medicine-science-in-sports-exe]]",
+      "note_id": "greater-hamstrings-muscle-hypertrophy-but-similar-medicine-science-in-sports-exe",
+      "numbers": [
+        "14%",
+        "9%",
+        "14%",
+        "7%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Il Nordic fa crescere soprattutto semitendinoso e capo breve [[hamstring-muscle-architecture-and-microstructure-changes-following-nordic-hamstr]], il curl ad anca flessa il capo lungo (+19% contro +5%) [[hamstrings-hypertrophy-is-specific-to-the-medicine-science-in-sports-exercise]].",
+      "marker": "[[hamstring-muscle-architecture-and-microstructure-changes-following-nordic-hamstr]]",
+      "note_id": "hamstring-muscle-architecture-and-microstructure-changes-following-nordic-hamstr",
+      "numbers": [
+        "19%",
+        "5%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Il Nordic fa crescere soprattutto semitendinoso e capo breve [[hamstring-muscle-architecture-and-microstructure-changes-following-nordic-hamstr]], il curl ad anca flessa il capo lungo (+19% contro +5%) [[hamstrings-hypertrophy-is-specific-to-the-medicine-science-in-sports-exercise]].",
+      "marker": "[[hamstrings-hypertrophy-is-specific-to-the-medicine-science-in-sports-exercise]]",
+      "note_id": "hamstrings-hypertrophy-is-specific-to-the-medicine-science-in-sports-exercise",
+      "numbers": [
+        "19%",
+        "5%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Lo studio contrario di Zebis (bicipite femorale nel curl a pancia in su) usa l'EMG di superficie, che non vede il capo breve, molto attivo nel curl; l'EMG ad alta densità [[highdensity-electromyography-activity-in-various-hamstring-exercises-hegyi-2019]] e la RM non lo confermano.",
+      "marker": "[[highdensity-electromyography-activity-in-various-hamstring-exercises-hegyi-2019]]",
+      "note_id": "highdensity-electromyography-activity-in-various-hamstring-exercises-hegyi-2019",
+      "numbers": [
+        "2019"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "La sua parte sullo swing (più semitendinoso) è invece replicata [[medio-lateral-hamstring-muscle-activity-in-unilateral-vs-bilateral-strength-exer]].",
+      "marker": "[[medio-lateral-hamstring-muscle-activity-in-unilateral-vs-bilateral-strength-exer]]",
+      "note_id": "medio-lateral-hamstring-muscle-activity-in-unilateral-vs-bilateral-strength-exer",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Lo stacco rumeno fa crescere i femorali del 10% circa, quanto il Nordic [[hamstrings-muscle-architecture-and-morphology-medicine-science-in-sports-exercis]].",
+      "marker": "[[hamstrings-muscle-architecture-and-morphology-medicine-science-in-sports-exercis]]",
+      "note_id": "hamstrings-muscle-architecture-and-morphology-medicine-science-in-sports-exercis",
+      "numbers": [
+        "10%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Lo stacco a gambe tese (#72) ha la descrizione al contrario: rispetto al rumeno eccita di più il grande gluteo e meno il semitendinoso [[an-electromyographic-analysis-of-romanian-step-romanian-and-stiff-leg-deadlift-i]].",
+      "marker": "[[an-electromyographic-analysis-of-romanian-step-romanian-and-stiff-leg-deadlift-i]]",
+      "note_id": "an-electromyographic-analysis-of-romanian-step-romanian-and-stiff-leg-deadlift-i",
+      "numbers": [
+        "72"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Con l'ecografia fa crescere i femorali del 7%, soprattutto il semimembranoso, mentre il Nordic dà l'11%, soprattutto nel semitendinoso (+24%) [[minimal-role-of-hamstring-hypertrophy-in-strength-journal-of-strength-conditioni]].",
+      "marker": "[[minimal-role-of-hamstring-hypertrophy-in-strength-journal-of-strength-conditioni]]",
+      "note_id": "minimal-role-of-hamstring-hypertrophy-in-strength-journal-of-strength-conditioni",
+      "numbers": [
+        "7%",
+        "11%",
+        "24%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Lo squeeze con pallone attiva l'adduttore lungo più del Copenhagen [[adductor-longus-activation-during-two-common-hip-adduction-exercises-british-jou]]: è corretto come adduttore lungo.",
+      "marker": "[[adductor-longus-activation-during-two-common-hip-adduction-exercises-british-jou]]",
+      "note_id": "adductor-longus-activation-during-two-common-hip-adduction-exercises-british-jou",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Un modello muscolo-scheletrico guidato dall'EMG, letto nel riassunto, mette invece il Copenhagen a leva lunga ai massimi per tutti gli adduttori, e squat e step-up ai massimi per il grande adduttore [[hip-adductor-muscle-forces-during-strength-medicine-science-in-sports-exercise]]: Copenhagen, cavi ed elastico vanno al gruppo intero.",
+      "marker": "[[hip-adductor-muscle-forces-during-strength-medicine-science-in-sports-exercise]]",
+      "note_id": "hip-adductor-muscle-forces-during-strength-medicine-science-in-sports-exercise",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Il calf in piedi fa crescere il gastrocnemio del 9-12% contro l'1-2% del seduto, e il soleo del 2-3% in entrambi [[frontiers-triceps-surae-muscle-hypertrophy-is-greater-after-standing-versus-seat]]: i calf seduti restano al soleo, con questa nota.",
+      "marker": "[[frontiers-triceps-surae-muscle-hypertrophy-is-greater-after-standing-versus-seat]]",
+      "note_id": "frontiers-triceps-surae-muscle-hypertrophy-is-greater-after-standing-versus-seat",
+      "numbers": [
+        "9",
+        "12%",
+        "1",
+        "2%",
+        "2",
+        "3%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|Descrizioni non provate o smentite (nella pressa i piedi non cambiano l'EMG dei quadricipiti [[muscle-activation-and-kinematic-analysis-during-the-inclined-leg-press-exercise]])|#64 «piedi alti = glutei»; #61 «i piedi cambiano il muscolo»; #4 «30-45°»; #18 «isola il dorsale»|Togliere; «circa 30°»|",
+      "marker": "[[muscle-activation-and-kinematic-analysis-during-the-inclined-leg-press-exercise]]",
+      "note_id": "muscle-activation-and-kinematic-analysis-during-the-inclined-leg-press-exercise",
+      "numbers": [
+        "64",
+        "61",
+        "4",
+        "30",
+        "45",
+        "18",
+        "30"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Il testo dice «Deltoidi posteriori» solo per l'errore di etichetta della cuffia, ma il capo lavora davvero: con l'omero neutro la sua EMG è vicina a quella del laterale, e con il pollice in giù domina [[an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-2]].",
+      "marker": "[[an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-2]]",
+      "note_id": "an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-2",
+      "numbers": [
+        "2"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "- **Co-principali solo facoltativi** (EMG senza crescita, grado debole): deltoide laterale nelle spinte sopra la testa, trapezio medio e romboidi nei rematori a presa prona, trapezio alto nelle tirate al mento, trapezio basso nella Y raise, tricipiti nel dip alle parallele, grande gluteo in affondi, step-up e stacco rumeno a una gamba [[frontiers-effects-of-loading-positions-on-the-activation-of-trunk-and-hip-muscle]].",
+      "marker": "[[frontiers-effects-of-loading-positions-on-the-activation-of-trunk-and-hip-muscle]]",
+      "note_id": "frontiers-effects-of-loading-positions-on-the-activation-of-trunk-and-hip-muscle",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|Calf in piedi meglio del seduto, attribuito a Kassiano 2023|Il dato è di Kinoshita/Maeo 2023 [[frontiers-triceps-surae-muscle-hypertrophy-is-greater-after-standing-versus-seat]]|fonte|",
+      "marker": "[[frontiers-triceps-surae-muscle-hypertrophy-is-greater-after-standing-versus-seat]]",
+      "note_id": "frontiers-triceps-surae-muscle-hypertrophy-is-greater-after-standing-versus-seat",
+      "numbers": [
+        "2023",
+        "2023"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P1|8|Dip alle parallele|Petto basso › petto_basso|correggere|Petto › petto (tutto); nome «busto inclinato»|debole|[[bench-bar-and-ring-dips-do-kinematics-and-muscle-activity-differ]]|",
+      "marker": "[[bench-bar-and-ring-dips-do-kinematics-and-muscle-activity-differ]]",
+      "note_id": "bench-bar-and-ring-dips-do-kinematics-and-muscle-activity-differ",
+      "numbers": [
+        "1",
+        "8"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P1|18|Pullover ai cavi|Schiena › gran_dorsale; sec. petto_medio; «isola il dorsale»|correggere|Unire al #106; petto senza porzione; togliere «isola il dorsale»|moderata|[[comparison-of-electromyographic-activity-during-barbell-pullover-and-straight-ar]]|",
+      "marker": "[[comparison-of-electromyographic-activity-during-barbell-pullover-and-straight-ar]]",
+      "note_id": "comparison-of-electromyographic-activity-during-barbell-pullover-and-straight-ar",
+      "numbers": [
+        "1",
+        "18",
+        "106"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P1|24|Alzate laterali ai cavi|come #23|correggere|come #23|forte|[[frontiers-dumbbell-versus-cable-lateral-raises-for-lateral-deltoid-hypertrophy-a]]|",
+      "marker": "[[frontiers-dumbbell-versus-cable-lateral-raises-for-lateral-deltoid-hypertrophy-a]]",
+      "note_id": "frontiers-dumbbell-versus-cable-lateral-raises-for-lateral-deltoid-hypertrophy-a",
+      "numbers": [
+        "1",
+        "24",
+        "23",
+        "23"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P1|31|Curl su panca inclinata|Bicipiti (capo lungo) › bic_lungo; sec. bic_breve, brachiale|correggere|Bicipiti › bicipiti; sec. brachiale, brachioradiale|moderata|[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]|",
+      "marker": "[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]",
+      "note_id": "full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex",
+      "numbers": [
+        "1",
+        "31"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P1|32|Bayesian curl ai cavi|Bicipiti (capo lungo) › bic_lungo|correggere|come #31|moderata|[[comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-res-2]]|",
+      "marker": "[[comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-res-2]]",
+      "note_id": "comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-res-2",
+      "numbers": [
+        "1",
+        "32",
+        "31",
+        "2"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P1|33|Spider curl|Bicipiti (capo breve) › bic_breve|correggere|Bicipiti › bicipiti; sec. brachiale, brachioradiale|moderata|[[frontiers-the-effects-of-shoulder-extension-angle-on-elbow-flexor-hypertrophy-in]]|",
+      "marker": "[[frontiers-the-effects-of-shoulder-extension-angle-on-elbow-flexor-hypertrophy-in]]",
+      "note_id": "frontiers-the-effects-of-shoulder-extension-angle-on-elbow-flexor-hypertrophy-in",
+      "numbers": [
+        "1",
+        "33"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P1|34|Curl alla Scott|Bicipiti (capo breve) › bic_breve|correggere|Bicipiti › bicipiti; sec. brachiale (primo), brachioradiale|moderata|[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]|",
+      "marker": "[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]",
+      "note_id": "full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex",
+      "numbers": [
+        "1",
+        "34"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P1|35|Hammer curl|Brachiale › brachiale|incerto|Gruppo Bicipiti › brachiale; muscolo da confermare|debole|[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]|",
+      "marker": "[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]",
+      "note_id": "full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex",
+      "numbers": [
+        "1",
+        "35"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P1|43|Dip alle parallele (tricipiti)|sec. petto_basso, delt_ant|correggere|Petto senza porzione; nome «busto dritto»|moderata|[[electromyographic-analysis-of-the-triceps-brachii-muscle-during-a-variety-of-tri]]|",
+      "marker": "[[electromyographic-analysis-of-the-triceps-brachii-muscle-during-a-variety-of-tri]]",
+      "note_id": "electromyographic-analysis-of-the-triceps-brachii-muscle-during-a-variety-of-tri",
+      "numbers": [
+        "1",
+        "43"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P1|72|Stacco a gambe tese|descrizione «più femorali»|correggere|«Più glutei, meno semitendinoso del rumeno»|moderata|[[an-electromyographic-analysis-of-romanian-step-romanian-and-stiff-leg-deadlift-i]]|",
+      "marker": "[[an-electromyographic-analysis-of-romanian-step-romanian-and-stiff-leg-deadlift-i]]",
+      "note_id": "an-electromyographic-analysis-of-romanian-step-romanian-and-stiff-leg-deadlift-i",
+      "numbers": [
+        "1",
+        "72"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P1|76|Affondi indietro|Glutei › gluteo_grande; sec. vasti|correggere|Quadricipiti › vasti, per coerenza con #247; gluteo_grande primo secondario o in «altri»|debole|[[comparative-analysis-of-quadriceps-electromyography-during-bodyweight-strength-e]]|",
+      "marker": "[[comparative-analysis-of-quadriceps-electromyography-during-bodyweight-strength-e]]",
+      "note_id": "comparative-analysis-of-quadriceps-electromyography-during-bodyweight-strength-e",
+      "numbers": [
+        "1",
+        "76",
+        "247"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P1|79|Step-up|Glutei › gluteo_grande; sec. vasti|correggere|come #76 (uguale al #204)|debole|[[comparison-of-thigh-muscle-activations-in-single-leg-exercises-bench-squat-step]]|",
+      "marker": "[[comparison-of-thigh-muscle-activations-in-single-leg-exercises-bench-squat-step]]",
+      "note_id": "comparison-of-thigh-muscle-activations-in-single-leg-exercises-bench-squat-step",
+      "numbers": [
+        "1",
+        "79",
+        "76",
+        "204"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P1|102|Pullover manubrio|altri gran_dorsale; sec. gran_dorsale|correggere|Togliere gran_dorsale dai secondari|forte|[[effects-of-the-pullover-exercise-on-the-pectoralis-major-and-latissimus-dorsi-mu]]|",
+      "marker": "[[effects-of-the-pullover-exercise-on-the-pectoralis-major-and-latissimus-dorsi-mu]]",
+      "note_id": "effects-of-the-pullover-exercise-on-the-pectoralis-major-and-latissimus-dorsi-mu",
+      "numbers": [
+        "1",
+        "102"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P1|143|Extrarotazione ai cavi|Deltoidi posteriori › cuffia|correggere|Gruppo Spalle › Cuffia dei rotatori|moderata|[[selective-activation-of-the-infraspinatus-during-various-shoulder-external-rotat]]|",
+      "marker": "[[selective-activation-of-the-infraspinatus-during-various-shoulder-external-rotat]]",
+      "note_id": "selective-activation-of-the-infraspinatus-during-various-shoulder-external-rotat",
+      "numbers": [
+        "1",
+        "143"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P1|150|Drag curl|Bicipiti (capo lungo) › bic_lungo|correggere|come #31|moderata|[[similar-regional-hypertrophy-of-the-elbow-flexor-muscles-in-response-to-low-load]]|",
+      "marker": "[[similar-regional-hypertrophy-of-the-elbow-flexor-muscles-in-response-to-low-load]]",
+      "note_id": "similar-regional-hypertrophy-of-the-elbow-flexor-muscles-in-response-to-low-load",
+      "numbers": [
+        "1",
+        "150",
+        "31"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P1|151|Curl concentrato al cavo|Bicipiti (capo breve) › bic_breve|correggere|Bicipiti › bicipiti, come il #36|moderata|[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]|",
+      "marker": "[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]",
+      "note_id": "full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex",
+      "numbers": [
+        "1",
+        "151",
+        "36"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P1|153|Hammer curl alla corda|Brachiale › brachiale|incerto|come #35|debole|[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]|",
+      "marker": "[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]",
+      "note_id": "full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex",
+      "numbers": [
+        "1",
+        "153",
+        "35"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P1|154|Cross body hammer curl|Brachiale › brachiale|incerto|come #35|debole|[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]|",
+      "marker": "[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]",
+      "note_id": "full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex",
+      "numbers": [
+        "1",
+        "154",
+        "35"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P1|176|Hanging knee raise|altri ileopsoas; sec. ileopsoas|correggere|come #53|forte|[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]|",
+      "marker": "[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]",
+      "note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+      "numbers": [
+        "1",
+        "176",
+        "53"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P1|177|Toes to bar|altri ileopsoas; sec. ileopsoas|correggere|come #53|forte|[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]|",
+      "marker": "[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]",
+      "note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+      "numbers": [
+        "1",
+        "177",
+        "53"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P2|61|Hack squat|sec. gluteo_grande, grande_adduttore, retto_femorale|correggere|Gluteo_grande e grande_adduttore in «altri»; togliere retto_femorale e «i piedi cambiano il muscolo»|moderata|[[hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise]]|",
+      "marker": "[[hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise]]",
+      "note_id": "hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise",
+      "numbers": [
+        "2",
+        "61"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P2|62|Squat bilanciere|sec. gluteo_grande, grande_adduttore, soleo, erettori|correggere|Gluteo_grande e grande_adduttore in «altri» (almeno al parallelo); togliere soleo|moderata|[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]|",
+      "marker": "[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]",
+      "note_id": "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+      "numbers": [
+        "2",
+        "62"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P2|63|Front squat|sec. come #62 più retto_addome|correggere|come #62; togliere anche retto_addome|moderata|[[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]]|",
+      "marker": "[[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]]",
+      "note_id": "frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper",
+      "numbers": [
+        "2",
+        "63",
+        "62",
+        "62"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P2|64|Leg press|sec. retto_femorale, gluteo_grande, grande_adduttore|correggere|come #61; togliere «piedi alti = glutei»|moderata|[[hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise]]|",
+      "marker": "[[hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise]]",
+      "note_id": "hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise",
+      "numbers": [
+        "2",
+        "64",
+        "61"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P2|65|Leg extension|Quadricipiti › retto_femorale; sec. vasti|correggere|Vasti in «altri»; descrizione: schienale reclinato|moderata|[[hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise]]|",
+      "marker": "[[hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise]]",
+      "note_id": "hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise",
+      "numbers": [
+        "2",
+        "65"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P2|68|Sissy squat|Quadricipiti › retto_femorale; sec. vasti|incerto|come #65, senza dati diretti|debole|[[full-article-the-effects-of-hip-flexion-angle-on-quadriceps-femoris-muscle-hyper]]|",
+      "marker": "[[full-article-the-effects-of-hip-flexion-angle-on-quadriceps-femoris-muscle-hyper]]",
+      "note_id": "full-article-the-effects-of-hip-flexion-angle-on-quadriceps-femoris-muscle-hyper",
+      "numbers": [
+        "2",
+        "68",
+        "65,"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P2|74|Hip thrust|sec. femorali, grande_adduttore, vasti|correggere|Togliere vasti|moderata|[[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]]|",
+      "marker": "[[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]]",
+      "note_id": "frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper",
+      "numbers": [
+        "2",
+        "74"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P2|82|Squat sumo|sec. grande_adduttore, adduttore_lungo, gluteo_grande|correggere|Gluteo_grande e grande_adduttore in «altri»|moderata|[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]|",
+      "marker": "[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]",
+      "note_id": "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+      "numbers": [
+        "2",
+        "82"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P2|194|Pendulum squat|sec. gluteo_grande, grande_adduttore|incerto|Co-principali come #61 se profondo e pesante|debole|[[hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise]]|",
+      "marker": "[[hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise]]",
+      "note_id": "hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise",
+      "numbers": [
+        "2",
+        "194",
+        "61"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P2|195|Belt squat|come #194|incerto|come #194|debole|[[frontiers-the-impact-of-resistance-training-on-gluteus-maximus-hypertrophy-a-sys]]|",
+      "marker": "[[frontiers-the-impact-of-resistance-training-on-gluteus-maximus-hypertrophy-a-sys]]",
+      "note_id": "frontiers-the-impact-of-resistance-training-on-gluteus-maximus-hypertrophy-a-sys",
+      "numbers": [
+        "2",
+        "195",
+        "194",
+        "194"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P2|196|Leg press a un piede|sec. retto_femorale, gluteo_grande, gluteo_medio|correggere|Togliere retto_femorale; gluteo_grande e grande_adduttore in «altri»|moderata|[[hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise]]|",
+      "marker": "[[hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise]]",
+      "note_id": "hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise",
+      "numbers": [
+        "2",
+        "196"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P2|197|Leg extension a una gamba|come #65|correggere|come #65|moderata|[[hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise]]|",
+      "marker": "[[hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise]]",
+      "note_id": "hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise",
+      "numbers": [
+        "2",
+        "197",
+        "65",
+        "65"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P2|203|Wall sit|sec. retto_femorale|correggere|Togliere retto_femorale|moderata|[[unique-activation-of-the-quadriceps-femoris-during-single-and-multi-joint-exerci]]|",
+      "marker": "[[unique-activation-of-the-quadriceps-femoris-during-single-and-multi-joint-exerci]]",
+      "note_id": "unique-activation-of-the-quadriceps-femoris-during-single-and-multi-joint-exerci",
+      "numbers": [
+        "2",
+        "203"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P2|214|Hip thrust macchina|sec. vasti|correggere|Togliere vasti|moderata|[[a-comparison-of-gluteus-maximus-biceps-femoris-and-vastus-lateralis-electromyogr]]|",
+      "marker": "[[a-comparison-of-gluteus-maximus-biceps-femoris-and-vastus-lateralis-electromyogr]]",
+      "note_id": "a-comparison-of-gluteus-maximus-biceps-femoris-and-vastus-lateralis-electromyogr",
+      "numbers": [
+        "2",
+        "214"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P2|215|Hip thrust Smith|sec. vasti|correggere|Togliere vasti|moderata|[[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]]|",
+      "marker": "[[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]]",
+      "note_id": "frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper",
+      "numbers": [
+        "2",
+        "215"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|5|Croci cavo alto|Petto basso › petto_basso|incerto|Petto › petto_medio; petto_basso solo secondario|debole|[[dumbbell-bench-press-and-dumbbell-fly-elicit-journal-of-strength-conditioning-re]]|",
+      "marker": "[[dumbbell-bench-press-and-dumbbell-fly-elicit-journal-of-strength-conditioning-re]]",
+      "note_id": "dumbbell-bench-press-and-dumbbell-fly-elicit-journal-of-strength-conditioning-re",
+      "numbers": [
+        "3",
+        "5"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|6|Croci cavi bassi|Petto alto › petto_alto|incerto|Petto › petto_medio; petto_alto secondario|debole|[[dumbbell-bench-press-and-dumbbell-fly-elicit-journal-of-strength-conditioning-re]]|",
+      "marker": "[[dumbbell-bench-press-and-dumbbell-fly-elicit-journal-of-strength-conditioning-re]]",
+      "note_id": "dumbbell-bench-press-and-dumbbell-fly-elicit-journal-of-strength-conditioning-re",
+      "numbers": [
+        "3",
+        "6"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|27|Face pull|Deltoidi posteriori › delt_post|incerto|Tenere; nessuno studio diretto|debole|[[effect-of-hand-position-on-emg-activity-of-the-journal-of-strength-and-condition]]|",
+      "marker": "[[effect-of-hand-position-on-emg-activity-of-the-journal-of-strength-and-condition]]",
+      "note_id": "effect-of-hand-position-on-emg-activity-of-the-journal-of-strength-and-condition",
+      "numbers": [
+        "3",
+        "27"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|29|Curl bilanciere EZ|sec. delt_ant|correggere|Togliere delt_ant (assente negli altri curl)|debole|[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]|",
+      "marker": "[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]",
+      "note_id": "full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex",
+      "numbers": [
+        "3",
+        "29"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|45|Panca presa stretta|Tricipiti; sec. petto_medio|incerto|Tenere; petto co-principale solo facoltativo|debole|[[a-systematic-review-of-surface-electromyography-analyses-of-the-bench-press-move]]|",
+      "marker": "[[a-systematic-review-of-surface-electromyography-analyses-of-the-bench-press-move]]",
+      "note_id": "a-systematic-review-of-surface-electromyography-analyses-of-the-bench-press-move",
+      "numbers": [
+        "3",
+        "45"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|48|Reverse curl|Avambracci › brachioradiale|incerto|Tenere per convenzione (presa prona: il brachioradiale non sale)|debole|[[biceps-brachii-and-brachioradialis-excitation-in-biceps-curl-exercise-different]]|",
+      "marker": "[[biceps-brachii-and-brachioradialis-excitation-in-biceps-curl-exercise-different]]",
+      "note_id": "biceps-brachii-and-brachioradialis-excitation-in-biceps-curl-exercise-different",
+      "numbers": [
+        "3",
+        "48"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|54|Dragon flag|Addome › retto_addome|incerto|Tenere; analogia con l'ab wheel|debole|[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]|",
+      "marker": "[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]",
+      "note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+      "numbers": [
+        "3",
+        "54"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|58|Hyperext|Lombari › erettori; sec. femorali, gluteo_grande|incerto|Femorali in «altri» (crescita misurata), gluteo_grande possibile; con schiena neutra Femorali + Glutei|moderata (femorali), debole (glutei)|[[impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec]]|",
+      "marker": "[[impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec]]",
+      "note_id": "impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec",
+      "numbers": [
+        "3",
+        "58"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|80|Adductor machine|sec. gluteo_grande|correggere|Togliere gluteo_grande|debole|[[joint-torque-and-electromyographic-activity-during-eccentric-exercise-for-hip-ad]]|",
+      "marker": "[[joint-torque-and-electromyographic-activity-during-eccentric-exercise-for-hip-ad]]",
+      "note_id": "joint-torque-and-electromyographic-activity-during-eccentric-exercise-for-hip-ad",
+      "numbers": [
+        "3",
+        "80"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|81|Copenhagen plank|Adduttori › adduttore_lungo|correggere|Sotto adduttori (gruppo); aggiungere grande_adduttore|moderata|[[hip-adductor-muscle-forces-during-strength-medicine-science-in-sports-exercise]]|",
+      "marker": "[[hip-adductor-muscle-forces-during-strength-medicine-science-in-sports-exercise]]",
+      "note_id": "hip-adductor-muscle-forces-during-strength-medicine-science-in-sports-exercise",
+      "numbers": [
+        "3",
+        "81"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|91|Chest press inclinata macchina|Petto alto › petto_alto|incerto|Tenere; angolo della macchina ignoto|debole|[[effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto]]|",
+      "marker": "[[effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto]]",
+      "note_id": "effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto",
+      "numbers": [
+        "3",
+        "91"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|94|Croci manubri panca inclinata|Petto alto › petto_alto|incerto|Tenere come enfasi debole|debole|[[effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto]]|",
+      "marker": "[[effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto]]",
+      "note_id": "effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto",
+      "numbers": [
+        "3",
+        "94"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|98|Push-up declinati|Petto alto › petto_alto|incerto|Gruppo Petto; petto_alto solo enfasi|debole|[[effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto]]|",
+      "marker": "[[effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto]]",
+      "note_id": "effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto",
+      "numbers": [
+        "3",
+        "98"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|99|Push-up inclinati|Petto basso › petto_basso|correggere|Petto › petto_medio; aggiungere dentato_ant|debole|[[shoulder-electromyography-activity-during-push-up-variations-a-scoping-review-ka]]|",
+      "marker": "[[shoulder-electromyography-activity-during-push-up-variations-a-scoping-review-ka]]",
+      "note_id": "shoulder-electromyography-activity-during-push-up-variations-a-scoping-review-ka",
+      "numbers": [
+        "3",
+        "99"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|112|Rematore manubri su panca inclinata|Schiena › gran_dorsale|incerto|Indicare l'apertura dei gomiti|debole|[[electromyographic-analysis-of-the-back-muscles-during-various-back-exercises]]|",
+      "marker": "[[electromyographic-analysis-of-the-back-muscles-during-various-back-exercises]]",
+      "note_id": "electromyographic-analysis-of-the-back-muscles-during-various-back-exercises",
+      "numbers": [
+        "3",
+        "112"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|114|Rematore macchina|come #112|incerto|come #112|debole|[[comparación-de-la-actividad-electromiográfica-de-los-músculos-implicados-en-el-r]]|",
+      "marker": "[[comparación-de-la-actividad-electromiográfica-de-los-músculos-implicados-en-el-r]]",
+      "note_id": "comparación-de-la-actividad-electromiográfica-de-los-músculos-implicados-en-el-r",
+      "numbers": [
+        "3",
+        "114",
+        "112",
+        "112"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|116|Seal row|come #112|incerto|come #112|debole|[[technique-or-body-proportions-segment-lengths-execution-variants-and-muscle-acti]]|",
+      "marker": "[[technique-or-body-proportions-segment-lengths-execution-variants-and-muscle-acti]]",
+      "note_id": "technique-or-body-proportions-segment-lengths-execution-variants-and-muscle-acti",
+      "numbers": [
+        "3",
+        "116",
+        "112",
+        "112"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|122|Pullover macchina|Schiena › gran_dorsale|incerto|Tenere; macchina mai misurata|debole|[[syal7537]]|",
+      "marker": "[[syal7537]]",
+      "note_id": "syal7537",
+      "numbers": [
+        "3",
+        "122",
+        "7537"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|126|Tirata al mento con cavo|sec. trap_sup, delt_ant, bicipiti|correggere|Togliere bicipiti; trap_sup co-principale facoltativo (presa larga: più deltoide e trapezio, meno bicipite)|debole|[[effect-of-grip-width-on-electromyographic-activity-during-the-upright-row-abstra]]|",
+      "marker": "[[effect-of-grip-width-on-electromyographic-activity-during-the-upright-row-abstra]]",
+      "note_id": "effect-of-grip-width-on-electromyographic-activity-during-the-upright-row-abstra",
+      "numbers": [
+        "3",
+        "126"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|128|Shoulder press macchina|sec. delt_lat, tricipiti|correggere|Aggiungere trap_sup, come negli altri lenti|debole|[[frontiers-front-vs-back-and-barbell-vs-machine-overhead-press-an-electromyograph]]|",
+      "marker": "[[frontiers-front-vs-back-and-barbell-vs-machine-overhead-press-an-electromyograph]]",
+      "note_id": "frontiers-front-vs-back-and-barbell-vs-machine-overhead-press-an-electromyograph",
+      "numbers": [
+        "3",
+        "128"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|130|Landmine press|Deltoidi anteriori › delt_ant|incerto|Petto_alto possibile co-principale|debole|[[effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto]]|",
+      "marker": "[[effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto]]",
+      "note_id": "effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto",
+      "numbers": [
+        "3",
+        "130"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|135|Alzate laterali su panca inclinata|Deltoidi laterali › delt_lat|incerto|Precisare la posizione; etichetta cuffia|debole|[[an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-2]]|",
+      "marker": "[[an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-2]]",
+      "note_id": "an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-2",
+      "numbers": [
+        "3",
+        "135",
+        "2"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|137|Tirata al mento manubri|come #126|correggere|come #126|debole|[[effect-of-grip-width-on-electromyographic-activity-during-the-upright-row-abstra]]|",
+      "marker": "[[effect-of-grip-width-on-electromyographic-activity-during-the-upright-row-abstra]]",
+      "note_id": "effect-of-grip-width-on-electromyographic-activity-during-the-upright-row-abstra",
+      "numbers": [
+        "3",
+        "137",
+        "126",
+        "126"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|138|Y raise ai cavi|sec. trap_inf, delt_post|correggere|Aggiungere dentato_ant; trap_inf co-principale facoltativo|debole|[[electromyographic-analysis-of-the-back-muscles-during-various-back-exercises]]|",
+      "marker": "[[electromyographic-analysis-of-the-back-muscles-during-various-back-exercises]]",
+      "note_id": "electromyographic-analysis-of-the-back-muscles-during-various-back-exercises",
+      "numbers": [
+        "3",
+        "138"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|142|Face pull con elastico|come #27|incerto|come #27|debole|[[effect-of-hand-position-on-emg-activity-of-the-journal-of-strength-and-condition]]|",
+      "marker": "[[effect-of-hand-position-on-emg-activity-of-the-journal-of-strength-and-condition]]",
+      "note_id": "effect-of-hand-position-on-emg-activity-of-the-journal-of-strength-and-condition",
+      "numbers": [
+        "3",
+        "142",
+        "27",
+        "27"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|163|Dip alla macchina|sec. petto_basso|correggere|Petto senza porzione|debole|[[electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben]]|",
+      "marker": "[[electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben]]",
+      "note_id": "electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben",
+      "numbers": [
+        "3",
+        "163"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|171|Serratus al cavo|Dentato › dentato_ant|incerto|Nome che dica il gesto|debole|[[shoulder-electromyography-activity-during-push-up-variations-a-scoping-review-ka]]|",
+      "marker": "[[shoulder-electromyography-activity-during-push-up-variations-a-scoping-review-ka]]",
+      "note_id": "shoulder-electromyography-activity-during-push-up-variations-a-scoping-review-ka",
+      "numbers": [
+        "3",
+        "171"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|174|Crunch inverso|sec. obliqui, ileopsoas|correggere|Aggiungere retto_femorale|debole|[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]|",
+      "marker": "[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]",
+      "note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+      "numbers": [
+        "3",
+        "174"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|181|Plank laterale|sec. quadrato_lombi, trasverso, gluteo_medio, retto_addome|correggere|Gluteo_medio primo secondario; retto_addome ultimo o via|debole|[[surface-electromyographic-analysis-of-core-trunk-and-hip-muscles-during-selected]]|",
+      "marker": "[[surface-electromyographic-analysis-of-core-trunk-and-hip-muscles-during-selected]]",
+      "note_id": "surface-electromyographic-analysis-of-core-trunk-and-hip-muscles-during-selected",
+      "numbers": [
+        "3",
+        "181"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|182|Hollow hold|Addome › retto_addome|incerto|Tenere; nessun EMG|debole|[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]|",
+      "marker": "[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]",
+      "note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+      "numbers": [
+        "3",
+        "182"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|183|Dead bug con peso|sec. obliqui, trasverso|correggere|Aggiungere ileopsoas|debole|[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]|",
+      "marker": "[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]",
+      "note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+      "numbers": [
+        "3",
+        "183"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|184|Mountain climber|Addome › retto_addome|incerto|Ileopsoas possibile co-principale|debole|[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]|",
+      "marker": "[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]",
+      "note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+      "numbers": [
+        "3",
+        "184"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|187|Plank con tocco della spalla|Addome › obliqui|incerto|Forse retto principale, come nel plank|debole|[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]|",
+      "marker": "[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]",
+      "note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+      "numbers": [
+        "3",
+        "187"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|190|Back extension 45° con peso|come #58|incerto|come #58|moderata (femorali), debole (glutei)|[[impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec]]|",
+      "marker": "[[impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec]]",
+      "note_id": "impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec",
+      "numbers": [
+        "3",
+        "190",
+        "45",
+        "58",
+        "58"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|191|Squat Smith|sec. soleo|correggere|Togliere soleo|debole|[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]|",
+      "marker": "[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]",
+      "note_id": "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+      "numbers": [
+        "3",
+        "191"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|192|Goblet squat|sec. soleo|correggere|Togliere soleo|debole|[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]|",
+      "marker": "[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]",
+      "note_id": "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+      "numbers": [
+        "3",
+        "192"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|193|Squat con kettlebell|sec. soleo|correggere|Togliere soleo; unire al #192|debole|[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]|",
+      "marker": "[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]",
+      "note_id": "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+      "numbers": [
+        "3",
+        "193",
+        "192"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|201|Squat a corpo libero|sec. soleo|correggere|Togliere soleo|debole|[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]|",
+      "marker": "[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]",
+      "note_id": "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+      "numbers": [
+        "3",
+        "201"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|205|Spanish squat con elastico|sec. retto_femorale|incerto|Retto_femorale possibile co-principale (solo EMG, ma 91,5% contro 36,5% MVIC dello squat)|debole|[[differences-in-the-muscle-activities-of-the-quadriceps-femoris-and-hamstrings-wh]]|",
+      "marker": "[[differences-in-the-muscle-activities-of-the-quadriceps-femoris-and-hamstrings-wh]]",
+      "note_id": "differences-in-the-muscle-activities-of-the-quadriceps-femoris-and-hamstrings-wh",
+      "numbers": [
+        "3",
+        "205",
+        "91,5%",
+        "36,5%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|207|Stacco rumeno a una gamba|sec. gluteo_grande, gluteo_medio|incerto|Gluteo_grande possibile co-principale (solo EMG: gluteo alto al 105-169% del massimo)|debole|[[frontiers-effects-of-loading-positions-on-the-activation-of-trunk-and-hip-muscle]]|",
+      "marker": "[[frontiers-effects-of-loading-positions-on-the-activation-of-trunk-and-hip-muscle]]",
+      "note_id": "frontiers-effects-of-loading-positions-on-the-activation-of-trunk-and-hip-muscle",
+      "numbers": [
+        "3",
+        "207",
+        "105",
+        "169%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|211|Kettlebell swing|Femorali › femorali; sec. gluteo_grande|incerto|Gluteo_grande possibile co-principale|debole|[[kettlebell-swing-targets-semitendinosus-and-supine-leg-curl-targets-biceps-femor]]|",
+      "marker": "[[kettlebell-swing-targets-semitendinosus-and-supine-leg-curl-targets-biceps-femor]]",
+      "note_id": "kettlebell-swing-targets-semitendinosus-and-supine-leg-curl-targets-biceps-femor",
+      "numbers": [
+        "3",
+        "211"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|223|Affondi laterali|Glutei › gluteo_grande; sec. vasti, adduttori|incerto|Quadricipiti › vasti; sec. gluteo_grande, grande_adduttore|debole|[[comparison-of-thigh-muscle-activations-in-single-leg-exercises-bench-squat-step]]|",
+      "marker": "[[comparison-of-thigh-muscle-activations-in-single-leg-exercises-bench-squat-step]]",
+      "note_id": "comparison-of-thigh-muscle-activations-in-single-leg-exercises-bench-squat-step",
+      "numbers": [
+        "3",
+        "223"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|224|Curtsy lunge|Glutei › gluteo_grande|incerto|come #223|debole|[[hip-muscle-activation-during-the-lunge-single-leg-squat-and-step-up-and-over-exe]]|",
+      "marker": "[[hip-muscle-activation-during-the-lunge-single-leg-squat-and-step-up-and-over-exe]]",
+      "note_id": "hip-muscle-activation-during-the-lunge-single-leg-squat-and-step-up-and-over-exe",
+      "numbers": [
+        "3",
+        "224",
+        "223"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|226|Reverse hyper ai cavi|Glutei › gluteo_grande|incerto|È un kickback: rinominare «Kickback glutei a busto inclinato»|debole|[[effect-of-load-on-muscle-activity-kinematics-and-force-production-during-the-rev]]|",
+      "marker": "[[effect-of-load-on-muscle-activity-kinematics-and-force-production-during-the-rev]]",
+      "note_id": "effect-of-load-on-muscle-activity-kinematics-and-force-production-during-the-rev",
+      "numbers": [
+        "3",
+        "226"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|227|Adduzioni ai cavi|Adduttori › adduttore_lungo|incerto|Sotto adduttori (gruppo)|debole|[[effect-of-hip-angle-on-neuromuscular-activation-of-the-adductor-longus-and-adduc]]|",
+      "marker": "[[effect-of-hip-angle-on-neuromuscular-activation-of-the-adductor-longus-and-adduc]]",
+      "note_id": "effect-of-hip-angle-on-neuromuscular-activation-of-the-adductor-longus-and-adduc",
+      "numbers": [
+        "3",
+        "227"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|228|Adduzioni con elastico|Adduttori › adduttore_lungo|incerto|come #227|debole|[[joint-torque-and-electromyographic-activity-during-eccentric-exercise-for-hip-ad]]|",
+      "marker": "[[joint-torque-and-electromyographic-activity-during-eccentric-exercise-for-hip-ad]]",
+      "note_id": "joint-torque-and-electromyographic-activity-during-eccentric-exercise-for-hip-ad",
+      "numbers": [
+        "3",
+        "228",
+        "227"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|229|Cossack squat con peso|Adduttori › grande_adduttore|incerto|Quadricipiti › vasti; grande_adduttore in «altri»|debole|[[effect-of-hip-angle-on-neuromuscular-activation-of-the-adductor-longus-and-adduc]]|",
+      "marker": "[[effect-of-hip-angle-on-neuromuscular-activation-of-the-adductor-longus-and-adduc]]",
+      "note_id": "effect-of-hip-angle-on-neuromuscular-activation-of-the-adductor-longus-and-adduc",
+      "numbers": [
+        "3",
+        "229"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|239|Kettlebell clean|Glutei › gluteo_grande|incerto|Tenere; analogia con lo swing|debole|[[antagonist-muscle-co-activation-during-kettlebell-single-arm-swing-exercise]]|",
+      "marker": "[[antagonist-muscle-co-activation-during-kettlebell-single-arm-swing-exercise]]",
+      "note_id": "antagonist-muscle-co-activation-during-kettlebell-single-arm-swing-exercise",
+      "numbers": [
+        "3",
+        "239"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P3|240|Kettlebell snatch|Glutei › gluteo_grande|incerto|come #239|debole|[[antagonist-muscle-co-activation-during-kettlebell-single-arm-swing-exercise]]|",
+      "marker": "[[antagonist-muscle-co-activation-during-kettlebell-single-arm-swing-exercise]]",
+      "note_id": "antagonist-muscle-co-activation-during-kettlebell-single-arm-swing-exercise",
+      "numbers": [
+        "3",
+        "240",
+        "239"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "|P4|4|Chest manubri 45°|Petto alto › petto_alto; descrizione «30-45°»|correggere|Descrizione «circa 30°»; nome «Panca inclinata manubri»|moderata|[[effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto]]|",
+      "marker": "[[effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto]]",
+      "note_id": "effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto",
+      "numbers": [
+        "4",
+        "4",
+        "45",
+        "30",
+        "45",
+        "30"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    }
+  ],
+  "dangling": [
+    {
+      "sentence": "Qui ogni scelta è stata ricontrollata sulle ricerche, riga per riga, senza dare per buone le conclusioni del primo studio [[final_report_muscle-taxonomy-exercise-emg-c4d762]].",
+      "marker": "[[final_report_muscle-taxonomy-exercise-emg-c4d762]]",
+      "note_id": null,
+      "numbers": [
+        "4",
+        "762"
+      ],
+      "strong": true,
+      "unresolved": "unknown-note-id",
+      "verdict": "dangling"
+    },
+    {
+      "sentence": "La definizione conta perché l'app calcola il volume settimanale: il primo studio dà 1 serie a principale e co-principali e ½ ai secondari [[final_report_muscle-taxonomy-exercise-emg-c4d762]].",
+      "marker": "[[final_report_muscle-taxonomy-exercise-emg-c4d762]]",
+      "note_id": null,
+      "numbers": [
+        "1",
+        "4",
+        "762"
+      ],
+      "strong": true,
+      "unresolved": "unknown-note-id",
+      "verdict": "dangling"
+    },
+    {
+      "sentence": "Dei 27 cambi proposti dal primo studio [[final_report_muscle-taxonomy-exercise-emg-c4d762]], 19 sono nel database; gli 8 mancanti si raccolgono in cinque punti.",
+      "marker": "[[final_report_muscle-taxonomy-exercise-emg-c4d762]]",
+      "note_id": null,
+      "numbers": [
+        "27",
+        "4",
+        "762",
+        "19",
+        "8"
+      ],
+      "strong": true,
+      "unresolved": "unknown-note-id",
+      "verdict": "dangling"
+    },
+    {
+      "sentence": "|P1|23|Lateral raises|cuffia stampata «Deltoidi posteriori»|correggere|Etichetta «Cuffia dei rotatori»; delt_post secondario facoltativo|forte|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+      "marker": "[[final_report_muscle-taxonomy-exercise-emg-c4d762]]",
+      "note_id": null,
+      "numbers": [
+        "1",
+        "23",
+        "4",
+        "762"
+      ],
+      "strong": true,
+      "unresolved": "unknown-note-id",
+      "verdict": "dangling"
+    },
+    {
+      "sentence": "|P1|25|Lateral machine|come #23|correggere|come #23; nome «Alzate laterali alla macchina»|forte|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+      "marker": "[[final_report_muscle-taxonomy-exercise-emg-c4d762]]",
+      "note_id": null,
+      "numbers": [
+        "1",
+        "25",
+        "23",
+        "23",
+        "4",
+        "762"
+      ],
+      "strong": true,
+      "unresolved": "unknown-note-id",
+      "verdict": "dangling"
+    },
+    {
+      "sentence": "|P1|42|French press manubrio|etichetta «Tricipiti», codice tri_lungo|correggere|Etichetta «Tricipiti (capo lungo)»|forte|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+      "marker": "[[final_report_muscle-taxonomy-exercise-emg-c4d762]]",
+      "note_id": null,
+      "numbers": [
+        "1",
+        "42",
+        "4",
+        "762"
+      ],
+      "strong": true,
+      "unresolved": "unknown-note-id",
+      "verdict": "dangling"
+    },
+    {
+      "sentence": "|P1|53|Leg raises|altri ileopsoas; sec. ileopsoas, retto_femorale, obliqui|correggere|Togliere ileopsoas dai secondari|forte|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+      "marker": "[[final_report_muscle-taxonomy-exercise-emg-c4d762]]",
+      "note_id": null,
+      "numbers": [
+        "1",
+        "53",
+        "4",
+        "762"
+      ],
+      "strong": true,
+      "unresolved": "unknown-note-id",
+      "verdict": "dangling"
+    },
+    {
+      "sentence": "|P1|86|Tibialis raise|Altro › tibiale_ant|correggere|Gruppo Tibiali|forte|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+      "marker": "[[final_report_muscle-taxonomy-exercise-emg-c4d762]]",
+      "note_id": null,
+      "numbers": [
+        "1",
+        "86",
+        "4",
+        "762"
+      ],
+      "strong": true,
+      "unresolved": "unknown-note-id",
+      "verdict": "dangling"
+    },
+    {
+      "sentence": "|P1|134|Alzate laterali sedute|come #23|correggere|come #23|forte|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+      "marker": "[[final_report_muscle-taxonomy-exercise-emg-c4d762]]",
+      "note_id": null,
+      "numbers": [
+        "1",
+        "134",
+        "23",
+        "23",
+        "4",
+        "762"
+      ],
+      "strong": true,
+      "unresolved": "unknown-note-id",
+      "verdict": "dangling"
+    },
+    {
+      "sentence": "|P1|136|Alzate laterali con elastico|come #23|correggere|come #23|forte|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+      "marker": "[[final_report_muscle-taxonomy-exercise-emg-c4d762]]",
+      "note_id": null,
+      "numbers": [
+        "1",
+        "136",
+        "23",
+        "23",
+        "4",
+        "762"
+      ],
+      "strong": true,
+      "unresolved": "unknown-note-id",
+      "verdict": "dangling"
+    },
+    {
+      "sentence": "|P1|178|Leg raises alla sedia romana|altri ileopsoas; sec. ileopsoas|correggere|come #53|forte|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+      "marker": "[[final_report_muscle-taxonomy-exercise-emg-c4d762]]",
+      "note_id": null,
+      "numbers": [
+        "1",
+        "178",
+        "53",
+        "4",
+        "762"
+      ],
+      "strong": true,
+      "unresolved": "unknown-note-id",
+      "verdict": "dangling"
+    },
+    {
+      "sentence": "|P3|120|Stacco da terra|Glutei › gluteo_grande|incerto|Tenere; nessuna crescita misurata|debole|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+      "marker": "[[final_report_muscle-taxonomy-exercise-emg-c4d762]]",
+      "note_id": null,
+      "numbers": [
+        "3",
+        "120",
+        "4",
+        "762"
+      ],
+      "strong": true,
+      "unresolved": "unknown-note-id",
+      "verdict": "dangling"
+    },
+    {
+      "sentence": "|P3|121|Rack pull|Glutei › gluteo_grande|incerto|come #120|debole|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+      "marker": "[[final_report_muscle-taxonomy-exercise-emg-c4d762]]",
+      "note_id": null,
+      "numbers": [
+        "3",
+        "121",
+        "120",
+        "4",
+        "762"
+      ],
+      "strong": true,
+      "unresolved": "unknown-note-id",
+      "verdict": "dangling"
+    },
+    {
+      "sentence": "|P3|237|Saltelli sul posto|Polpacci › polpacci; sec. vasti, gluteo_grande|correggere|Sotto gastrocnemio; togliere vasti e gluteo_grande|debole|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+      "marker": "[[final_report_muscle-taxonomy-exercise-emg-c4d762]]",
+      "note_id": null,
+      "numbers": [
+        "3",
+        "237",
+        "4",
+        "762"
+      ],
+      "strong": true,
+      "unresolved": "unknown-note-id",
+      "verdict": "dangling"
+    }
+  ]
+}

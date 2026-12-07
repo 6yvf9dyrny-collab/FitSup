@@ -5,7 +5,8 @@ tags:
 - exercise-muscle-audit-second-a83884
 - locus-arms-elbow-flexors-and-triceps-heads
 created: '2026-12-06T14:55:24.073338Z'
-status: draft
+updated: '2026-12-07T16:42:01.451276Z'
+status: evergreen
 type: interim
 deprecated: false
 summary: '46 righe bicipiti/tricipiti/avambracci: capi del bicipite da togliere (6

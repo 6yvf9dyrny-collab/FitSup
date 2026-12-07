@@ -1,0 +1,82 @@
+{
+  "critic_type": "dialectic",
+  "findings": [
+    {
+      "severity": "critical",
+      "location": "Sintesi ('solo due righe da correggere cambiano gruppo nel merito: Affondi indietro (#76) e Step-up (#79)'); sec. 4 righe step-up/affondo indietro; tabella finale righe #76 e #79 (grado 'moderata')",
+      "issue": "Il draft promuove a 'moderata' il passaggio di #76 e #79 da Glutei a Quadricipiti, ma le due fonti citate non hanno misurato i glutei: Cinarli 2021 (n=10) non ha muscoli dell'anca e lo studio sul corpo libero del 2026 misura solo i quadricipiti. Intanto la revisione sistematica sul grande gluteo (16 studi) mette proprio le varianti di step-up tra le attivazioni del gluteo più alte. Il draft non ne parla.",
+      "evidence": "gluteus-maximus-activation-during-common-strength-and-hypertrophy-exercises-a-sy (summary: 'step-up variations highest GMax activation'); comparison-of-thigh-muscle-activations-in-single-leg-exercises-bench-squat-step (summary: 'no hip muscles (no glutes), weak evidence'); comparative-analysis-of-quadriceps-electromyography-during-bodyweight-strength-e ('Quadriceps only'); interim-report-leg-compounds-vasti-rf-glutes-adductors-hamstrings (#79 'incerto, debole-moderata, mantieni gluteo_grande, vasti co-principale'; #76 'moderata-debole'; #204 'incerto, gluteo_grande co-principale')",
+      "recommendation": "Portare #76 e #79 a 'debole' e presentare il cambio come correzione di coerenza con #247/#204, decisa dal momento articolare al ginocchio, non dall'EMG. Aggiungere in 3.J o nella sezione 4 una frase breve: la revisione sul gluteo mette gli step-up tra gli esercizi con più attivazione del grande gluteo e gli studi citati non hanno misurato l'anca. Per questo il gluteo_grande va in «altri principali» come opzione (la posizione dell'interim gambe), non solo come primo secondario. Nella sintesi, ammorbidire 'nel merito' in 'per coerenza'."
+    },
+    {
+      "severity": "critical",
+      "location": "Sec. 3.H, iperestensioni: 'Senza misure di crescita restano incerte; se FitSup vuole davvero la schiena neutra, diventano «Femorali + Glutei»'; tabella righe #58 e #190 (grado 'debole')",
+      "issue": "Il vault contiene uno studio di crescita proprio su questo esercizio. In Bourne 2017 (RCT, 10 settimane, RM) l'estensione d'anca a 45° fa crescere il volume del capo lungo del bicipite femorale più del Nordic (d=1,03), e fa crescere anche il semitendinoso. Quindi la frase 'senza misure di crescita' è smentita dalle prove già raccolte.",
+      "evidence": "impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec (Bourne 2017 BJSM RCT: 'HE raised biceps femoris long head volume more than NHE (d=1.03, p=0.037); both raised semitendinosus volume'); interim-report-posterior-chain-hamstring-heads-and-hinge-primaries ('Bourne 2017 independently shows hip extension > Nordic for BFlh volume')",
+      "recommendation": "Sostituire 'Senza misure di crescita restano incerte' con una frase che citi Bourne 2017: l'estensione d'anca a 45° fa crescere i femorali lunghi (studio letto solo nel riassunto; glutei ed erettori non misurati). Portare i Femorali di #58/#190 a 'moderata'. Lasciare incerti solo i glutei e la posizione degli erettori, ricordando che l'interim sulla catena posteriore voleva tenere gli erettori e aggiungere il grande gluteo come co-principale."
+    },
+    {
+      "severity": "major",
+      "location": "Sintesi ('mentre il retto femorale non cresce') e sec. 3.J ('Ne seguono tre regole: ... retto femorale fuori dai multi-articolari')",
+      "issue": "Il draft dice senza riserve che il retto femorale non cresce con squat e leg press, ma tace lo studio contrario già nel vault: Kojic 2022 (ecografia, 7 settimane, n=18, squat al parallelo) trova crescita del retto femorale uguale a quella dei vasti.",
+      "evidence": "does-back-squat-exercise-lead-to-regional-hypertrophy-among-quadriceps-femoris-m (Kojic 2022 summary: 'all grew, no difference between muscles... contradicts the claim that squat spares RF'); interim-report-leg-compounds-vasti-rf-glutes-adductors-hamstrings ('Kojic 2022 (US, 7 wk) mildly contradicts RF sparing'); inhomogeneous-quadriceps-femoris-hypertrophy-in-medicine-science-in-sports-exerc (Earp 2015: no RF growth)",
+      "recommendation": "Nella sintesi scrivere 'mentre il retto femorale quasi non cresce' (o 'in tre studi su quattro'). In 3.J aggiungere mezza frase: un solo studio breve con ecografia (Kojic 2022) trova crescita del retto, contro tre risonanze e Earp 2015 che non la trovano. La regola resta, con grado moderato."
+    },
+    {
+      "severity": "major",
+      "location": "Sec. 1.B ('Principale: dove esistono studi di crescita, il muscolo che cresce di più') rispetto a sec. 3.J ('i glutei guadagnano 147 cm³, più degli 84 cm³ dell'intero quadricipite')",
+      "issue": "Presa alla lettera, la definizione del draft farebbe del grande gluteo il principale di leg press (+15,4% e 131 cm³ contro +4,9% e 84 cm³ del quadricipite) e dello squat profondo (Kubo: gluteo +6,7% contro estensori del ginocchio +4,6-4,9%). Il draft però lo mette solo tra i co-principali, senza dire perché. L'interim gambe segnalava proprio questo come questione aperta.",
+      "evidence": "hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise (Table 1: GMax LP 850.8 -> 981.9 cm3; QF +4.9%; limite: anca fissata a 90°); interim-report-leg-compounds-vasti-rf-glutes-adductors-hamstrings (Open questions: 'Should principale be defined by EMG, absolute volume gain, or relative gain? This choice flips glute/adductor and RF ranks')",
+      "recommendation": "In 3.J, subito dopo le tre regole, aggiungere una frase sola: con la definizione del capitolo 1 la leg press sarebbe un esercizio da glutei, ma la percentuale di crescita non si confronta tra muscoli di dimensioni molto diverse (la stessa logica della MVIC), c'è un solo studio per esercizio e conta il momento al ginocchio. Per questo «confrontabile» diventa co-principale e il quadricipite resta principale. In alternativa, ritoccare la definizione in 1.B ('cresce di più o in misura confrontabile')."
+    },
+    {
+      "severity": "major",
+      "location": "Sec. 1.A ('la percentuale di MVIC non si confronta tra muscoli diversi') rispetto a 3.A (#102 'il pettorale supera il dorsale all'EMG normalizzata'), 3.F (#45 'pettorale e tricipite hanno EMG simile'; 'nel dip alla panca prevale il tricipite'), 3.H (plank laterale: retto 5,7-6,8% contro obliquo 12-15%) e tabella #181 (grado 'moderata')",
+      "issue": "Il draft fissa una regola (niente confronti di %MVIC tra muscoli diversi) e poi decide almeno quattro righe proprio con confronti di questo tipo. Il #181 arriva a 'moderata'. Sul #45 manca anche il dato confrontato dentro lo stesso muscolo: secondo la meta-analisi la presa larga usa più il pettorale, quindi la presa stretta lo usa meno. Per questo l'interim petto aveva giudicato il #45 corretto (moderata).",
+      "evidence": "electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben (meta: wide grip more PM); a-systematic-review-of-surface-electromyography-analyses-of-the-bench-press-move (TB e PM confrontati tra muscoli); interim-report-pec-regional-and-pullover (#45 'corretto, moderata: presa stretta meno pettorale, più tricipite'); bench-bar-and-ring-dips-do-kinematics-and-muscle-activity-differ (mV non normalizzati); electromyographic-analysis-of-abdominal-muscle-activation-during-side-bridge-var",
+      "recommendation": "Aggiungere in 1.A una frase: dove l'unico dato è un confronto tra muscoli, serve solo a spareggiare e il grado non supera 'debole'. Portare #181 a 'debole'. Per #45 citare il dato della meta-analisi sulla presa (meno pettorale con presa stretta) accanto al confronto pettorale/tricipite: oppure resta incerto con questa nota, oppure diventa corretto come proponeva l'interim."
+    },
+    {
+      "severity": "major",
+      "location": "Sec. 3.E ('nello Scott il brachiale diventa co-principale'); sec. 5.B ('brachiale nel curl alla Scott (#34)' tra i co-principali sostenuti dalla crescita); tabella #34",
+      "issue": "Il co-principale brachiale solo nello Scott poggia su uno scarto di 4 punti in un solo studio (Kobayashi, g circa 0,33). Il draft non dice che Attarieh 2025 (Scott contro Bayesian, stesso profilo di resistenza) trova crescita simile del brachiale (8-10%) con le due spalle. Non dice nemmeno che anche nel curl inclinato il brachiale cresce in modo confrontabile (+17,1% contro bicipite +22,1%). Con la regola del 'confrontabile' il brachiale sarebbe co-principale in tutti i curl o in nessuno. L'interim braccia aveva concluso 'brachiale in cima ai secondari, mai principale'.",
+      "evidence": "comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-resis (Attarieh 2025: 'bicipite 6-9%, brachiale 8-10%, nessuna differenza'); full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex; interim-report-arms-elbow-flexors-and-triceps-heads ('brachiale e brachioradiale in cima ai secondari di Scott... mai come principale'; confidenza ~60%)",
+      "recommendation": "Seguire l'interim: nel #34 il brachiale diventa primo secondario, non co-principale. Togliere il #34 dall'elenco 'co-principali sostenuti dalla crescita' in 5.B, oppure tenerlo come facoltativo di grado debole. In 3.E aggiungere una frase breve: Attarieh 2025 non trova differenze di crescita del brachiale tra spalla flessa ed estesa."
+    },
+    {
+      "severity": "major",
+      "location": "Sec. 5.A, ultimo paragrafo: 'Un falso secondario mancante non va corretto: il deltoide posteriore nelle alzate laterali... aggiungerlo darebbe volume a un capo senza crescita misurata'",
+      "issue": "Il ragionamento scambia 'non misurato' con 'non cresce': Larsen 2025 ha misurato solo il capo laterale. Con l'omero in posizione neutra l'EMG dello stesso studio citato dal draft dà il capo posteriore (52%) quasi pari al laterale (55%), e in rotazione interna il posteriore domina (85%). L'interim spalle chiedeva di correggere i secondari delle alzate laterali, e il draft aggiunge altrove secondari basati solo sull'EMG (trap_sup nel #128, dentato nei #99/#138).",
+      "evidence": "frontiers-dumbbell-versus-cable-lateral-raises-for-lateral-deltoid-hypertrophy-a (summary: 'only lateral head measured'); an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-2 (neutra ~36/55/52; interna ~34/52/85); interim-report-back-and-shoulders-rows-pulldowns-deltoid-heads (committed: 'fix ... lateral-raise secondaries (text lists delt_post but sotto does not)')",
+      "recommendation": "Riscrivere la motivazione: l'etichetta è un errore di mappatura, ma il deltoide posteriore lavora davvero nelle alzate laterali, soprattutto con il pollice in giù, e la sua crescita non è stata misurata. Proporre delt_post come secondario facoltativo di grado debole invece di chiamarlo 'falso'. Se si sceglie di non aggiungerlo, motivarlo con la prudenza sul volume, non con 'senza crescita'."
+    },
+    {
+      "severity": "major",
+      "location": "Sec. 3.C ('Basta per tenere trapezio medio e romboidi primi secondari... non per farne co-principali'); sec. 3.B ('ma senza crescita misurata resta secondario'); sec. 7.B, riga 'Rematori a gomiti larghi'",
+      "issue": "Il draft chiede la crescita per i co-principali ma non per i principali: il gran dorsale e il deltoide anteriore restano principali senza alcuno studio di crescita, grazie al momento articolare. Eppure in 1.B dice che dove la crescita manca decide il momento articolare, e la ritrazione scapolare spetta a trapezio medio e romboidi. L'interim spalle e schiena, con circa 7 studi sEMG e HD-EMG (Padovan 2025: presa larga, trapezio +17-19% con carico minore), aveva scelto il co-principale. Il draft non spiega questa disparità.",
+      "evidence": "interim-report-back-and-shoulders-rows-pulldowns-deltoid-heads (Position B and committed position: trap_medio+romboidi 'altri principali' nei rematori pronati, delt_lat nelle spinte; confidenza media); high-density-surface-electromyography-excitation-of-prime-movers-in-the-narrow-v; comparisons.md Tension 2 (quattro loci convergono sul bisogno della colonna)",
+      "recommendation": "Aggiungere in 3.C (o in 1.B) una frase che dichiari la scelta: per non gonfiare il volume, il co-principale richiede prove di crescita anche dove il principale si regge sul momento articolare. Dire che l'analisi di schiena e spalle propendeva per il co-principale, e che la scelta va rivista appena arriva una RM sui rematori. Nessun cambio di verdetto, solo trasparenza sulla soglia."
+    },
+    {
+      "severity": "minor",
+      "location": "Sec. 1.A ('La crescita vince sull'EMG perché le due misure a volte divergono') e 7.D ('la ricerca recente ha già ridimensionato l'EMG con l'hip thrust e con i capi del bicipite')",
+      "issue": "Lo studio chiave del draft (Kinoshita 2026) conclude che l'EMG acuta rispecchiava la crescita (retto femorale, grande gluteo), quindi la divergenza dipende dal caso e non è generale. Inoltre sui capi del bicipite nessuno studio ha misurato i capi: non c'è stata alcuna smentita dell'EMG, mancano proprio i dati.",
+      "evidence": "hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise ('the observed correspondence between acute EMG-based muscle excitation and training-induced hypertrophy suggests that a single-session EMG assessment may provide a rough indication'); interim-report-arms-elbow-flexors-and-triceps-heads ('Nessuno misura capo lungo e breve')",
+      "recommendation": "In 1.A aggiungere mezza frase: in Kinoshita 2026 EMG e crescita concordano, quindi l'EMG resta un'indicazione utile quando non contraddice la crescita. In 7.D togliere 'e con i capi del bicipite' oppure sostituirlo con 'e sulle regioni del bicipite'."
+    },
+    {
+      "severity": "minor",
+      "location": "Sec. 3.I ('Stacchi, clean e snatch restano «Glutei» per il momento d'anca') e sec. 3.J (corrette: 212)",
+      "issue": "Il draft non dice che la revisione sistematica sullo stacco trova erettori e quadricipiti più attivi di grande gluteo e femorali. Non spiega nemmeno perché lo stacco con trap bar (#212, Quadricipiti) sia corretto mentre lo stacco da terra (#120) resta ai Glutei: l'interim sulla catena posteriore aveva segnalato questa coppia come da spiegare.",
+      "evidence": "electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re ('ES and quadriceps are more activated than GMax and BF'); electromyographic-comparison-of-barbell-deadlift-journal-of-strength-and-conditi (hex: VL maggiore, BF minore); interim-report-posterior-chain-hamstring-heads-and-hinge-primaries (#212 'incoerente con stacco da terra -> spiegare')",
+      "recommendation": "Aggiungere una frase in 3.I: l'EMG dello stacco premia erettori e quadricipiti, ma gli erettori lavorano da fermi. La trap bar passa ai Quadricipiti perché sposta il carico sul ginocchio (VL più alto, BF più basso rispetto al bilanciere). Così la differenza tra #120 e #212 risulta voluta e non un'altra coppia di gemelli discordi."
+    },
+    {
+      "severity": "minor",
+      "location": "Sec. 3.A ('«Petto alto» regge quindi solo per le spinte a circa 30°, con prova moderata')",
+      "issue": "Nel testo il grado 'moderata' poggia solo sull'EMG, che la meta-analisi citata contraddice in parte. Non compare l'unico dato di crescita regionale nel vault (Chaves 2020: inclinata più della piana in 1 sito su 3), né lo studio nullo sulle croci (Dell'Avanzi 2026, nessuna differenza regionale).",
+      "evidence": "12 (Chaves 2020: 'only the 2nd-intercostal-space site grew more with incline'; abstract only); dumbbell-bench-press-and-dumbbell-fly-elicit-journal-of-strength-conditioning-re (no regional differences); interim-report-pec-regional-and-pullover",
+      "recommendation": "Aggiungere una frase breve con Chaves 2020 come base di crescita del grado 'moderata' (un sito su tre, soggetti non allenati, letto solo nel riassunto), così il grado rispetta la tabella del capitolo 1.C."
+    }
+  ]
+}

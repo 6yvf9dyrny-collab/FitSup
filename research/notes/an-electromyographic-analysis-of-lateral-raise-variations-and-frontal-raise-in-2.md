@@ -7,12 +7,12 @@ tags:
 - lateral-raise
 - deltoid-emg
 created: '2026-12-06T14:46:03.906232Z'
-updated: '2026-12-06T14:47:25.052909Z'
+updated: '2026-12-07T16:42:01.493293Z'
 source: https://doi.org/10.3390/ijerph17176015
 source_domain: doi.org
 fetched_at: '2026-12-06T14:46:03.813366Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
@@ -26,7 +26,7 @@ summary: 'Coratella 2020 IJERPH, n=10 competitive bodybuilders (>=5 y), sEMG %MV
   steroid use.'
 doi: 10.3390/ijerph17176015
 utility_score: 14.0
-citation_count: 37
+citation_count: 39
 venue: International Journal of Environmental Research and Public Health
 is_retracted: false
 ---

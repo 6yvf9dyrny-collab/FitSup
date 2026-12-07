@@ -8,12 +8,12 @@ tags:
 - adductors
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:39:04.723281Z'
-updated: '2026-12-06T14:45:18.428744Z'
+updated: '2026-12-07T16:42:01.526122Z'
 source: https://doi.org/10.1007/s00421-019-04150-5
 source_domain: doi.org
 fetched_at: '2026-12-06T14:39:04.549411Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
@@ -24,7 +24,7 @@ summary: 'Eur J Appl Physiol 2019. 15 men, sEMG RMS normalized to adduction RMS,
   Limits: surface EMG of deep/neighbouring muscles, crosstalk, normalization to adduction,
   isometric only; full text paywalled (abstract only).'
 doi: 10.1007/s00421-019-04150-5
-citation_count: 14
+citation_count: 15
 venue: European Journal of Applied Physiology
 is_retracted: false
 ---

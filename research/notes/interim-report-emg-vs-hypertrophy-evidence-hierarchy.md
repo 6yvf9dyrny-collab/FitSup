@@ -5,8 +5,8 @@ tags:
 - muscle-taxonomy-exercise-emg-c4d762
 - locus-emg-vs-hypertrophy-evidence-hierarchy
 created: '2026-12-05T08:43:53.261990Z'
-updated: '2026-12-05T09:52:07.714722Z'
-status: review
+updated: '2026-12-07T16:41:29.619550Z'
+status: evergreen
 type: interim
 deprecated: false
 summary: EMG = evidence of engagement, imaging = evidence of growth; EMG-only caps
@@ -20,17 +20,17 @@ summary: EMG = evidence of engagement, imaging = evidence of growth; EMG-only ca
 
 ## What the corpus already said
 
-The vault holds ~100 EMG papers and a handful of longitudinal imaging studies. The methodological critiques are [[interpreting-signal-amplitudes-in-surface-electromyography-studies-in-]] (Vigotsky 2018) and [[longing-for-a-longitudinal-proxy-acutely-measured-surface-emg-amplitud]] (Vigotsky 2022; only abstract/paywall text). The imaging side includes [[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-mu]], [[does-back-squat-exercise-lead-to-regional-hypertrophy-among-quadriceps-femoris-m]], [[inhomogeneous-quadriceps-femoris-hypertrophy-in-medicine-science-in-sports-exerc]], [[individual-distribution-of-muscle-hypertrophy-among-hamstring-muscle-heads-addin]], [[regional-and-muscle-specific-adaptations-in-knee-extensor-hypertrophy-using-flyw]], [[fdnb1158]] (Chaves 2020), and [[pectoralis-clavicular-and-sternocostal-thicknesses-increase-similarly-in-respons]]. The current draft `nota` in tools/tassonomia-muscoli.json defines forte = imaging OR multiple concordant EMG studies, which already puts EMG on par with imaging; that is the crux.
+The vault holds ~100 EMG papers and a handful of longitudinal imaging studies. The methodological critiques are [[interpreting-signal-amplitudes-in-surface-electromyography-studies-in-sport-and]] (Vigotsky 2018) and [[longing-for-a-longitudinal-proxy-acutely-measured-surface-emg-amplitude-is-not-a]] (Vigotsky 2022; only abstract/paywall text). The imaging side includes [[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]], [[does-back-squat-exercise-lead-to-regional-hypertrophy-among-quadriceps-femoris-m]], [[inhomogeneous-quadriceps-femoris-hypertrophy-in-medicine-science-in-sports-exerc]], [[individual-distribution-of-muscle-hypertrophy-among-hamstring-muscle-heads-addin]], [[regional-and-muscle-specific-adaptations-in-knee-extensor-hypertrophy-using-flyw]], [[fdnb1158]] (Chaves 2020), and [[pectoralis-clavicular-and-sternocostal-thicknesses-increase-similarly-in-respons]]. The current draft `nota` in tools/tassonomia-muscoli.json defines forte = imaging OR multiple concordant EMG studies, which already puts EMG on par with imaging; that is the crux.
 
 ## What the new sources say
 
 Fetch budget used: 0 new vault notes created (the Wakahara 2013 and Hirono 2022 abstracts were read via the Europe PMC REST API; they are not stored as vault notes, cite as DOI). Re-read full text of four vault notes.
 
-**Vigotsky 2018** [[interpreting-signal-amplitudes-in-surface-electromyography-studies-in-]]: amplitude is not force; "any activation can occur regardless of the muscle's normalized force output"; MVIC normalisation holds only "for some isometric muscle actions when performed in the same position to which sEMG has been normalized", not for dynamic exercises; surface electrodes under-sample motor units in pennate muscles ("sEMG amplitudes detected locally likely provide an unrepresentative..."). Crosstalk and normalisation are listed as further confounds. This undercuts between-exercise and between-region amplitude comparisons.
+**Vigotsky 2018** [[interpreting-signal-amplitudes-in-surface-electromyography-studies-in-sport-and]]: amplitude is not force; "any activation can occur regardless of the muscle's normalized force output"; MVIC normalisation holds only "for some isometric muscle actions when performed in the same position to which sEMG has been normalized", not for dynamic exercises; surface electrodes under-sample motor units in pennate muscles ("sEMG amplitudes detected locally likely provide an unrepresentative..."). Crosstalk and normalisation are listed as further confounds. This undercuts between-exercise and between-region amplitude comparisons.
 
-**Vigotsky 2022** [[longing-for-a-longitudinal-proxy-acutely-measured-surface-emg-amplitud]]: "Given the limited evidence validating the amplitude of surface electromyograms as a predictor of longitudinal hypertrophic adaptations, coupled with its weak mechanistic foundation, we suggest that acute comparative studies that wish to assess stimulus potency be met with scrutiny." (abstract only available).
+**Vigotsky 2022** [[longing-for-a-longitudinal-proxy-acutely-measured-surface-emg-amplitude-is-not-a]]: "Given the limited evidence validating the amplitude of surface electromyograms as a predictor of longitudinal hypertrophic adaptations, coupled with its weak mechanistic foundation, we suggest that acute comparative studies that wish to assess stimulus potency be met with scrutiny." (abstract only available).
 
-**Plotkin 2023** [[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-mu]]: n=34, 9 weeks, MRI. Hip thrust gave greater sEMG at all gluteal sites, yet gluteal mCSA growth was similar (lower -1.6 +/-2.1 cm2, mid -0.5, upper -0.5, CIs spanning zero), and squat grew quadriceps (+3.6 cm2) and adductors (+2.5 cm2) more. sEMG forecast of growth: "generally poor and variable" (mean sEMG r = 0.18, -0.03, 0.50 [0.03,0.81], 0.28 for lower/mid/upper/med+min). Direct counterexample: higher EMG did not mean more growth, and EMG-silent-ish regions (adductors, quads) grew under the squat.
+**Plotkin 2023** [[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]]: n=34, 9 weeks, MRI. Hip thrust gave greater sEMG at all gluteal sites, yet gluteal mCSA growth was similar (lower -1.6 +/-2.1 cm2, mid -0.5, upper -0.5, CIs spanning zero), and squat grew quadriceps (+3.6 cm2) and adductors (+2.5 cm2) more. sEMG forecast of growth: "generally poor and variable" (mean sEMG r = 0.18, -0.03, 0.50 [0.03,0.81], 0.28 for lower/mid/upper/med+min). Direct counterexample: higher EMG did not mean more growth, and EMG-silent-ish regions (adductors, quads) grew under the squat.
 
 **Wakahara 2013** (MSSE, doi 10.1249/mss.0b013e3182995349, Europe PMC abstract): n=12, 12 wk of a multijoint elbow-extension exercise; T2-MRI "percent activated area" in session 1 was higher in the middle than the most proximal region of triceps, and CSA growth was likewise greater mid than proximally; they conclude "nonuniform muscle hypertrophy ... is due to the region-specific muscle activation." This is the best pro-concordance case, but the activation index is T2-mfMRI (metabolic, not sEMG), n=12, one muscle, regionalisation along the length (not between heads).
 
@@ -38,7 +38,7 @@ Fetch budget used: 0 new vault notes created (the Wakahara 2013 and Hirono 2022 
 
 **Quadriceps / hamstrings / pec imaging.** Back squat 7 wk: all four quadriceps muscles grew with no between-muscle difference (F = 0.638), only VL growth correlated with 1RM gain (r = 0.717) [[does-back-squat-exercise-lead-to-regional-hypertrophy-among-quadriceps-femoris-m]]; heavy squat gave no RF hypertrophy at any site despite regional vasti differences [[inhomogeneous-quadriceps-femoris-hypertrophy-in-medicine-science-in-sports-exerc]], consistent with EMG showing lower RF activity in closed chain. Hamstrings: leg curl + stiff-leg deadlift gave ST +26.5% (HL) vs SM +21.6% (LL-BFR) with "magnitude of the selective hypertrophy ... varied greatly between individuals" [[individual-distribution-of-muscle-hypertrophy-among-hamstring-muscle-heads-addin]]. Pec: Chaves 2020 incline vs flat vs combined gave similar strength; thickness differed at only 1 of 3 sites (second intercostal space, favouring incline, +0.62 cm) [[fdnb1158]], and clavicular/sternocostal thickness rose similarly in another study [[pectoralis-clavicular-and-sternocostal-thicknesses-increase-similarly-in-respons]], whereas multiple EMG studies show non-uniform clavicular/sternal excitation by bench angle. Flywheel vs weight stack knee extension: identical regional hypertrophy (VL 10 vs 11%, RF 17 vs 17%) [[regional-and-muscle-specific-adaptations-in-knee-extensor-hypertrophy-using-flyw]].
 
-**Krause Neto 2026** [[beyond-exercise-labels-a-critical-review-of-constraint-and-phase-dep]]: exercise labels hide phase- and constraint-dependent variability; ischiocondylar adductor magnus may carry substantial modeled force in squat/deadlift; lats and trapezius are "markedly underrepresented" in deadlift measurement; longitudinal RDL morphology is "predominantly hamstring-centered". Implication: label-level assignments (a 'squat' row) are themselves uncertain, and absence of data is not absence of involvement.
+**Krause Neto 2026** [[beyond-exercise-labels-a-critical-review-of-constraint-and-phase-dependent-biome]]: exercise labels hide phase- and constraint-dependent variability; ischiocondylar adductor magnus may carry substantial modeled force in squat/deadlift; lats and trapezius are "markedly underrepresented" in deadlift measurement; longitudinal RDL morphology is "predominantly hamstring-centered". Implication: label-level assignments (a 'squat' row) are themselves uncertain, and absence of data is not absence of involvement.
 
 ## Evidence synthesis
 
@@ -68,10 +68,10 @@ Rows where imaging shows near-uniform growth across heads (squat quadriceps, pec
 - Whether an LLM-assisted mapping can reliably flag per-row which of the 250 have any imaging coverage.
 
 ## Sources
-1. [[interpreting-signal-amplitudes-in-surface-electromyography-studies-in-]] Vigotsky 2018
-2. [[longing-for-a-longitudinal-proxy-acutely-measured-surface-emg-amplitud]] Vigotsky 2022
-3. [[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-mu]] Plotkin 2023
-4. [[beyond-exercise-labels-a-critical-review-of-constraint-and-phase-dep]] Krause Neto 2026
+1. [[interpreting-signal-amplitudes-in-surface-electromyography-studies-in-sport-and]] Vigotsky 2018
+2. [[longing-for-a-longitudinal-proxy-acutely-measured-surface-emg-amplitude-is-not-a]] Vigotsky 2022
+3. [[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]] Plotkin 2023
+4. [[beyond-exercise-labels-a-critical-review-of-constraint-and-phase-dependent-biome]] Krause Neto 2026
 5. [[does-back-squat-exercise-lead-to-regional-hypertrophy-among-quadriceps-femoris-m]]
 6. [[inhomogeneous-quadriceps-femoris-hypertrophy-in-medicine-science-in-sports-exerc]]
 7. [[individual-distribution-of-muscle-hypertrophy-among-hamstring-muscle-heads-addin]]

@@ -7,12 +7,12 @@ tags:
 - muscle-taxonomy-exercise-emg-c4d762
 - exercise-muscle-audit-second-a83884
 created: '2026-12-05T08:25:43.054791Z'
-updated: '2026-12-06T14:46:36.332831Z'
+updated: '2026-12-07T16:42:01.486626Z'
 source: https://doi.org/10.1371/journal.pone.0171632
 source_domain: doi.org
 fetched_at: '2026-12-05T08:25:42.785307Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
@@ -22,7 +22,7 @@ summary: 'Stastny 2017 PLoS ONE: systematic review, 14 studies to June 2016, fla
   (intensity most important); notes lack of standardized sEMG measurement guidelines.
   No regional PM or hypertrophy data.'
 doi: 10.1371/journal.pone.0171632
-citation_count: 164
+citation_count: 163
 venue: PLoS ONE
 is_retracted: false
 ---

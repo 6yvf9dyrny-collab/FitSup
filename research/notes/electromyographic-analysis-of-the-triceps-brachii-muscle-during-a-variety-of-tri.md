@@ -8,12 +8,12 @@ tags:
 - triceps
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:40:03.889868Z'
-updated: '2026-12-06T14:45:04.098778Z'
+updated: '2026-12-07T16:42:01.539029Z'
 source: http://digital.library.wisc.edu/1793/53487
 source_domain: digital.library.wisc.edu
 fetched_at: '2026-12-06T14:40:03.792858Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: unknown
 content_type: unknown

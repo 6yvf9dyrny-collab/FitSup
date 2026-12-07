@@ -5,12 +5,12 @@ id: medial-and-lateral-gastrocnemius-activation-journal-of-strength-and-conditio
 tags:
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:53:57.061649Z'
-updated: '2026-12-05T09:52:07.849940Z'
+updated: '2026-12-07T16:42:01.574568Z'
 source: https://doi.org/10.1519/jsc.0b013e3181cc22b8
 source_domain: doi.org
 fetched_at: '2026-12-05T08:53:56.973069Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

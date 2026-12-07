@@ -7,12 +7,12 @@ tags:
 - adductors
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:39:24.806578Z'
-updated: '2026-12-06T14:45:17.618639Z'
+updated: '2026-12-07T16:42:01.491146Z'
 source: https://doi.org/10.1136/bjsports-2016-096952.28
 source_domain: doi.org
 fetched_at: '2026-12-06T14:39:23.710030Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

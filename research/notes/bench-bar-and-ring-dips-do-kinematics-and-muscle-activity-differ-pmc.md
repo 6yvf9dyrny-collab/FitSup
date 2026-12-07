@@ -7,12 +7,12 @@ tags:
 - dips
 - triceps
 created: '2026-12-05T08:53:53.774344Z'
-updated: '2026-12-05T09:52:07.849008Z'
+updated: '2026-12-07T16:41:29.627994Z'
 source: https://pmc.ncbi.nlm.nih.gov/articles/PMC9603242/
 source_domain: pmc.ncbi.nlm.nih.gov
 fetched_at: '2026-12-05T08:53:53.709559Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: ground_truth
 content_type: policy

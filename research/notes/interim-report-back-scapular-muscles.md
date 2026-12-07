@@ -5,8 +5,8 @@ tags:
 - muscle-taxonomy-exercise-emg-c4d762
 - locus-back-scapular-muscles
 created: '2026-12-05T08:43:53.313733Z'
-updated: '2026-12-05T09:52:07.716509Z'
-status: review
+updated: '2026-12-07T16:41:29.618829Z'
+status: evergreen
 type: interim
 deprecated: false
 summary: Rows split by elbow abduction (wide=trapezio/romboidi co-primary, narrow=dorsale);

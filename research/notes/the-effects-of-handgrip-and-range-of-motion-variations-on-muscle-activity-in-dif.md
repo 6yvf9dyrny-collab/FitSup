@@ -9,12 +9,12 @@ tags:
 - shoulder
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:27:14.627443Z'
-updated: '2026-12-05T09:52:07.784391Z'
+updated: '2026-12-07T16:41:29.720764Z'
 source: https://doi.org/10.52165/kinsi.29.1.73-87
 source_domain: doi.org
 fetched_at: '2026-12-05T08:27:14.557640Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

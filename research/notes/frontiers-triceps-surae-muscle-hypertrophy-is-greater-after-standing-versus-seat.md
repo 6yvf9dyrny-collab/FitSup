@@ -4,13 +4,15 @@ title: Frontiers | Triceps surae muscle hypertrophy is greater after standing ve
 id: frontiers-triceps-surae-muscle-hypertrophy-is-greater-after-standing-versus-seat
 tags:
 - muscle-taxonomy-exercise-emg-c4d762
+- exercise-muscle-audit-second-a83884
+- post-critic-fill
 created: '2026-12-05T08:53:49.627246Z'
-updated: '2026-12-05T09:52:07.848064Z'
+updated: '2026-12-07T16:41:29.667905Z'
 source: https://doi.org/10.3389/fphys.2023.1272106
 source_domain: doi.org
 fetched_at: '2026-12-05T08:53:49.575865Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

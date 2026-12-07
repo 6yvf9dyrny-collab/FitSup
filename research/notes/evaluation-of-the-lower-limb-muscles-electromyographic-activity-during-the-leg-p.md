@@ -5,12 +5,12 @@ id: evaluation-of-the-lower-limb-muscles-electromyographic-activity-during-the-l
 tags:
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:53:26.557092Z'
-updated: '2026-12-05T09:52:07.844417Z'
+updated: '2026-12-07T16:41:29.661595Z'
 source: https://doi.org/10.3390/ijerph17134626
 source_domain: doi.org
 fetched_at: '2026-12-05T08:53:26.486471Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

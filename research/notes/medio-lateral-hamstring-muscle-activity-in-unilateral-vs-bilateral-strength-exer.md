@@ -6,17 +6,26 @@ id: medio-lateral-hamstring-muscle-activity-in-unilateral-vs-bilateral-strength-
 tags:
 - exercise-muscle-audit-second-a83884
 - locus-posterior-chain-hamstring-heads-and-hinge-primaries
+- hamstrings
+- emg
 created: '2026-12-06T14:55:04.987565Z'
+updated: '2026-12-07T16:42:01.575630Z'
 source: https://doi.org/10.26603/001c.24150
 source_domain: doi.org
 fetched_at: '2026-12-06T14:55:04.912443Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
 deprecated: false
+summary: 'Sørensen 2021, EMG in pallamaniste: hip thrust bilaterale con l''attività
+  dei femorali più alta (69%); swing e stacco rumeno attivano il semitendinoso più
+  del bicipite femorale, l''hip thrust no'
 doi: 10.26603/001c.24150
+citation_count: 11
+venue: International Journal of Sports Physical Therapy
+is_retracted: false
 ---
 
 [Skip to main content](https://ijspt.scholasticahq.com/#maincontent)

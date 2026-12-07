@@ -5,7 +5,8 @@ tags:
 - exercise-muscle-audit-second-a83884
 - locus-back-and-shoulders-rows-pulldowns-deltoid-heads
 created: '2026-12-06T14:57:08.003503Z'
-status: draft
+updated: '2026-12-07T16:42:01.451885Z'
+status: evergreen
 type: interim
 deprecated: false
 summary: 'Rows: keep dorsale primary, add trap_medio+romboidi as altri principali

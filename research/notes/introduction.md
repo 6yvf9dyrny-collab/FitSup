@@ -5,12 +5,12 @@ tags:
 - muscle-taxonomy-exercise-emg-c4d762
 - calves
 created: '2026-12-05T08:28:17.928978Z'
-updated: '2026-12-05T09:52:07.800986Z'
+updated: '2026-12-07T16:41:29.688518Z'
 source: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10753835&retmode=xml
 source_domain: eutils.ncbi.nlm.nih.gov
 fetched_at: '2026-12-05T08:28:17.882862Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: ground_truth
 content_type: policy

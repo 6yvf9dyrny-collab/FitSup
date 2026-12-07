@@ -6,17 +6,26 @@ id: effect-of-load-on-muscle-activity-kinematics-and-force-production-during-the
 tags:
 - exercise-muscle-audit-second-a83884
 - locus-posterior-chain-hamstring-heads-and-hinge-primaries
+- emg
+- hamstrings
 created: '2026-12-06T14:54:56.179282Z'
+updated: '2026-12-07T16:42:01.527104Z'
 source: https://doi.org/10.1123/jab.2022-0046
 source_domain: doi.org
 fetched_at: '2026-12-06T14:54:42.430645Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
 deprecated: false
+summary: 'Lawrence 2022: reverse hyperextension al 50/100/150% del peso corporeo;
+  EMG di erettori, grande gluteo e bicipite femorale sale col carico, con più flessione
+  di anca e tronco'
 doi: 10.1123/jab.2022-0046
+citation_count: 0
+venue: Journal of Applied Biomechanics
+is_retracted: false
 ---
 
 [Skip to main content](https://journals.humankinetics.com/view/journals/jab/38/5/article-p336.xml)

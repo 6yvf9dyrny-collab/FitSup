@@ -7,12 +7,12 @@ tags:
 - pectoralis-emg
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:26:06.491146Z'
-updated: '2026-12-05T09:52:07.739613Z'
+updated: '2026-12-07T16:41:29.685495Z'
 source: https://doi.org/10.1080/17461391.2015.1022605
 source_domain: doi.org
 fetched_at: '2026-12-05T08:26:06.393618Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

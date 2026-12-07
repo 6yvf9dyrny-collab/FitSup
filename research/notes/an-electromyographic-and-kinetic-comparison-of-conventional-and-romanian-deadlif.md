@@ -5,12 +5,12 @@ tags:
 - muscle-taxonomy-exercise-emg-c4d762
 - locus-hinge-squat-primary-mover
 created: '2026-12-05T08:43:57.655578Z'
-updated: '2026-12-05T09:52:07.832429Z'
+updated: '2026-12-07T16:41:29.625563Z'
 source: https://doi.org/10.1016/j.jesf.2018.08.001
 source_domain: doi.org
 fetched_at: '2026-12-05T08:43:57.654860Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

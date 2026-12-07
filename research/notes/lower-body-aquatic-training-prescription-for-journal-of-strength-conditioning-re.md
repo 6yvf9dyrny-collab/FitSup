@@ -7,7 +7,7 @@ tags:
 - exercise-muscle-audit
 - exercise-muscle-audit-second-a83884
 created: '2026-12-06T14:41:30.138902Z'
-updated: '2026-12-06T14:45:13.962661Z'
+updated: '2026-12-07T16:41:29.398058Z'
 source: https://doi.org/10.1519/JSC.0000000000003925
 source_domain: doi.org
 fetched_at: '2026-12-06T14:41:22.715307Z'
@@ -17,6 +17,8 @@ type: note
 tier: institutional
 content_type: paper
 deprecated: false
+summary: Suggested by peerj-quadriceps-femoris-cross-sectional-area-and-specific-leg-strength-relation
+  — cited as primary source
 doi: 10.1519/JSC.0000000000003925
 citation_count: 9
 venue: The Journal of Strength and Conditioning Research

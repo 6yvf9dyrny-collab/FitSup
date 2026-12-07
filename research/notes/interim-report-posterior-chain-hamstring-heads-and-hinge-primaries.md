@@ -5,7 +5,8 @@ tags:
 - exercise-muscle-audit-second-a83884
 - locus-posterior-chain-hamstring-heads-and-hinge-primaries
 created: '2026-12-06T14:57:18.514452Z'
-status: draft
+updated: '2026-12-07T16:42:01.453989Z'
+status: evergreen
 type: interim
 deprecated: false
 summary: ST stays sub-muscle in all curls (MRI), secondaries by head; glutes co-primary

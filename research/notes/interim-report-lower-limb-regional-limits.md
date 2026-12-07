@@ -5,8 +5,8 @@ tags:
 - muscle-taxonomy-exercise-emg-c4d762
 - locus-lower-limb-regional-limits
 created: '2026-12-05T08:44:45.460678Z'
-updated: '2026-12-05T09:52:07.717009Z'
-status: review
+updated: '2026-12-07T16:41:29.620963Z'
+status: evergreen
 type: interim
 deprecated: false
 summary: 'Lower limb: keep RF vs vasti, gastrocnemius vs soleus; downgrade leg extension,

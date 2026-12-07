@@ -6,16 +6,21 @@ tags:
 - exercise-muscle-audit-second-a83884
 - locus-leg-compounds-vasti-rf-glutes-adductors-hamstrings
 created: '2026-12-06T14:53:57.299582Z'
+updated: '2026-12-07T16:42:01.508607Z'
 source: https://doi.org/10.3390/app16041940
 source_domain: doi.org
 fetched_at: '2026-12-06T14:53:57.203838Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
 deprecated: false
+summary: Applied SciencesApplied Sciences
 doi: 10.3390/app16041940
+citation_count: 1
+venue: Applied Sciences
+is_retracted: false
 ---
 
 [Skip to Content](https://www.mdpi.com/2076-3417/16/4/1940#main)

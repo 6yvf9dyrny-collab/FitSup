@@ -8,12 +8,12 @@ tags:
 - gluteus-medius
 - cc-3
 created: '2026-12-05T08:53:23.412965Z'
-updated: '2026-12-05T09:52:07.843444Z'
+updated: '2026-12-07T16:42:01.537791Z'
 source: https://doi.org/10.1186/1758-2555-2-17
 source_domain: doi.org
 fetched_at: '2026-12-05T08:53:23.331794Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

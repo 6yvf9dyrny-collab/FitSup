@@ -8,12 +8,12 @@ tags:
 - glute
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:27:02.089907Z'
-updated: '2026-12-05T09:52:07.777911Z'
+updated: '2026-12-07T16:42:01.487523Z'
 source: https://doi.org/10.1179/174328810x12719009060380
 source_domain: doi.org
 fetched_at: '2026-12-05T08:27:01.968413Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper

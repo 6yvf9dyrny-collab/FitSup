@@ -7,12 +7,12 @@ tags:
 - locus-calves-adductors-trunk-and-ambiguous-names
 - adductor
 created: '2026-12-06T14:54:30.880620Z'
-updated: '2026-12-06T14:54:47.091032Z'
+updated: '2026-12-07T16:42:01.572824Z'
 source: https://doi.org/10.1371/journal.pone.0336699
 source_domain: doi.org
 fetched_at: '2026-12-06T14:54:30.788203Z'
 fetch_provider: crawl4ai
-status: draft
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
@@ -21,6 +21,9 @@ summary: n=16, bilateral eccentric hip adduction at 0/45/90 deg hip flexion on c
   dynamometer. Peak torque lower at 90 deg than 0 and 45 (F(2,30)=15.75, p<0.01);
   adductor longus EMG unchanged (F=1.34, p=0.28). Supports less-flexed positions.
 doi: 10.1371/journal.pone.0336699
+citation_count: 3
+venue: PLoS ONE
+is_retracted: false
 ---
 
 Browse Subject Areas 

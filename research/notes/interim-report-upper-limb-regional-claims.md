@@ -5,8 +5,8 @@ tags:
 - muscle-taxonomy-exercise-emg-c4d762
 - locus-upper-limb-regional-claims
 created: '2026-12-05T08:46:45.999071Z'
-updated: '2026-12-05T09:52:07.717972Z'
-status: review
+updated: '2026-12-07T16:41:29.622249Z'
+status: evergreen
 type: interim
 deprecated: false
 summary: 'Upper limb: keep incline->clavicular, overhead->triceps long head, lateral

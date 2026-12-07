@@ -7,12 +7,12 @@ tags:
 - locus-upper-limb-regional-claims
 - exercise-muscle-audit-second-a83884
 created: '2026-12-05T08:45:12.005956Z'
-updated: '2026-12-06T14:46:35.811880Z'
+updated: '2026-12-07T16:41:29.660720Z'
 source: https://doi.org/10.1519/00124278-199708000-00006
 source_domain: doi.org
 fetched_at: '2026-12-05T08:45:11.950453Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: paper
@@ -21,7 +21,7 @@ summary: 'Glass & Armstrong 1997 JSCR (abstract only), n=15 men, incline +30deg 
   decline -15deg bench: lower pectoral EMG greater in decline (con and ecc); upper
   pectoral no significant difference between incline and decline.'
 doi: 10.1519/00124278-199708000-00006
-citation_count: 87
+citation_count: 86
 venue: The Journal of Strength and Conditioning Research
 is_retracted: false
 ---

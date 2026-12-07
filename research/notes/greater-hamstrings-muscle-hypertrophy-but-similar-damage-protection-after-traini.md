@@ -6,12 +6,12 @@ tags:
 - hamstrings
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:27:04.804776Z'
-updated: '2026-12-05T09:52:07.780496Z'
+updated: '2026-12-07T16:41:29.674726Z'
 source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7969179/
 source_domain: pmc.ncbi.nlm.nih.gov
 fetched_at: '2026-12-05T08:27:04.735599Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: ground_truth
 content_type: policy

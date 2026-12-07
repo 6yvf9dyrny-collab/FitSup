@@ -5,8 +5,8 @@ tags:
 - muscle-taxonomy-exercise-emg-c4d762
 - locus-trunk-core-evidence
 created: '2026-12-05T08:45:31.604000Z'
-updated: '2026-12-05T09:52:07.717488Z'
-status: review
+updated: '2026-12-07T16:41:29.621591Z'
+status: evergreen
 type: interim
 deprecated: false
 summary: RA/obliques supportable primaries via sEMG; TrA never primary; QL secondary

@@ -6,12 +6,12 @@ tags:
 - italian-names
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:26:55.732854Z'
-updated: '2026-12-05T09:52:07.775907Z'
+updated: '2026-12-07T16:42:01.581325Z'
 source: https://it.wikipedia.org/wiki/Muscolo_grande_pettorale
 source_domain: it.wikipedia.org
 fetched_at: '2026-12-05T08:26:55.648128Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: institutional
 content_type: article

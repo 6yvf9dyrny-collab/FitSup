@@ -6,12 +6,12 @@ tags:
 - regional-hypertrophy
 - muscle-taxonomy-exercise-emg-c4d762
 created: '2026-12-05T08:26:22.826092Z'
-updated: '2026-12-05T09:52:07.751439Z'
+updated: '2026-12-07T16:41:29.640666Z'
 source: https://www.strongerbyscience.com/squat-depth/
 source_domain: www.strongerbyscience.com
 fetched_at: '2026-12-05T08:26:22.700428Z'
 fetch_provider: crawl4ai
-status: review
+status: evergreen
 type: note
 tier: unknown
 content_type: unknown
