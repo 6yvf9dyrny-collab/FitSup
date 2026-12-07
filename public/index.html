@@ -880,6 +880,7 @@ textarea.parin{min-height:84px;resize:vertical}
 #ps .book .dayh{margin:8px 0 10px}#ps .book .dayh h2{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:20px;font-weight:700;letter-spacing:-.01em;text-transform:none}
 #ps .book .exl{background:var(--esurf2);border:0;border-radius:18px}#ps .book .exl li{border-top-color:color-mix(in srgb,var(--ink) 9%,transparent)}
 #ps .book .mrow{border-radius:16px}
+#ps .sugoff{display:block;margin:0 0 8px;font-size:var(--t-s)}
 #ps details.dbx{border:0;background:var(--esurf);border-radius:24px;padding:0 16px 8px}
 /* Oggi · home prima di iniziare (stile E) */
 #pg .ecard{background:var(--esurf);border-radius:24px;padding:16px;margin:0 0 10px}
@@ -1351,7 +1352,7 @@ function sugHtml(p){
   h+='</details>';
  });
  var nt='';if(over.length)nt+='<p class="tg">Sopra l’intervallo consigliato: '+over.map(function(o){return esc(o.m)+' ('+nS(o.v)+' serie, oltre '+o.max+')'}).join(', ')+'. Non è per forza un problema, ma controlla il recupero.</p>';
- return '<details class="dbx dbx1 sugd"'+(SUG.open?' open':'')+'><summary><b>Esercizi consigliati</b> <span class="tg">· '+(gaps.length?gaps.length+' da rinforzare':'scheda completa')+'</span></summary>'+h+'<details class="mzd"><summary>Come funziona</summary><p class="tg">Per ogni muscolo sotto il minimo trovi tre esercizi che non hai già in scheda; ＋ li aggiunge al giorno indicato.</p>'+nt+'<p class="tg">Intervalli indicativi di serie a settimana per muscolo, pensati per chi si allena con regolarità: non sostituiscono il parere di un allenatore.</p></details></details>';
+ return '<details class="dbx dbx1 sugd"'+(SUG.open?' open':'')+'><summary><b>Esercizi consigliati</b> <span class="tg">· '+(gaps.length?gaps.length+' da rinforzare':'scheda completa')+'</span></summary><button type="button" class="linkb sugoff" data-sugall="1">Disattiva i suggerimenti</button>'+h+'<details class="mzd"><summary>Come funziona</summary><p class="tg">Per ogni muscolo sotto il minimo trovi tre esercizi che non hai già in scheda; ＋ li aggiunge al giorno indicato.</p>'+nt+'<p class="tg">Intervalli indicativi di serie a settimana per muscolo, pensati per chi si allena con regolarità: non sostituiscono il parere di un allenatore.</p></details></details>';
 }
 function dbResHtml(){
  var p=EDITP?DRAFT:prog(ACT),have={};p.sessions.forEach(function(s){s.ex.forEach(function(e){have[norm(e.name)]=1})});
@@ -1696,6 +1697,8 @@ function weeklyHtml(p){
  var M={};p.sessions.forEach(function(se,si){se.ex.forEach(function(e){var n=slots(e.sr);function add(g,v,sec){if(MAPG.indexOf(g)<0)return;var x=M[g]=M[g]||{sets:0,sec:0,ses:{}};x.sets+=v;if(sec)x.sec+=v;x.ses[si]=1}
   add(grp(e.mu||''),n);exSec(e).forEach(function(m){add(m,n*SECW,1)})})});
  var w=MAPG.filter(function(g){return M[g]}).map(function(g){return {m:g,sets:M[g].sets,sec:M[g].sec,ses:Object.keys(M[g].ses).length}});if(!w.length)return '';
+ if(MAPNS)return '<h2>Serie a settimana</h2><div class="tw"><table class="wkt"><thead><tr><th>Muscolo</th><th>Serie</th><th>Sedute</th></tr></thead><tbody>'
+  +w.map(function(x){return '<tr><td><i class="mu2"></i>'+esc(x.m)+'</td><td><b>'+nS(x.sets)+'</b></td><td>'+x.ses+'</td></tr>'}).join('')+'</tbody></table></div>';
  var low=w.filter(function(x){return x.sets<(TARGET[x.m]||[4,12])[0]}),sh=WKALL?w:low;
  return '<h2>Serie a settimana</h2>'+(low.length?'':'<p class="wkok">Tutti i muscoli sono al minimo consigliato.</p>')
   +(sh.length?'<div class="tw"><table class="wkt"><thead><tr><th>Muscolo</th><th>Serie / minimo</th><th>Sedute</th></tr></thead><tbody>'
@@ -1728,7 +1731,7 @@ function renderProg(){
  else if(PROGS.length>1)h+='<div class="sub2 pn">'+PROGS.map(function(x){return '<button type="button" data-pgo="'+esc(x.id)+'"'+(x.id==ACT?' class="on"':'')+(EDITP&&x.id!=ACT?' disabled':'')+'>'+(x.id==PROGS[0].id?'<span class="fol" title="La scheda che segui" aria-label="In uso:"></span>':'')+esc(x.name)+'</button>'}).join('')+(EDITP?'':'<button type="button" data-pnew="1" aria-label="Nuovo programma">＋</button>')+'</div>';
  if(!EDITP){
   /* tasti con la scritta per le azioni frequenti; quelle rare (ordina, nuova, elimina) nel menu «⋯» */
-  tool='<div class="ptool ptop"><button class="btns" type="button" data-pedit="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/><path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2"/></svg>Modifica</button>'+'<button class="btns'+(MAPV?' on':'')+'" type="button" data-pmap="1" aria-pressed="'+MAPV+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M5 8.5h14M12 8.5v6.5M8.5 21l3.5-6 3.5 6"/></svg>Muscoli</button>'+'<details class="pmore"><summary class="btns" aria-label="Altre azioni sulla scheda">⋯</summary><div class="pmenu">'+(p.sessions.length>1?'<button type="button" data-pord="1">Ordina i giorni</button>':'')+'<button type="button" data-pnew="1">Nuova scheda</button>'+'<button type="button" class="dang" data-pdel="1">Elimina questo programma</button>'+'<button type="button" class="dang" data-pall="1">Elimina tutti i programmi</button>'+'<p class="tg">Eliminando, gli allenamenti già registrati restano in Progressi.</p></div></details></div>';
+  tool='<div class="ptool ptop"><button class="btns" type="button" data-pedit="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/><path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2"/></svg>Modifica</button>'+'<button class="btns'+(MAPV?' on':'')+'" type="button" data-pmap="1" aria-pressed="'+MAPV+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M5 8.5h14M12 8.5v6.5M8.5 21l3.5-6 3.5 6"/></svg>Muscoli</button>'+'<details class="pmore"><summary class="btns" aria-label="Altre azioni sulla scheda">⋯</summary><div class="pmenu">'+(p.sessions.length>1?'<button type="button" data-pord="1">Ordina i giorni</button>':'')+'<button type="button" data-pnew="1">Nuova scheda</button>'+'<button type="button" data-sugall="1">'+(MAPNS?'Attiva i suggerimenti':'Disattiva i suggerimenti')+'</button>'+'<button type="button" class="dang" data-pdel="1">Elimina questo programma</button>'+'<button type="button" class="dang" data-pall="1">Elimina tutti i programmi</button>'+'<p class="tg">Eliminando, gli allenamenti già registrati restano in Progressi.</p></div></details></div>';
  }else h+='<div class="ptool pedbar"><button class="btnp" type="button" data-psave="1">Salva</button><button class="btns" type="button" data-pcancel="1">Annulla</button>'+(p.sessions.length>1?'<button class="btns" type="button" data-pord="1">Ordina giorni</button>':'')+'</div><p class="tg">Scrivi le serie come 4x8, 3xMAX o 3x8 + MAX. Il muscolo serve ai riepiloghi.</p>';
  if(PMSG){h+='<div class="msg">'+esc(PMSG)+'</div>';PMSG=''}
  if(EDITP)h+='<div class="fld"><label>Nome del programma<input data-pname="1" value="'+esc(p.name)+'"></label></div>';else if(PROGS.length<2)hero+='<p class="pname">'+esc(p.name)+'</p>';
@@ -1755,7 +1758,7 @@ function renderProg(){
  if(EDITP)h+='<button class="btns" type="button" data-sadd="1" style="margin-top:var(--s4)">Giorni a settimana: '+DRAFT.sessions.length+'</button>';
  if(EDITP)h+='<h2>Note del programma</h2><textarea class="nt" data-pnotes="1" placeholder="Una riga per paragrafo; le righe che iniziano con - diventano elenco">'+esc(p.notes)+'</textarea>'+dbHtml(p);
  else{h+='<details class="dbx dbx1 pdet"'+(PDET?' open':'')+'><summary><b>Dettagli della scheda</b> <span class="tg">· '+(p.notes.trim()?'serie, durata, note':'serie e durata')+'</span></summary>'
-   +weeklyHtml(p)+'<h2>Durata delle sedute</h2><div id="tempiSlot"></div>'+(p.notes.trim()?'<h2>Note</h2><div class="notes">'+notesHtml(p.notes)+'</div>':'')+'</details>'+sugHtml(p)+dbHtml(p);
+   +weeklyHtml(p)+'<h2>Durata delle sedute</h2><div id="tempiSlot"></div>'+(p.notes.trim()?'<h2>Note</h2><div class="notes">'+notesHtml(p.notes)+'</div>':'')+'</details>'+(MAPNS?'':sugHtml(p))+dbHtml(p);
 }
  host.innerHTML=h;if(!EDITP){renderTempi();muRevCheck()}else pdSave();
 }
@@ -2072,6 +2075,7 @@ function onProgClick(ev){
  if(t.closest('[data-pmap]')){MAPV=!MAPV;MAPS=[];MAPZ='';MAPH=[];if(MAPV)mapPreload();renderProg();return}
  if(b=t.closest('[data-mpre]')){var pk=b.getAttribute('data-mpre');if(pk=='x')MAPS=[];else{var pr=MAPPRE[+pk][1];MAPS=b.classList.contains('on')?[]:pr.slice()}mapRerender(b);return}
  if(b=t.closest('#bmap [data-sugo]')){var gs=b.getAttribute('data-sugo');SUG.open=true;SUGO[gs]=true;renderProg();var sd=document.querySelector('#progBody .sugd [data-m="'+gs+'"]')||document.querySelector('#progBody .sugd');if(sd)sd.scrollIntoView({block:'start',behavior:'smooth'});return}
+ if(b=t.closest('[data-sugall]')){MAPNS=!MAPNS;try{localStorage.setItem('nu_mapsug_v1',MAPNS?'0':'1')}catch(e){}PMSG=MAPNS?'Suggerimenti disattivati in tutta la scheda. Li riattivi dal menu ⋯ o dalla mappa dei muscoli.':'Suggerimenti attivi.';renderProg();return}
  if(b=t.closest('[data-mapsug]')){MAPNS=!MAPNS;try{localStorage.setItem('nu_mapsug_v1',MAPNS?'0':'1')}catch(e){}mapRerender(b);return}
  if(b=t.closest('[data-mapf]')){MAPF=b.getAttribute('data-mapf')=='1';if(MAPF)MAPD=-1;mapRerender(b);return}
  if(b=t.closest('[data-mapd]')){var md=+b.getAttribute('data-mapd');MAPD=md<0||MAPD==md?-1:md;mapRerender(b);return}
@@ -4005,6 +4009,7 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
  {v:'2026-12-x',d:'2026-12-07',it:[
   ['📋','Scheda con il nuovo stile','Scheda ha i riquadri arrotondati di Oggi e Progressi: in alto la scheda che segui con i tasti, poi sedute, esercizi e durata, e sotto i giorni.'],
+  ['🔕','Suggerimenti spenti ovunque','«Disattiva i suggerimenti» (nel menu ⋯ di Scheda o nella mappa) spegne anche gli esercizi consigliati e i minimi di serie: resta solo quello che fai.'],
   ['📌','Barra sempre visibile in Oggi','Nella home di Oggi la barra in basso non si nasconde più quando tocchi lo schermo.'],
   ['🥇','Livelli delle medaglie più chiari','Bronzo, argento e oro hanno ora un colore metallico e la lettera B, A o O: li vedi in Oggi, in Progressi e nella Hall of Fame.'],
   ['📅','Settimana piena su misura','La medaglia «Settimana piena» segue la tua scheda: la settimana è piena quando fai tutte le sedute previste. La medaglia «Ritorno» non c’è più.'],
