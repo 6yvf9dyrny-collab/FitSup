@@ -744,12 +744,11 @@
    "sotto_muscolo": null,
    "secondari": [
     "brachiale",
-    "brachioradiale",
-    "delt_ant"
+    "brachioradiale"
    ],
    "evidenza": "forte",
    "tipo_evidenza": "imaging",
-   "nota": "La presa EZ semi-prona sposta un po' di lavoro verso il brachioradiale. Con il braccio lungo il busto i due capi lavorano in modo simile; nessuna porzione prevale in modo dimostrato."
+   "nota": "La presa EZ semi-prona sposta un po' di lavoro verso il brachioradiale. Il deltoide anteriore stabilizza soltanto, non produce il movimento: non conta come secondario."
   },
   {
    "nome": "Curl manubri alternato",
@@ -1097,11 +1096,11 @@
    "sotto_muscolo": "obliqui",
    "secondari": [
     "trasverso",
-    "retto_addome",
-    "gluteo_medio"
+    "retto_addome"
    ],
    "evidenza": "debole",
-   "tipo_evidenza": "anatomia/biomeccanica"
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Il medio gluteo stabilizza soltanto, non produce il movimento: non conta come secondario."
   },
   {
    "nome": "Hyperext",
@@ -1406,24 +1405,23 @@
    "muscolo_attuale": "Adduttori",
    "gruppo": "adduttori",
    "sotto_muscolo": null,
-   "secondari": [
-    "gluteo_grande"
-   ],
+   "secondari": [],
    "evidenza": "debole",
    "tipo_evidenza": "anatomia/biomeccanica",
-   "nota": "A seconda dell'angolo dell'anca cambia l'adduttore più attivo; dati scarsi."
+   "nota": "Adduttori senza un capo prevalente: alla macchina, ai cavi e con l'elastico gli studi non separano i singoli adduttori. Il grande gluteo stabilizza soltanto, non produce il movimento: non conta come secondario."
   },
   {
    "nome": "Copenhagen plank",
    "muscolo_attuale": "Adduttori",
    "gruppo": "adduttori",
-   "sotto_muscolo": "adduttore_lungo",
+   "sotto_muscolo": null,
    "secondari": [
     "obliqui",
     "gluteo_medio"
    ],
    "evidenza": "moderata",
-   "tipo_evidenza": "emg"
+   "tipo_evidenza": "emg",
+   "nota": "Tutti gli adduttori lavorano, compreso il grande adduttore: un modello guidato dall'EMG mette il Copenhagen a leva lunga ai massimi per tutto il gruppo."
   },
   {
    "nome": "Squat sumo",
@@ -1616,11 +1614,11 @@
    "gruppo": "petto",
    "sotto_muscolo": "petto_medio",
    "secondari": [
-    "petto_alto",
     "delt_ant"
    ],
    "evidenza": "debole",
-   "tipo_evidenza": "anatomia/biomeccanica"
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Nessuno studio misura una porzione del petto in questo esercizio."
   },
   {
    "nome": "Push-up declinati",
@@ -1639,14 +1637,15 @@
    "nome": "Push-up inclinati",
    "muscolo_attuale": "Petto basso",
    "gruppo": "petto",
-   "sotto_muscolo": "petto_basso",
+   "sotto_muscolo": "petto_medio",
    "secondari": [
     "tricipiti",
-    "delt_ant"
+    "delt_ant",
+    "dentato_ant"
    ],
    "evidenza": "debole",
    "tipo_evidenza": "anatomia/biomeccanica",
-   "nota": "Spinta verso il basso rispetto al busto, come la panca declinata. Nessuno studio misura la porzione bassa: inferenza anatomica."
+   "nota": "Con le mani rialzate la spinta è simile alla panca piana: nessuno studio misura una porzione bassa. Il dentato anteriore è molto attivo nel push-up inclinato (EMG)."
   },
   {
    "nome": "Push-up presa larga",
@@ -2032,12 +2031,11 @@
    "sotto_muscolo": "delt_lat",
    "secondari": [
     "trap_sup",
-    "delt_ant",
-    "bicipiti"
+    "delt_ant"
    ],
    "evidenza": "moderata",
    "tipo_evidenza": "emg",
-   "nota": "Con presa larga il deltoide laterale lavora più del trapezio alto (EMG); con presa stretta cresce il trapezio."
+   "nota": "Con presa larga lavorano di più deltoide laterale e trapezio alto, meno il bicipite, che non conta come secondario."
   },
   {
    "nome": "Arnold press",
@@ -2059,10 +2057,12 @@
    "sotto_muscolo": "delt_ant",
    "secondari": [
     "delt_lat",
-    "tricipiti"
+    "tricipiti",
+    "trap_sup"
    ],
    "evidenza": "moderata",
-   "tipo_evidenza": "emg"
+   "tipo_evidenza": "emg",
+   "nota": "Come gli altri lenti sopra la testa: il trapezio alto ruota la scapola verso l'alto."
   },
   {
    "nome": "Lento avanti Smith",
@@ -2176,11 +2176,11 @@
    "sotto_muscolo": "delt_lat",
    "secondari": [
     "trap_sup",
-    "delt_ant",
-    "bicipiti"
+    "delt_ant"
    ],
    "evidenza": "moderata",
-   "tipo_evidenza": "emg"
+   "tipo_evidenza": "emg",
+   "nota": "Con presa larga lavorano di più deltoide laterale e trapezio alto, meno il bicipite, che non conta come secondario."
   },
   {
    "nome": "Y raise ai cavi",
@@ -2189,7 +2189,8 @@
    "sotto_muscolo": "delt_lat",
    "secondari": [
     "trap_inf",
-    "delt_post"
+    "delt_post",
+    "dentato_ant"
    ],
    "evidenza": "debole",
    "tipo_evidenza": "anatomia/biomeccanica",
@@ -2500,12 +2501,12 @@
    "gruppo": "tricipiti",
    "sotto_muscolo": null,
    "secondari": [
-    "petto_basso",
+    "petto",
     "delt_ant"
    ],
    "evidenza": "debole",
    "tipo_evidenza": "anatomia/biomeccanica",
-   "nota": "Con spalla neutra o estesa il capo lungo è accorciato, ma nessuno studio dimostra che il capo laterale o mediale prevalga: tricipite intero."
+   "nota": "Con spalla neutra o estesa il capo lungo è accorciato, ma nessuno studio dimostra che il capo laterale o mediale prevalga: tricipite intero. Petto tra i secondari senza porzione: nessuno studio misura il fascio basso nel dip."
   },
   {
    "nome": "Push-up presa stretta",
@@ -2629,7 +2630,8 @@
    "sotto_muscolo": "retto_addome",
    "secondari": [
     "obliqui",
-    "ileopsoas"
+    "ileopsoas",
+    "retto_femorale"
    ],
    "evidenza": "moderata",
    "tipo_evidenza": "emg",
@@ -2726,13 +2728,13 @@
    "gruppo": "addome",
    "sotto_muscolo": "obliqui",
    "secondari": [
-    "quadrato_lombi",
-    "trasverso",
     "gluteo_medio",
-    "retto_addome"
+    "quadrato_lombi",
+    "trasverso"
    ],
    "evidenza": "moderata",
-   "tipo_evidenza": "emg"
+   "tipo_evidenza": "emg",
+   "nota": "Il medio gluteo tiene il bacino sollevato di lato ed è il primo secondario. Il retto dell'addome stabilizza soltanto, non produce il movimento: non conta come secondario."
   },
   {
    "nome": "Hollow hold",
@@ -2754,10 +2756,12 @@
    "sotto_muscolo": "retto_addome",
    "secondari": [
     "obliqui",
-    "trasverso"
+    "trasverso",
+    "ileopsoas"
    ],
    "evidenza": "debole",
-   "tipo_evidenza": "anatomia/biomeccanica"
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "L'ileopsoas tiene le gambe sollevate mentre l'addome blocca il bacino."
   },
   {
    "nome": "Mountain climber",
@@ -2858,12 +2862,11 @@
    "sotto_muscolo": "vasti",
    "secondari": [
     "gluteo_grande",
-    "grande_adduttore",
-    "soleo"
+    "grande_adduttore"
    ],
    "evidenza": "moderata",
    "tipo_evidenza": "emg",
-   "nota": "Lo squat fa crescere i vasti ma quasi non il retto femorale; in profondità crescono anche grande gluteo e adduttori (Kubo 2019, risonanza). I femorali quasi non crescono."
+   "nota": "Lo squat fa crescere i vasti ma quasi non il retto femorale; in profondità crescono anche grande gluteo e adduttori (Kubo 2019, risonanza). I femorali quasi non crescono. Il soleo non ha prove di crescita né di lavoro rilevante nello squat."
   },
   {
    "nome": "Goblet squat",
@@ -2873,12 +2876,11 @@
    "secondari": [
     "gluteo_grande",
     "grande_adduttore",
-    "soleo",
     "erettori"
    ],
    "evidenza": "moderata",
    "tipo_evidenza": "emg",
-   "nota": "Lo squat fa crescere i vasti ma quasi non il retto femorale; in profondità crescono anche grande gluteo e adduttori (Kubo 2019, risonanza). I femorali quasi non crescono."
+   "nota": "Lo squat fa crescere i vasti ma quasi non il retto femorale; in profondità crescono anche grande gluteo e adduttori (Kubo 2019, risonanza). I femorali quasi non crescono. Il soleo non ha prove di crescita né di lavoro rilevante nello squat."
   },
   {
    "nome": "Squat con kettlebell",
@@ -2888,12 +2890,11 @@
    "secondari": [
     "gluteo_grande",
     "grande_adduttore",
-    "soleo",
     "erettori"
    ],
    "evidenza": "moderata",
    "tipo_evidenza": "emg",
-   "nota": "Lo squat fa crescere i vasti ma quasi non il retto femorale; in profondità crescono anche grande gluteo e adduttori (Kubo 2019, risonanza). I femorali quasi non crescono."
+   "nota": "Lo squat fa crescere i vasti ma quasi non il retto femorale; in profondità crescono anche grande gluteo e adduttori (Kubo 2019, risonanza). I femorali quasi non crescono. Il soleo non ha prove di crescita né di lavoro rilevante nello squat."
   },
   {
    "nome": "Pendulum squat",
@@ -2993,12 +2994,11 @@
    "sotto_muscolo": "vasti",
    "secondari": [
     "gluteo_grande",
-    "grande_adduttore",
-    "soleo"
+    "grande_adduttore"
    ],
    "evidenza": "moderata",
    "tipo_evidenza": "emg",
-   "nota": "Lo squat fa crescere i vasti ma quasi non il retto femorale; in profondità crescono anche grande gluteo e adduttori (Kubo 2019, risonanza). I femorali quasi non crescono."
+   "nota": "Lo squat fa crescere i vasti ma quasi non il retto femorale; in profondità crescono anche grande gluteo e adduttori (Kubo 2019, risonanza). I femorali quasi non crescono. Il soleo non ha prove di crescita né di lavoro rilevante nello squat."
   },
   {
    "nome": "Pistol squat",
@@ -3321,23 +3321,21 @@
    "nome": "Adduzioni ai cavi",
    "muscolo_attuale": "Adduttori",
    "gruppo": "adduttori",
-   "sotto_muscolo": "adduttore_lungo",
-   "secondari": [
-    "grande_adduttore"
-   ],
+   "sotto_muscolo": null,
+   "secondari": [],
    "evidenza": "debole",
-   "tipo_evidenza": "anatomia/biomeccanica"
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Adduttori senza un capo prevalente: alla macchina, ai cavi e con l'elastico gli studi non separano i singoli adduttori."
   },
   {
    "nome": "Adduzioni con elastico",
    "muscolo_attuale": "Adduttori",
    "gruppo": "adduttori",
-   "sotto_muscolo": "adduttore_lungo",
-   "secondari": [
-    "grande_adduttore"
-   ],
+   "sotto_muscolo": null,
+   "secondari": [],
    "evidenza": "debole",
-   "tipo_evidenza": "anatomia/biomeccanica"
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Adduttori senza un capo prevalente: alla macchina, ai cavi e con l'elastico gli studi non separano i singoli adduttori."
   },
   {
    "nome": "Cossack squat con peso",
@@ -3438,13 +3436,11 @@
    "nome": "Saltelli sul posto",
    "muscolo_attuale": "Polpacci",
    "gruppo": "polpacci",
-   "sotto_muscolo": null,
-   "secondari": [
-    "vasti",
-    "gluteo_grande"
-   ],
+   "sotto_muscolo": "gastrocnemio",
+   "secondari": [],
    "evidenza": "debole",
-   "tipo_evidenza": "anatomia/biomeccanica"
+   "tipo_evidenza": "anatomia/biomeccanica",
+   "nota": "Saltelli sulle punte a ginocchia quasi tese: lavora soprattutto il gastrocnemio. Quadricipiti e glutei lavorano poco."
   },
   {
    "nome": "Turkish get-up",
@@ -3746,6 +3742,14 @@
    "motivo": "Coratella 2019: sulla declinata il fascio sternocostale lavora come sulla piana, il clavicolare e il deltoide anteriore meno. Nessuno studio misura una porzione bassa separata; altri studi non vedono differenze dalla piana."
   },
   {
+   "nome": "Push-up inclinati",
+   "tipo": "sotto_muscolo",
+   "da": "Petto basso",
+   "a": "Petto › Petto centrale",
+   "evidenza": "debole",
+   "motivo": "Con le mani rialzate la spinta è simile alla panca piana: nessuno studio misura una porzione bassa. Il dentato anteriore è molto attivo nel push-up inclinato (EMG)."
+  },
+  {
    "nome": "Stacco da terra",
    "tipo": "gruppo",
    "da": "Schiena",
@@ -3767,7 +3771,7 @@
    "da": "Trapezio",
    "a": "Spalle › Deltoide laterale",
    "evidenza": "moderata",
-   "motivo": "Con presa larga il deltoide laterale lavora più del trapezio alto (EMG); con presa stretta cresce il trapezio."
+   "motivo": "Con presa larga lavorano di più deltoide laterale e trapezio alto, meno il bicipite, che non conta come secondario."
   },
   {
    "nome": "Extrarotazione ai cavi",
