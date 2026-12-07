@@ -811,7 +811,7 @@ textarea.parin{min-height:84px;resize:vertical}
 .insl b{color:var(--acc-tx)}
 
 /* Progressi · stile E: riquadri arrotondati, il calendario in evidenza */
-#pr,#pg{--esurf:color-mix(in srgb,var(--ink) 6%,var(--bg));--esurf2:color-mix(in srgb,var(--ink) 11%,var(--bg))}
+#pr,#pg,#ps{--esurf:color-mix(in srgb,var(--ink) 6%,var(--bg));--esurf2:color-mix(in srgb,var(--ink) 11%,var(--bg))}
 #pr .eprd{margin:-6px 0 12px;color:var(--mute);font-size:var(--t-s)}
 #pr .ecard{background:var(--esurf);border-radius:24px;padding:16px;margin:0 0 10px}
 #pr .ehero{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),var(--esurf);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 24%,transparent)}
@@ -862,6 +862,42 @@ textarea.parin{min-height:84px;resize:vertical}
 #pr .prb1 input{border-radius:22px;background:var(--esurf);border-color:transparent}
 #pr .prbar .seg button{border-radius:22px}
 
+/* Scheda · stile E, come Oggi e Progressi */
+#ps .ecard{background:var(--esurf);border-radius:24px;padding:16px;margin:0 0 10px}
+#ps .ehero{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),var(--esurf);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 24%,transparent)}
+#ps .ekick{margin:0;color:var(--acc-tx);font-size:var(--t-s);font-weight:600}
+#ps .phero .pname{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.2;margin:4px 0 2px}
+#ps .phero>.tg{margin:4px 0 0}#ps .phero .ppg{margin:6px 0 2px}
+#ps .phero .ptool{margin:14px 0 0;gap:8px}#ps .phero .ptool .btns,#ps .phero .pmore>summary{border:0;border-radius:22px;background:var(--esurf2)}
+#ps .emini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+#ps .emini>div{background:var(--esurf);border-radius:20px;padding:12px 14px;min-width:0}
+#ps .emini span{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ps .emini b{display:block;font-size:22px;font-weight:650;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+#ps .emini small.eunit{display:block;font-size:12px;font-weight:500;color:var(--mute);line-height:1.3;margin-top:1px}
+#ps .book.ecard{padding:10px 14px 14px}
+#ps .book .bnav{background:var(--esurf);border-radius:18px;padding:4px 0}
+#ps .book .bar{width:44px;height:44px;font-size:28px;border:0;background:var(--esurf2)}
+#ps .book .dayh{margin:8px 0 10px}#ps .book .dayh h2{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:20px;font-weight:700;letter-spacing:-.01em;text-transform:none}
+#ps .book .exl{background:var(--esurf2);border:0;border-radius:18px}#ps .book .exl li{border-top-color:color-mix(in srgb,var(--ink) 9%,transparent)}
+#ps .book .mrow{border-radius:16px}
+#ps .sugoff{display:block;margin:0 0 8px;font-size:var(--t-s)}
+/* le tre sotto sezioni (Dettagli, Esercizi consigliati, Database) nello stesso stile */
+#ps details.dbx>summary{font-size:16px}#ps details.dbx>summary b{font-weight:650}
+#ps details.dbx[open]>summary{border-bottom:0;margin-bottom:4px}
+#ps details.dbx h2{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:15px!important;font-weight:650;letter-spacing:0!important;text-transform:none;margin:14px 0 8px!important;color:var(--mute)}
+#ps details.dbx .tw{border:0;border-radius:18px;background:var(--esurf2);overflow:hidden}
+#ps details.dbx .wkt{border:0}#ps details.dbx .wkt th,#ps details.dbx .wkt td{border:0;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}#ps details.dbx .wkt thead th{border-top:0;background:transparent;color:var(--mute);font-size:12px;font-weight:600}
+#ps details.dbx .wkall,#ps details.dbx .req .btns,#ps details.dbx .dbi .btns{border:0;border-radius:22px;background:var(--esurf2)}
+#ps details.dbx .wkall{margin-top:8px}
+#ps details.dbx .tmpl{border:0;border-radius:18px;background:var(--esurf2);overflow:hidden}#ps details.dbx .tmpl li{border-color:color-mix(in srgb,var(--ink) 8%,transparent)}
+#ps details.dbx .sg{background:var(--esurf2);border:0;border-radius:18px;margin:0 0 8px;padding:0 12px}#ps details.dbx .sg+.sg{border-top:0}
+#ps details.dbx .sg>summary{border:0}#ps details.dbx .sgi{border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+#ps details.dbx .sga{border:0;border-radius:50%;background:var(--esurf)}
+#ps details.dbx .fld input,#ps details.dbx .fld select{border:0;border-radius:14px;background:var(--esurf2)}
+#ps details.dbx .req{border:0;border-radius:18px;background:var(--esurf2)}
+#ps details.dbx .req .btns,#ps details.dbx .dbi .btns{background:var(--acc-soft);color:var(--acc-tx);font-weight:600}
+#ps details.dbx .dbi{border:0;border-radius:18px;background:var(--esurf2)}#ps details.dbx .dbi b{display:block}#ps details.dbx .dbi small{display:block;margin:2px 0}
+#ps details.dbx{border:0;background:var(--esurf);border-radius:24px;padding:0 16px 8px}
 /* Oggi · home prima di iniziare (stile E) */
 #pg .ecard{background:var(--esurf);border-radius:24px;padding:16px;margin:0 0 10px}
 #pg .ehero{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),var(--esurf);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 24%,transparent)}
@@ -1332,13 +1368,13 @@ function sugHtml(p){
   h+='</details>';
  });
  var nt='';if(over.length)nt+='<p class="tg">Sopra l’intervallo consigliato: '+over.map(function(o){return esc(o.m)+' ('+nS(o.v)+' serie, oltre '+o.max+')'}).join(', ')+'. Non è per forza un problema, ma controlla il recupero.</p>';
- return '<details class="dbx dbx1 sugd"'+(SUG.open?' open':'')+'><summary><b>Esercizi consigliati</b> <span class="tg">· '+(gaps.length?gaps.length+' da rinforzare':'scheda completa')+'</span></summary>'+h+'<details class="mzd"><summary>Come funziona</summary><p class="tg">Per ogni muscolo sotto il minimo trovi tre esercizi che non hai già in scheda; ＋ li aggiunge al giorno indicato.</p>'+nt+'<p class="tg">Intervalli indicativi di serie a settimana per muscolo, pensati per chi si allena con regolarità: non sostituiscono il parere di un allenatore.</p></details></details>';
+ return '<details class="dbx dbx1 sugd"'+(SUG.open?' open':'')+'><summary><b>Esercizi consigliati</b> <span class="tg">· '+(gaps.length?gaps.length+' da rinforzare':'scheda completa')+'</span></summary><button type="button" class="linkb sugoff" data-sugall="1">Disattiva i suggerimenti</button>'+h+'<details class="mzd"><summary>Come funziona</summary><p class="tg">Per ogni muscolo sotto il minimo trovi tre esercizi che non hai già in scheda; ＋ li aggiunge al giorno indicato.</p>'+nt+'<p class="tg">Intervalli indicativi di serie a settimana per muscolo, pensati per chi si allena con regolarità: non sostituiscono il parere di un allenatore.</p></details></details>';
 }
 function dbResHtml(){
  var p=EDITP?DRAFT:prog(ACT),have={};p.sessions.forEach(function(s){s.ex.forEach(function(e){have[norm(e.name)]=1})});
  var q=nk(DBF.q),out=[];
  DBX.forEach(function(d,i){if(DBF.mu&&grp(d[1])!=DBF.mu)return;if(DBF.eq&&d[2]!=DBF.eq)return;if(q&&nk(d[0]+' '+d[1]+' '+d[2]+' '+d[4]).indexOf(q)<0)return;out.push(i)});
- var ask=WA_NUM?'<div class="req"><span>'+(out.length?'Non trovi quello che cerchi?':'Nessun esercizio trovato'+(DBF.q?' per «'+esc(DBF.q)+'»':'')+'.')+'</span><button class="btns" type="button" data-req="1">Chiedi di aggiungerlo</button></div>':(out.length?'':'<p class="tg">Nessun esercizio trovato.</p>');
+ var ask=REQ_URL?'<div class="req"><span>'+(out.length?'Non trovi quello che cerchi?':'Nessun esercizio trovato'+(DBF.q?' per «'+esc(DBF.q)+'»':'')+'.')+'</span><button class="btns" type="button" data-req="1">Chiedi di aggiungerlo</button></div>':(out.length?'':'<p class="tg">Nessun esercizio trovato.</p>');
  if(!out.length)return ask;
  return ask+out.slice(0,40).map(function(i){var d=DBX[i];return dbItem(d,i,'<button class="btns" type="button" data-dbadd="'+i+'">＋ Aggiungi</button>',have[norm(d[0])])}).join('')+(out.length>40?'<p class="tg">Altri '+(out.length-40)+' risultati: affina la ricerca.</p>':'');
 }
@@ -1677,6 +1713,8 @@ function weeklyHtml(p){
  var M={};p.sessions.forEach(function(se,si){se.ex.forEach(function(e){var n=slots(e.sr);function add(g,v,sec){if(MAPG.indexOf(g)<0)return;var x=M[g]=M[g]||{sets:0,sec:0,ses:{}};x.sets+=v;if(sec)x.sec+=v;x.ses[si]=1}
   add(grp(e.mu||''),n);exSec(e).forEach(function(m){add(m,n*SECW,1)})})});
  var w=MAPG.filter(function(g){return M[g]}).map(function(g){return {m:g,sets:M[g].sets,sec:M[g].sec,ses:Object.keys(M[g].ses).length}});if(!w.length)return '';
+ if(MAPNS)return '<h2>Serie a settimana</h2><div class="tw"><table class="wkt"><thead><tr><th>Muscolo</th><th>Serie</th><th>Sedute</th></tr></thead><tbody>'
+  +w.map(function(x){return '<tr><td><i class="mu2"></i>'+esc(x.m)+'</td><td><b>'+nS(x.sets)+'</b></td><td>'+x.ses+'</td></tr>'}).join('')+'</tbody></table></div>';
  var low=w.filter(function(x){return x.sets<(TARGET[x.m]||[4,12])[0]}),sh=WKALL?w:low;
  return '<h2>Serie a settimana</h2>'+(low.length?'':'<p class="wkok">Tutti i muscoli sono al minimo consigliato.</p>')
   +(sh.length?'<div class="tw"><table class="wkt"><thead><tr><th>Muscolo</th><th>Serie / minimo</th><th>Sedute</th></tr></thead><tbody>'
@@ -1699,21 +1737,23 @@ function pdRestore(){var o;try{o=JSON.parse(localStorage.getItem(PDKEY)||'null')
 function renderProg(){
  var host=$('progBody');if(!host)return;
  if(NEWSEL||!PROGS.length){host.innerHTML=chooserHtml();return}
- var p=EDITP?DRAFT:prog(ACT),h='';
+ var p=EDITP?DRAFT:prog(ACT),h='',hero='',tool='';
  /* in lettura si sfoglia una scheda alla volta (frecce, pallini o dito); in modifica restano i bottoni delle schede */
  if(PROGS.length>1&&!EDITP){var pi=PROGS.findIndex(function(x){return x.id==ACT}),pc=PROGS[pi]||PROGS[0];if(pi<0)pi=0;var pdir=PPDIR;PPDIR=0;
-  h+='<div class="ppg" id="ppg"><button class="pa" type="button" data-ppg="-1" aria-label="Scheda precedente"'+(pi>0?'':' disabled')+'>‹</button>'
+  hero+='<div class="ppg" id="ppg"><button class="pa" type="button" data-ppg="-1" aria-label="Scheda precedente"'+(pi>0?'':' disabled')+'>‹</button>'
    +'<div class="pm"><div class="pt'+(pdir<0?' inl':pdir>0?' inr':'')+'">'+(pc.id==PROGS[0].id?'<span class="fol" title="La scheda che segui" aria-label="In uso:"></span>':'')+esc(pc.name)+'</div>'
    +'<div class="pd">'+PROGS.map(function(x,k){return '<button type="button" data-pgo="'+esc(x.id)+'"'+(k==pi?' class="on"':'')+' aria-label="Vai a '+esc(x.name)+'"></button>'}).join('')+'</div></div>'
    +'<button class="pa" type="button" data-ppg="1" aria-label="Scheda successiva"'+(pi<PROGS.length-1?'':' disabled')+'>›</button></div>'}
  else if(PROGS.length>1)h+='<div class="sub2 pn">'+PROGS.map(function(x){return '<button type="button" data-pgo="'+esc(x.id)+'"'+(x.id==ACT?' class="on"':'')+(EDITP&&x.id!=ACT?' disabled':'')+'>'+(x.id==PROGS[0].id?'<span class="fol" title="La scheda che segui" aria-label="In uso:"></span>':'')+esc(x.name)+'</button>'}).join('')+(EDITP?'':'<button type="button" data-pnew="1" aria-label="Nuovo programma">＋</button>')+'</div>';
  if(!EDITP){
   /* tasti con la scritta per le azioni frequenti; quelle rare (ordina, nuova, elimina) nel menu «⋯» */
-  h+='<div class="ptool ptop"><button class="btns" type="button" data-pedit="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/><path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2"/></svg>Modifica</button>'+'<button class="btns'+(MAPV?' on':'')+'" type="button" data-pmap="1" aria-pressed="'+MAPV+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M5 8.5h14M12 8.5v6.5M8.5 21l3.5-6 3.5 6"/></svg>Muscoli</button>'+'<details class="pmore"><summary class="btns" aria-label="Altre azioni sulla scheda">⋯</summary><div class="pmenu">'+(p.sessions.length>1?'<button type="button" data-pord="1">Ordina i giorni</button>':'')+'<button type="button" data-pnew="1">Nuova scheda</button>'+'<button type="button" class="dang" data-pdel="1">Elimina questo programma</button>'+'<button type="button" class="dang" data-pall="1">Elimina tutti i programmi</button>'+'<p class="tg">Eliminando, gli allenamenti già registrati restano in Progressi.</p></div></details></div>';
+  tool='<div class="ptool ptop"><button class="btns" type="button" data-pedit="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/><path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2"/></svg>Modifica</button>'+'<button class="btns'+(MAPV?' on':'')+'" type="button" data-pmap="1" aria-pressed="'+MAPV+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M5 8.5h14M12 8.5v6.5M8.5 21l3.5-6 3.5 6"/></svg>Muscoli</button>'+'<details class="pmore"><summary class="btns" aria-label="Altre azioni sulla scheda">⋯</summary><div class="pmenu">'+(p.sessions.length>1?'<button type="button" data-pord="1">Ordina i giorni</button>':'')+'<button type="button" data-pnew="1">Nuova scheda</button>'+'<button type="button" data-sugall="1">'+(MAPNS?'Attiva i suggerimenti':'Disattiva i suggerimenti')+'</button>'+'<button type="button" class="dang" data-pdel="1">Elimina questo programma</button>'+'<button type="button" class="dang" data-pall="1">Elimina tutti i programmi</button>'+'<p class="tg">Eliminando, gli allenamenti già registrati restano in Progressi.</p></div></details></div>';
  }else h+='<div class="ptool pedbar"><button class="btnp" type="button" data-psave="1">Salva</button><button class="btns" type="button" data-pcancel="1">Annulla</button>'+(p.sessions.length>1?'<button class="btns" type="button" data-pord="1">Ordina giorni</button>':'')+'</div><p class="tg">Scrivi le serie come 4x8, 3xMAX o 3x8 + MAX. Il muscolo serve ai riepiloghi.</p>';
  if(PMSG){h+='<div class="msg">'+esc(PMSG)+'</div>';PMSG=''}
- h+=EDITP?'<div class="fld"><label>Nome del programma<input data-pname="1" value="'+esc(p.name)+'"></label></div>':(PROGS.length>1?'':'<p class="pname">'+esc(p.name)+'</p>');
- if(!EDITP){var dl=daysLine(p);if(dl)h+='<p class="tg">'+esc(dl)+'</p>'}
+ if(EDITP)h+='<div class="fld"><label>Nome del programma<input data-pname="1" value="'+esc(p.name)+'"></label></div>';else if(PROGS.length<2)hero+='<p class="pname">'+esc(p.name)+'</p>';
+ if(!EDITP){var dl=daysLine(p);if(dl)hero+='<p class="tg">'+esc(dl)+'</p>';
+  /* Scheda nello stile di Oggi e Progressi: riquadro in evidenza, tre numeri, il libro dei giorni in un riquadro */
+  h+='<section class="ecard ehero phero"><p class="ekick">'+(p.id==PROGS[0].id?'La scheda che segui':'Scheda')+'</p>'+hero+tool+'</section>'+pstats(p)}
  if(EDITP&&p.sessions.length){var en=p.sessions.length;if(BOOK.pid!=p.id||BOOK.i<0||BOOK.i>=en){BOOK.pid=p.id;BOOK.i=Math.min(Math.max(BOOK.i,0),en-1)}
   var ea=BOOK.dir?(BOOK.dir>0?' bnext':' bprev'):'';BOOK.dir=0;h+='<section class="book" id="book" aria-roledescription="libro dei giorni">'+bnavHtml(p,BOOK.i)+'<div class="bpage'+ea+'">'}
  p.sessions.forEach(function(s,i){
@@ -1734,7 +1774,7 @@ function renderProg(){
  if(EDITP)h+='<button class="btns" type="button" data-sadd="1" style="margin-top:var(--s4)">Giorni a settimana: '+DRAFT.sessions.length+'</button>';
  if(EDITP)h+='<h2>Note del programma</h2><textarea class="nt" data-pnotes="1" placeholder="Una riga per paragrafo; le righe che iniziano con - diventano elenco">'+esc(p.notes)+'</textarea>'+dbHtml(p);
  else{h+='<details class="dbx dbx1 pdet"'+(PDET?' open':'')+'><summary><b>Dettagli della scheda</b> <span class="tg">· '+(p.notes.trim()?'serie, durata, note':'serie e durata')+'</span></summary>'
-   +weeklyHtml(p)+'<h2>Durata delle sedute</h2><div id="tempiSlot"></div>'+(p.notes.trim()?'<h2>Note</h2><div class="notes">'+notesHtml(p.notes)+'</div>':'')+'</details>'+sugHtml(p)+dbHtml(p);
+   +weeklyHtml(p)+'<h2>Durata delle sedute</h2><div id="tempiSlot"></div>'+(p.notes.trim()?'<h2>Note</h2><div class="notes">'+notesHtml(p.notes)+'</div>':'')+'</details>'+(MAPNS?'':sugHtml(p))+dbHtml(p);
 }
  host.innerHTML=h;if(!EDITP){renderTempi();muRevCheck()}else pdSave();
 }
@@ -1966,11 +2006,15 @@ function mapHtml(p){
  return h}
 
 function bookStart(p){var wd=new Date().getDay();for(var i=0;i<p.sessions.length;i++)if(p.sessions[i].day==wd)return i;return 0}
+/* tre numeri della scheda: sedute a settimana, esercizi, durata media di una seduta */
+function pstats(p){var n=p.sessions.length;if(!n)return '';var fx=p.sessions.filter(function(x){return x.day>=0}).length,ne=0,mn=0;
+ p.sessions.forEach(function(x){ne+=x.ex.length;try{mn+=sessMin(x)}catch(e){}});mn=Math.round(mn/n/5)*5;
+ return '<div class="emini"><div><span>Sedute</span><b>'+(fx||n)+'<small class="eunit">'+(fx?'a settimana':(n==1?'seduta':'sedute'))+'</small></b></div><div><span>Esercizi</span><b>'+ne+'<small class="eunit">in tutto</small></b></div><div><span>Durata</span><b>'+(mn?'~'+mn:'—')+'<small class="eunit">min a seduta</small></b></div></div>'}
 function bookHtml(p){
  var n=p.sessions.length;if(!n)return '';
  if(BOOK.pid!=p.id||BOOK.i<0||BOOK.i>=n){BOOK.pid=p.id;BOOK.i=bookStart(p)}
  var i=BOOK.i,s=p.sessions[i],anim=BOOK.dir?(BOOK.dir>0?' bnext':' bprev'):'';BOOK.dir=0;
- return '<section class="book" id="book" aria-roledescription="libro dei giorni">'
+ return '<section class="book ecard" id="book" aria-roledescription="libro dei giorni">'
   +bnavHtml(p,i)
   +'<div class="bpage'+anim+'"><div class="dayh"><h2>'+esc(s.label)+'</h2><span class="tg">'+(s.day>=0?GIORNI[s.day]+(s.time?' '+esc(s.time):'')+' · ':'')+range(sessMin(s))+'</span></div>'+mobNote(s,i)+ptable(p,i)+'</div></section>'}
 function bnavHtml(p,i){var n=p.sessions.length;
@@ -2047,6 +2091,7 @@ function onProgClick(ev){
  if(t.closest('[data-pmap]')){MAPV=!MAPV;MAPS=[];MAPZ='';MAPH=[];if(MAPV)mapPreload();renderProg();return}
  if(b=t.closest('[data-mpre]')){var pk=b.getAttribute('data-mpre');if(pk=='x')MAPS=[];else{var pr=MAPPRE[+pk][1];MAPS=b.classList.contains('on')?[]:pr.slice()}mapRerender(b);return}
  if(b=t.closest('#bmap [data-sugo]')){var gs=b.getAttribute('data-sugo');SUG.open=true;SUGO[gs]=true;renderProg();var sd=document.querySelector('#progBody .sugd [data-m="'+gs+'"]')||document.querySelector('#progBody .sugd');if(sd)sd.scrollIntoView({block:'start',behavior:'smooth'});return}
+ if(b=t.closest('[data-sugall]')){MAPNS=!MAPNS;try{localStorage.setItem('nu_mapsug_v1',MAPNS?'0':'1')}catch(e){}PMSG=MAPNS?'Suggerimenti disattivati in tutta la scheda. Li riattivi dal menu ⋯ o dalla mappa dei muscoli.':'Suggerimenti attivi.';renderProg();return}
  if(b=t.closest('[data-mapsug]')){MAPNS=!MAPNS;try{localStorage.setItem('nu_mapsug_v1',MAPNS?'0':'1')}catch(e){}mapRerender(b);return}
  if(b=t.closest('[data-mapf]')){MAPF=b.getAttribute('data-mapf')=='1';if(MAPF)MAPD=-1;mapRerender(b);return}
  if(b=t.closest('[data-mapd]')){var md=+b.getAttribute('data-mapd');MAPD=md<0||MAPD==md?-1:md;mapRerender(b);return}
@@ -3498,20 +3543,24 @@ document.addEventListener('focusout',function(){setTimeout(function(){var a=docu
  full=h()})();
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&AUTH&&Date.now()-(SYNC.last||0)>30000)syAll()});
 
-/* ---------- richiesta di un esercizio che non c'è: messaggio WhatsApp già scritto ---------- */
-var WA_NUM='393534913717';/* numero in formato internazionale, solo cifre, per esempio 393331234567 */
+/* ---------- richiesta di un esercizio che non c'è: va nel Google Modulo «Richieste esercizi»,
+   con le risposte in un foglio nella cartella FitSup del Drive (tools/modulo-richieste-esercizi.gs) ---------- */
+var REQ_URL='https://docs.google.com/forms/d/e/1FAIpQLSef8-c0_CkAxdYkid_ePeTKC5nnAPdxZWSiFiv9fpRCav4bnA/formResponse',REQ_E={nome:'605660993',mu:'113277566',desc:'1035644878',disp:'1078409043'};
 function reqOpen(v,err){v=v||{};
  cfmOpen('Chiedi un esercizio',(err?'<p class="warn">'+esc(err)+'</p>':'')
   +'<p class="tg">Descrivilo: viene valutato e aggiunto al database.</p>'
   +'<label class="cfl">Nome dell’esercizio<input id="rqN" value="'+esc(v.n||'')+'" autocomplete="off"></label>'
   +'<label class="cfl">Muscolo principale<select id="rqM"><option value="">Non so</option>'+MUSCOLI.map(function(m){return '<option'+(m==v.m?' selected':'')+'>'+m+'</option>'}).join('')+'</select></label>'
   +'<label class="cfl">Come si esegue<textarea id="rqD" rows="4" placeholder="Posizione di partenza, movimento, attrezzo">'+esc(v.d||'')+'</textarea></label>'
-  +'<p class="tg">Si apre WhatsApp con il messaggio già scritto: controllalo e premi Invia.</p>',
+  +'<p class="tg">Insieme alla richiesta mandiamo solo il tipo di dispositivo, niente del tuo account.</p>',
   function(){var o={n:$('rqN').value.trim(),m:$('rqM').value,d:$('rqD').value.trim()};
    if(!o.n){setTimeout(function(){reqOpen(o,'Scrivi il nome dell’esercizio.')},320);return}
-   var txt='Richiesta esercizio per FitSup\n\nEsercizio: '+o.n+'\nMuscolo: '+(o.m||'non indicato')+'\n\nCome si esegue:\n'+(o.d||'-');
-   window.open('https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(txt),'_blank','noopener')});
- $('cfmOk').textContent='Apri WhatsApp';
+   var dev=(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.fitsup?(/Android/i.test(navigator.userAgent)?'App Android':'App iPhone'):'Sito')+' · '+navigator.userAgent.slice(0,180);
+   var body=['entry.'+REQ_E.nome+'='+encodeURIComponent(o.n),'entry.'+REQ_E.mu+'='+encodeURIComponent(o.m||''),'entry.'+REQ_E.desc+'='+encodeURIComponent(o.d||''),'entry.'+REQ_E.disp+'='+encodeURIComponent(dev)].join('&');
+   fetch(REQ_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
+    .then(function(){setTimeout(function(){cfmOpen('Richiesta inviata','<p>Grazie! Abbiamo ricevuto «'+esc(o.n)+'»: lo valutiamo e, se va bene, lo trovi nel database.</p>',null)},320)})
+    .catch(function(){setTimeout(function(){reqOpen(o,'Invio non riuscito: controlla la connessione e riprova.')},320)})});
+ $('cfmOk').textContent='Invia';
 }
 /* ---------- Impostazioni: esporta, importa, notifiche ---------- */
 var NTKEY='nu_notif_v1',NOTIF={on:false},IMP=null,NTT=0;
@@ -3668,7 +3717,7 @@ function renderSettings(){
   +'<p class="msg" id="impM"></p>'
   +'<h3>Backup della scheda</h3>'+bksHtml()+'<p class="msg" id="bkM2"></p>'
   +'<h3>Backup completo</h3><p class="tg">Un file FitSup (.fitsup) con allenamenti e progressi, schede, mobilità, presenze e archivio dei trimestri. Si apre solo con FitSup: per riprendere tutto, anche su un altro telefono, usa «Ripristina un backup».'+(bkHint()?' '+bkHint():'')+'</p><div class="ptool"><button class="btns" type="button" data-qrbk="1">Salva backup</button><label class="btns filebtn">Ripristina un backup<input type="file" id="bkFileIn"></label></div><p class="msg" id="bkRM"></p>'
-  +(WA_NUM?'<h3>Esercizio mancante</h3><p class="tg">Non trovi un esercizio nel database? Descrivilo: si apre WhatsApp con il messaggio già scritto.</p><div class="ptool"><button class="btns" type="button" data-req="1">Chiedi un esercizio su WhatsApp</button></div>':'')
+  +(REQ_URL?'<h3>Esercizio mancante</h3><p class="tg">Non trovi un esercizio nel database? Descrivilo e mandacelo: lo valutiamo e lo aggiungiamo.</p><div class="ptool"><button class="btns" type="button" data-req="1">Chiedi un esercizio</button></div>':'')
   +'</details>'+'<details class="ogrp" data-og="not"'+(OGRP.not?' open':'')+'><summary><span><b>Promemoria</b><br><span class="tg">avvisi agli orari degli allenamenti</span></span></summary>'
   +(p&&p.sessions.length?'<h3>Giorni e orari'+(PROGS.length>1?' · '+esc(p.name):'')+'</h3><div class="ntd">'+p.sessions.map(function(se,i){return '<div class="ntr"><b>'+esc(se.label)+'</b><select data-ntd="'+i+'" aria-label="Giorno di '+esc(se.label)+'"><option value="-1">—</option>'+[1,2,3,4,5,6,0].map(function(k){return '<option value="'+k+'"'+(se.day==k?' selected':'')+'>'+GIORNI[k]+'</option>'}).join('')+'</select><input type="time" data-ntt="'+i+'" value="'+esc(se.time||'')+'" aria-label="Orario di '+esc(se.label)+'"></div>'}).join('')+'</div>':'')
   +'<label class="swrow"><span><b>Promemoria degli allenamenti</b><br><span class="tg">'+(items.length?'Avviso all’orario di '+items.length+(items.length==1?' allenamento':' allenamenti')+' a settimana. Il permesso per le notifiche si chiede quando lo attivi.':'Scegli sopra giorno e orario di almeno un allenamento.')+'</span></span><input type="checkbox" id="ntOn"'+(NOTIF.on?' checked':'')+(items.length?'':' disabled')+'></label>'
@@ -3978,7 +4027,10 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Oggi raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
- {v:'2026-12-w',d:'2026-12-07',it:[
+ {v:'2026-12-x',d:'2026-12-07',it:[
+  ['📋','Scheda con il nuovo stile','Scheda ha i riquadri arrotondati di Oggi e Progressi: in alto la scheda che segui con i tasti, poi sedute, esercizi e durata, e sotto i giorni.'],
+  ['🔕','Suggerimenti spenti ovunque','«Disattiva i suggerimenti» (nel menu ⋯ di Scheda o nella mappa) spegne anche gli esercizi consigliati e i minimi di serie: resta solo quello che fai.'],
+  ['📨','Chiedi un esercizio senza WhatsApp','Se un esercizio manca nel database, «Chiedi di aggiungerlo» manda la richiesta direttamente dall’app, senza aprire WhatsApp.'],
   ['📌','Barra sempre visibile in Oggi','Nella home di Oggi la barra in basso non si nasconde più quando tocchi lo schermo.'],
   ['🥇','Livelli delle medaglie più chiari','Bronzo, argento e oro hanno ora un colore metallico e la lettera B, A o O: li vedi in Oggi, in Progressi e nella Hall of Fame.'],
   ['📅','Settimana piena su misura','La medaglia «Settimana piena» segue la tua scheda: la settimana è piena quando fai tutte le sedute previste. La medaglia «Ritorno» non c’è più.'],
