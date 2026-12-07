@@ -844,6 +844,7 @@ textarea.parin{min-height:84px;resize:vertical}
 #pr .emini .emed.ml0{box-shadow:inset 0 0 0 1px #B87333}#pr .emini .emed.ml1{box-shadow:inset 0 0 0 1px #C9CED6}#pr .emini .emed.ml2{box-shadow:inset 0 0 0 1px var(--gold)}
 .summed{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 12px;margin:0 0 10px;border-radius:14px;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--card));color:inherit;cursor:pointer}
 .summed>span:first-child{font-size:24px}.summed span{display:flex;flex-direction:column;min-width:0;flex:1}.summed small{color:var(--mute);font-size:13px}.summed em{font-style:normal;font-size:12px;color:var(--acc-tx)}
+.hofc{font-size:15px;margin:16px 0 8px;display:flex;justify-content:space-between;align-items:baseline}.hofc .tg{margin:0;font-weight:400}
 .hofi{margin:0 0 10px}.hof{list-style:none;margin:0;padding:0;display:grid;gap:8px}.hof li{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .hof li.off{opacity:.5;border-color:transparent}.hof li.off .hofm{filter:grayscale(1)}.hofm{font-size:26px;line-height:1;width:36px;text-align:center;flex:none}
 .hofx{display:flex;flex-direction:column;min-width:0}.hofx small{color:var(--mute);font-size:13px;line-height:1.35}.hofx .hofs{color:var(--acc-tx);margin-top:2px}.hof li.off .hofs{color:var(--mute)}
@@ -2897,29 +2898,29 @@ function eSetsOf(e){return (e.sets||[]).filter(function(x){return x&&!x.skip&&!x
 /* medaglie: famiglie con tre livelli (bronzo, argento, oro) o medaglie singole; tutto si calcola dai dati già salvati
    (allenamenti, calendario, mobilità, schede). Le medaglie degli allenamenti sanno in quale allenamento si sono sbloccate */
 var MEDS=[
- {k:'w1',i:'🏁',n:'Primo passo',t:[1],o:function(){return 'Salva il primo allenamento.'}},
- {k:'w',i:'🏋️',n:'Allenamenti',t:[10,50,100],o:function(t){return 'Salva '+t+' allenamenti.'},l:function(t){return t+' allenamenti'}},
- {k:'k',i:'📅',n:'Settimana piena',t:[3,4,5],o:function(t){return 'Fai '+t+' allenamenti nella stessa settimana (da lunedì a domenica).'},l:function(t){return t+' in una settimana'}},
- {k:'c',i:'🔥',n:'Settimane di fila',t:[4,12,52],o:function(t){return 'Allenati almeno una volta a settimana per '+t+' settimane di fila.'},l:function(t){return t+' settimane di fila'}},
- {k:'fe',i:'🎯',n:'Fedele alla scheda',t:[4,8,12],o:function(t){return t+' settimane di fila con tutti gli allenamenti della scheda, senza giorni saltati.'},l:function(t){return t+' settimane senza saltare'}},
- {k:'mp',i:'🗓️',n:'Mese perfetto',t:[1,3,6],o:function(t){return t==1?'Un mese intero senza giorni saltati (almeno 4 allenamenti).':t+' mesi interi senza giorni saltati.'},l:function(t){return t==1?'1 mese perfetto':t+' mesi perfetti'}},
- {k:'rc',i:'↺',n:'Recupero fatto',t:[1],o:function(){return 'Recupera un allenamento saltato.'}},
- {k:'rt',i:'🔙',n:'Ritorno',t:[21],o:function(){return 'Torna ad allenarti dopo almeno 3 settimane di pausa.'}},
- {k:'r',i:'🏆',n:'Record',t:[1,10,50],o:function(t){return t==1?'Batti un tuo record in un esercizio.':'Batti '+t+' tuoi record.'},l:function(t){return t==1?'Primo record':t+' record'}},
- {k:'mr',i:'⚡',n:'Tris di record',t:[3],o:function(){return 'Batti 3 record nello stesso allenamento.'}},
- {k:'cl',i:'🔩',n:'Club dei chili',t:[60,100,140],o:function(t){return 'Solleva '+t+' kg in squat, panca o stacco.'},l:function(t){return 'Club dei '+t}},
- {k:'pc',i:'⚖️',n:'Peso corporeo',t:[1,1.5,2],o:function(t){return 'Solleva '+fmt(t)+' volte il tuo peso in squat o stacco.'},l:function(t){return fmt(t)+'× il tuo peso'},f:function(v){return fmt(Math.floor(v*10)/10)+'×'},bw:1},
- {k:'pk',i:'📈',n:'Chili in più',t:[10,25,50],o:function(t){return 'In un esercizio, solleva '+t+' kg in più della prima volta.'},l:function(t){return '+'+t+' kg'},f:function(v){return '+'+fmt(v)+' kg'}},
- {k:'s',i:'💪',n:'Serie',t:[100,1000,5000],o:function(t){return 'Completa '+eK(t)+' serie.'},l:function(t){return eK(t)+' serie'}},
- {k:'ms',i:'🏃',n:'Maratona di serie',t:[30],o:function(){return 'Fai 30 serie in un solo allenamento.'}},
- {k:'cc',i:'🧍',n:'Corpo completo',t:[10],o:function(){return 'In una settimana allena almeno 10 gruppi muscolari.'}},
- {k:'m1',i:'🤸',n:'Primo stretching',t:[1],o:function(){return 'Spunta la prima mobilità.'}},
- {k:'m',i:'🧘',n:'Mobilità costante',t:[7,30,100],o:function(t){return 'Fai mobilità in '+t+' giorni.'},l:function(t){return t+' giorni di mobilità'}},
- {k:'mx',i:'🌿',n:'Mobilità nel riposo',t:[1],o:function(){return 'Fai mobilità in un giorno senza allenamento.'}},
- {k:'ex',i:'🧭',n:'Curioso',t:[10,25,50],o:function(t){return 'Prova '+t+' esercizi diversi.'},l:function(t){return t+' esercizi diversi'}},
- {k:'va',i:'🔀',n:'Varianti',t:[5],o:function(){return 'Usa 5 varianti diverse degli esercizi.'}},
- {k:'sc',i:'📝',n:'La tua scheda',t:[1],o:function(){return 'Crea una scheda tua partendo dal programma vuoto.'}}];
-var MEDL=['Bronzo','Argento','Oro'];
+ {k:'w1',c:'a',i:'🏁',n:'Primo passo',t:[1],o:function(){return 'Salva il primo allenamento.'}},
+ {k:'w',c:'a',i:'🏋️',n:'Allenamenti',t:[10,50,100],o:function(t){return 'Salva '+t+' allenamenti.'},l:function(t){return t+' allenamenti'}},
+ {k:'k',c:'c',i:'📅',n:'Settimana piena',t:[3,4,5],o:function(t){return 'Fai '+t+' allenamenti nella stessa settimana (da lunedì a domenica).'},l:function(t){return t+' in una settimana'}},
+ {k:'c',c:'c',i:'🔥',n:'Settimane di fila',t:[4,12,52],o:function(t){return 'Allenati almeno una volta a settimana per '+t+' settimane di fila.'},l:function(t){return t+' settimane di fila'}},
+ {k:'fe',c:'c',i:'🎯',n:'Fedele alla scheda',t:[4,8,12],o:function(t){return t+' settimane di fila con tutti gli allenamenti della scheda, senza giorni saltati.'},l:function(t){return t+' settimane senza saltare'}},
+ {k:'mp',c:'c',i:'🗓️',n:'Mese perfetto',t:[1,3,6],o:function(t){return t==1?'Un mese intero senza giorni saltati (almeno 4 allenamenti).':t+' mesi interi senza giorni saltati.'},l:function(t){return t==1?'1 mese perfetto':t+' mesi perfetti'}},
+ {k:'rc',c:'c',i:'↺',n:'Recupero fatto',t:[1],o:function(){return 'Recupera un allenamento saltato.'}},
+ {k:'rt',c:'c',i:'🔙',n:'Ritorno',t:[21],o:function(){return 'Torna ad allenarti dopo almeno 3 settimane di pausa.'}},
+ {k:'r',c:'f',i:'🏆',n:'Record',t:[1,10,50],o:function(t){return t==1?'Batti un tuo record in un esercizio.':'Batti '+t+' tuoi record.'},l:function(t){return t==1?'Primo record':t+' record'}},
+ {k:'mr',c:'f',i:'⚡',n:'Tris di record',t:[3],o:function(){return 'Batti 3 record nello stesso allenamento.'}},
+ {k:'cl',c:'f',i:'🔩',n:'Club dei chili',t:[60,100,140],o:function(t){return 'Solleva '+t+' kg in squat, panca o stacco.'},l:function(t){return 'Club dei '+t}},
+ {k:'pc',c:'f',i:'⚖️',n:'Peso corporeo',t:[1,1.5,2],o:function(t){return 'Solleva '+fmt(t)+' volte il tuo peso in squat o stacco.'},l:function(t){return fmt(t)+'× il tuo peso'},f:function(v){return fmt(Math.floor(v*10)/10)+'×'},bw:1},
+ {k:'pk',c:'f',i:'📈',n:'Chili in più',t:[10,25,50],o:function(t){return 'In un esercizio, solleva '+t+' kg in più della prima volta.'},l:function(t){return '+'+t+' kg'},f:function(v){return '+'+fmt(v)+' kg'}},
+ {k:'s',c:'a',i:'💪',n:'Serie',t:[100,1000,5000],o:function(t){return 'Completa '+eK(t)+' serie.'},l:function(t){return eK(t)+' serie'}},
+ {k:'ms',c:'a',i:'🏃',n:'Maratona di serie',t:[30],o:function(){return 'Fai 30 serie in un solo allenamento.'}},
+ {k:'cc',c:'a',i:'🧍',n:'Corpo completo',t:[10],o:function(){return 'In una settimana allena almeno 10 gruppi muscolari.'}},
+ {k:'m1',c:'m',i:'🤸',n:'Primo stretching',t:[1],o:function(){return 'Spunta la prima mobilità.'}},
+ {k:'m',c:'m',i:'🧘',n:'Mobilità costante',t:[7,30,100],o:function(t){return 'Fai mobilità in '+t+' giorni.'},l:function(t){return t+' giorni di mobilità'}},
+ {k:'mx',c:'m',i:'🌿',n:'Mobilità nel riposo',t:[1],o:function(){return 'Fai mobilità in un giorno senza allenamento.'}},
+ {k:'ex',c:'e',i:'🧭',n:'Curioso',t:[10,25,50],o:function(t){return 'Prova '+t+' esercizi diversi.'},l:function(t){return t+' esercizi diversi'}},
+ {k:'va',c:'e',i:'🔀',n:'Varianti',t:[5],o:function(){return 'Usa 5 varianti diverse degli esercizi.'}},
+ {k:'sc',c:'e',i:'📝',n:'La tua scheda',t:[1],o:function(){return 'Crea una scheda tua partendo dal programma vuoto.'}}];
+var MEDL=['Bronzo','Argento','Oro'],MEDC=[['a','Allenamento'],['c','Costanza'],['f','Forza'],['m','Mobilità'],['e','Esplorazione']];
 function eK(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
 function medKg(x){var n=parseFloat(String(x==null?'':x).replace(',','.'));return isFinite(n)?n:0}
 function medBW(){try{return medKg(localStorage.getItem('nu_pesocorp_v1'))}catch(e){return 0}}
@@ -2963,13 +2964,14 @@ function medProg(md,j,M){var t=md.t[j],x=Math.min(M.v[md.k],t);return md.f?md.f(
 function medHof(){var M=medScan(),n=Object.keys(M.got).length,tot=MEDS.reduce(function(a,md){return a+md.t.length},0),nx=medNext(M),bw=medBW();
  var h='<p class="tg hofi">'+n+' su '+tot+' medaglie. Si sbloccano da sole con quello che salvi.</p>';
  if(nx)h+='<div class="hofn"><span class="tg">Prossima medaglia</span><b><i aria-hidden="true">'+nx.md.i+'</i>'+esc(medName(nx.md,nx.j))+'</b><small>'+esc(nx.md.o(nx.md.t[nx.j]))+'</small><span class="hofbar" aria-hidden="true"><b style="width:'+Math.round(nx.p*100)+'%"></b></span><small class="hofs">'+medProg(nx.md,nx.j,M)+'</small></div>';
- h+='<ul class="hof">'+MEDS.map(function(md){var gj=-1;md.t.forEach(function(t,j){if(M.got[md.k+':'+j])gj=j});var nj=gj+1<md.t.length?gj+1:-1,g=gj>=0?M.got[md.k+':'+gj]:null;
+ h+=MEDC.map(function(cg){var L=MEDS.filter(function(md){return md.c==cg[0]}),gn=0,tn=0;L.forEach(function(md){md.t.forEach(function(t,j){tn++;if(M.got[md.k+':'+j])gn++})});
+  return '<h3 class="hofc">'+cg[1]+' <span class="tg">'+gn+' su '+tn+'</span></h3><ul class="hof">'+L.map(function(md){var gj=-1;md.t.forEach(function(t,j){if(M.got[md.k+':'+j])gj=j});var nj=gj+1<md.t.length?gj+1:-1,g=gj>=0?M.got[md.k+':'+gj]:null;
   var st=nj>=0?(md.bw&&!bw?'Scrivi qui sotto il tuo peso per sbloccarla.':md.o(md.t[nj])):md.t.length>1?'Tutti i livelli sbloccati.':md.o(md.t[0]);
   return '<li class="'+(gj>=0?'on':'off')+'"><span class="hofm" aria-hidden="true">'+md.i+'</span><span class="hofx"><b>'+esc(md.n)+'</b><small>'+esc(st)+'</small>'
    +(md.t.length>1?'<span class="hoft">'+md.t.map(function(t,j){var x=M.got[md.k+':'+j];return '<span class="hl'+j+(x?' on':'')+'" title="'+esc(medName(md,j))+(x&&x.date?', '+esc(dNice(x.date)):'')+'">'+MEDL[j]+'</span>'}).join('')+'</span>':'')
    +'<small class="hofs">'+(g?'Sbloccata'+(g.date?' '+esc(dNice(g.date)):'')+(nj>=0?' · prossimo livello: '+medProg(md,nj,M):''):(md.bw&&!bw?'':medProg(md,0,M)))+'</small>'
    +(md.bw?'<span class="hofw"><label>Il tuo peso<input type="text" inputmode="decimal" id="hofBw" value="'+(bw?fmt(bw):'')+'" placeholder="kg" aria-label="Il tuo peso corporeo in kg"></label><button class="btns" type="button" data-hofbw="1">Salva</button></span>':'')
-   +'</span></li>'}).join('')+'</ul>';
+   +'</span></li>'}).join('')+'</ul>'}).join('');
  cfmOpen('Hall of Fame',h,null)}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-hof],[data-hofbw]');if(!b)return;
  if(b.hasAttribute('data-hofbw')){var w=medKg(($('hofBw')||{}).value);try{if(w>=30&&w<=300)localStorage.setItem('nu_pesocorp_v1',String(w));else localStorage.removeItem('nu_pesocorp_v1')}catch(e){}renderE()}
