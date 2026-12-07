@@ -552,6 +552,42 @@ REV_P2 = {
 for _k, _v in REV_P2.items():
     REV.setdefault(_k, {}).update(_v)
 
+# ---------------------------------------------------------------- secondo studio, priorità P3
+# Correzioni da EMG, biomeccanica o anatomia (§8 del report): tutte di grado debole. Applicate le righe
+# «da correggere» e tre «incerte» che sono solo pulizia dei dati (#97, #227, #228). Restano fuori le incerte che
+# cambiano il muscolo principale (#5, #6, #58, #98, #190, #223, #224, #229), i co-principali «facoltativi»
+# (solo EMG, senza crescita) e i nomi.
+N_P3_STAB = "{} stabilizza soltanto, non produce il movimento: non conta come secondario."
+N_P3_SQ = "Il soleo non ha prove di crescita né di lavoro rilevante nello squat."
+N_P3_ADD = "Adduttori senza un capo prevalente: alla macchina, ai cavi e con l'elastico gli studi non separano i singoli adduttori."
+REV_P3 = {
+    28: dict(sec=["brachiale", "brachioradiale"], nota="La presa EZ semi-prona sposta un po' di lavoro verso il brachioradiale. " + N_P3_STAB.format("Il deltoide anteriore")),
+    56: dict(sec=["trasverso", "retto_addome"], nota=N_P3_STAB.format("Il medio gluteo")),
+    79: dict(sec=[], nota=N_P3_ADD + " " + N_P3_STAB.format("Il grande gluteo")),
+    80: dict(p="adduttori", nota="Tutti gli adduttori lavorano, compreso il grande adduttore: un modello guidato dall'EMG mette il Copenhagen a leva lunga ai massimi per tutto il gruppo."),
+    96: dict(sec=["delt_ant"], nota="Nessuno studio misura una porzione del petto in questo esercizio."),
+    98: dict(p="petto_medio", sec=["tricipiti", "delt_ant", "dentato_ant"], nota="Con le mani rialzate la spinta è simile alla panca piana: nessuno studio misura una porzione bassa. Il dentato anteriore è molto attivo nel push-up inclinato (EMG)."),
+    125: dict(sec=["trap_sup", "delt_ant"], nota="Con presa larga lavorano di più deltoide laterale e trapezio alto, meno il bicipite, che non conta come secondario."),
+    127: dict(sec=["delt_lat", "tricipiti", "trap_sup"], nota="Come gli altri lenti sopra la testa: il trapezio alto ruota la scapola verso l'alto."),
+    136: dict(sec=["trap_sup", "delt_ant"], nota="Con presa larga lavorano di più deltoide laterale e trapezio alto, meno il bicipite, che non conta come secondario."),
+    137: dict(sec=["trap_inf", "delt_post", "dentato_ant"]),
+    162: dict(sec=["petto", "delt_ant"], nota=N_TRI_WHOLE + " Petto tra i secondari senza porzione: nessuno studio misura il fascio basso nel dip."),
+    173: dict(sec=["obliqui", "ileopsoas", "retto_femorale"]),
+    180: dict(sec=["gluteo_medio", "quadrato_lombi", "trasverso"], nota="Il medio gluteo tiene il bacino sollevato di lato ed è il primo secondario. " + N_P3_STAB.format("Il retto dell'addome")),
+    182: dict(sec=["obliqui", "trasverso", "ileopsoas"], nota="L'ileopsoas tiene le gambe sollevate mentre l'addome blocca il bacino."),
+    190: dict(sec=["gluteo_grande", "grande_adduttore"]),
+    191: dict(sec=["gluteo_grande", "grande_adduttore", "erettori"]),
+    192: dict(sec=["gluteo_grande", "grande_adduttore", "erettori"]),
+    200: dict(sec=["gluteo_grande", "grande_adduttore"]),
+    226: dict(p="adduttori", sec=[], nota=N_P3_ADD),
+    227: dict(p="adduttori", sec=[], nota=N_P3_ADD),
+    236: dict(p="gastrocnemio", sec=[], nota="Saltelli sulle punte a ginocchia quasi tese: lavora soprattutto il gastrocnemio. Quadricipiti e glutei lavorano poco."),
+}
+for _k in (190, 191, 192, 200):
+    REV_P3[_k]["nota"] = (REV.get(_k, {}).get("nota") or M_[_k][3] or "") + " " + N_P3_SQ
+for _k, _v in REV_P3.items():
+    REV.setdefault(_k, {}).update(_v)
+
 
 # righe con etichetta senza capo e codice di un capo che ha la sua etichetta: l'etichetta segue il codice
 ETICHETTA_CAPO = {v: k for k, v in VECCHIO.items() if v[1]}

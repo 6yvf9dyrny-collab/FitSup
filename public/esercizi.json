@@ -629,16 +629,14 @@
    "descrizione": "Gomiti fermi lungo i fianchi.",
    "rec": 90,
    "sec": [
-    "Avambracci",
-    "Deltoidi anteriori"
+    "Avambracci"
    ],
    "cap": [
     "bicipiti",
     [],
     [
      "brachiale",
-     "brachioradiale",
-     "delt_ant"
+     "brachioradiale"
     ]
    ]
   },
@@ -1156,16 +1154,12 @@
    "descrizione": "Anti-rotazione: resisti alla trazione del cavo.",
    "rec": 60,
    "uni": 1,
-   "sec": [
-    "Glutei"
-   ],
    "cap": [
     "obliqui",
     [],
     [
      "trasverso",
-     "retto_addome",
-     "gluteo_medio"
+     "retto_addome"
     ]
    ]
   },
@@ -1628,15 +1622,10 @@
    "serie": "3x12",
    "descrizione": "Chiudi lentamente e controlla l’apertura.",
    "rec": 90,
-   "sec": [
-    "Glutei"
-   ],
    "cap": [
     "adduttori",
     [],
-    [
-     "gluteo_grande"
-    ]
+    []
    ]
   },
   {
@@ -1652,7 +1641,7 @@
     "Glutei"
    ],
    "cap": [
-    "adduttore_lungo",
+    "adduttori",
     [],
     [
      "obliqui",
@@ -1957,7 +1946,6 @@
     "petto_medio",
     [],
     [
-     "petto_alto",
      "delt_ant"
     ]
    ]
@@ -1986,21 +1974,24 @@
   },
   {
    "nome": "Push-up inclinati",
-   "muscolo": "Petto basso",
+   "muscolo": "Petto",
    "attrezzo": "Corpo libero",
    "serie": "3xMAX",
    "descrizione": "Mani su una panca: più facile, utile per iniziare.",
    "rec": 90,
+   "prima": "Petto basso",
    "sec": [
     "Tricipiti",
-    "Deltoidi anteriori"
+    "Deltoidi anteriori",
+    "Dentato"
    ],
    "cap": [
-    "petto_basso",
+    "petto_medio",
     [],
     [
      "tricipiti",
-     "delt_ant"
+     "delt_ant",
+     "dentato_ant"
     ]
    ]
   },
@@ -2605,16 +2596,14 @@
    "prima": "Trapezio",
    "sec": [
     "Trapezio",
-    "Deltoidi anteriori",
-    "Bicipiti"
+    "Deltoidi anteriori"
    ],
    "cap": [
     "delt_lat",
     [],
     [
      "trap_sup",
-     "delt_ant",
-     "bicipiti"
+     "delt_ant"
     ]
    ]
   },
@@ -2649,14 +2638,16 @@
    "rec": 120,
    "sec": [
     "Deltoidi laterali",
-    "Tricipiti"
+    "Tricipiti",
+    "Trapezio"
    ],
    "cap": [
     "delt_ant",
     [],
     [
      "delt_lat",
-     "tricipiti"
+     "tricipiti",
+     "trap_sup"
     ]
    ]
   },
@@ -2849,16 +2840,14 @@
    "rec": 90,
    "sec": [
     "Trapezio",
-    "Deltoidi anteriori",
-    "Bicipiti"
+    "Deltoidi anteriori"
    ],
    "cap": [
     "delt_lat",
     [],
     [
      "trap_sup",
-     "delt_ant",
-     "bicipiti"
+     "delt_ant"
     ]
    ]
   },
@@ -2871,14 +2860,16 @@
    "rec": 90,
    "sec": [
     "Trapezio",
-    "Deltoidi posteriori"
+    "Deltoidi posteriori",
+    "Dentato"
    ],
    "cap": [
     "delt_lat",
     [],
     [
      "trap_inf",
-     "delt_post"
+     "delt_post",
+     "dentato_ant"
     ]
    ]
   },
@@ -3347,7 +3338,7 @@
     "tricipiti",
     [],
     [
-     "petto_basso",
+     "petto",
      "delt_ant"
     ]
    ]
@@ -3540,12 +3531,16 @@
    "serie": "3x12",
    "descrizione": "Porta le ginocchia al petto staccando il bacino.",
    "rec": 60,
+   "sec": [
+    "Quadricipiti"
+   ],
    "cap": [
     "retto_addome",
     [],
     [
      "obliqui",
-     "ileopsoas"
+     "ileopsoas",
+     "retto_femorale"
     ]
    ]
   },
@@ -3673,17 +3668,16 @@
    "rec": 60,
    "uni": 1,
    "sec": [
-    "Lombari",
-    "Glutei"
+    "Glutei",
+    "Lombari"
    ],
    "cap": [
     "obliqui",
     [],
     [
-     "quadrato_lombi",
-     "trasverso",
      "gluteo_medio",
-     "retto_addome"
+     "quadrato_lombi",
+     "trasverso"
     ]
    ]
   },
@@ -3716,7 +3710,8 @@
     [],
     [
      "obliqui",
-     "trasverso"
+     "trasverso",
+     "ileopsoas"
     ]
    ]
   },
@@ -3871,16 +3866,14 @@
    "rec": 180,
    "sec": [
     "Glutei",
-    "Adduttori",
-    "Polpacci"
+    "Adduttori"
    ],
    "cap": [
     "vasti",
     [],
     [
      "gluteo_grande",
-     "grande_adduttore",
-     "soleo"
+     "grande_adduttore"
     ]
    ]
   },
@@ -3894,7 +3887,6 @@
    "sec": [
     "Glutei",
     "Adduttori",
-    "Polpacci",
     "Lombari"
    ],
    "cap": [
@@ -3903,7 +3895,6 @@
     [
      "gluteo_grande",
      "grande_adduttore",
-     "soleo",
      "erettori"
     ]
    ]
@@ -3918,7 +3909,6 @@
    "sec": [
     "Glutei",
     "Adduttori",
-    "Polpacci",
     "Lombari"
    ],
    "cap": [
@@ -3927,7 +3917,6 @@
     [
      "gluteo_grande",
      "grande_adduttore",
-     "soleo",
      "erettori"
     ]
    ]
@@ -4085,16 +4074,14 @@
    "rec": 90,
    "sec": [
     "Glutei",
-    "Adduttori",
-    "Polpacci"
+    "Adduttori"
    ],
    "cap": [
     "vasti",
     [],
     [
      "gluteo_grande",
-     "grande_adduttore",
-     "soleo"
+     "grande_adduttore"
     ]
    ]
   },
@@ -4597,11 +4584,9 @@
    "rec": 90,
    "uni": 1,
    "cap": [
-    "adduttore_lungo",
+    "adduttori",
     [],
-    [
-     "grande_adduttore"
-    ]
+    []
    ]
   },
   {
@@ -4613,11 +4598,9 @@
    "rec": 90,
    "uni": 1,
    "cap": [
-    "adduttore_lungo",
+    "adduttori",
     [],
-    [
-     "grande_adduttore"
-    ]
+    []
    ]
   },
   {
@@ -4755,17 +4738,10 @@
    "serie": "3x30s",
    "descrizione": "Salti piccoli e veloci sulle punte.",
    "rec": 60,
-   "sec": [
-    "Quadricipiti",
-    "Glutei"
-   ],
    "cap": [
-    "polpacci",
+    "gastrocnemio",
     [],
-    [
-     "vasti",
-     "gluteo_grande"
-    ]
+    []
    ]
   },
   {
