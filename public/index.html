@@ -810,7 +810,7 @@ textarea.parin{min-height:84px;resize:vertical}
 .insl b{color:var(--acc-tx)}
 
 /* Progressi · stile E: riquadri arrotondati, il calendario in evidenza */
-#pr{--esurf:color-mix(in srgb,var(--ink) 6%,var(--bg));--esurf2:color-mix(in srgb,var(--ink) 11%,var(--bg))}
+#pr,#pg{--esurf:color-mix(in srgb,var(--ink) 6%,var(--bg));--esurf2:color-mix(in srgb,var(--ink) 11%,var(--bg))}
 #pr .eprd{margin:-6px 0 12px;color:var(--mute);font-size:var(--t-s)}
 #pr .ecard{background:var(--esurf);border-radius:24px;padding:16px;margin:0 0 10px}
 #pr .ehero{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),var(--esurf);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 24%,transparent)}
@@ -843,6 +843,31 @@ textarea.parin{min-height:84px;resize:vertical}
 #pr details.dbx{border:0;background:var(--esurf);border-radius:24px;padding:0 16px 8px}
 #pr .prb1 input{border-radius:22px;background:var(--esurf);border-color:transparent}
 #pr .prbar .seg button{border-radius:22px}
+
+/* Oggi · home prima di iniziare (stile E) */
+#pg .ecard{background:var(--esurf);border-radius:24px;padding:16px;margin:0 0 10px}
+#pg .ehero{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),var(--esurf);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 24%,transparent)}
+#pg .ekick{margin:0;color:var(--acc-tx);font-size:var(--t-s);font-weight:600}
+#pg .ebig{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:24px!important;font-weight:700;letter-spacing:-.01em!important;margin:4px 0 2px!important;line-height:1.2}
+#pg .ehome>.tg{margin:0}
+#pg #presQ:has(+#startB .ehome) .pinfo{display:none}
+#pg .estart{margin:14px 0 0;min-height:52px;border-radius:26px;font-size:var(--t-l);font-weight:700}
+#pg .ehome .stg{margin:8px 0 0;font-size:12px}
+#pg .emini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+#pg .emini>div{background:var(--esurf);border-radius:20px;padding:12px 14px;min-width:0}
+#pg .emini span{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pg .emini b{display:block;font-size:22px;font-weight:650;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+#pg .emini b.esm{font-size:17px;line-height:1.4}
+#pg .emini small.eunit{display:block;font-size:12px;font-weight:500;color:var(--mute);line-height:1.3;margin-top:1px}
+#pg .ehk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+#pg .ehk button{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border:0;border-radius:20px;background:var(--esurf);color:var(--ink);text-align:left;font-weight:600;font-size:var(--t-s);line-height:1.25;cursor:pointer}
+#pg .ehk svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--acc-tx);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+#pgBody.home>:not(#presQ):not(#startB){display:none}
+.spick{display:flex;flex-direction:column;gap:8px;margin:10px 0 0}
+.spk{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border-radius:18px;background:color-mix(in srgb,var(--ink) 6%,var(--bg));cursor:pointer}
+.spk:has(input:checked){box-shadow:inset 0 0 0 2px var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--bg))}
+.spk input{width:22px;height:22px;flex:none;margin:0}.spk b{display:block}.spk .tg{display:block;margin:2px 0 0}
 </style>
 </head>
 <body>
@@ -2500,16 +2525,45 @@ var NEXTMSG='';
 /* allenamento di oggi già salvato: il riquadro dice «completato» e sotto c'è già il giorno successivo */
 function doneToday(){var b=null;Object.keys(SESS).forEach(function(k){var x=SESS[k];if(x.date==today()&&(!b||(x.ts||0)>(b.ts||0)))b=x});return b}
 function curStart(){return START||(AW&&AW.started&&awAny(AW)?{t:AW.started,date:AW.date,auto:1}:null)}
-function renderStart(){var h=$('startB');if(!h)return;if(editId){h.innerHTML='';return}
+/* home di Oggi (prima di iniziare): allenamento di oggi, tre numeri e scorciatoie, nello stile di Progressi */
+function homeHtml(){
+ var td=today(),now=dOf(td),wd=(now.getDay()+6)%7,w0=addD(td,-wd),w1=addD(w0,6),pl=plannedOn(td),s=sessionsOf(cur.plan)[cur.idx],all=Object.keys(SESS).map(function(k){return SESS[k]});
+ var wk=all.filter(function(o){return o.date>=w0&&o.date<=w1}).length,mk=td.slice(0,7),mo=all.filter(function(o){return o.date.slice(0,7)==mk}).length;
+ var last=all.filter(function(o){return o.date<=td}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(b.ts||0)-(a.ts||0)})[0],lt='—';
+ if(last){var gd=Math.round((dOf(td)-dOf(last.date))/864e5);lt=gd==0?'oggi':gd==1?'ieri':gd+' giorni fa'}
+ var kick=pl?'In programma oggi'+(pl.time?' · '+esc(pl.time):''):'Oggi è riposo · puoi allenarti lo stesso',meta='';
+ if(s){var mn=0;try{mn=Math.round(sessMin(s)/5)*5}catch(e){}meta=s.ex.length+' esercizi'+(mn?' · circa '+mn+' min':'')}
+ var ic=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'};
+ return '<section class="ecard ehero ehome"><p class="ekick">'+kick+'</p><h2 class="eh ebig">'+esc(s?s.label:'Allenamento')+'</h2>'+(meta?'<p class="tg">'+meta+'</p>':'')
+  +'<button class="btnp btnw estart" type="button" data-start="1">▶ Inizia allenamento</button><p class="tg stg">Segna data e ora di inizio: finiscono nel registro quando salvi l’allenamento.</p></section>'
+  +'<div class="emini"><div><span>Settimana</span><b>'+wk+'<small class="eunit">'+(wk==1?'allenamento':'allenamenti')+'</small></b></div><div><span>Ultimo</span><b class="esm">'+lt+'</b></div><div><span>'+MESIL[now.getMonth()].replace(/^./,function(c){return c.toUpperCase()})+'</span><b>'+mo+'<small class="eunit">'+(mo==1?'allenamento':'allenamenti')+'</small></b></div></div>'
+  +'<div class="ehk" role="group" aria-label="Scorciatoie">'
+  +'<button type="button" data-home="pm">'+ic('<circle cx="12" cy="4.5" r="2"/><path d="M5 9l7 1 7-1M12 10v5l-3 6M12 15l3 6"/>')+'<span>Mobilità</span></button>'
+  +'<button type="button" data-home="pres">'+ic('<path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16"/><path d="M9 21v-5h6v5M9 8h.01M15 8h.01"/>')+'<span>Sono andato in palestra</span></button>'
+  +'<button type="button" data-home="pr">'+ic('<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>')+'<span>Progressi</span></button>'
+  +'<button type="button" data-home="ps">'+ic('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>')+'<span>Scheda</span></button></div>';
+}
+function renderStart(){var h=$('startB');if(!h)return;var pb=$('pgBody');if(pb)pb.classList.remove('home');if(editId){h.innerHTML='';return}
  var st=curStart(),dn=st?null:doneToday();
  if(dn){h.innerHTML='<div class="runb donb"><span><b>✓ Allenamento completato</b><br><span class="tg">'+esc(dn.label)+(dn.start?' · '+hhmm(dn.start)+'–'+hhmm(dn.end||dn.ts):'')+(NEXTMSG?' · qui sotto il prossimo: <b>'+esc(NEXTMSG)+'</b>':'')+'</span></span><button class="linkb" type="button" data-start="1">Avvia un altro</button></div>';return}
  /* senza scheda non c'è niente da avviare: il tasto principale porta a sceglierne una */
  if(!st&&!PROGS.length){h.innerHTML='<button class="btnp btnw" type="button" data-goscheda="1">Scegli una scheda</button><p class="tg stg">Parti da un modello pronto o crea la tua: poi qui trovi gli esercizi da compilare.</p>';return}
- if(!st){h.innerHTML='<button class="btnp btnw" type="button" data-start="1">▶ Avvia allenamento</button><p class="tg stg">Segna data e ora di inizio: finiscono nel registro quando salvi l’allenamento.</p>';return}
+ if(!st){h.innerHTML=homeHtml();if(pb)pb.classList.add('home');return}
  var old=Date.now()-st.t>4*3600e3;
  h.innerHTML='<div class="runb'+(old?' old':'')+'"><span class="rbi" aria-hidden="true">'+(old?'!':'✓')+'</span><span class="rbt"><b>'+(old?'Allenamento ancora aperto':'Allenamento in corso')+'</b><span class="tg">'+(old?'avviato '+(st.date==today()?'oggi':dL(st.date))+' alle '+hhmm(st.t)+'. Hai finito? Tocca «Salva allenamento» in fondo, altrimenti annullalo.':(st.date==today()?'':dL(st.date)+' · ')+'dalle '+hhmm(st.t)+' · da '+durTxt(Date.now()-st.t))+'</span></span><button class="linkb" type="button" data-stop="1" aria-label="Annulla allenamento">Annulla</button></div>'}
-function onStart(ev){if(ev.target.closest('[data-goscheda]')){if(window.showTab)window.showTab('ps');return}var b=ev.target.closest('[data-start],[data-stop]');if(!b)return;
- if(b.hasAttribute('data-start')){START={t:Date.now(),date:today()};stStore();if(!editId&&cur.date!=START.date){cur.date=START.date;$('gDate').value=cur.date;refreshLast()}renderStart();msg('Allenamento avviato alle '+hhmm(START.t)+'.');return}
+/* «Inizia allenamento»: prima si sceglie quale giorno della scheda fare, poi parte */
+function startPick(){
+ var ss=sessionsOf(cur.plan),pl=plannedOn(today()),h='<p class="tg">Scegli l’allenamento da fare oggi.</p><div class="spick" role="radiogroup" aria-label="Allenamento">';
+ ss.forEach(function(s,i){var mn=0;try{mn=Math.round(sessMin(s)/5)*5}catch(e){}var tdy=pl&&!pl.from&&pl.label==s.label;
+  h+='<label class="spk"><input type="radio" name="spk" value="'+i+'"'+(i==cur.idx?' checked':'')+'><span><b>'+esc(s.label)+'</b><span class="tg">'+s.ex.length+' esercizi'+(mn?' · circa '+mn+' min':'')+(tdy?' · in programma oggi':'')+'</span></span></label>'});
+ h+='</div>';
+ cfmOpen('Quale allenamento inizi?',h,function(){var r=document.querySelector('#cfmBody input[name=spk]:checked'),v=r?+r.value:cur.idx;
+  if(v!=cur.idx){cur.idx=v;if($('gDay'))$('gDay').value=v;dirty=false;buildForm()}
+  var go=document.createElement('button');go.setAttribute('data-start','1');go.setAttribute('data-go','1');$('startB').appendChild(go);go.click();go.remove()});
+ $('cfmOk').textContent='▶ Inizia';
+}
+function onStart(ev){if(ev.target.closest('[data-goscheda]')){if(window.showTab)window.showTab('ps');return}var hm=ev.target.closest('[data-home]');if(hm){var hv=hm.getAttribute('data-home');if(hv=='pres')presForm(presDay());else if(window.showTab)window.showTab(hv);return}var b=ev.target.closest('[data-start],[data-stop]');if(!b)return;
+ if(b.hasAttribute('data-start')){if(!START&&!editId&&!b.hasAttribute('data-go')){startPick();return}START={t:Date.now(),date:today()};stStore();if(!editId&&cur.date!=START.date){cur.date=START.date;$('gDate').value=cur.date;refreshLast()}renderStart();msg('Allenamento avviato alle '+hhmm(START.t)+'.');return}
  if(FORMLIVE)awSave();var cn=AW&&!editId?awCount(AW):{d:0,n:0};
  cfmOpen('Annullare l’allenamento?','<p>'+(cn.d?'Perdi '+(cn.d==1?'la serie fatta':'le '+cn.d+' serie fatte')+' e l’ora di inizio.':'Perdi l’ora di inizio.')+'</p><p class="tg">Subito dopo puoi ancora toccare «Ripristina» per 10 secondi.</p>',stopWorkout);
  $('cfmOk').textContent='Annulla allenamento';$('cfmOk').className='btnp btnbad';$('cfmNo').textContent='Continua'}
@@ -3807,7 +3861,8 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Scheda raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
- {v:'2026-12-q',d:'2026-12-07',it:[
+ {v:'2026-12-r',d:'2026-12-07',it:[
+  ['🏠','Oggi come home','Prima di iniziare, Oggi mostra i tuoi numeri e le scorciatoie; «Inizia allenamento» ti chiede quale giorno della scheda fare.'],
   ['🏅','Medaglie e Hall of Fame','In Progressi, «Ultimo allenamento» mostra la medaglia sbloccata in quell’allenamento: toccala per aprire la Hall of Fame con tutte le medaglie.'],
   ['🗓️','Settimana e durata più chiare','In Progressi «Settimana» conta gli allenamenti da lunedì a domenica; la durata si legge in ore e minuti.']]},
  {v:'2026-12-p',d:'2026-12-06',it:[
