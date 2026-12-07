@@ -141,17 +141,18 @@
   },
   {
    "nome": "Dip alle parallele",
-   "muscolo": "Petto basso",
+   "muscolo": "Petto",
    "attrezzo": "Corpo libero",
    "serie": "3x8",
    "descrizione": "Busto inclinato in avanti per coinvolgere il petto.",
    "rec": 120,
+   "prima": "Petto basso",
    "sec": [
     "Tricipiti",
     "Deltoidi anteriori"
    ],
    "cap": [
-    "petto_basso",
+    "petto",
     [],
     [
      "tricipiti",
@@ -380,7 +381,7 @@
    "muscolo": "Schiena",
    "attrezzo": "Cavi",
    "serie": "3x12",
-   "descrizione": "Braccia quasi tese, isola il dorsale.",
+   "descrizione": "Braccia quasi tese, porta le mani dall’alto fino alle cosce.",
    "rec": 90,
    "sec": [
     "Tricipiti",
@@ -392,7 +393,7 @@
     [
      "grande_rotondo",
      "tri_lungo",
-     "petto_medio"
+     "petto"
     ]
    ]
   },
@@ -499,7 +500,7 @@
    "sec": [
     "Deltoidi anteriori",
     "Trapezio",
-    "Deltoidi posteriori",
+    "Cuffia dei rotatori",
     "Dentato"
    ],
    "cap": [
@@ -524,7 +525,7 @@
    "sec": [
     "Deltoidi anteriori",
     "Trapezio",
-    "Deltoidi posteriori"
+    "Cuffia dei rotatori"
    ],
    "cap": [
     "delt_lat",
@@ -545,7 +546,7 @@
    "rec": 90,
    "sec": [
     "Trapezio",
-    "Deltoidi posteriori"
+    "Cuffia dei rotatori"
    ],
    "cap": [
     "delt_lat",
@@ -565,7 +566,8 @@
    "rec": 90,
    "sec": [
     "Deltoidi laterali",
-    "Trapezio"
+    "Trapezio",
+    "Cuffia dei rotatori"
    ],
    "cap": [
     "delt_post",
@@ -586,7 +588,8 @@
    "descrizione": "Corda all’altezza del viso, gomiti alti.",
    "rec": 90,
    "sec": [
-    "Trapezio"
+    "Trapezio",
+    "Cuffia dei rotatori"
    ],
    "cap": [
     "delt_post",
@@ -660,52 +663,60 @@
   },
   {
    "nome": "Curl su panca inclinata",
-   "muscolo": "Bicipiti (capo lungo)",
+   "muscolo": "Bicipiti",
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Braccia dietro il busto: massimo allungamento.",
    "rec": 90,
+   "prima": "Bicipiti (capo lungo)",
+   "sec": [
+    "Avambracci"
+   ],
    "cap": [
-    "bic_lungo",
+    "bicipiti",
     [],
     [
-     "bic_breve",
-     "brachiale"
+     "brachiale",
+     "brachioradiale"
     ]
    ]
   },
   {
    "nome": "Bayesian curl ai cavi",
-   "muscolo": "Bicipiti (capo lungo)",
+   "muscolo": "Bicipiti",
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Di spalle al cavo, braccio dietro il corpo.",
    "rec": 90,
    "uni": 1,
+   "prima": "Bicipiti (capo lungo)",
+   "sec": [
+    "Avambracci"
+   ],
    "cap": [
-    "bic_lungo",
+    "bicipiti",
     [],
     [
-     "bic_breve",
-     "brachiale"
+     "brachiale",
+     "brachioradiale"
     ]
    ]
   },
   {
    "nome": "Spider curl",
-   "muscolo": "Bicipiti (capo breve)",
+   "muscolo": "Bicipiti",
    "attrezzo": "Manubri",
    "serie": "3x8",
    "descrizione": "Petto sulla panca inclinata, braccia davanti al busto.",
    "rec": 90,
+   "prima": "Bicipiti (capo breve)",
    "sec": [
     "Avambracci"
    ],
    "cap": [
-    "bic_breve",
+    "bicipiti",
     [],
     [
-     "bic_lungo",
      "brachiale",
      "brachioradiale"
     ]
@@ -713,19 +724,19 @@
   },
   {
    "nome": "Curl alla Scott",
-   "muscolo": "Bicipiti (capo breve)",
+   "muscolo": "Bicipiti",
    "attrezzo": "Bilanciere",
    "serie": "3x8",
    "descrizione": "Gomiti poggiati, non estendere del tutto in basso.",
    "rec": 90,
+   "prima": "Bicipiti (capo breve)",
    "sec": [
     "Avambracci"
    ],
    "cap": [
-    "bic_breve",
+    "bicipiti",
     [],
     [
-     "bic_lungo",
      "brachiale",
      "brachioradiale"
     ]
@@ -852,11 +863,12 @@
   },
   {
    "nome": "French press manubrio",
-   "muscolo": "Tricipiti",
+   "muscolo": "Tricipiti (capo lungo)",
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Da seduto, gomiti stretti.",
    "rec": 90,
+   "prima": "Tricipiti",
    "cap": [
     "tri_lungo",
     [],
@@ -881,7 +893,7 @@
     "tricipiti",
     [],
     [
-     "petto_basso",
+     "petto",
      "delt_ant"
     ]
    ]
@@ -1068,7 +1080,6 @@
      "ileopsoas"
     ],
     [
-     "ileopsoas",
      "retto_femorale",
      "obliqui"
     ]
@@ -1455,7 +1466,7 @@
    "muscolo": "Femorali",
    "attrezzo": "Manubri",
    "serie": "3x8",
-   "descrizione": "Gambe quasi tese, più femorali.",
+   "descrizione": "Gambe quasi tese: più glutei e meno semitendinoso del rumeno.",
    "rec": 120,
    "sec": [
     "Glutei",
@@ -1532,21 +1543,22 @@
   },
   {
    "nome": "Affondi indietro",
-   "muscolo": "Glutei",
+   "muscolo": "Quadricipiti",
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Busto leggermente in avanti.",
    "rec": 120,
    "uni": 1,
+   "prima": "Glutei",
    "sec": [
-    "Quadricipiti",
+    "Glutei",
     "Adduttori"
    ],
    "cap": [
-    "gluteo_grande",
+    "vasti",
     [],
     [
-     "vasti",
+     "gluteo_grande",
      "grande_adduttore",
      "gluteo_medio"
     ]
@@ -1592,21 +1604,22 @@
   },
   {
    "nome": "Step-up",
-   "muscolo": "Glutei",
+   "muscolo": "Quadricipiti",
    "attrezzo": "Manubri",
    "serie": "3x10",
    "descrizione": "Panca alta, spingi con il tallone.",
    "rec": 120,
    "uni": 1,
+   "prima": "Glutei",
    "sec": [
-    "Quadricipiti",
+    "Glutei",
     "Adduttori"
    ],
    "cap": [
-    "gluteo_grande",
+    "vasti",
     [],
     [
-     "vasti",
+     "gluteo_grande",
      "gluteo_medio",
      "grande_adduttore"
     ]
@@ -1720,11 +1733,12 @@
   },
   {
    "nome": "Tibialis raise",
-   "muscolo": "Altro",
+   "muscolo": "Tibiali",
    "attrezzo": "Corpo libero",
    "serie": "3x15",
    "descrizione": "Per i tibiali, utile anche per le caviglie.",
    "rec": 60,
+   "prima": "Altro",
    "cap": [
     "tibiale_ant",
     [],
@@ -2041,8 +2055,8 @@
    "descrizione": "Sdraiato sulla panca, porta il manubrio dietro la testa e torna.",
    "rec": 90,
    "sec": [
-    "Schiena",
     "Tricipiti",
+    "Schiena",
     "Dentato"
    ],
    "cap": [
@@ -2051,7 +2065,6 @@
      "gran_dorsale"
     ],
     [
-     "gran_dorsale",
      "tri_lungo",
      "grande_rotondo",
      "dentato_ant"
@@ -2773,7 +2786,7 @@
    "sec": [
     "Deltoidi anteriori",
     "Trapezio",
-    "Deltoidi posteriori"
+    "Cuffia dei rotatori"
    ],
    "cap": [
     "delt_lat",
@@ -2794,7 +2807,7 @@
    "rec": 90,
    "uni": 1,
    "sec": [
-    "Deltoidi posteriori",
+    "Cuffia dei rotatori",
     "Trapezio"
    ],
    "cap": [
@@ -2816,7 +2829,7 @@
    "sec": [
     "Deltoidi anteriori",
     "Trapezio",
-    "Deltoidi posteriori"
+    "Cuffia dei rotatori"
    ],
    "cap": [
     "delt_lat",
@@ -2878,7 +2891,8 @@
    "descrizione": "Cavi incrociati all’altezza delle spalle, apri le braccia.",
    "rec": 90,
    "sec": [
-    "Trapezio"
+    "Trapezio",
+    "Cuffia dei rotatori"
    ],
    "cap": [
     "delt_post",
@@ -2898,7 +2912,8 @@
    "descrizione": "Petto sulla panca, apri le braccia verso l’esterno.",
    "rec": 90,
    "sec": [
-    "Trapezio"
+    "Trapezio",
+    "Cuffia dei rotatori"
    ],
    "cap": [
     "delt_post",
@@ -2918,7 +2933,8 @@
    "descrizione": "Corda al viso, gomiti alti e larghi.",
    "rec": 90,
    "sec": [
-    "Trapezio"
+    "Trapezio",
+    "Cuffia dei rotatori"
    ],
    "cap": [
     "delt_post",
@@ -2939,7 +2955,8 @@
    "descrizione": "Elastico all’altezza del viso, tira verso la fronte.",
    "rec": 90,
    "sec": [
-    "Trapezio"
+    "Trapezio",
+    "Cuffia dei rotatori"
    ],
    "cap": [
     "delt_post",
@@ -2954,12 +2971,16 @@
   },
   {
    "nome": "Extrarotazione ai cavi",
-   "muscolo": "Deltoidi posteriori",
+   "muscolo": "Cuffia dei rotatori",
    "attrezzo": "Cavi",
    "serie": "3x15",
    "descrizione": "Gomito al fianco a 90°, ruota l’avambraccio all’esterno.",
    "rec": 60,
    "uni": 1,
+   "prima": "Deltoidi posteriori",
+   "sec": [
+    "Deltoidi posteriori"
+   ],
    "cap": [
     "cuffia",
     [],
@@ -3085,36 +3106,40 @@
   },
   {
    "nome": "Drag curl",
-   "muscolo": "Bicipiti (capo lungo)",
+   "muscolo": "Bicipiti",
    "attrezzo": "Bilanciere",
    "serie": "3x10",
    "descrizione": "Il bilanciere sale strisciando sul busto, gomiti indietro.",
    "rec": 90,
+   "prima": "Bicipiti (capo lungo)",
+   "sec": [
+    "Avambracci"
+   ],
    "cap": [
-    "bic_lungo",
+    "bicipiti",
     [],
     [
-     "bic_breve",
-     "brachiale"
+     "brachiale",
+     "brachioradiale"
     ]
    ]
   },
   {
    "nome": "Curl concentrato al cavo",
-   "muscolo": "Bicipiti (capo breve)",
+   "muscolo": "Bicipiti",
    "attrezzo": "Cavi",
    "serie": "3x12",
    "descrizione": "Seduto, gomito sulla coscia, maniglia al cavo basso.",
    "rec": 90,
    "uni": 1,
+   "prima": "Bicipiti (capo breve)",
    "sec": [
     "Avambracci"
    ],
    "cap": [
-    "bic_breve",
+    "bicipiti",
     [],
     [
-     "bic_lungo",
      "brachiale",
      "brachioradiale"
     ]
@@ -3557,7 +3582,6 @@
      "ileopsoas"
     ],
     [
-     "ileopsoas",
      "obliqui",
      "retto_femorale",
      "flessori_polso"
@@ -3581,7 +3605,6 @@
      "ileopsoas"
     ],
     [
-     "ileopsoas",
      "obliqui",
      "gran_dorsale",
      "flessori_polso"
@@ -3601,7 +3624,6 @@
      "ileopsoas"
     ],
     [
-     "ileopsoas",
      "obliqui"
     ]
    ]
@@ -4761,7 +4783,7 @@
    "uni": 1,
    "prima": "Altro",
    "sec": [
-    "Deltoidi posteriori",
+    "Cuffia dei rotatori",
     "Addome",
     "Glutei",
     "Tricipiti",
@@ -5066,7 +5088,7 @@
     "Glutei",
     "Femorali",
     "Lombari",
-    "Deltoidi posteriori"
+    "Cuffia dei rotatori"
    ],
    "cap": [
     "obliqui",
