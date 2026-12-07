@@ -1374,7 +1374,7 @@ function dbResHtml(){
  var p=EDITP?DRAFT:prog(ACT),have={};p.sessions.forEach(function(s){s.ex.forEach(function(e){have[norm(e.name)]=1})});
  var q=nk(DBF.q),out=[];
  DBX.forEach(function(d,i){if(DBF.mu&&grp(d[1])!=DBF.mu)return;if(DBF.eq&&d[2]!=DBF.eq)return;if(q&&nk(d[0]+' '+d[1]+' '+d[2]+' '+d[4]).indexOf(q)<0)return;out.push(i)});
- var ask=WA_NUM?'<div class="req"><span>'+(out.length?'Non trovi quello che cerchi?':'Nessun esercizio trovato'+(DBF.q?' per «'+esc(DBF.q)+'»':'')+'.')+'</span><button class="btns" type="button" data-req="1">Chiedi di aggiungerlo</button></div>':(out.length?'':'<p class="tg">Nessun esercizio trovato.</p>');
+ var ask=REQ_URL?'<div class="req"><span>'+(out.length?'Non trovi quello che cerchi?':'Nessun esercizio trovato'+(DBF.q?' per «'+esc(DBF.q)+'»':'')+'.')+'</span><button class="btns" type="button" data-req="1">Chiedi di aggiungerlo</button></div>':(out.length?'':'<p class="tg">Nessun esercizio trovato.</p>');
  if(!out.length)return ask;
  return ask+out.slice(0,40).map(function(i){var d=DBX[i];return dbItem(d,i,'<button class="btns" type="button" data-dbadd="'+i+'">＋ Aggiungi</button>',have[norm(d[0])])}).join('')+(out.length>40?'<p class="tg">Altri '+(out.length-40)+' risultati: affina la ricerca.</p>':'');
 }
@@ -3543,20 +3543,24 @@ document.addEventListener('focusout',function(){setTimeout(function(){var a=docu
  full=h()})();
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&AUTH&&Date.now()-(SYNC.last||0)>30000)syAll()});
 
-/* ---------- richiesta di un esercizio che non c'è: messaggio WhatsApp già scritto ---------- */
-var WA_NUM='393534913717';/* numero in formato internazionale, solo cifre, per esempio 393331234567 */
+/* ---------- richiesta di un esercizio che non c'è: va nel Google Modulo «Richieste esercizi»,
+   con le risposte in un foglio nella cartella FitSup del Drive (tools/modulo-richieste-esercizi.gs) ---------- */
+var REQ_URL='https://docs.google.com/forms/d/e/1FAIpQLSef8-c0_CkAxdYkid_ePeTKC5nnAPdxZWSiFiv9fpRCav4bnA/formResponse',REQ_E={nome:'605660993',mu:'113277566',desc:'1035644878',disp:'1078409043'};
 function reqOpen(v,err){v=v||{};
  cfmOpen('Chiedi un esercizio',(err?'<p class="warn">'+esc(err)+'</p>':'')
   +'<p class="tg">Descrivilo: viene valutato e aggiunto al database.</p>'
   +'<label class="cfl">Nome dell’esercizio<input id="rqN" value="'+esc(v.n||'')+'" autocomplete="off"></label>'
   +'<label class="cfl">Muscolo principale<select id="rqM"><option value="">Non so</option>'+MUSCOLI.map(function(m){return '<option'+(m==v.m?' selected':'')+'>'+m+'</option>'}).join('')+'</select></label>'
   +'<label class="cfl">Come si esegue<textarea id="rqD" rows="4" placeholder="Posizione di partenza, movimento, attrezzo">'+esc(v.d||'')+'</textarea></label>'
-  +'<p class="tg">Si apre WhatsApp con il messaggio già scritto: controllalo e premi Invia.</p>',
+  +'<p class="tg">Insieme alla richiesta mandiamo solo il tipo di dispositivo, niente del tuo account.</p>',
   function(){var o={n:$('rqN').value.trim(),m:$('rqM').value,d:$('rqD').value.trim()};
    if(!o.n){setTimeout(function(){reqOpen(o,'Scrivi il nome dell’esercizio.')},320);return}
-   var txt='Richiesta esercizio per FitSup\n\nEsercizio: '+o.n+'\nMuscolo: '+(o.m||'non indicato')+'\n\nCome si esegue:\n'+(o.d||'-');
-   window.open('https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(txt),'_blank','noopener')});
- $('cfmOk').textContent='Apri WhatsApp';
+   var dev=(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.fitsup?(/Android/i.test(navigator.userAgent)?'App Android':'App iPhone'):'Sito')+' · '+navigator.userAgent.slice(0,180);
+   var body=['entry.'+REQ_E.nome+'='+encodeURIComponent(o.n),'entry.'+REQ_E.mu+'='+encodeURIComponent(o.m||''),'entry.'+REQ_E.desc+'='+encodeURIComponent(o.d||''),'entry.'+REQ_E.disp+'='+encodeURIComponent(dev)].join('&');
+   fetch(REQ_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
+    .then(function(){setTimeout(function(){cfmOpen('Richiesta inviata','<p>Grazie! Abbiamo ricevuto «'+esc(o.n)+'»: lo valutiamo e, se va bene, lo trovi nel database.</p>',null)},320)})
+    .catch(function(){setTimeout(function(){reqOpen(o,'Invio non riuscito: controlla la connessione e riprova.')},320)})});
+ $('cfmOk').textContent='Invia';
 }
 /* ---------- Impostazioni: esporta, importa, notifiche ---------- */
 var NTKEY='nu_notif_v1',NOTIF={on:false},IMP=null,NTT=0;
@@ -3713,7 +3717,7 @@ function renderSettings(){
   +'<p class="msg" id="impM"></p>'
   +'<h3>Backup della scheda</h3>'+bksHtml()+'<p class="msg" id="bkM2"></p>'
   +'<h3>Backup completo</h3><p class="tg">Un file FitSup (.fitsup) con allenamenti e progressi, schede, mobilità, presenze e archivio dei trimestri. Si apre solo con FitSup: per riprendere tutto, anche su un altro telefono, usa «Ripristina un backup».'+(bkHint()?' '+bkHint():'')+'</p><div class="ptool"><button class="btns" type="button" data-qrbk="1">Salva backup</button><label class="btns filebtn">Ripristina un backup<input type="file" id="bkFileIn"></label></div><p class="msg" id="bkRM"></p>'
-  +(WA_NUM?'<h3>Esercizio mancante</h3><p class="tg">Non trovi un esercizio nel database? Descrivilo: si apre WhatsApp con il messaggio già scritto.</p><div class="ptool"><button class="btns" type="button" data-req="1">Chiedi un esercizio su WhatsApp</button></div>':'')
+  +(REQ_URL?'<h3>Esercizio mancante</h3><p class="tg">Non trovi un esercizio nel database? Descrivilo e mandacelo: lo valutiamo e lo aggiungiamo.</p><div class="ptool"><button class="btns" type="button" data-req="1">Chiedi un esercizio</button></div>':'')
   +'</details>'+'<details class="ogrp" data-og="not"'+(OGRP.not?' open':'')+'><summary><span><b>Promemoria</b><br><span class="tg">avvisi agli orari degli allenamenti</span></span></summary>'
   +(p&&p.sessions.length?'<h3>Giorni e orari'+(PROGS.length>1?' · '+esc(p.name):'')+'</h3><div class="ntd">'+p.sessions.map(function(se,i){return '<div class="ntr"><b>'+esc(se.label)+'</b><select data-ntd="'+i+'" aria-label="Giorno di '+esc(se.label)+'"><option value="-1">—</option>'+[1,2,3,4,5,6,0].map(function(k){return '<option value="'+k+'"'+(se.day==k?' selected':'')+'>'+GIORNI[k]+'</option>'}).join('')+'</select><input type="time" data-ntt="'+i+'" value="'+esc(se.time||'')+'" aria-label="Orario di '+esc(se.label)+'"></div>'}).join('')+'</div>':'')
   +'<label class="swrow"><span><b>Promemoria degli allenamenti</b><br><span class="tg">'+(items.length?'Avviso all’orario di '+items.length+(items.length==1?' allenamento':' allenamenti')+' a settimana. Il permesso per le notifiche si chiede quando lo attivi.':'Scegli sopra giorno e orario di almeno un allenamento.')+'</span></span><input type="checkbox" id="ntOn"'+(NOTIF.on?' checked':'')+(items.length?'':' disabled')+'></label>'
@@ -4026,6 +4030,7 @@ var NKEY='nu_novita_v1',NDAYS=30,NOV=[
  {v:'2026-12-x',d:'2026-12-07',it:[
   ['📋','Scheda con il nuovo stile','Scheda ha i riquadri arrotondati di Oggi e Progressi: in alto la scheda che segui con i tasti, poi sedute, esercizi e durata, e sotto i giorni.'],
   ['🔕','Suggerimenti spenti ovunque','«Disattiva i suggerimenti» (nel menu ⋯ di Scheda o nella mappa) spegne anche gli esercizi consigliati e i minimi di serie: resta solo quello che fai.'],
+  ['📨','Chiedi un esercizio senza WhatsApp','Se un esercizio manca nel database, «Chiedi di aggiungerlo» manda la richiesta direttamente dall’app, senza aprire WhatsApp.'],
   ['📌','Barra sempre visibile in Oggi','Nella home di Oggi la barra in basso non si nasconde più quando tocchi lo schermo.'],
   ['🥇','Livelli delle medaglie più chiari','Bronzo, argento e oro hanno ora un colore metallico e la lettera B, A o O: li vedi in Oggi, in Progressi e nella Hall of Fame.'],
   ['📅','Settimana piena su misura','La medaglia «Settimana piena» segue la tua scheda: la settimana è piena quando fai tutte le sedute previste. La medaglia «Ritorno» non c’è più.'],
