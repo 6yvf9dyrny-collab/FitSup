@@ -350,7 +350,7 @@
  },
  "esercizi": [
   {
-   "nome": "Chest manubri",
+   "nome": "Panca piana manubri",
    "muscolo_attuale": "Petto",
    "gruppo": "petto",
    "sotto_muscolo": "petto_medio",
@@ -386,7 +386,7 @@
    "tipo_evidenza": "emg"
   },
   {
-   "nome": "Chest manubri 45°",
+   "nome": "Panca inclinata manubri",
    "muscolo_attuale": "Petto alto",
    "gruppo": "petto",
    "sotto_muscolo": "petto_alto",
@@ -438,7 +438,7 @@
    "nota": "Dopo 12 settimane di pec deck il petto alto e quello centrale crescono in modo uguale (ecografia): nessuna zona prevale."
   },
   {
-   "nome": "Dip alle parallele",
+   "nome": "Dip alle parallele busto inclinato",
    "muscolo_attuale": "Petto basso",
    "gruppo": "petto",
    "sotto_muscolo": null,
@@ -900,7 +900,7 @@
    "nota": "Braccia sopra la testa: capo lungo allungato. Maeo 2022 (risonanza): crescita del capo lungo circa 1,5 volte maggiore rispetto al pushdown."
   },
   {
-   "nome": "French press manubrio",
+   "nome": "Estensione sopra la testa con manubrio",
    "muscolo_attuale": "Tricipiti",
    "gruppo": "tricipiti",
    "sotto_muscolo": "tri_lungo",
@@ -913,7 +913,7 @@
    "nota": "Braccia sopra la testa: capo lungo allungato. Maeo 2022 (risonanza): crescita del capo lungo circa 1,5 volte maggiore rispetto al pushdown."
   },
   {
-   "nome": "Dip alle parallele (tricipiti)",
+   "nome": "Dip alle parallele busto dritto",
    "muscolo_attuale": "Tricipiti",
    "gruppo": "tricipiti",
    "sotto_muscolo": null,
@@ -926,7 +926,7 @@
    "nota": "Con spalla neutra o estesa il capo lungo è accorciato, ma nessuno studio dimostra che il capo laterale o mediale prevalga: tricipite intero."
   },
   {
-   "nome": "Kickback ai cavi",
+   "nome": "Kickback tricipiti ai cavi",
    "muscolo_attuale": "Tricipiti",
    "gruppo": "tricipiti",
    "sotto_muscolo": null,
@@ -1033,7 +1033,7 @@
    "tipo_evidenza": "emg"
   },
   {
-   "nome": "Leg raises",
+   "nome": "Leg raise a terra",
    "muscolo_attuale": "Addome",
    "gruppo": "addome",
    "sotto_muscolo": "retto_addome",
@@ -1103,7 +1103,7 @@
    "nota": "Il medio gluteo stabilizza soltanto, non produce il movimento: non conta come secondario."
   },
   {
-   "nome": "Hyperext",
+   "nome": "Iperestensioni a 45°",
    "muscolo_attuale": "Lombari",
    "gruppo": "lombari",
    "sotto_muscolo": "erettori",
@@ -1336,7 +1336,7 @@
    "nota": "Il grande gluteo cresce come con lo squat (Plotkin 2023, risonanza). I vasti lavorano ma non crescono, quindi non sono secondari."
   },
   {
-   "nome": "Abductor machine",
+   "nome": "Macchina abduttori",
    "muscolo_attuale": "Glutei",
    "gruppo": "glutei",
    "sotto_muscolo": "gluteo_medio",
@@ -1364,7 +1364,7 @@
    "nota": "Quadricipiti come la riga gemella «Kettlebell goblet lunge», per coerenza: il momento al ginocchio resta alto. Il grande gluteo lavora molto ed è il primo secondario (gli studi citati misurano solo la coscia)."
   },
   {
-   "nome": "Glute bridge",
+   "nome": "Glute bridge a terra",
    "muscolo_attuale": "Glutei",
    "gruppo": "glutei",
    "sotto_muscolo": "gluteo_grande",
@@ -1375,7 +1375,7 @@
    "tipo_evidenza": "emg"
   },
   {
-   "nome": "Cable kickback glutei",
+   "nome": "Kickback glutei ai cavi",
    "muscolo_attuale": "Glutei",
    "gruppo": "glutei",
    "sotto_muscolo": "gluteo_grande",
@@ -1401,7 +1401,7 @@
    "nota": "Quadricipiti come la riga gemella «Step-up frontale alto», per coerenza: il momento al ginocchio resta alto. Il grande gluteo lavora molto ed è il primo secondario (gli studi citati misurano solo la coscia)."
   },
   {
-   "nome": "Adductor machine",
+   "nome": "Macchina adduttori",
    "muscolo_attuale": "Adduttori",
    "gruppo": "adduttori",
    "sotto_muscolo": null,
@@ -1476,7 +1476,7 @@
    "nota": "Ginocchio teso: gastrocnemio allungato e molto più stimolato (Kinoshita 2023, risonanza)."
   },
   {
-   "nome": "Tibialis raise",
+   "nome": "Sollevamento delle punte",
    "muscolo_attuale": "Altro",
    "gruppo": "tibiali",
    "sotto_muscolo": "tibiale_ant",
@@ -2145,7 +2145,7 @@
    "tipo_evidenza": "emg"
   },
   {
-   "nome": "Alzate laterali su panca inclinata",
+   "nome": "Alzata laterale sdraiato su un fianco",
    "muscolo_attuale": "Deltoidi laterali",
    "gruppo": "spalle",
    "sotto_muscolo": "delt_lat",
@@ -2472,7 +2472,7 @@
    "tipo_evidenza": "anatomia/biomeccanica"
   },
   {
-   "nome": "Kickback manubrio",
+   "nome": "Kickback tricipiti manubrio",
    "muscolo_attuale": "Tricipiti",
    "gruppo": "tricipiti",
    "sotto_muscolo": null,
@@ -2683,7 +2683,7 @@
    "nota": "Il movimento è prodotto soprattutto dai flessori dell'anca (ileopsoas, EMG intramuscolare); il retto dell'addome è co-principale e stabilizza il bacino."
   },
   {
-   "nome": "Leg raises alla sedia romana",
+   "nome": "Knee raise alla sedia verticale",
    "muscolo_attuale": "Addome",
    "gruppo": "addome",
    "sotto_muscolo": "retto_addome",
@@ -2790,7 +2790,7 @@
    "tipo_evidenza": "emg"
   },
   {
-   "nome": "Bicicletta",
+   "nome": "Crunch bicicletta",
    "muscolo_attuale": "Addome",
    "gruppo": "addome",
    "sotto_muscolo": "obliqui",
@@ -2843,7 +2843,7 @@
    "tipo_evidenza": "emg"
   },
   {
-   "nome": "Back extension 45° con peso",
+   "nome": "Iperestensioni a 45° con peso",
    "muscolo_attuale": "Lombari",
    "gruppo": "lombari",
    "sotto_muscolo": "erettori",
@@ -2869,7 +2869,7 @@
    "nota": "Lo squat fa crescere i vasti ma quasi non il retto femorale; in profondità crescono anche grande gluteo e adduttori (Kubo 2019, risonanza). I femorali quasi non crescono. Il soleo non ha prove di crescita né di lavoro rilevante nello squat."
   },
   {
-   "nome": "Goblet squat",
+   "nome": "Goblet squat con manubrio",
    "muscolo_attuale": "Quadricipiti",
    "gruppo": "quadricipiti",
    "sotto_muscolo": "vasti",
@@ -2883,7 +2883,7 @@
    "nota": "Lo squat fa crescere i vasti ma quasi non il retto femorale; in profondità crescono anche grande gluteo e adduttori (Kubo 2019, risonanza). I femorali quasi non crescono. Il soleo non ha prove di crescita né di lavoro rilevante nello squat."
   },
   {
-   "nome": "Squat con kettlebell",
+   "nome": "Goblet squat con kettlebell",
    "muscolo_attuale": "Quadricipiti",
    "gruppo": "quadricipiti",
    "sotto_muscolo": "vasti",
@@ -3195,7 +3195,7 @@
    "tipo_evidenza": "emg"
   },
   {
-   "nome": "Glute bridge con bilanciere",
+   "nome": "Glute bridge a terra con bilanciere",
    "muscolo_attuale": "Glutei",
    "gruppo": "glutei",
    "sotto_muscolo": "gluteo_grande",
@@ -3219,7 +3219,7 @@
    "tipo_evidenza": "anatomia/biomeccanica"
   },
   {
-   "nome": "Kickback alla macchina",
+   "nome": "Kickback glutei alla macchina",
    "muscolo_attuale": "Glutei",
    "gruppo": "glutei",
    "sotto_muscolo": "gluteo_grande",
@@ -3306,7 +3306,7 @@
    "tipo_evidenza": "emg"
   },
   {
-   "nome": "Reverse hyper ai cavi",
+   "nome": "Kickback glutei a busto inclinato",
    "muscolo_attuale": "Glutei",
    "gruppo": "glutei",
    "sotto_muscolo": "gluteo_grande",
@@ -3433,7 +3433,7 @@
    "nota": "Come il calf seduto: lavora soprattutto il soleo, ma il soleo non cresce più che col calf in piedi (Kinoshita 2023)."
   },
   {
-   "nome": "Saltelli sul posto",
+   "nome": "Saltelli sulle punte",
    "muscolo_attuale": "Polpacci",
    "gruppo": "polpacci",
    "sotto_muscolo": "gastrocnemio",
@@ -3638,7 +3638,7 @@
  ],
  "cambi": [
   {
-   "nome": "Dip alle parallele",
+   "nome": "Dip alle parallele busto inclinato",
    "tipo": "sotto_muscolo",
    "da": "Petto basso",
    "a": "Petto",
@@ -3686,7 +3686,7 @@
    "motivo": "Lavora molto anche il bicipite (più che nelle trazioni prone), ma il gran dorsale resta il motore principale."
   },
   {
-   "nome": "French press manubrio",
+   "nome": "Estensione sopra la testa con manubrio",
    "tipo": "sotto_muscolo",
    "da": "Tricipiti",
    "a": "Tricipiti › Tricipite capo lungo",
@@ -3726,7 +3726,7 @@
    "motivo": "Come lo squat: con la profondità crescono grande gluteo e grande adduttore (Kubo 2019, risonanza). Il passo largo aggiunge poco."
   },
   {
-   "nome": "Tibialis raise",
+   "nome": "Sollevamento delle punte",
    "tipo": "gruppo",
    "da": "Altro",
    "a": "Tibiali › Tibiale anteriore",
