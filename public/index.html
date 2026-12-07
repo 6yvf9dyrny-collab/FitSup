@@ -862,6 +862,12 @@ textarea.parin{min-height:84px;resize:vertical}
 #pg .ehk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
 #pg .ehk button{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border:0;border-radius:20px;background:var(--esurf);color:var(--ink);text-align:left;font-weight:600;font-size:var(--t-s);line-height:1.25;cursor:pointer}
 #pg .ehk svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--acc-tx);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+#pgBody.home>:not(#presQ):not(#startB){display:none}
+.spick{display:flex;flex-direction:column;gap:8px;margin:10px 0 0}
+.spk{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border-radius:18px;background:color-mix(in srgb,var(--ink) 6%,var(--bg));cursor:pointer}
+.spk:has(input:checked){box-shadow:inset 0 0 0 2px var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--bg))}
+.spk input{width:22px;height:22px;flex:none;margin:0}.spk b{display:block}.spk .tg{display:block;margin:2px 0 0}
 </style>
 </head>
 <body>
@@ -2537,16 +2543,27 @@ function homeHtml(){
   +'<button type="button" data-home="pr">'+ic('<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>')+'<span>Progressi</span></button>'
   +'<button type="button" data-home="ps">'+ic('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>')+'<span>Scheda</span></button></div>';
 }
-function renderStart(){var h=$('startB');if(!h)return;if(editId){h.innerHTML='';return}
+function renderStart(){var h=$('startB');if(!h)return;var pb=$('pgBody');if(pb)pb.classList.remove('home');if(editId){h.innerHTML='';return}
  var st=curStart(),dn=st?null:doneToday();
  if(dn){h.innerHTML='<div class="runb donb"><span><b>✓ Allenamento completato</b><br><span class="tg">'+esc(dn.label)+(dn.start?' · '+hhmm(dn.start)+'–'+hhmm(dn.end||dn.ts):'')+(NEXTMSG?' · qui sotto il prossimo: <b>'+esc(NEXTMSG)+'</b>':'')+'</span></span><button class="linkb" type="button" data-start="1">Avvia un altro</button></div>';return}
  /* senza scheda non c'è niente da avviare: il tasto principale porta a sceglierne una */
  if(!st&&!PROGS.length){h.innerHTML='<button class="btnp btnw" type="button" data-goscheda="1">Scegli una scheda</button><p class="tg stg">Parti da un modello pronto o crea la tua: poi qui trovi gli esercizi da compilare.</p>';return}
- if(!st){h.innerHTML=homeHtml();return}
+ if(!st){h.innerHTML=homeHtml();if(pb)pb.classList.add('home');return}
  var old=Date.now()-st.t>4*3600e3;
  h.innerHTML='<div class="runb'+(old?' old':'')+'"><span class="rbi" aria-hidden="true">'+(old?'!':'✓')+'</span><span class="rbt"><b>'+(old?'Allenamento ancora aperto':'Allenamento in corso')+'</b><span class="tg">'+(old?'avviato '+(st.date==today()?'oggi':dL(st.date))+' alle '+hhmm(st.t)+'. Hai finito? Tocca «Salva allenamento» in fondo, altrimenti annullalo.':(st.date==today()?'':dL(st.date)+' · ')+'dalle '+hhmm(st.t)+' · da '+durTxt(Date.now()-st.t))+'</span></span><button class="linkb" type="button" data-stop="1" aria-label="Annulla allenamento">Annulla</button></div>'}
+/* «Inizia allenamento»: prima si sceglie quale giorno della scheda fare, poi parte */
+function startPick(){
+ var ss=sessionsOf(cur.plan),pl=plannedOn(today()),h='<p class="tg">Scegli l’allenamento da fare oggi.</p><div class="spick" role="radiogroup" aria-label="Allenamento">';
+ ss.forEach(function(s,i){var mn=0;try{mn=Math.round(sessMin(s)/5)*5}catch(e){}var tdy=pl&&!pl.from&&pl.label==s.label;
+  h+='<label class="spk"><input type="radio" name="spk" value="'+i+'"'+(i==cur.idx?' checked':'')+'><span><b>'+esc(s.label)+'</b><span class="tg">'+s.ex.length+' esercizi'+(mn?' · circa '+mn+' min':'')+(tdy?' · in programma oggi':'')+'</span></span></label>'});
+ h+='</div>';
+ cfmOpen('Quale allenamento inizi?',h,function(){var r=document.querySelector('#cfmBody input[name=spk]:checked'),v=r?+r.value:cur.idx;
+  if(v!=cur.idx){cur.idx=v;if($('gDay'))$('gDay').value=v;dirty=false;buildForm()}
+  var go=document.createElement('button');go.setAttribute('data-start','1');go.setAttribute('data-go','1');$('startB').appendChild(go);go.click();go.remove()});
+ $('cfmOk').textContent='▶ Inizia';
+}
 function onStart(ev){if(ev.target.closest('[data-goscheda]')){if(window.showTab)window.showTab('ps');return}var hm=ev.target.closest('[data-home]');if(hm){var hv=hm.getAttribute('data-home');if(hv=='pres')presForm(presDay());else if(window.showTab)window.showTab(hv);return}var b=ev.target.closest('[data-start],[data-stop]');if(!b)return;
- if(b.hasAttribute('data-start')){START={t:Date.now(),date:today()};stStore();if(!editId&&cur.date!=START.date){cur.date=START.date;$('gDate').value=cur.date;refreshLast()}renderStart();msg('Allenamento avviato alle '+hhmm(START.t)+'.');return}
+ if(b.hasAttribute('data-start')){if(!START&&!editId&&!b.hasAttribute('data-go')){startPick();return}START={t:Date.now(),date:today()};stStore();if(!editId&&cur.date!=START.date){cur.date=START.date;$('gDate').value=cur.date;refreshLast()}renderStart();msg('Allenamento avviato alle '+hhmm(START.t)+'.');return}
  if(FORMLIVE)awSave();var cn=AW&&!editId?awCount(AW):{d:0,n:0};
  cfmOpen('Annullare l’allenamento?','<p>'+(cn.d?'Perdi '+(cn.d==1?'la serie fatta':'le '+cn.d+' serie fatte')+' e l’ora di inizio.':'Perdi l’ora di inizio.')+'</p><p class="tg">Subito dopo puoi ancora toccare «Ripristina» per 10 secondi.</p>',stopWorkout);
  $('cfmOk').textContent='Annulla allenamento';$('cfmOk').className='btnp btnbad';$('cfmNo').textContent='Continua'}
@@ -3845,7 +3862,7 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    La campanella in Scheda raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
  {v:'2026-12-r',d:'2026-12-07',it:[
-  ['🏠','Oggi come home','Prima di iniziare, Oggi mostra l’allenamento del giorno, i tuoi numeri e le scorciatoie per mobilità, presenza, progressi e scheda.'],
+  ['🏠','Oggi come home','Prima di iniziare, Oggi mostra i tuoi numeri e le scorciatoie; «Inizia allenamento» ti chiede quale giorno della scheda fare.'],
   ['🏅','Medaglie e Hall of Fame','In Progressi, «Ultimo allenamento» mostra la medaglia sbloccata in quell’allenamento: toccala per aprire la Hall of Fame con tutte le medaglie.'],
   ['🗓️','Settimana e durata più chiare','In Progressi «Settimana» conta gli allenamenti da lunedì a domenica; la durata si legge in ore e minuti.']]},
  {v:'2026-12-p',d:'2026-12-06',it:[
