@@ -1064,7 +1064,7 @@ var MUR=[['Cuffia dei rotatori',/extrarot|intrarot|rotazione (esterna|interna)|e
  ['Deltoidi anteriori',/lento avanti|shoulder press|military|arnold|alzate fron/i],['Addome',/crunch|leg raise|knee raise|dragon|plank|addom|ab wheel|sit-?up/i],['Dentato',/serratus|dentato/i],
  ['Polpacci',/calf|polpacc/i],['Adduttori',/adduct|addutt/i],['Glutei',/abduct|abdutt|hip thrust|glute|gluteo/i],['Femorali',/leg curl|romanian|stacco rum|femoral|nordic/i],
  ['Quadricipiti',/squat|leg extension|leg press|affond|lunge|quadric/i],['Lombari',/hyperext|iperest|back ext|lombar|good morning/i],['Tricipiti',/skull|pushdown|overhead ext|estension[ei] sopra la testa|french|tricip|dip|kickback/i],
- ['Bicipiti',/curl|bicip|chin/i],['Petto',/chest|croci|panca|petto|push-?up|fly|bench|pectoral/i],['Schiena',/lat |lat$|pulldown|rematore|row|trazion|pull-?up|dorsal/i],['Trapezio',/shrug|trapez/i]];
+ ['Bicipiti',/curl|bicip|\bchin/i],['Petto alto',/^(?!.*(row|rematore|alzat|raise|shrug|y-?raise)).*inclin/i],['Petto basso',/^(?!.*(row|rematore|alzat|raise|shrug|crunch|sit-?up)).*declin/i],['Petto',/chest|croci|panca|petto|push-?up|fly|bench|pectoral/i],['Schiena',/lat |lat$|pulldown|rematore|row|trazion|pull-?up|dorsal/i],['Trapezio',/shrug|trapez/i]];
 /* database di esercizi, mobilità e routine pronte: file separato esercizi.json (lo genera tools/db_build.py).
    Si legge all'avvio, prima di disegnare l'app (richiesta sincrona: i dati servono subito, e il service worker
    la serve dalla copia offline). Se non arriva, si usa la copia salvata nel telefono all'ultima lettura riuscita.
@@ -2466,6 +2466,7 @@ function onFormClick(ev){
   avOpen(+b.getAttribute('data-addvar'));return}
  if(b=t.closest('[data-swap]')){swOpen(+b.getAttribute('data-swap'));return}
  if(b=t.closest('[data-swapb]')){swBack(+b.getAttribute('data-swapb'));return}
+ if(b=t.closest('[data-much]')){muChOpen(+b.getAttribute('data-much'));return}
  if(b=t.closest('[data-rmcard]')){var c5=document.querySelector('.exc[data-i="'+b.getAttribute('data-rmcard')+'"]');if(c5)c5.parentNode.removeChild(c5);dirty=true;msg('');return}
  if(b=t.closest('[data-copy]')){var i=+b.getAttribute('data-copy');copyLast(i);dirty=true;msg('Valori dell’ultima volta copiati: tocca ✓ a ogni serie fatta.');return}
  if(t.closest('[data-ordreset]')){awSave();MANORD=false;if(AW){AW.man=0;awStore()}buildForm();msg('Ordine della scheda ripristinato.');return}
@@ -2584,6 +2585,13 @@ function swDo(base,mu){var i=SW&&SW.i,it=ITEMS[i],c=document.querySelector('#gFo
   c.insertAdjacentHTML('afterend',cardHtml(i,true));c.parentNode.removeChild(c)}
  updSum(j);updMu(j);dirty=true;awSoon();msg('«'+base+'» al posto di «'+(ITEMS[j].sub)+'»: serie e progressi vanno su «'+base+'».');
  var nc=document.querySelector('#gForm .exc[data-i="'+j+'"]');if(nc)nc.scrollIntoView({block:'center',behavior:'smooth'})}
+/* muscolo di un esercizio extra o sostitutivo: si corregge qui (anche modificando un allenamento salvato), così il riepilogo e la mappa lo contano */
+function muChOpen(i){var it=ITEMS[i];if(!it)return;var v0=curMu(it),sel=v0;
+ cfmOpen('Muscolo di «'+(it.base+(it.vr?' · '+it.vr:''))+'»','<p class="tg">Il muscolo principale serve per il riepilogo e la mappa dei muscoli. Vale per questo allenamento.</p><label class="avlb">Muscolo principale<select id="muChS" class="avin">'+muOpts(v0).replace('<option value="">Scegli il muscolo…</option>','')+'</select></label>',function(){
+  var x=ITEMS[i];if(!x||!sel||sel==v0)return;var hit=false;
+  if(x.vr)x.vars=(x.vars||[]).map(function(v){if(v.l!=x.vr)return v;hit=true;return {l:v.l,mu:sel}});if(!hit)x.mu=sel;
+  updMu(i);dirty=true;awSoon();msg('«'+x.base+'»: muscolo '+sel+'.')});
+ $('cfmOk').textContent='Salva';var s=$('muChS');if(s)s.addEventListener('change',function(){sel=s.value})}
 function swBack(i){var it=ITEMS[i],c=document.querySelector('#gForm .exc[data-i="'+i+'"]');if(!it||!it.subo||!c)return;
  if(c.querySelector('.slot.done')){msg('Hai già fatto serie su «'+it.base+'»: per tornare a «'+it.subo.base+'» togli prima le spunte ✓.');return}
  var o=it.subo;ITEMS[i]={base:o.base,bk:o.bk,sr:it.sr,vr:o.vr||'',vars:o.vars||[],mu:o.mu,sets:[],ns:c.querySelectorAll('.slot').length||slots(it.sr),dup:!!it.dup};
@@ -2603,13 +2611,20 @@ function xtSug(){var t=$('xtTxt'),box=$('xtSug');if(!t||!box)return;var v=t.valu
  if(!l.length){box.hidden=true;box.innerHTML='';return}
  box.innerHTML=l.map(function(i){var d=DBX[i];return '<button type="button" data-xtp="'+i+'"><b>'+esc(d[0])+'</b><span class="tg">'+esc(d[1])+' · '+esc(d[2])+'</span></button>'}).join('');box.hidden=false}
 function xtGo(){var t=$('xtTxt'),v=t?t.value.trim():'';if(!v){if(t)t.focus();return}
+ var ms=$('xtMu');if(ms&&XT&&XT.mu&&XT.l==v.charAt(0).toUpperCase()+v.slice(1)){if(!ms.value){ms.focus();$('xtMuE').hidden=false;return}return xtAdd(XT.l,'',ms.value)}
  var d=dbFind(v);if(d)return xtAdd(d[0],'',d[1]);
  var m=fzFind(v);if(m&&m.same){d=DBX[m.i];return xtAdd(d[0],'',d[1])}
  var lbl=v.charAt(0).toUpperCase()+v.slice(1);
  if(m){d=DBX[m.i];XT={d:m.i,l:lbl};$('xtSug').hidden=true;
   $('xtAsk').innerHTML='<p>Abbiamo trovato <b>«'+esc(d[0])+'»</b> nel database. Vuoi aggiungere «'+esc(lbl)+'» come sua variante o come esercizio nuovo?</p>'
    +'<div class="fzb"><button class="btnp" type="button" data-xtl="1">Come variante</button><button class="btns" type="button" data-xtn="1">Esercizio nuovo</button></div>';return}
- xtAdd(lbl,'',guess(lbl))}
+ var g=guess(lbl);if(g!='Altro')return xtAdd(lbl,'',g);xtMuAsk(lbl,'')}
+/* esercizio scritto da te e muscolo non riconosciuto: si chiede, così la mappa dei muscoli lo conta */
+function muOpts(v){return '<option value="">Scegli il muscolo…</option>'+MUSCOLI.map(function(m){return '<option'+(m==v?' selected':'')+'>'+esc(m)+'</option>'}).join('')}
+function xtMuAsk(lbl,def){XT={l:lbl,mu:1};$('xtSug').hidden=true;
+ $('xtAsk').innerHTML='<p><b>«'+esc(lbl)+'»</b> non è nel database. Quale muscolo allena? Serve per contarlo nella mappa dei muscoli.</p>'
+  +'<label class="avlb">Muscolo principale<select id="xtMu" class="avin">'+muOpts(def)+'</select></label><p class="tg" id="xtMuE" hidden>Scegli il muscolo, poi premi «Aggiungi».</p>';
+ if(!def)setTimeout(function(){var m=$('xtMu');if(m)m.focus()},60)}
 function xtAdd(base,vr,mu){var bk=norm(base),pe=planEx(bk),vars=(pe?(pe.vars||[]):catVars(base)).slice();
  mu=MUSCOLI.indexOf(mu)>=0?mu:(pe&&pe.mu)||guess(base);
  if(vr&&!vars.some(function(v){return v.l==vr})){var g=guess(vr);vars.push({l:vr,mu:g!='Altro'?g:mu})}
@@ -2626,7 +2641,7 @@ document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.targe
  if(t.hasAttribute('data-xtp')){var d=DBX[+t.getAttribute('data-xtp')];return xtAdd(d[0],'',d[1])}
  if(t.hasAttribute('data-xtc'))return xtGo();
  var x=XT;if(!x)return;if(t.hasAttribute('data-xtl')){var d2=DBX[x.d];return xtAdd(d2[0],x.l,d2[1])}
- xtAdd(x.l,'',guess(x.l))});
+ var g=guess(x.l);if(g!='Altro')return xtAdd(x.l,'',g);xtMuAsk(x.l,DBX[x.d][1])});
 function curMu(it){if(it.vr)for(var i=0;i<it.vars.length;i++)if(it.vars[i].l==it.vr)return it.vars[i].mu;return it.mu}
 function buildItems(){
  var s=sessionsOf(cur.plan)[cur.idx],items=[],saved=editId?SESS[editId]:null,seen={};
@@ -2661,6 +2676,7 @@ function cardHtml(i,open){
  h+='</div><div class="addrow"><button class="btns" type="button" data-add="'+i+'">+ Serie</button>'
   +'<button class="btns" type="button" data-addvar="'+i+'">+ Variante</button>'
   +(it.xt?'':'<button class="btns" type="button" data-swap="'+i+'">⇄ Sostituisci</button>')
+  +((it.xt||it.sub)?'<button class="btns" type="button" data-much="'+i+'">Cambia muscolo</button>':'')
   +(it.subo?'<button class="btns" type="button" data-swapb="'+i+'">Torna a «'+esc(it.subo.base)+'»</button>':'')
   +((it.dup||it.xt||(it.sub&&!it.subo))?'<button class="btns" type="button" data-rmcard="'+i+'">'+(it.xt||it.sub?'Togli esercizio':'Togli variante')+'</button>':'')
   
