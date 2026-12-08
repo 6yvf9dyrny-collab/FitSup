@@ -1,0 +1,24 @@
+[
+ {
+  "claim": "In Bulgarian split squat, 40deg trunk flexion increased gluteus maximus and biceps femoris activation (both ground and suspension); no change in VL, VM, GMed, ST; suspension raised erector spinae only.",
+  "stance": "supports",
+  "stance_target": "lean raises glute/hamstring share; erector spinae secondary",
+  "evidence_type": "empirical",
+  "scope_conditions": "21 trained women athletes, %MVIC sEMG",
+  "quoted_support": "Suspension-based BSS resulted in significantly greater activation of the ES (p = 0.046), while trunk flexion increased activation in the GMax, BF, and RF muscles (p < 0.05).",
+  "numbers": [
+   "n=21",
+   "p=0.024 GMax ground",
+   "p=0.015 BF ground"
+  ],
+  "entities": [
+   "gluteus maximus",
+   "biceps femoris",
+   "erector spinae"
+  ],
+  "time_period": "2025",
+  "region": "Turkey",
+  "confidence": "medium",
+  "source_note_id": "targeted-muscle-activation-in-bulgarian-split-squat-variations-effects-of-trunk"
+ }
+]

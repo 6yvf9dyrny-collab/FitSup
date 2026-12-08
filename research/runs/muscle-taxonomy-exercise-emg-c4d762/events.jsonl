@@ -1,0 +1,39 @@
+{"at": "2026-12-05T08:19:50.228226+00:00", "type": "step", "step": "0", "status": "done", "chapter": null, "force": false}
+{"at": "2026-12-05T08:19:50.234483+00:00", "type": "spend_reconcile", "sources_fetched": 0, "notes_written": 0, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-12-05T08:20:26.021762+00:00", "type": "levers", "register": "analyze", "inference_depth": "standard"}
+{"at": "2026-12-05T08:20:26.297464+00:00", "type": "step", "step": "1", "status": "done", "chapter": null, "force": false}
+{"at": "2026-12-05T08:20:26.299068+00:00", "type": "spend_reconcile", "sources_fetched": 0, "notes_written": 0, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-12-05T08:36:45.736549+00:00", "type": "step", "step": "2", "status": "done", "chapter": null, "force": false}
+{"at": "2026-12-05T08:36:45.738363+00:00", "type": "spend_reconcile", "sources_fetched": 113, "notes_written": 113, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-12-05T08:38:46.872289+00:00", "type": "step", "step": "3", "status": "done", "chapter": null, "force": false}
+{"at": "2026-12-05T08:38:46.873945+00:00", "type": "spend_reconcile", "sources_fetched": 113, "notes_written": 113, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-12-05T08:40:31.764620+00:00", "type": "step", "step": "4", "status": "done", "chapter": null, "force": false}
+{"at": "2026-12-05T08:40:31.766467+00:00", "type": "spend_reconcile", "sources_fetched": 113, "notes_written": 113, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-12-05T08:47:16.599146+00:00", "type": "step", "step": "5", "status": "done", "chapter": null, "force": false}
+{"at": "2026-12-05T08:47:16.601020+00:00", "type": "spend_reconcile", "sources_fetched": 142, "notes_written": 148, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-12-05T08:47:47.183398+00:00", "type": "step", "step": "6", "status": "done", "chapter": null, "force": false}
+{"at": "2026-12-05T08:47:47.185135+00:00", "type": "spend_reconcile", "sources_fetched": 142, "notes_written": 148, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-12-05T08:49:23.207589+00:00", "type": "step", "step": "7", "status": "done", "chapter": null, "force": false}
+{"at": "2026-12-05T08:49:23.209393+00:00", "type": "spend_reconcile", "sources_fetched": 142, "notes_written": 148, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-12-05T08:56:22.472456+00:00", "type": "step", "step": "8", "status": "done", "chapter": null, "force": false}
+{"at": "2026-12-05T08:56:22.474330+00:00", "type": "spend_reconcile", "sources_fetched": 162, "notes_written": 168, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-12-05T08:57:45.169620+00:00", "type": "step", "step": "9", "status": "done", "chapter": null, "force": false}
+{"at": "2026-12-05T08:57:45.172616+00:00", "type": "spend_reconcile", "sources_fetched": 162, "notes_written": 168, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-12-05T09:12:45.613665+00:00", "type": "step", "step": "10", "status": "done", "chapter": null, "force": false}
+{"at": "2026-12-05T09:12:45.620049+00:00", "type": "spend_reconcile", "sources_fetched": 162, "notes_written": 168, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-12-05T09:27:04.974871+00:00", "type": "step", "step": "11", "status": "done", "chapter": null, "force": false}
+{"at": "2026-12-05T09:27:04.980728+00:00", "type": "spend_reconcile", "sources_fetched": 162, "notes_written": 168, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-12-05T09:30:46.362556+00:00", "type": "step", "step": "12", "status": "done", "chapter": null, "force": false}
+{"at": "2026-12-05T09:30:46.364239+00:00", "type": "spend_reconcile", "sources_fetched": 162, "notes_written": 168, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-12-05T09:31:02.073993+00:00", "type": "step", "step": "13", "status": "done", "chapter": null, "force": false}
+{"at": "2026-12-05T09:31:02.075718+00:00", "type": "spend_reconcile", "sources_fetched": 162, "notes_written": 168, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-12-05T09:39:08.435951+00:00", "type": "step", "step": "14", "status": "done", "chapter": null, "force": false}
+{"at": "2026-12-05T09:39:08.442635+00:00", "type": "spend_reconcile", "sources_fetched": 162, "notes_written": 168, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-12-05T09:43:11.591918+00:00", "type": "step", "step": "14.5", "status": "done", "chapter": null, "force": false}
+{"at": "2026-12-05T09:43:11.598380+00:00", "type": "spend_reconcile", "sources_fetched": 162, "notes_written": 168, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-12-05T09:47:51.666737+00:00", "type": "step", "step": "15", "status": "done", "chapter": null, "force": false}
+{"at": "2026-12-05T09:47:51.668439+00:00", "type": "spend_reconcile", "sources_fetched": 162, "notes_written": 168, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-12-05T09:50:38.499191+00:00", "type": "step", "step": "16", "status": "done", "chapter": null, "force": false}
+{"at": "2026-12-05T09:50:38.500890+00:00", "type": "spend_reconcile", "sources_fetched": 162, "notes_written": 168, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-12-05T09:51:32.296523+00:00", "type": "spend_reconcile", "sources_fetched": 162, "notes_written": 168, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-12-05T09:51:32.296915+00:00", "type": "finish", "passed": true, "failed_checks": []}

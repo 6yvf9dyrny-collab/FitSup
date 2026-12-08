@@ -1,0 +1,18 @@
+[
+ {
+  "claim": "Pectoralis major thickness increased after week 1, triceps after week 5, biceps not at all.",
+  "stance": "supports",
+  "stance_target": "bench press hypertrophy: pec > triceps, no biceps",
+  "evidence_type": "empirical",
+  "scope_conditions": "healthy young adults, small samples",
+  "quoted_support": "pectoralis major MTH significantly increased after week-1 (p = 0.002), triceps MTH increased after week-5 (p = 0.001) ... no changes were observed in the biceps MTH",
+  "numbers": [
+   "n=7; 24 weeks"
+  ],
+  "entities": [],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "time-course-for-arm-and-chest-muscle-thickness-changes-following-bench-press-tra"
+ }
+]

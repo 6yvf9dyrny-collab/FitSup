@@ -1,0 +1,40 @@
+[
+ {
+  "claim": "Supinated grip maximizes biceps brachii and brachioradialis excitation vs pronated/neutral in barbell/bilateral curl",
+  "stance": "supports",
+  "stance_target": "muscle activation/hypertrophy by variant",
+  "evidence_type": "empirical",
+  "scope_conditions": "see summary",
+  "quoted_support": "biceps brachii excitation was greater with the supinated compared to the pronated [+19(7)%, ES: 2.60] and neutral handgrip [+12(9)%, ES: 1.24]",
+  "numbers": [
+   "+19%",
+   "+12%",
+   "brachioradialis +5%/+6%",
+   "n=10"
+  ],
+  "entities": [
+   "biceps brachii",
+   "brachioradialis"
+  ],
+  "confidence": "medium",
+  "source_note_id": "biceps-brachii-and-brachioradialis-excitation-in-biceps-curl-exercise-different"
+ },
+ {
+  "claim": "Brachioradialis excitation is only slightly higher with supinated than pronated/neutral grip (not greater in pronated hammer/reverse curl in this study)",
+  "stance": "supports",
+  "stance_target": "muscle activation/hypertrophy by variant",
+  "evidence_type": "empirical",
+  "scope_conditions": "see summary",
+  "quoted_support": "the brachioradialis showed greater excitation with the supinated compared to the pronated [+5(4)%, ES: 1.01] and neutral handgrip [+6(5)%, ES: 1.10]",
+  "numbers": [
+   "+5%",
+   "+6%"
+  ],
+  "entities": [
+   "biceps brachii",
+   "brachioradialis"
+  ],
+  "confidence": "medium",
+  "source_note_id": "biceps-brachii-and-brachioradialis-excitation-in-biceps-curl-exercise-different"
+ }
+]

@@ -1,0 +1,95 @@
+{
+  "critic_type": "instruction",
+  "structural_mirror_check": "PASS: the 8 draft H2s match required_section_headings in order and wording exactly.",
+  "decomposition_check": "PASS: every significant noun phrase in the query (15 muscle families, 250 exercises, main / sub-muscle / secondary, EMG + systematic reviews + anatomy texts, flagging weak or discordant evidence, clear Italian names) is mapped to an atomic item, at full scope. The query names the DB fields 'nome, muscolo, attrezzo, descrizione' as input context, not as output, so leaving them out of the decomposition is acceptable.",
+  "findings": [
+    {
+      "severity": "major",
+      "atomic_item": "Per ciascuno dei 250 esercizi del database dell'app (campi nome, muscolo, attrezzo, descrizione): muscolo principale, sotto-muscolo/capo più coinvolto e muscoli secondari",
+      "failure_mode": "under-covered",
+      "location": "Sintesi, 'Applicate ai 250 esercizi, queste regole producono la proposta in `tools/tassonomia-muscoli.json'' and §8.1/8.2",
+      "issue": "The prompt asks for all three attributions for EACH of the 250 exercises. The report's family tables cover about 130-150 exercises, either by name or through abbreviated family names. The report never says that the JSON is the complete per-exercise deliverable or how to read it (fields gruppo / sotto_muscolo / secondari / co_principale / evidenza / tipo_evidenza / nota). A reader cannot tell whether the other exercises were classified at all.",
+      "recommendation": "Add one sentence (in the Sintesi or at the start of §8) saying that all 250 rows, each with gruppo, sotto_muscolo (null = whole muscle), secondari, co_principale, evidenza, tipo_evidenza and nota, are in tools/tassonomia-muscoli.json. Also say that the report's tables group them by family, so every exercise not named belongs to the row of its closest mechanical variant. Keep it net-length neutral, for example by shortening the 5-name list of forte rows in the Sintesi."
+    },
+    {
+      "severity": "major",
+      "atomic_item": "muscolo principale, sotto-muscolo/capo più coinvolto e muscoli secondari",
+      "failure_mode": "missing",
+      "location": "§3.3 Tricipiti: solo il capo lungo, closing sentence 'Overhead extension è forte (capo lungo); French press e overhead a un braccio moderate per estrapolazione; pushdown e panca presa stretta moderate senza capo; kickback, dip, skull breaker e JM press deboli senza capo.'",
+      "issue": "Every other movement subsection has a Principale › sotto-muscolo / Secondari / Evidenza table. The triceps (19 exercises) get only one prose sentence, with no secondary muscles at all. In the JSON, 8 triceps rows have empty secondari (all 4 pushdowns, Skull breaker, Skull breaker manubri, Tricipiti alla macchina).",
+      "recommendation": "Turn the closing sentence into a compact 4-row table like the others: Overhead extension (forte) / French press, Overhead a un braccio, Overhead con elastico (moderata, tri_lungo, secondari tri laterale+mediale) / Pushdown (corda, barra, single), Panca presa stretta, Push-up presa stretta (moderata, null) / Kickback, Dip, Skull breaker, JM press, Tricipiti alla macchina (debole, null). For each row, name the secondaries the JSON gives (delt. anteriore, petto centrale or petto basso for presses and dips; delt. posteriore for kickbacks). For pushdowns and skull breakers, either name a stabilizer (anconeo / avambracci) or state explicitly 'nessun secondario rilevante'. Delete the prose sentence to stay length-neutral. Flag that the JSON's empty secondari should be filled to match."
+    },
+    {
+      "severity": "major",
+      "atomic_item": "Per ciascuno dei 250 esercizi del database dell'app",
+      "failure_mode": "under-covered",
+      "location": "§5.4 summary table (rows 'Front squat, Hack squat, Leg press, Affondi, Bulgarian', 'Glute bridge, Step-up', 'Abductor machine', 'Copenhagen plank') and §6 core table",
+      "issue": "Many lower-body and core exercises in the database have no row and no obvious family in the report, so their attribution cannot be traced. Quadriceps: Sissy squat, Pendulum squat, Belt squat, Wall sit, Pistol squat, Spanish squat con elastico, Box jump. Glutes: Pull-through al cavo, Cable kickback, Kickback alla macchina, Frog pump, Monster walk, Abduzioni ai cavi/elastico, Affondi laterali, Curtsy lunge, Reverse hyper ai cavi. Hamstrings: Glute ham raise, Leg curl in piedi/fitball. Adductors: Adductor machine, Cossack squat. Core: Woodchopper, Hollow hold, Mountain climber, Windmill. Calves: Saltelli sul posto.",
+      "recommendation": "Without adding rows, add these names to the existing family cells that match their JSON gruppo/sotto_muscolo. For example: append Sissy/Pendulum/Belt squat/Wall sit/Pistol to the 'Front squat…' vasti row; Glute ham raise and leg curl variants to the semitendinoso row; Pull-through, kickbacks and Frog pump to the 'Glute bridge, Step-up' row or a short 'Kickback, pull-through (debole)' row; Monster walk and abductions to the Abductor machine row; Adductor machine and Cossack to a 'macchine/cavi adduttori (debole)' row; Woodchopper and Windmill to the obliqui row; Hollow hold and Mountain climber to the plank or retto rows. Check each placement against the JSON before writing it."
+    },
+    {
+      "severity": "major",
+      "atomic_item": "Per ciascuno dei 250 esercizi del database dell'app",
+      "failure_mode": "under-covered",
+      "location": "§3.1 and §3.2 tables, §4.2 table (rows 'Push-up plus, Serratus punch' and 'Kelso shrug, Y raise'), §4.3 table (row 'Farmer walk')",
+      "issue": "The same traceability gap exists in the upper body. Shoulders: Landmine press, Push press, Pike push-up, Kettlebell press, Rematore alto al cavo, Alzate laterali su panca inclinata. Chest: Svend press, Floor press manubri, Push-up declinati / presa larga, Croce al cavo singolo, Croci manubri. Back: Seal row, Meadows row, Pendlay/Yates, Pullover macchina. Serratus: Serratus al cavo, Wall slide con foam roller. Forearms: Wrist roller, Appeso alla sbarra, Pinch grip con dischi. None of these has a row or an explicitly named family.",
+      "recommendation": "Append these names to the matching existing family cells (for example: Landmine, Push press, Pike push-up, Kettlebell press to the delt. anteriore row; Serratus al cavo and Wall slide to the Dentato row; Wrist roller, Appeso alla sbarra and Pinch grip to the Farmer walk / flessori row; the row variants to the 'T-bar, Low row, rematori…' row; Svend/Floor press/push-up variants to the Petto centrale row). Follow the JSON gruppo and evidenza for each."
+    },
+    {
+      "severity": "major",
+      "atomic_item": "sotto-muscolo/capo più coinvolto",
+      "failure_mode": "under-covered",
+      "location": "§4.2 table row '| Kelso shrug, Y raise | Trapezio › medio / basso | Romboidi | Debole |'",
+      "issue": "The report and the mapping proposal it must match disagree. In tools/tassonomia-muscoli.json, 'Y raise ai cavi' is gruppo spalle, sotto_muscolo delt_lat, not trapezio basso. The report's §4.2 prose ('prone row e prone cobra per il basso') also implies the Y raise targets the lower trapezius.",
+      "recommendation": "Make the two agree. Either move Y raise into the deltoide laterale row of §3.2, or keep it under trapezio basso and flag to the orchestrator that the JSON row (spalle/delt_lat) must change to trap_inf. The lower-trapezius EMG evidence the report cites (selective-recruitment note) supports trap_inf, so the JSON is the likelier error."
+    },
+    {
+      "severity": "major",
+      "atomic_item": "basandosi su evidenze biomeccaniche (studi EMG, revisioni sistematiche, testi di anatomia/biomeccanica) e segnalando dove l'evidenza è debole o discordante",
+      "failure_mode": "under-covered",
+      "location": "§8.1 R4 'Forte = crescita misurata; moderata = due-tre EMG concordanti o un solo studio di imaging piccolo o estrapolato; debole = un EMG, sola anatomia o analogia … Solo EMG non supera «moderata».'",
+      "issue": "The evidence scale in the report contradicts the scale written in the JSON's 'nota' field. The JSON says 'forte = ipertrofia misurata … o più studi EMG concordi; moderata = alcuni studi EMG o biomeccanica solida; debole = inferenza anatomica o un solo studio piccolo'. So the app's data file defines weak/strong differently from the report the user reads. The row data itself follows the report: all 112 anatomy rows are debole and no EMG row is forte.",
+      "recommendation": "Add a brief clause to R4 saying it is the authoritative definition and the JSON 'nota' header must be updated to match. Report it to the orchestrator as a JSON fix outside patcher scope: remove 'o più studi EMG concordi' from forte and 'o biomeccanica solida' from moderata."
+    },
+    {
+      "severity": "minor",
+      "atomic_item": "muscoli secondari",
+      "failure_mode": "under-covered",
+      "location": "§4.3 table row '| Wrist curl / Reverse wrist curl | Avambracci › flessori / estensori | — | Moderata |'",
+      "issue": "The prompt asks for secondary muscles for every exercise. Wrist curl, Reverse wrist curl, Tibialis raise, Pinch grip and Wrist curl dietro la schiena show '—' or have empty secondari in the JSON, and the report gives no reason.",
+      "recommendation": "Replace '—' with the plausible secondary (for example, finger flexors / brachioradialis for wrist curls, extensors for reverse wrist curls) or with 'nessuno (esercizio di isolamento)'. One short phrase, so the empty cell reads as a decision rather than a missing value."
+    },
+    {
+      "severity": "minor",
+      "atomic_item": "bicipite capo lungo/breve, brachiale, brachioradiale",
+      "failure_mode": "under-covered",
+      "location": "§1.2 table rows 'Bicipiti | Capo lungo, Capo breve, Brachiale' and 'Avambracci | Brachioradiale; Flessori; Estensori di polso e dita'",
+      "issue": "The prompt lists brachioradiale with the elbow flexors. The taxonomy files it under Avambracci, while §4.3 treats it as an elbow flexor. §1.3 never gives a reason for this choice.",
+      "recommendation": "Add one clause to §1.3, or to the Avambracci table cell, explaining why brachioradiale sits under Avambracci (forearm origin and insertion; common gym convention for reverse/hammer curls) even though it works as an elbow flexor."
+    },
+    {
+      "severity": "minor",
+      "atomic_item": "Una tassonomia muscolare granulare e anatomicamente corretta … gruppi principali e sotto-muscoli/capi",
+      "failure_mode": "under-covered",
+      "location": "Sintesi, 'una tassonomia granulare, 17 gruppi e circa 45 sotto-muscoli'",
+      "issue": "The JSON defines exactly 43 sub-muscles. 'circa 45' is imprecise for a catalog the report itself specifies.",
+      "recommendation": "Replace 'circa 45' with '43'."
+    },
+    {
+      "severity": "minor",
+      "atomic_item": "segnalando dove l'evidenza è debole o discordante",
+      "failure_mode": "under-covered",
+      "location": "§7.3, 'Le 113 righe deboli descrivono esercizi che nessuno ha studiato, e vanno mostrate come attribuzioni «per analogia».'",
+      "issue": "The 15 discordant rows get a cause-by-cause table. The 113 weak rows are flagged only as a block, and 69 weak or discordant rows in the JSON have no 'nota' saying which studied exercise they are inferred from. Note: the vault cannot support per-row specifics here.",
+      "recommendation": "Add one sentence telling the reader that each weak row's 'analogia' is the family row it sits under in the §3-§6 tables. Flag to the orchestrator that the JSON should carry an 'analogo_di' or nota field on weak rows."
+    },
+    {
+      "severity": "major",
+      "atomic_item": "readability-structural: con nomi italiani chiari per l'utente",
+      "failure_mode": "missing-definitions",
+      "location": "§1.3 'senza differenze tra loro (F = 0,638)'; §3.3 '(d = 0,61)'; §4.3 '(+22,1% contro +18,9%, g = 0,33)' and 'il fattore di Bayes favorisce'; §7.1 'muscoli grandi e pennati'",
+      "issue": "The report defines MVIC, RM, HD-EMG, RCT and T2 well. It leaves undefined the effect-size and statistical terms (F, d, g, fattore di Bayes, p) and the anatomical term 'pennati', which a non-specialist app owner will not know.",
+      "recommendation": "At the first effect size (d = 0,61 in §3.3), add a short parenthetical, for example '(d e g: dimensione dell'effetto; 0,2 piccola, 0,5 media, 0,8 grande)'. Gloss 'fattore di Bayes' as 'misura di quanto i dati favoriscono l'assenza di differenze' and 'pennati' as 'con fibre oblique rispetto al tendine'. Drop 'F = 0,638' entirely to save length."
+    }
+  ]
+}

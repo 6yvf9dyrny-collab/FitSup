@@ -1,0 +1,98 @@
+[
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "Le regole sono quattro: nome da palestra solo se corrisponde a una struttura reale (Petto alto = fascio clavicolare); nessun nome per regioni che non sono unità funzionali, quindi niente «addome alto/basso», perché il retto si attiva in modo simile nelle due zone in tutti e sei gli esercizi studiati [[efetchfcgi-2]]; niente anglicismi («lats», «delts») in lista; etichetta «enfasi» quando il sotto-muscolo è una preferenza e non un isolamento, come «Retto femorale (enfasi)» nella leg extension, dove i vasti crescono comunque [[exercise-selection-differentially-influences-lower-body-regional-muscle-developm]].",
+  "cited_note_id": "exercise-selection-differentially-influences-lower-body-regional-muscle-developm",
+  "correct_note_id": "regional-and-muscle-specific-hypertrophy-of-the-quadriceps-femoris-flywheel",
+  "evidence": "Abstract-only note supports leg extension favouring rectus femoris growth (P .910-.990) but says nothing about the vasti growing anyway; its point estimates favour leg press for VL.",
+  "suggested_fix": "Keep the cite for 'Retto femorale (enfasi)'; for 'i vasti crescono comunque' cite the MRI knee-extension note (VL 10/11%, VM 6/8%, VI 5/5%, RF 17/17%) or soften. Verify exact note id via note list (id guessed from summary)."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "Lo squat profondo aggiunge crescita di grande gluteo (+6,7%) e adduttori (+6,2%) rispetto al mezzo squat (+2,2% e +2,7%) [[squats-are-secretly-an-adductor-exercise-stronger-by-science]], e i modelli indicano il grande adduttore come estensore d'anca in fondo al movimento [[hip-adductor-muscle-forces-during-strength-medicine-science-in-sports-exercise]]: è secondario fisso degli squat, i femorali no.",
+  "cited_note_id": "squats-are-secretly-an-adductor-exercise-stronger-by-science",
+  "correct_note_id": null,
+  "evidence": "The blog reports glute max +6.7% and adductors +6.2% (squat group average) and quads ~5%; it never gives half-squat figures (+2.2%/+2.7%) nor attributes 6.7/6.2 specifically to the deep squat.",
+  "suggested_fix": "soften claim: drop the half-squat percentages or cite the Kubo 2019 primary note"
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "L'estensione d'anca fa crescere il capo lungo più del Nordic in RM (d = 1,03) [[impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec]], un EMG non normalizzato vede il semitendinoso sopra il bicipite femorale in tutte le cerniere [[muscle-activation-during-various-hamstring-journal-of-strength-and-conditioning]], ma nello stacco a gambe tese la differenza tra semitendinoso e capo lungo è trascurabile (d = 0,19) [[regiondependent-hamstrings-activity-in-nordic-hamstring-exercise-and-stiffleg-de]], la revisione sugli stacchi dà il semitendinoso solo «leggermente» sopra [[electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re]], e nel Nordic i picchi di forza modellati coincidono con EMG bassa del capo lungo [[muscle-forces-and-fascicle-behavior-during-three-hamstring-exercises-van-hooren]].",
+  "cited_note_id": "impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec",
+  "correct_note_id": null,
+  "evidence": "Muscle-activation-during-various-hamstring reports ST substantially more active than BF across exercises but says nothing about the EMG being non-normalized.",
+  "suggested_fix": "soften claim: remove 'non normalizzato' or verify normalization in the source"
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "Good morning e kettlebell swing, a ginocchia quasi tese, restano ai femorali [[hamstring-myoelectrical-activity-during-three-journal-of-strength-and-conditioni]] ma discordanti: resta aperto quale estensore d'anca sia primario.",
+  "cited_note_id": "hamstring-myoelectrical-activity-during-three-journal-of-strength-and-conditioni",
+  "correct_note_id": null,
+  "evidence": "The note covers only three kettlebell swing styles (hip hinge swing greatest hamstring sEMG); it contains no good morning data and no discordance finding.",
+  "suggested_fix": "soften claim: attribute only kettlebell swing to this note; cite another source for good morning"
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "Se «principale» significa «più attivo all'EMG», lo stacco è un esercizio lombare; se significa «muscolo che produce il movimento», è un esercizio di glutei, perché con schiena neutra ed esecuzione esperta gli erettori tengono ferma la colonna in isometria, da stabilizzatori, mentre il momento che solleva il bilanciere è l'estensione d'anca, più alto nello stacco convenzionale che nel sumo [[frontiers-biomechanical-analysis-of-conventional-and-sumo-deadlift]].",
+  "cited_note_id": "frontiers-biomechanical-analysis-of-conventional-and-sumo-deadlift",
+  "correct_note_id": null,
+  "evidence": "Note supports only that conventional deadlift has higher hip extension moments than sumo (and greater erector spinae EMG in CDL); the claim that erectors act as isometric stabilizers with neutral spine is not stated.",
+  "suggested_fix": "soften claim: cite the source only for the hip-extension-moment comparison"
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "Lo stacco con trap bar va ai vasti (discordante) per meccanica: è lo stacco più dominato dal ginocchio, con più momento di estensione del ginocchio, e il vasto laterale lavora più che con il bilanciere [[search-2]], mentre il bicipite femorale lavora meno [[electromyographic-comparison-of-barbell-deadlift-journal-of-strength-and-conditi]].",
+  "cited_note_id": "search-2",
+  "correct_note_id": null,
+  "evidence": "'search-2' is a raw Europe PMC API response for Camara 2016 (hex vs straight bar); it supports greater vastus lateralis EMG with hex bar but not 'most knee-dominated deadlift' or higher knee extension moment. The citation id itself is an opaque API note.",
+  "suggested_fix": "soften claim to VL EMG finding and re-cite with a proper note for the Camara 2016 paper"
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "Gli erettori sono principali solo dove muovono la colonna; nelle cerniere sono stabilizzatori, per cui good morning e iperestensioni inverse passano a femorali e glutei, e con l'anca flessa a 40° alla sedia romana il bicipite femorale lavora meno [[effect-of-pelvic-stabilization-and-hip-position-on-trunk-extensor-activity-durin]].",
+  "cited_note_id": "effect-of-pelvic-stabilization-and-hip-position-on-trunk-extensor-activity-durin",
+  "correct_note_id": null,
+  "evidence": "Roman chair note supports only that hip at 40 deg flexion cut biceps femoris activity 4-18% (and pelvis/hip position did not change back EMG); it does not support erectors being stabilizers in hinges or good morning/reverse hyper moving to hamstrings and glutes.",
+  "suggested_fix": "soften claim: limit the citation to the Roman chair 40 deg biceps femoris result"
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "Per Hyperext e back extension a 45° con peso, però, l'unico dato di crescita riguarda i femorali (capo lungo, d = 1,03 contro il Nordic) [[impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec]]: restano agli erettori, che lavorano soprattutto se la schiena si arrotonda, ma come righe discordanti.",
+  "cited_note_id": "impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec",
+  "correct_note_id": null,
+  "evidence": "Bourne 2017 supports HE > NHE for BFlh volume (d=1.03) but the note does not describe the hip extension exercise as a weighted 45 deg back extension/Hyperext, and does not establish it as the only growth datum for these rows.",
+  "suggested_fix": "soften claim: say 'a hip extension exercise' rather than equating it with Hyperext/45 deg back extension"
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "critical",
+  "sentence": "I due studi che legano attivazione acuta e crescita regionale trovano un legame da debole a moderato, senza usare l'EMG di superficie: l'attivazione in RM ha previsto la crescita regionale del tricipite in 12 soggetti (Wakahara 2013), il gonfiore acuto quella del quadricipite in 22 (rho = 0,44; Hirono 2022), riportati in [[longing-for-a-longitudinal-proxy-acutely-measured-surface-emg-amplitude-is-not-a]] e [[placing-greater-torque-at-shorter-or-longer-muscle-lengths-effects-of-cable-vs-b]].",
+  "cited_note_id": "longing-for-a-longitudinal-proxy-acutely-measured-surface-emg-amplitude-is-not-a",
+  "correct_note_id": null,
+  "evidence": "Longing note is abstract-only (sEMG amplitude not a validated predictor); it does not report Wakahara 2013 (n=12) or Hirono (n=22, rho=0.44). Placing-greater-torque note only lists Wakahara and Hirono in its reference list, with no results.",
+  "suggested_fix": "swap citation to the primary Wakahara 2013 and Hirono papers (not in vault) or soften/delete the figures"
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "critical",
+  "sentence": "Gli studi riguardano quasi sempre 7-30 giovani uomini, non allenati in quelli di imaging e spesso bodybuilder in quelli EMG, per 8-12 settimane; l'esperienza cambia i risultati (le differenze di inclinazione spariscono negli atleti d'élite), e instabilità o vibrazione alzano l'EMG senza cambiare il bersaglio [[muscle-activity-of-bulgarian-squat-effects-of-additional-vibration-suspension-an]].",
+  "cited_note_id": "muscle-activity-of-bulgarian-squat-effects-of-additional-vibration-suspension-an",
+  "correct_note_id": null,
+  "evidence": "Bulgarian-squat note (n=20 males, instability/vibration raises activity) supports only the instability/vibration clause; the 7-30 participants, untrained imaging vs bodybuilder EMG, 8-12 weeks, and inclination differences vanishing in elite athletes are not in it.",
+  "suggested_fix": "soften claim: cite this note only for instability/vibration; support the sample-size and experience statements with other notes or remove the numbers"
+ },
+ {
+  "id": "orch-1",
+  "severity": "major",
+  "issue": "Sentence citing [[search]] (and [[search-2]]) points to raw API-response notes, not real sources.",
+  "suggested_fix": "Remove the [[search]]/[[search-2]] markers; soften the clause to what other cited notes support, or drop the clause."
+ }
+]

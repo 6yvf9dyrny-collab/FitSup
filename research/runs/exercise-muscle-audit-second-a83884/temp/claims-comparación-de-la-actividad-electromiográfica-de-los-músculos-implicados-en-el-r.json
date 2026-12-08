@@ -1,0 +1,24 @@
+[
+ {
+  "claim": "In low-pulley seated row the trapezius (transverse part) was the most activated of lat, biceps, rear delt, trapezius; lat showed no significant difference between grips.",
+  "stance": "supports",
+  "stance_target": "mid-back/trapezius as prime mover in horizontal row",
+  "evidence_type": "empirical",
+  "scope_conditions": "12 healthy men, %MVC sEMG",
+  "quoted_support": "el trapecio parece ser el músculo que más se activa con este ejercicio, siendo el agarre neutro estrecho el que muestra una mayor activación en el bíceps braquial",
+  "numbers": [
+   "n=12",
+   "p<=0.05"
+  ],
+  "entities": [
+   "trapezius",
+   "latissimus dorsi",
+   "biceps brachii",
+   "posterior deltoid"
+  ],
+  "time_period": "2025",
+  "region": "Spain",
+  "confidence": "medium",
+  "source_note_id": "comparación-de-la-actividad-electromiográfica-de-los-músculos-implicados-en-el-r"
+ }
+]

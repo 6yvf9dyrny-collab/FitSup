@@ -1,0 +1,20 @@
+[
+ {
+  "claim": "ECRB activity rises in forearm pronation and FCR in supination at constant wrist torque",
+  "stance": "supports",
+  "stance_target": "muscle activation/hypertrophy by variant",
+  "evidence_type": "empirical",
+  "scope_conditions": "see summary",
+  "quoted_support": "In wrist extension, the extensor carpi radialis brevis was activated during forearm pronation, while extensor carpi ulnaris activity did not change in any forearm position.",
+  "numbers": [
+   "n=40 limbs",
+   "75% max"
+  ],
+  "entities": [
+   "biceps brachii",
+   "brachioradialis"
+  ],
+  "confidence": "medium",
+  "source_note_id": "effects-of-forearm-rotation-on-wrist-flexor-and-extensor-muscle-activities-journ"
+ }
+]

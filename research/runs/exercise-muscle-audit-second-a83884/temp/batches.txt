@@ -1,0 +1,77 @@
+B1 Petto
+https://doi.org/10.1519/jsc.0000000000005739 14
+https://doi.org/10.3390/ijerph17197339 14
+https://doi.org/10.1007/s42978-022-00200-1 10
+https://doi.org/10.1371/journal.pone.0226989 12
+https://doi.org/10.2478/hukin-2013-0070 10
+http://urn.kb.se/resolve?urn=urn:nbn:se:hh:diva-34760 9
+B2 Spalle
+https://doi.org/10.3389/fphys.2025.1611468 15
+https://doi.org/10.47206/ijsc.v5i1.522 11
+https://doi.org/10.1519/jsc.0b013e318281e1e9 12
+https://doi.org/10.3389/fphys.2022.825880 13
+https://doi.org/10.1177/17585732211019373 12
+https://doi.org/10.1177/19417381211043849 10
+B3 Dorsali e pullover
+https://doi.org/10.3390/jfmk11030315 14
+https://doi.org/10.52082/jssm.2026.934 11
+https://doi.org/10.1123/jab.27.4.380 13
+https://doi.org/10.33155/j.ramd.2020.03.004 11
+https://scholar.valpo.edu/cus/867 9
+https://doi.org/10.3390/biomechanics5020033 10
+B4 Rematori e trapezio
+https://doi.org/10.21203/rs.3.rs-11221301/v1 11
+https://doi.org/10.47197/retos.v61.107771 11
+https://doi.org/10.21598/jkpnfa.2016.14.2.113 9
+https://doi.org/10.1016/1050-6411(95)00011-9 9
+https://doi.org/10.1016/j.jelekin.2019.05.007 10
+https://doi.org/10.1519/jsc.0000000000002954 9
+B5 Braccia
+https://doi.org/10.3389/fphys.2026.1750722 14
+https://doi.org/10.21134/eurjhm.2024.53.6 12
+https://doi.org/10.26773/smj.251012 11
+http://digital.library.wisc.edu/1793/53487 12
+https://doi.org/10.1371/journal.pone.0239202 8
+https://doi.org/10.1016/j.asmart.2025.08.004 10
+B6 Addome e tronco
+http://digital.library.wisc.edu/1793/67303 12
+https://doi.org/10.3390/s22051979 11
+https://doi.org/10.5432/jjpehss.a540108 11
+https://doi.org/10.52082/jssm.2022.493 10
+https://doi.org/10.32598/biomechanics.5.2.3 10
+https://doi.org/10.5935/medicalexpress.2015.04.04 11
+B7 Glutei
+https://doi.org/10.3389/fphys.2026.1987823 15
+https://doi.org/10.3389/fphys.2025.1542334 16
+https://doi.org/10.1123/jab.2014-0301 13
+https://doi.org/10.47206/ijsc.v4i1.284 12
+https://doi.org/10.47206/ijsc.v3i1.223 10
+https://doi.org/10.1123/jsr.2018-0340 12
+B8 Quadricipiti
+https://doi.org/10.1080/02640414.2024.2444713 15
+https://doi.org/10.1249/mss.0000000000003957 16
+https://doi.org/10.1080/02640414.2025.2481534 14
+https://doi.org/10.7717/peerj.12435 12
+https://doi.org/10.3390/ijerph17228698 11
+https://doi.org/10.3389/fphys.2026.1982568 11
+B9 Affondi e squat varianti
+https://doi.org/10.1123/jsr.18.1.91 13
+https://doi.org/10.15561/26649837.2021.0601 10
+https://doi.org/10.1186/s13102-025-01306-z 12
+https://doi.org/10.3390/ijerph18020772 13
+https://doi.org/10.12674/ptk.2021.28.4.273 9
+https://doi.org/10.17615/kvkw-nc81 10
+B10 Femorali e catena posteriore
+https://doi.org/10.1249/mss.0000000000003490 16
+https://doi.org/10.1186/s13102-026-01910-7 13
+https://doi.org/10.3390/ijerph19031903 13
+https://doi.org/10.1016/j.jshs.2025.101070 12
+https://doi.org/10.21598/jkpnfa.2025.23.2.283 11
+https://doi.org/10.3389/fphys.2023.1264604 11
+B11 Adduttori, polpacci, kettlebell, schiena
+https://doi.org/10.1007/s00421-019-04150-5 13
+https://doi.org/10.1136/bjsports-2016-096952.28 10
+https://doi.org/10.3390/app11094033 10
+http://digital.library.wisc.edu/1793/76924 11
+https://doi.org/10.47684/jcd.2025.05.27.5.203 9
+https://doi.org/10.1519/ssc.0000000000000221 9

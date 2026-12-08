@@ -1,0 +1,34 @@
+[
+ {
+  "claim": "Sidelying ER at 0 deg abduction maximally activated infraspinatus (62% MVIC) and teres minor (67% MVIC).",
+  "stance": "supports",
+  "stance_target": "side-lying ER best for infraspinatus/teres minor",
+  "evidence_type": "empirical",
+  "scope_conditions": "healthy young adults, small samples",
+  "quoted_support": "Sidelying ER produced the greatest amount of EMG activity for the infraspinatus (62% MVIC) and teres minor (67% MVIC).",
+  "numbers": [
+   "62%, 67% MVIC"
+  ],
+  "entities": [],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "electromyographic-analysis-of-the-rotator-cuff-and-deltoid-musculature-during-co"
+ },
+ {
+  "claim": "Prone horizontal abduction at 100 deg with full ER produced highest supraspinatus (82%), middle deltoid (87%) and posterior deltoid (88%) activity.",
+  "stance": "supports",
+  "stance_target": "rear-delt raise strongly loads posterior and middle deltoid plus supraspinatus",
+  "evidence_type": "empirical",
+  "scope_conditions": "healthy young adults, small samples",
+  "quoted_support": "Sidelying ER produced the greatest amount of EMG activity for the infraspinatus (62% MVIC) and teres minor (67% MVIC).",
+  "numbers": [
+   "82/87/88% MVIC"
+  ],
+  "entities": [],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "electromyographic-analysis-of-the-rotator-cuff-and-deltoid-musculature-during-co"
+ }
+]

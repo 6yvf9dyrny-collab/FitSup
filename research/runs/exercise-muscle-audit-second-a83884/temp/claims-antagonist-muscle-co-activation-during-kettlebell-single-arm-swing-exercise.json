@@ -1,0 +1,21 @@
+[
+ {
+  "claim": "Kettlebell single-arm swing: hip extensor/trunk muscles (gluteus maximus, erector spinae) are recorded as agonists with co-activation indices ascending vs descending; MVC-normalized iEMG, n=9. Only AD/PD, ESL/RA, ESI/EO, GM/RF pairs measured, so it does not rank prime movers.",
+  "evidence_type": "empirical",
+  "quoted_support": "GM/RF CoI (27.49 ± 12.97% and 34.98 ± 14.97%, p < 0.001)",
+  "numbers": [
+   "n=9",
+   "AD/PD 34.25 vs 24.75%",
+   "ESL/RA 34.97 vs 24.19%",
+   "ESI/EO 41.14 vs 30.87%"
+  ],
+  "confidence": "low",
+  "scope_conditions": "9 volunteers, single arm swing; abstract's GM seems to denote gluteus maximus and RF rectus femoris (inferred)",
+  "source_note_id": "antagonist-muscle-co-activation-during-kettlebell-single-arm-swing-exercise",
+  "stance": "supports",
+  "stance_target": "muscle attribution",
+  "entities": [],
+  "time_period": "",
+  "region": ""
+ }
+]

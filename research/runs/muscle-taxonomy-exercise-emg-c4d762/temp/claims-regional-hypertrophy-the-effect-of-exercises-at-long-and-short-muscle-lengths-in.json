@@ -1,0 +1,21 @@
+[
+ {
+  "claim": "Inclined (lengthened) curl produced distal arm elbow-flexor hypertrophy, preacher (shortened) did not",
+  "stance": "supports",
+  "stance_target": "muscle activation/hypertrophy by variant",
+  "evidence_type": "empirical",
+  "scope_conditions": "see summary",
+  "quoted_support": "In particular, our results show that the distal region of the arm grows in response to exercises that place the highest amount of strain in the range of motion in which the arm muscles are more elongated, but not in those that place the greatest strain when the arm flexors are shortened.",
+  "numbers": [
+   "9 weeks",
+   "4x12",
+   "31 of 38 women"
+  ],
+  "entities": [
+   "biceps brachii",
+   "brachioradialis"
+  ],
+  "confidence": "medium",
+  "source_note_id": "regional-hypertrophy-the-effect-of-exercises-at-long-and-short-muscle-lengths-in"
+ }
+]

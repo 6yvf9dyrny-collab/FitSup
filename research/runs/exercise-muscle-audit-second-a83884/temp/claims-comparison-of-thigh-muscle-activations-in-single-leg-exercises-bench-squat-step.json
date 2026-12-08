@@ -1,0 +1,25 @@
+[
+ {
+  "claim": "Airborne lunge gives the highest quadriceps (VM+VL) activation and the most quad-dominant Q:H ratio (5.51); bench squat has the highest hamstring activation and Q:H 2.55.",
+  "stance": "supports",
+  "stance_target": "lunge = quadriceps-dominant",
+  "evidence_type": "empirical",
+  "scope_conditions": "10 healthy male sport students, sEMG, glutes not measured",
+  "quoted_support": "While the greatest activation for the quadriceps group was seen in the airborne lunge, the greatest activation for the hamstring group was detected in the bench squat.",
+  "numbers": [
+   "n=10",
+   "Q:H 2.55",
+   "Q:H 5.51"
+  ],
+  "entities": [
+   "vastus medialis",
+   "vastus lateralis",
+   "semitendinosus",
+   "biceps femoris"
+  ],
+  "time_period": "2021",
+  "region": "Turkey",
+  "confidence": "low",
+  "source_note_id": "comparison-of-thigh-muscle-activations-in-single-leg-exercises-bench-squat-step"
+ }
+]

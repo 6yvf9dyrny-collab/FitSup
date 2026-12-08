@@ -1,0 +1,17 @@
+[
+ {
+  "claim": "With matched resistance profile, shoulder extension angle in cable curl does not change elbow flexor hypertrophy.",
+  "stance": "refutes",
+  "stance_target": "shoulder angle drives regional biceps growth",
+  "evidence_type": "empirical",
+  "quoted_support": "altering shoulder extension angle in isolation does not appear to produce meaningful differences in elbow flexor hypertrophy in untrained men over 10 weeks",
+  "numbers": [
+   "n=24",
+   "+7-9%",
+   "proximal ATE -0.40 mm",
+   "distal 0.21 mm"
+  ],
+  "source_note_id": "frontiers-the-effects-of-shoulder-extension-angle-on-elbow-flexor-hypertrophy-in",
+  "confidence": "medium"
+ }
+]

@@ -1,0 +1,132 @@
+{
+  "critic_type": "width",
+  "vault_tag": "muscle-taxonomy-exercise-emg-c4d762",
+  "draft_path": "research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md",
+  "summary": "The draft covers every muscle group the query names, and every one of the decomposition's required section headings. No query noun phrase is entirely missing, so there are no critical findings. The width loss comes from under-use of the corpus: 81 notes are cited, but about 45 substantive vault notes go uncited. Several of them bear directly on specific database rows that the draft either rates from a single source or calls 'unstudied'. The biggest losses are the triceps imaging/EMG cluster (5 notes, 1 cited), the hip-abduction cluster (3 notes, 0 cited, while the draft calls the abductor machine 'non studiata'), the bench-press systematic review and the decline-bench EMG study, and the calf-machine EMG notes. I found no bloat: the report is 5718 words and the exec summary and section 8.3 make different arguments. All recommendations are short insertions or swaps within existing paragraphs, keeping net length close to zero.",
+  "findings": [
+    {
+      "severity": "major",
+      "location": "§3.3 Tricipiti: solo il capo lungo (single paragraph); also row 'Croci cavo alto, Dip alle parallele, Push-up inclinati' in §3.1 table",
+      "issue": "§3.3 supports the report's only upper-limb 'Forte' row with the head-level claim (Overhead extension → capo lungo) on ONE MRI study. The corpus holds a second, independent imaging study and two further sources that the draft ignores. Without them the 'forte' rating looks unreplicated, and the pushdown/kickback/dip 'senza capo' rulings go unsupported. The dips EMG study is cited in the JSON note for Dip alle parallele but never in the report.",
+      "evidence": "Uncited vault notes: [[triceps-brachii-muscle-strength-and-architectural-adaptations-with-resistance-tr]] (Stasinaki 2018: 6 wk ultrasound, overhead extension at long length vs cable pushdown; muscle thickness rose more with overhead, 13.7%/19.4% vs 10.7%/15.5%); [[influence-of-hand-grip-in-resistance-training-exercises-on-the-triceps-brachii-a]] (Vargas-Molina 2024 review: limited evidence that pronated/supinated grip targets specific heads; medial head not recordable with surface EMG); [[resistance-training-acute-session-pectoralis-major-latissimus-dorsi-and-triceps]] (Borges 2018: long-head EMG 67.7% in lying triceps extension vs 49.2% bench, 34.3% pullover); [[bench-bar-and-ring-dips-do-kinematics-and-muscle-activity-differ-pmc]] (McKenzie 2022: triceps peak EMG similar to higher across bench/bar/ring dips; anterior trunk lean differs).",
+      "recommendation": "In §3.3, add one clause after the 28.5% vs 19.6% result: an earlier ultrasound study in novice women points the same way (overhead > pushdown) [[triceps-brachii-muscle-strength-and-architectural-adaptations-with-resistance-tr]]. Add a short clause to the 'il pushdown non «colpisce il capo laterale»' sentence: per the narrative review, grip does not demonstrably select a head, and the medial head cannot be read in surface EMG [[influence-of-hand-grip-in-resistance-training-exercises-on-the-triceps-brachii-a]]. Optionally cite McKenzie 2022 where the dips are rated 'deboli senza capo'. Net length +40-50 words; offset by trimming the final enumerating sentence of §3.3."
+    },
+    {
+      "severity": "major",
+      "location": "§5.3 last sentences ('Per il medio gluteo il massimo è l'abduzione in decubito laterale (81% MVIC)...; la abductor machine non è studiata ed è debole') and §5.4 table row 'Abductor machine | Glutei › medio gluteo | Piccolo gluteo, TFL | Debole'",
+      "issue": "The draft says hip abduction exercises are unstudied and lists TFL as a secondary. The corpus holds a 2025 nerve-block study measuring which muscles produce abduction force. It shows the gluteus maximus contributes far more than the TFL, which argues for grande gluteo as a secondary ahead of the TFL. (The JSON already lists gluteo_grande for Abductor machine, so the report table is also out of sync with tools/tassonomia-muscoli.json.) A structured review of gluteus-medius EMG and a band-walk study are also unused. That leaves the abductor family (Abductor machine, Abduzioni ai cavi, Abduzioni con elastico) supported by one rehab EMG study.",
+      "evidence": "[[tensor-fasciae-latae-and-gluteus-maximus-muscles-do-they-contribute-to-hip-abduc]] (Hoch 2025 J Orthop Res, n=10: lateral-decubitus abduction force 220 N; blocking Gmed/min drops it to 83 N, Gmax to 97 N, TFL only to 187 N); [[activation-levels-of-gluteus-medius-during-therapeutic-exercise-as-measured-with]] (French 2010 structured review, 15 studies: GMed higher in weight-bearing exercises, many below strengthening threshold); [[investigating-the-impact-of-different-resisted-lateral-band-walking-strategies-o]] (band-walk strategies, hip abductor EMG). None cited.",
+      "recommendation": "In §5.3, change 'la abductor machine non è studiata' to say that no study measures the machine itself, but blocking the nerves shows the grande gluteo produces about half of abduction force and the TFL only about 15% [[tensor-fasciae-latae-and-gluteus-maximus-muscles-do-they-contribute-to-hip-abduc]]. In the §5.4 table, change the Abductor machine secondaries to 'Grande gluteo (fibre alte), piccolo gluteo' or 'Piccolo gluteo, grande gluteo, TFL' so they match the JSON. Keep 'Debole'."
+    },
+    {
+      "severity": "major",
+      "location": "§3.1 Petto, first two paragraphs and the panca declinata sentence ('La panca declinata passa a «Petto centrale»...'); §1.2 table cell '«basso» mai misurato'; §7.2 row 'Studi EMG in conflitto | Panca declinata...'",
+      "issue": "The decline bench is classed 'discordante' because of 'studi EMG in conflitto', yet the draft cites only one side (Coratella). The vault holds the other side: Glass & Armstrong 1997, which put an electrode at the 5th intercostal space and found more lower-pectoral EMG in decline. The '«basso» mai misurato' wording in §1.2 is therefore too absolute for EMG (it holds only for growth). The corpus's systematic review of bench-press sEMG (Stastny 2017, a higher evidence tier than any single study) is also never cited, though it directly supports the 'Panca piana... Petto › centrale; secondari delt. anteriore, tricipiti' row. Two further incline studies (Lauver 2016: clavicular difference only in part of the concentric phase; a 2025 study: clavicular RMS plateaus above ~32°) would tighten the incline claim.",
+      "evidence": "Uncited: [[electromyographical-activity-of-the-pectoralis-journal-of-strength-and-condition]] (Glass & Armstrong 1997, n=15, +30° vs −15°, electrodes at 2nd and 5th intercostal spaces: lower pectoral EMG greater in decline, upper no difference); [[a-systematic-review-of-surface-electromyography-analyses-of-the-bench-press-move]] (Stastny 2017 PLoS ONE, 14 studies: TB and PM similar high activity, both > anterior deltoid; intensity is the main modulator); [[influence-of-bench-angle-on-upper-extremity-muscular-activation-during-bench-pre]] (Lauver 2016); [[the-effect-of-different-incline-angles-on-the-neuromuscular-activation-of-the-cl]] (2025, n=20).",
+      "recommendation": "In §3.1, extend the decline-bench sentence with the conflicting evidence: an older EMG study instead finds the lower portion more active on the decline [[electromyographical-activity-of-the-pectoralis-journal-of-strength-and-condition]], hence 'discordante'. In §1.2, change '«basso» mai misurato' to '«basso»: nessuna prova di crescita'. Add [[a-systematic-review-of-surface-electromyography-analyses-of-the-bench-press-move]] as support for the flat-bench secondaries. Optionally add Lauver 2016 to the incline-limits sentence in the 'I limiti sono netti' paragraph. Net length about +40 words."
+    },
+    {
+      "severity": "minor",
+      "location": "§5.4 calf paragraph ('Il calf seduto esclude il gastrocnemio ma non fa crescere meglio il soleo...') and table row 'Calf in piedi; Calf al Smith, su gradino, Donkey | ... | Forte; moderata'",
+      "issue": "The moderate rating for the Smith, step and donkey calf variants and the seated-calf note rest only on Kinoshita (imaging). The vault holds machine-specific EMG that directly addresses database rows (Calf al Smith, Calf alla leg press, Sitting calf), plus a knee-angle study that weakens the 'calf seduto isola il soleo' premise. Neither is used. Hébert-Losier 2012 is listed in coverage-gaps.md as one of only two calf sources, yet the draft does not cite it.",
+      "evidence": "[[activation-of-triceps-surae-during-exercises-on-leg-press-smith-and-seated-calf]] (n=15, 50% 10RM: Smith heel raise gave greater MG/LG activity than leg press or seated machine; foot position no effect, p=.97; soleus not higher on the seated machine); [[influence-of-knee-flexion-angle-and-age-on-journal-of-strength-and-conditioning]] (Hébert-Losier 2012, n=48: knee angle 0° vs 45° did NOT change triceps-surae fatigue patterns); also uncited [[multi-and-single-joint-resistance-exercises-promote-similar-plantar-flexor-activ]] and [[differential-recruitment-of-medial-and-lateral-gastrocnemius-during-heel-raises]].",
+      "recommendation": "Add one sentence to the §5.4 calf paragraph: on machines the EMG agrees (Smith > leg press and seated for the gastrocnemii; foot position irrelevant) [[activation-of-triceps-surae-during-exercises-on-leg-press-smith-and-seated-calf]], and flexing the knee does not shift fatigue toward the soleus [[influence-of-knee-flexion-angle-and-age-on-journal-of-strength-and-conditioning]]. That supports the 'nota' on the seated calf. The 'foot position irrelevant' finding also strengthens the 'Gastrocnemio unico' choice in §1.3."
+    },
+    {
+      "severity": "minor",
+      "location": "§5.2 Femorali (second paragraph on hinges) and §5.4 table rows 'Front squat, Hack squat, Leg press, Affondi, Bulgarian' and 'Seated / Lying leg curl, Nordic'",
+      "issue": "The hamstring evidence omits the corpus's largest pooled source (a systematic review of BF long-head EMG: 29 studies, 114 exercises). It also omits an HD-EMG study of 9 exercises and an acute-MRI study showing that lunges load the proximal BF long head and the adductors. That evidence bears on the Affondi/Bulgarian secondaries, which list no hamstring or adductor. Leg press is classed from one growth study, while the vault's PRISMA leg-press EMG review (cited in the JSON note) goes uncited in the report.",
+      "evidence": "Uncited: [[biceps-femoris-activation-during-hamstring-strength-exercises-a-systematic-revie]] (Llurda-Almuzara 2021: isokinetic and Nordic categories highest >60% MVIC); [[highdensity-electromyography-activity-in-various-hamstring-exercises-hegyi-2019]] (Hegyi 2019: straight-knee bridge, upright hip extension and leg curls highest); [[nonuniform-changes-in-mri-measurements-of-the-thigh-muscles-after-two-hamstring]] (Mendiguchia 2013: leg curl loads all ST regions; lunge loads proximal BFlh and adductors); [[evaluation-of-the-lower-limb-muscles-electromyographic-activity-during-the-leg-p]] (Martín-Fuentes 2020 review: VL/VM highest, RF close).",
+      "recommendation": "In §5.2, add a clause after the Nordic HD-EMG result citing the BF systematic review, to show that Nordic/leg-curl dominance is pooled rather than single-study. Add a half-sentence noting that in the lunge the acute MRI involves the proximal BF long head and the adductors [[nonuniform-changes-in-mri-measurements-of-the-thigh-muscles-after-two-hamstring]], and consider adding 'grande adduttore' to the Affondi secondaries if the JSON agrees. Cite Martín-Fuentes 2020 in §5.1 next to the leg-press claim."
+    },
+    {
+      "severity": "minor",
+      "location": "§4.2 Rematori, trapezio, dentato, paragraph 'Gli esercizi scapolari hanno picchi più specifici...' and §4.1 Tirate verticali",
+      "issue": "The scapular cluster (trapezius sub-portions, which the query names explicitly) is narrower in the draft than in the corpus. Cools 2007 tested 12 exercises and identified those with the lowest UT/MT and UT/LT ratios (prone horizontal abduction with ER, side-lying ER, side-lying forward flexion). De Mey 2013 and the push-up-plus-on-unstable-base study are also unused. They are the most direct evidence for the 'Face pull, Y raise, Kelso shrug → trapezio medio/basso, debole' rows. For vertical pulls, two HD-EMG/attachment studies (front vs behind-neck pulldown; four attachments) corroborate the 'la presa cambia soprattutto i secondari' thesis but are uncited.",
+      "evidence": "Uncited: [[rehabilitation-of-scapular-muscle-balance-ann-m-cools-vincent-dewitte-frederick]] (Cools 2007 AJSM, n=45, 12 exercises, UT/LT and UT/MT ratios); [[conscious-correction-of-scapular-orientation-in-overhead-athletes-performing-sel]]; [[surface-emg-during-the-push-up-plus-exercise-on-a-stable-support-or-swiss-ball-s]]; [[high-density-surface-electromyography-excitation-of-prime-movers-across-scapular]] (fixed vs free scapula in seated row: little difference); [[effects-of-attachment-type-on-phase-specific-surface-electro]] (Lu 2026, 4 attachments); [[high-density-electromyography-excitation-in-front-vs-back-lat-pull-down-prime-mo]] (Coratella 2024).",
+      "recommendation": "In §4.2, after the prone row / prone cobra citation, add one clause: in 12 exercises Cools 2007 found the most favourable trapezius ratios in prone horizontal abduction with external rotation and side-lying exercises [[rehabilitation-of-scapular-muscle-balance-ann-m-cools-vincent-dewitte-frederick]]. These are the only data close to Y raise and reverse fly, and they still measure activation, not growth. In §4.1, append the attachment and front-vs-back studies to the sentence on seven variants, as corroboration (a few words of citation only)."
+    },
+    {
+      "severity": "minor",
+      "location": "§7.3 Lacune",
+      "issue": "Layer 1's coverage-gaps.md lists genuine gaps: no MRI/ultrasound data by exercise for the rotator cuff, serratus anterior, trapezius/rhomboids or erectors. §7.3 lists missing growth studies only for hack squat, lunges, abductor/adductor machines, forearms and lat by grip. It omits the scapular and cuff muscles, which the query names explicitly (trapezio superiore/medio/inferiore, romboidi, dentato anteriore). Their 'moderata' ratings (Shrugs, Push-up plus, Extrarotazione) rest solely on EMG, and the reader is not told so in the gaps section.",
+      "evidence": "research/runs/muscle-taxonomy-exercise-emg-c4d762/temp/coverage-gaps.md: 'Genuine gaps: no MRI/US data on brachialis/brachioradialis, rotator cuff, serratus, erector hypertrophy by exercise'. §6 says this for the core, and §3.2 says it in passing for the cuff, but §7.3 does not consolidate it.",
+      "recommendation": "Extend the §7.3 'Mancano studi di crescita su ...' list with 'trapezio, romboidi, dentato anteriore, cuffia dei rotatori ed erettori'. About +10 words."
+    },
+    {
+      "severity": "minor",
+      "location": "§6 Core, paragraph 'Il plank laterale supera il 45% MVIC...' and §4.3 table row 'Farmer walk | Avambracci › flessori | Trapezio alto, obliqui | Debole'; §2.1 rule against 'addome alto/basso'",
+      "issue": "The draft cites only the PMC version of the loaded-carry study, and only for the suitcase carry. Its farmer-carry result (higher RA, external oblique, longissimus and multifidus than a static hold) bears on the Farmer walk secondaries, which list no erectors. A plank study with internal focus (Calatayud 2019) found that attending to the upper rectus raised upper-RA EMG. That nuance is relevant to the 'niente addome alto/basso' naming rule (attention can shift EMG without making the region a functional unit), and leaving it out lets the rule look unchallenged.",
+      "evidence": "[[the-quantification-of-muscle-activation-during-the-loaded-carry-movement-pattern]] (Ellestad 2024: farmer carry > hold in RA, EO, longissimus, multifidus); [[electromyographic-effect-of-using-different-american-journal-of-physical-medicin]] (Calatayud 2019, n=20, front plank with internal focus: upper RA raised); [[efetchfcgi-3]] (Youdas 2008: Ab-Slide highest abdominal activity), also uncited.",
+      "recommendation": "Optional, low priority given the length budget. Add 'erettori' to the Farmer walk secondaries, citing the carry study, if the JSON is updated to match. In §2.1, add a 6-8 word parenthetical: the focus of attention can raise upper-rectus EMG in the plank, but that does not make it a separately trainable region."
+    }
+  ],
+  "bloat_check": {
+    "B1_content_dilution": "Not triggered. 5718 words, dense and table-driven; no meta-narration. The section intros for §3, §4 and §5 are short framing paragraphs that add mechanism, not repetition.",
+    "B2_section_repetition": "Not triggered. The exec summary states the evidence hierarchy and the counts. §8.3 is forward-looking (which future studies are likely, and a schema built to promote portions later) and does not restate the summary."
+  },
+  "unused_vault_notes": [
+    "triceps-brachii-muscle-strength-and-architectural-adaptations-with-resistance-tr",
+    "influence-of-hand-grip-in-resistance-training-exercises-on-the-triceps-brachii-a",
+    "resistance-training-acute-session-pectoralis-major-latissimus-dorsi-and-triceps",
+    "bench-bar-and-ring-dips-do-kinematics-and-muscle-activity-differ-pmc",
+    "analysis-of-fatigue-in-the-three-heads-of-the-triceps-brachii-during-isometric-c",
+    "frontiers-muscle-fatigue-in-the-three-heads-of-triceps-brachii-during-intensity",
+    "tensor-fasciae-latae-and-gluteus-maximus-muscles-do-they-contribute-to-hip-abduc",
+    "activation-levels-of-gluteus-medius-during-therapeutic-exercise-as-measured-with",
+    "investigating-the-impact-of-different-resisted-lateral-band-walking-strategies-o",
+    "electromyographical-activity-of-the-pectoralis-journal-of-strength-and-condition",
+    "a-systematic-review-of-surface-electromyography-analyses-of-the-bench-press-move",
+    "influence-of-bench-angle-on-upper-extremity-muscular-activation-during-bench-pre",
+    "the-effect-of-different-incline-angles-on-the-neuromuscular-activation-of-the-cl",
+    "distinct-activation-patterns-of-the-clavicular-and-sternal-regions-of-the-pector",
+    "brasil-comparison-of-electromyographic-activity-during-the-bench-press-and-barbe",
+    "activation-of-triceps-surae-during-exercises-on-leg-press-smith-and-seated-calf",
+    "influence-of-knee-flexion-angle-and-age-on-journal-of-strength-and-conditioning",
+    "multi-and-single-joint-resistance-exercises-promote-similar-plantar-flexor-activ",
+    "differential-recruitment-of-medial-and-lateral-gastrocnemius-during-heel-raises",
+    "biceps-femoris-activation-during-hamstring-strength-exercises-a-systematic-revie",
+    "highdensity-electromyography-activity-in-various-hamstring-exercises-hegyi-2019",
+    "nonuniform-changes-in-mri-measurements-of-the-thigh-muscles-after-two-hamstring",
+    "muscle-activation-during-various-hamstring-journal-of-strength-and-conditioning",
+    "hamstring-myoelectrical-activity-during-three-journal-of-strength-and-conditioni",
+    "evaluation-of-the-lower-limb-muscles-electromyographic-activity-during-the-leg-p",
+    "effects-of-technique-variations-on-knee-medicine-science-in-sports-exercise",
+    "frontiers-comparison-of-joint-and-muscle-biomechanics-in-maximal-flywheel-squat",
+    "effect-of-range-of-motion-in-heavy-load-squatting-on-muscle-and-tendon-adaptatio",
+    "does-squat-depth-matter-for-growth-stronger-by-science",
+    "ciyt8956",
+    "differences-in-muscle-activation-and-joint-kinematics-between-deadlift-styles-wh",
+    "frontiers-biomechanical-analysis-of-conventional-and-sumo-deadlift",
+    "an-electromyographic-and-kinetic-comparison-of-conventional-and-romanian-deadlif",
+    "peerj-effects-of-load-on-good-morning-kinematics-and-emg-activity",
+    "comparison-between-back-squat-romanian-deadlift-journal-of-strength-and-conditio",
+    "activation-of-the-gluteus-maximus-during-journal-of-strength-conditioning-resear",
+    "single-leg-roman-chair-hold-is-more-effective-journal-of-strength-and-conditioni",
+    "rehabilitation-of-scapular-muscle-balance-ann-m-cools-vincent-dewitte-frederick",
+    "conscious-correction-of-scapular-orientation-in-overhead-athletes-performing-sel",
+    "surface-emg-during-the-push-up-plus-exercise-on-a-stable-support-or-swiss-ball-s",
+    "high-density-surface-electromyography-excitation-of-prime-movers-across-scapular",
+    "effects-of-attachment-type-on-phase-specific-surface-electro",
+    "high-density-electromyography-excitation-in-front-vs-back-lat-pull-down-prime-mo",
+    "muscle-activity-and-spine-load-during-pulling-exercises-influence-of-stable-and",
+    "the-effect-of-the-weight-and-type-of-equipment-on-shoulder-and-back-muscle-activ",
+    "peerj-differences-in-electromyographic-activity-of-biceps-brachii-and-brachiorad",
+    "bilateral-biceps-curl-shows-distinct-biceps-brachii-and-anterior-deltoid-excitat",
+    "placing-greater-torque-at-shorter-or-longer-muscle-lengths-effects-of-cable-vs-b",
+    "training-in-the-initial-range-of-motion-promotes-greater-muscle-adaptations-than",
+    "strategies-for-muscle-activation-during-isometric-torque-generation-at-the-human",
+    "forearm-rotation-and-elbow-angle-differentially-modulate-biceps-brachii-and-brac",
+    "biceps-brachii-and-brachioradialis-excitation-in-biceps-curl-exercise-different",
+    "the-quantification-of-muscle-activation-during-the-loaded-carry-movement-pattern",
+    "electromyographic-effect-of-using-different-american-journal-of-physical-medicin",
+    "efetchfcgi-3",
+    "electromyographic-analysis-of-the-lumbar-extensor-muscles-during-dynamic-exercis",
+    "introduction",
+    "exrxnet-muscle-directory",
+    "deltoid-muscle-wikipedia",
+    "erector-spinae-muscles-wikipedia",
+    "biceps-wikipedia",
+    "triceps-wikipedia"
+  ]
+}

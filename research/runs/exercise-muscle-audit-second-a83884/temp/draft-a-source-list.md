@@ -1,0 +1,38 @@
+# Draft A — must_read_note_ids (n=35)
+Angle: Breadth-optimized: cover EVERY one of the 250 DB rows. Section 3 is a per-family walkthrough; section 8 the complete corrections table built from the six interim verdict tables. Favour completeness and consistency of codes over long argument.
+
+- interim-report-leg-compounds-vasti-rf-glutes-adductors-hamstrings
+- interim-report-posterior-chain-hamstring-heads-and-hinge-primaries
+- interim-report-pec-regional-and-pullover
+- interim-report-back-and-shoulders-rows-pulldowns-deltoid-heads
+- interim-report-arms-elbow-flexors-and-triceps-heads
+- interim-report-calves-adductors-trunk-and-ambiguous-names
+- final_report_muscle-taxonomy-exercise-emg-c4d762
+- hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise
+- effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur
+- frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper
+- hamstrings-hypertrophy-is-specific-to-the-medicine-science-in-sports-exercise
+- greater-hamstrings-muscle-hypertrophy-but-similar-medicine-science-in-sports-exe
+- hamstrings-muscle-architecture-and-morphology-medicine-science-in-sports-exercis
+- full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex
+- frontiers-dumbbell-versus-cable-lateral-raises-for-lateral-deltoid-hypertrophy-a
+- effects-of-the-pullover-exercise-on-the-pectoralis-major-and-latissimus-dorsi-mu
+- effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto
+- electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben
+- unique-activation-of-the-quadriceps-femoris-during-single-and-multi-joint-exerci
+- comparative-analysis-of-quadriceps-electromyography-during-bodyweight-strength-e
+- effects-of-step-length-and-stride-variation-during-forward-lunges-on-lower-extre
+- an-electromyographic-analysis-of-romanian-step-romanian-and-stiff-leg-deadlift-i
+- calculating-set-volume-for-the-limb-muscles-with-the-performance-of-multi-joint
+- technique-or-body-proportions-segment-lengths-execution-variants-and-muscle-acti
+- frontiers-front-vs-back-and-barbell-vs-machine-overhead-press-an-electromyograph
+- an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-2
+- intramuscular-activation-of-scapular-stabilizing-muscles-during-shrug-exercise-a
+- selective-activation-of-the-infraspinatus-during-various-shoulder-external-rotat
+- electromyographic-analysis-of-the-triceps-brachii-muscle-during-a-variety-of-tri
+- bench-bar-and-ring-dips-do-kinematics-and-muscle-activity-differ
+- core-muscle-activity-during-physical-fitness-exercises-a-systematic-review
+- electromyographic-analysis-of-abdominal-muscle-activation-during-side-bridge-var
+- effect-of-hip-angle-on-neuromuscular-activation-of-the-adductor-longus-and-adduc
+- rehabilitation-exercises-for-the-gluteus-medius-muscle-segments-an-electromyogra
+- shoulder-electromyography-activity-during-push-up-variations-a-scoping-review-ka

@@ -1,0 +1,161 @@
+{
+ "tensions": [
+  {
+   "name": "Hip thrust EMG supremacy vs squat/leg press measured glute growth",
+   "origin": "contradiction-graph",
+   "decision_relevance": "high",
+   "side_a": {
+    "position": "Hip thrust has the highest glute EMG, so it is the glute exercise and squats are quad-only",
+    "evidence": "Contreras-style EMG comparisons; added hip thrust grows glutes more",
+    "proponents": [
+     "a-comparison-of-gluteus-maximus-biceps-femoris-and-vastus-lateralis-electromyogr",
+     "addition-of-the-barbell-hip-thrust-elicits-greater-increases-in-gluteus-maximus"
+    ]
+   },
+   "side_b": {
+    "position": "Deep squat and leg press grow gluteus maximus as much as hip thrust (MRI)",
+    "evidence": "Plotkin 2023 similar glute growth; Kinoshita 2026 leg press glute +15.4%; Kubo 2019 full squat glute +6.7%",
+    "proponents": [
+     "frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper",
+     "hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise",
+     "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur"
+    ]
+   },
+   "resolution": "Side B wins for the DB question: measured growth outranks EMG. Hip thrust stays glute-primary, but deep squat, leg press and hack get gluteo grande (and grande adduttore) as co-principal; half squats do not."
+  },
+  {
+   "name": "Rectus femoris: EMG-active in squat but does not grow",
+   "origin": "contradiction-graph",
+   "decision_relevance": "high",
+   "side_a": {
+    "position": "RF is active in squat and leg press, so list it as secondary",
+    "evidence": "EMG of inclined leg press and squat variants",
+    "proponents": [
+     "muscle-activation-and-kinematic-analysis-during-the-inclined-leg-press-exercise",
+     "the-activation-of-gluteal-thigh-and-lower-back-muscles-in-different-squat-variat"
+    ]
+   },
+   "side_b": {
+    "position": "RF does not grow from squat or leg press; it grows from leg extension, more with reclined hip",
+    "evidence": "Kubo 2019 RF unchanged; Kinoshita 2026 leg press RF +1.1% vs leg extension +13.2%; Larsen 2025 reclined hip",
+    "proponents": [
+     "hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise",
+     "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+     "full-article-the-effects-of-hip-flexion-angle-on-quadriceps-femoris-muscle-hyper",
+     "unique-activation-of-the-quadriceps-femoris-during-single-and-multi-joint-exerci"
+    ]
+   },
+   "resolution": "Side B: remove RF as a secondary from squat, leg press and wall sit; keep RF principal (with vasti) in leg extension, sissy and Spanish squat."
+  },
+  {
+   "name": "Hamstring head per exercise: single sEMG vs MRI",
+   "origin": "contradiction-graph",
+   "decision_relevance": "high",
+   "side_a": {
+    "position": "Lying curl favours biceps femoris over semitendinosus",
+    "evidence": "Zebis 2013 sEMG n=16",
+    "proponents": [
+     "thieme-e-journals-sportverletzung-sportschaden-abstract"
+    ]
+   },
+   "side_b": {
+    "position": "Semitendinosus grows most in every curl and Nordic; seated curl adds BF long head",
+    "evidence": "Maeo 2021/2024 MRI, Bourne 2017, Morin 2025",
+    "proponents": [
+     "hamstrings-hypertrophy-is-specific-to-the-medicine-science-in-sports-exercise",
+     "greater-hamstrings-muscle-hypertrophy-but-similar-medicine-science-in-sports-exe",
+     "impact-of-exercise-selection-on-hamstring-muscle-activation-british-journal-of-s",
+     "hamstring-muscle-architecture-and-microstructure-changes-following-nordic-hamstr"
+    ]
+   },
+   "resolution": "Side B: keep semitendinosus as sub-muscle in all curls; split the generic secondary by head (BF long head + semimembranosus in seated curl; BF short head in lying curl and Nordic)."
+  },
+  {
+   "name": "Incline/decline regional pec: EMG and ultrasound vs meta-analysis",
+   "origin": "contradiction-graph",
+   "decision_relevance": "medium",
+   "side_a": {
+    "position": "Incline targets the clavicular pec, decline the lower pec",
+    "evidence": "Rodríguez-Ridao 2020 five inclinations EMG; Chaves 2020 ultrasound; Glass 1997",
+    "proponents": [
+     "effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto",
+     "electromyographical-activity-of-the-pectoralis-journal-of-strength-and-condition"
+    ]
+   },
+   "side_b": {
+    "position": "Regional differences are small or non-significant; fly equals press",
+    "evidence": "López-Vivancos 2023 meta: no significant clavicular increase; Dell'Avanzi 2026 fly = press",
+    "proponents": [
+     "electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben",
+     "dumbbell-bench-press-and-dumbbell-fly-elicit-journal-of-strength-conditioning-re"
+    ]
+   },
+   "resolution": "Synthesis: keep petto_alto for ~30° incline at moderate evidence (not strong); decline is sternal (petto_medio) with lower as secondary; remove petto_basso labels from dips, incline push-ups and cable-direction flies where no regional data exist."
+  },
+  {
+   "name": "Pullover: chest or lats depends on the implement",
+   "origin": "contradiction-graph",
+   "decision_relevance": "medium",
+   "side_a": {
+    "position": "Pullover is a lat exercise (catalogue view)",
+    "evidence": "DB rows 18/106/122 coded Schiena; no EMG supports machine version",
+    "proponents": []
+   },
+   "side_b": {
+    "position": "Free-weight pullover activates pec more than lats; straight-arm cable is lat-dominant",
+    "evidence": "Marchetti 2011, Muyor 2022 normalized EMG",
+    "proponents": [
+     "effects-of-the-pullover-exercise-on-the-pectoralis-major-and-latissimus-dorsi-mu",
+     "syal7537",
+     "electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan"
+    ]
+   },
+   "resolution": "Both, scoped: dumbbell/barbell pullover = Petto with gran_dorsale co-principal (weak); straight-arm cable pulldown = Schiena; machine pullover uncertain. Merge the duplicate rows 18/106."
+  },
+  {
+   "name": "Curl variations: regional elbow-flexor growth or not",
+   "origin": "contradiction-graph",
+   "decision_relevance": "medium",
+   "side_a": {
+    "position": "Incline curl favours biceps, preacher favours brachialis/brachioradialis",
+    "evidence": "Kobayashi/Maeo 2026 MRI",
+    "proponents": [
+     "full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex",
+     "specific-exercise-but-not-training-program-affects-regional-hypertrophy-a-case-s"
+    ]
+   },
+   "side_b": {
+    "position": "Shoulder angle does not change regional biceps growth",
+    "evidence": "Larsen 2026, Attarieh, Zabaleta-Korta ultrasound",
+    "proponents": [
+     "frontiers-the-effects-of-shoulder-extension-angle-on-elbow-flexor-hypertrophy-in",
+     "comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-res-2",
+     "similar-regional-hypertrophy-of-the-elbow-flexor-muscles-in-response-to-low-load"
+    ]
+   },
+   "resolution": "Compatible: differences are between muscles (biceps vs brachialis), not within the biceps. Collapse biceps heads to bicipiti; list brachialis/brachioradialis first among secondaries for preacher/spider/machine curls."
+  },
+  {
+   "name": "Rows: lats vs mid-trapezius as prime mover",
+   "origin": "contradiction-graph",
+   "decision_relevance": "medium",
+   "side_a": {
+    "position": "Rows are lat exercises",
+    "evidence": "Lat EMG across common exercises",
+    "proponents": [
+     "electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan"
+    ]
+   },
+   "side_b": {
+    "position": "Mid trapezius/rhomboids are at least co-primary, more with wide grip and high elbows",
+    "evidence": "Padovan 2025, Lehman, Fenwick back-exercise EMG",
+    "proponents": [
+     "comparación-de-la-actividad-electromiográfica-de-los-músculos-implicados-en-el-r",
+     "technique-or-body-proportions-segment-lengths-execution-variants-and-muscle-acti",
+     "electromyographic-analysis-of-the-back-muscles-during-various-back-exercises"
+    ]
+   },
+   "resolution": "Keep dorsale primary for close-elbow rows; add trap_medio and romboidi as altri principali for pronated/wide barbell rows (13, 110, 17). Evidence moderate-weak: %MVIC cannot be compared across muscles."
+  }
+ ]
+}

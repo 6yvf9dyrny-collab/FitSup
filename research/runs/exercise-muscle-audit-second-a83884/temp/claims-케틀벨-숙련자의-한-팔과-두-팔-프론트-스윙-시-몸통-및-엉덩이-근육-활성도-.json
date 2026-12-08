@@ -1,0 +1,20 @@
+[
+ {
+  "claim": "In 13 experienced kettlebell users, 16 kg hardstyle front swing one-handed vs two-handed showed no significant differences in rectus abdominis, external oblique, lumbar erector spinae, gluteus maximus sEMG (bilateral).",
+  "evidence_type": "empirical",
+  "quoted_support": "스윙 방식 및 측정 부위 간 근활성도에는 통계적으로 유의한 차이가 나타나지 않았다.",
+  "numbers": [
+   "n=13",
+   "16 kg",
+   "p<.05 threshold"
+  ],
+  "confidence": "low",
+  "source_note_id": "케틀벨-숙련자의-한-팔과-두-팔-프론트-스윙-시-몸통-및-엉덩이-근육-활성도-비교-논문-dbpia",
+  "stance": "supports",
+  "stance_target": "muscle attribution",
+  "scope_conditions": "healthy adults, sEMG",
+  "entities": [],
+  "time_period": "",
+  "region": ""
+ }
+]

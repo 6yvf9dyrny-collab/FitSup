@@ -1,0 +1,89 @@
+{
+  "critic_type": "dialectic",
+  "findings": [
+    {
+      "severity": "critical",
+      "location": "§1.3 'Vasti uniti' («i quattro capi crescono senza differenze tra loro (F = 0,638)») together with §5.1/§5.1 table («lo squat è forte come «vasti» perché la prova riguarda proprio l'assenza di crescita del retto»)",
+      "issue": "The draft cites Kojic 2022 as support, but that study found the rectus femoris grew significantly after squats (RF CSA +0.17 cm2, ES 0.89-1.13) and grew no differently from the vasti. That contradicts the claim the squat 'forte' rating rests on, namely that the RF does not grow; the draft never mentions this.",
+      "evidence": "does-back-squat-exercise-lead-to-regional-hypertrophy-among-quadriceps-femoris-m (abstract: 'significant growth of all quadriceps muscles... No significant differences... F = 0.638'); interim-report-lower-limb-regional-limits ('Kojic non-differenza ma ecografia')",
+      "recommendation": "In §1.3, say plainly that Kojic found all four heads grow equally, the RF included. Use it to support 'no split between the vasti', not 'RF does not grow'. In §5.1, add one clause: one ultrasound study (Kojic, n=18, 9 women) does show RF growth after parallel squats, against Kubo/Earp/n=43, so 'vasti' holds as the majority reading. Either justify keeping 'forte' (three studies against one) or note the dissent in the row."
+    },
+    {
+      "severity": "critical",
+      "location": "§7.1, second paragraph: «nei cinque confronti diretti con la crescita (hip thrust contro squat, profondità dello squat, fasci nel pec deck, spalla nel curl, calf seduto) l'EMG ha sbagliato direzione o sopravvalutato la differenza»",
+      "issue": "This overstates the case against EMG. The draft's own §3.1 reports EMG and imaging agreeing on incline bench, and the vault records more agreement: RF EMG is low in squats and RF growth is absent (Earp/Kubo), Wakahara 2013 found regional activation predicted regional triceps growth, and Hirono 2022 found acute swelling predicted growth (rho 0.44). The pro-EMG position (Position A in the hierarchy interim) is left out, and 'cinque su cinque' reads as cherry-picked.",
+      "evidence": "interim-report-emg-vs-hypertrophy-evidence-hierarchy (Wakahara 2013 doi 10.1249/mss.0b013e3182995349; Hirono 2022 doi 10.1519/jsc.0000000000003478; 'consistent with EMG showing lower RF activity in closed chain'); does-back-squat-exercise-lead-to-regional-hypertrophy-among-quadriceps-femoris-m; fdnb1158",
+      "recommendation": "Replace the 'five out of five' framing with an honest tally. EMG agreed with growth in direction for incline bench (clavicular) and for squat (vasti over RF), and the two studies that coupled acute activation with chronic growth found only a weak-to-moderate link (Wakahara, T2-MRI, n=12; Hirono, rho 0.44). Where it failed, it failed on magnitude and on stimulus strength (hip thrust, calf). The conclusion that EMG alone caps at 'moderata' still stands and is better defended this way."
+    },
+    {
+      "severity": "major",
+      "location": "§3.1 table row «Panca inclinata, Chest manubri 45° | Petto › alto | ... | Moderata (imaging, 1 sito su 3)» and §8.2 «Panca inclinata → petto alto» shown as 'enfasi'",
+      "issue": "The evidence-hierarchy interim uses incline bench as its worked example for the R4 'discordante' override (EMG says clavicular, imaging is near-uniform: Chaves differs at only 1 of 3 sites; Pinto finds no regional growth). It also finds no effect in elite athletes (Hukin). The draft applies its own override rule to hip thrust but not here, and gives no reason.",
+      "evidence": "interim-report-emg-vs-hypertrophy-evidence-hierarchy ('discordante = EMG and imaging disagree (pec incline: EMG clavicular > sternal, imaging near-uniform...)'); the-effects-of-bench-press-variations-in-competitive-athletes-on-muscle-activity; fdnb1158",
+      "recommendation": "Either reclassify incline bench as discordante, consistent with R4 and the hip thrust treatment, or add one sentence explaining why it stays moderata (the imaging difference points the same way as EMG, so the two are partly concordant rather than in conflict). Then state that the elite-athlete null limits the label to non-advanced users."
+    },
+    {
+      "severity": "major",
+      "location": "§1.2 table, Petto row «'basso' mai misurato» and §3.1 «La panca declinata passa a «Petto centrale», perché il fascio sternocostale lavora quanto in piana...»; §7.2 «Studi EMG in conflitto | Panca declinata»",
+      "issue": "The draft calls the decline row 'studi EMG in conflitto' but cites only one side. Glass & Armstrong 1997 measured lower-pectoral EMG and found it higher in decline (-15°) than at +30°. That also contradicts the table's claim that the lower pec was 'never measured'.",
+      "evidence": "electromyographical-activity-of-the-pectoralis-journal-of-strength-and-condition (Glass & Armstrong 1997); interim-report-upper-limb-regional-claims ('Per la declinata l'evidenza è contraddittoria: Glass & Armstrong favorisce il pettorale inferiore, ma Lauver ... e Rodríguez-Ridao ... no')",
+      "recommendation": "In §3.1, add a clause naming the dissenting study (Glass & Armstrong, n=15, abstract only: more lower pec in decline) against Lauver/Rodríguez-Ridao, which is why the row is discordante. In §1.2, change 'mai misurato' to 'mai misurato in crescita; EMG discordante'."
+    },
+    {
+      "severity": "major",
+      "location": "§3.3 «Overhead extension è forte (capo lungo)» / Sintesi: «Le cinque righe forti poggiano su crescita misurata: Overhead extension (capo lungo del tricipite)...»",
+      "issue": "The 'forte' rating rests on one RCT (Maeo 2022). The vault also holds a null result the draft never mentions: Stasinaki 2018 found no difference between pushdown and overhead (n=9).",
+      "evidence": "interim-report-upper-limb-regional-claims ('Stasinaki 2018 non trova differenza pushdown vs overhead (n=9)'; 'French press e skull breaker ... Stasinaki nullo')",
+      "recommendation": "After the Maeo result, add a sentence: a smaller earlier study (Stasinaki 2018, n=9) found no difference. Explain why the 'forte' stands anyway (MRI volume, n=21, within-subject, 12 weeks, against an underpowered null), or move it to moderata-alta. Either way, state the single-study basis."
+    },
+    {
+      "severity": "major",
+      "location": "§5.3 «Lo stacco da terra passa da «Schiena» a «Glutei › Grande gluteo»... il momento che solleva il bilanciere è l'estensione d'anca»",
+      "issue": "The argument shows that the deadlift is a hip-extension movement, not that the glute is its main driver. Hamstrings and adductor magnus are also hip extensors, and the vault's own Krause Neto review says the adductor magnus may carry substantial modelled force in squat and deadlift. The draft never explains why the glute wins over these rivals under its own R1.",
+      "evidence": "beyond-exercise-labels-a-critical-review-of-constraint-and-phase-dependent-biome; interim-report-hinge-squat-primary-mover (glute chosen because 'GM greatest at high knee flexion i.e. lift-off', Escamilla 2002 [[search]]; Hanen 2025 CDL higher hip extension moments)",
+      "recommendation": "Add one or two sentences on why the glute rather than hamstrings or adductor magnus. Cite the evidence used (GM peaks at lift-off, Escamilla 2002; highest hip-extension moment in the conventional deadlift, Hanen 2025), and acknowledge that modelling gives the adductor magnus a large share. This also explains why the row stays discordante."
+    },
+    {
+      "severity": "major",
+      "location": "§5.3 «Lo stacco con trap bar va ai vasti (discordante), perché il bicipite femorale lavora molto meno che con il bilanciere» and §7.2 «Definizione di «principale» | ... Stacco con trap bar | Motore primario»",
+      "issue": "Assigning the trap bar to the vasti on the basis of lower biceps-femoris EMG uses EMG ranking, the criterion R1 rejects. The vault's sources say the hex bar shifts share without changing the prime mover (Camara), that higher overall EMG partly reflects heavier absolute loads (Fletcher 2025), and the interim's own call was glute primary with vasti co-primary.",
+      "evidence": "interim-report-hinge-squat-primary-mover ('the effect is on relative sharing, not a change of prime mover'; 'primary = gluteo_grande with vasti co-primary'); search-2 (Camara 2016); differences-in-muscle-activation-and-joint-kinematics-between-deadlift-styles-wh (Fletcher 2025)",
+      "recommendation": "Justify the vasti in mechanical terms (the most knee-dominant deadlift, with more knee moment), not by the BF EMG drop. Add that the hex bar's EMG rise partly reflects heavier loads (Fletcher), and that glute plus vasti as co-principals (R6) is the alternative reading. If the JSON keeps vasti, also add the vasti/glute co_principale note."
+    },
+    {
+      "severity": "major",
+      "location": "§6 table row «Hyperext, Back extension 45°, Bird dog; Superman | Lombari › erettori | Grande gluteo, femorali | Moderata; debole»",
+      "issue": "The only growth data the vault holds for a 45° hip extension (Bourne 2017) shows the hamstrings growing (BFlh volume d=1.03 versus the Nordic, and the semitendinosus too). da Silva shows back extension working erectors and glutes together. Labelling the 45° back extension 'erettori, moderata' contradicts the draft's own hierarchy (growth beats EMG) and its R1, under which erectors are primary only when the spine actually moves.",
+      "evidence": "impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec (Bourne 2017); comparisons.md Tension 3 ('l'unico dato di crescita (Bourne) riguarda l'iperestensione a 45°'); interim-report-hinge-squat-primary-mover ('primary gluteo_grande + femorali when spine neutral, erettori when rounded'); effect-of-pelvic-stabilization-and-hip-position-on-trunk-extensor-activity-durin",
+      "recommendation": "Add a sentence or a row qualifier. With a neutral spine the 45° back extension is a hip extension whose only growth evidence favours the hamstrings (Bourne). 'Erettori' holds only for the spine-rounding version (R7 note), so either split the row or mark it discordante and cite Bourne."
+    },
+    {
+      "severity": "major",
+      "location": "§5.2 «Leg curl e Nordic vanno al semitendinoso (moderata)» and §8.2 «Sotto-muscolo come bersaglio | Forte, o moderata con dati di crescita | ... Leg curl → semitendinoso»",
+      "issue": "The semitendinosus pick rests on acute T2 imaging and HD-EMG. The growth data cuts the other way or is mixed. Maeo 2021 found seated leg curls grew all the biarticular hamstrings (BFlh, ST, SM, +8-24%), not the ST specifically. Frouin 2024 found ST growth only with heavy loads (SM grew with BFR) and large individual variation. Bourne found ST grew equally with Nordic and hip extension. Showing ST as 'bersaglio con dati di crescita' presents an engagement claim as a growth claim.",
+      "evidence": "greater-hamstrings-muscle-hypertrophy-but-similar-damage-protection-after-traini (Maeo 2021: 'each biarticular (+8%–24%)'); individual-distribution-of-muscle-hypertrophy-among-hamstring-muscle-heads-addin (Frouin 2024); interim-report-lower-limb-regional-limits",
+      "recommendation": "Add a qualifier in §5.2: chronic MRI growth with the seated leg curl is spread across all the biarticular hamstrings, and ST-specific growth depends on load and on the individual. In §8.2, move Leg curl → semitendinoso from 'bersaglio' to 'enfasi' to match the evidence type (acute imaging/EMG)."
+    },
+    {
+      "severity": "minor",
+      "location": "§5.3 «perché gli erettori tengono ferma la colonna in isometria, da stabilizzatori»",
+      "issue": "This states as universal what the vault qualifies. Vigotsky 2015 shows the good morning involves spinal flexion and extension, with erector EMG rising with load, and the hinge interim limits the stabilizer reading to trained lifters with a neutral spine (not beginners or rounded-back execution).",
+      "evidence": "peerj-effects-of-load-on-good-morning-kinematics-and-emg-activity (Vigotsky 2015); interim-report-hinge-squat-primary-mover (boundary conditions)",
+      "recommendation": "Add a short qualifier: 'with a neutral spine and trained execution'. Note that in the good morning and in rounded-back execution the spine does move and the erectors work dynamically, which is one reason Good morning is discordante."
+    },
+    {
+      "severity": "minor",
+      "location": "§7.1 list of EMG-wrong cases including «calf seduto» and «fasci nel pec deck» vs §5.4/§3.1 tables (Calf seduto 'Moderata (con nota)'; Croci pec deck 'Debole')",
+      "issue": "This is an internal dialectical inconsistency. The draft counts calf seduto as a case where EMG and growth disagree, yet R4 says conflicting evidence forces 'discordante' first, and the calf seduto row is moderata. Readers will see the override rule applied selectively.",
+      "evidence": "frontiers-triceps-surae-muscle-hypertrophy-is-greater-after-standing-versus-seat (soleus +2.1% vs +2.9%, p=0.41); interim-report-emg-vs-hypertrophy-evidence-hierarchy (override rule)",
+      "recommendation": "Add a clause explaining why calf seduto is not discordante: EMG does not separate soleus between positions, and the growth data only shows the gastrocnemius is excluded, so there is no real conflict. Otherwise reclassify the row. If kept, drop calf seduto from the 'EMG sbagliato' list in §7.1."
+    },
+    {
+      "severity": "minor",
+      "location": "§4.1 «Trazioni prone e supine danno lo stesso dorsale... Il chin-up passa quindi a «Dorsali › Gran dorsale»» and «L'unica configurazione costantemente associata a più dorsale è la traiettoria davanti al viso»",
+      "issue": "Only Youdas is cited, so the reassignment looks uncontested. The vault holds the counter-finding Lusk 2010 (supinated grip lowers lat activity and raises biceps) and the mixed pulldown-width record (Signorile 2002 positive; Andersen 2014 and Buonsenso null).",
+      "evidence": "interim-report-back-scapular-muscles ('supinated grip lowers LD and raises biceps (Lusk 2010)'; 'pulldown grip width inconsistent (Signorile 2002 positive, Andersen 2014 and Buonsenso 2025 null)')",
+      "recommendation": "Add one clause noting that one study (Lusk 2010) finds less lat with a supinated grip. Explain that the Gran dorsale assignment rests on R1 (shoulder extension and adduction moves the load), not on EMG parity, which is why the row is moderata."
+    }
+  ]
+}

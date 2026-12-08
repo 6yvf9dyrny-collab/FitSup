@@ -1,0 +1,20 @@
+[
+ {
+  "claim": "Straight barbell elicits slightly greater biceps brachii excitation than EZ bar in ascending phase",
+  "stance": "supports",
+  "stance_target": "muscle activation/hypertrophy by variant",
+  "evidence_type": "empirical",
+  "scope_conditions": "see summary",
+  "quoted_support": "A slight advantage in biceps brachii excitation appears when using the straight vs. EZ barbell.",
+  "numbers": [
+   "+1.8% ES 0.74",
+   "n=10"
+  ],
+  "entities": [
+   "biceps brachii",
+   "brachioradialis"
+  ],
+  "confidence": "medium",
+  "source_note_id": "bilateral-biceps-curl-shows-distinct-biceps-brachii-and-anterior-deltoid-excitat"
+ }
+]

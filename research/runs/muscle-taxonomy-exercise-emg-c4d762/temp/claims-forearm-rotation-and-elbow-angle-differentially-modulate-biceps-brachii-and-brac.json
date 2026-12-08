@@ -1,0 +1,21 @@
+[
+ {
+  "claim": "Biceps brachii sEMG is highest in supination, lowest in pronation, peaking around 45-60 deg elbow flexion (low-load isometric)",
+  "stance": "supports",
+  "stance_target": "muscle activation/hypertrophy by variant",
+  "evidence_type": "empirical",
+  "scope_conditions": "see summary",
+  "quoted_support": "Among 30\u00b0-90\u00b0, supinated BB RMS exceeded neutral/pronated values; neutral surpassed pronation.",
+  "numbers": [
+   "n=36",
+   "15 conditions",
+   "1 kg"
+  ],
+  "entities": [
+   "biceps brachii",
+   "brachioradialis"
+  ],
+  "confidence": "medium",
+  "source_note_id": "forearm-rotation-and-elbow-angle-differentially-modulate-biceps-brachii-and-brac"
+ }
+]

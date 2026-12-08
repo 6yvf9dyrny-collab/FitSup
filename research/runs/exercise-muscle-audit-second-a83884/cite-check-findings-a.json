@@ -1,0 +1,110 @@
+[
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "Il retto dell'addome arriva all'81% MVIC nel curl-up e al 78% nel plank, ma resta intorno al 21% nei sollevamenti delle gambe, dove lavorano i flessori dell'anca [[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]].",
+  "cited_note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+  "correct_note_id": null,
+  "evidence": "Review gives 81% MVIC curl-up and ~78% front plank, but nowhere reports ~21% for leg raises or hip flexor dominance.",
+  "suggested_fix": "Drop the 21% leg-raise figure or soften to what the review states (curl-up 81%, plank ~78%)."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "Retto alto e basso si attivano allo stesso modo (69,6% contro 67,1%) e non si separano [[electromyographic-comparison-of-a-variety-of-abdominal-exercises-to-the-traditio]], come conferma una revisione sistematica sul retto [[electromyographic-activity-of-the-rectus-abdominis-muscle-during-physical-condit]].",
+  "cited_note_id": "electromyographic-activity-of-the-rectus-abdominis-muscle-during-physical-condit",
+  "correct_note_id": null,
+  "evidence": "Systematic review abstract only concludes ventral plank gives best RA results and calls for better studies; it says nothing on upper vs lower rectus being equal.",
+  "suggested_fix": "Remove 'come conferma una revisione sistematica' or cite a source that actually compares upper/lower RA."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "Nel plank laterale il retto lavora poco (5,7-6,8% MVIC) [[electromyographic-analysis-of-abdominal-muscle-activation-during-side-bridge-var]], mentre il medio gluteo supera il 69% MVIC in tutte le varianti [[surface-electromyographic-analysis-of-core-trunk-and-hip-muscles-during-selected]].",
+  "cited_note_id": "electromyographic-analysis-of-abdominal-muscle-activation-during-side-bridge-var",
+  "correct_note_id": null,
+  "evidence": "Source says gluteus medius exceeded 69% MVIC for TESS, FESS and RSB, not clamshell, so not 'tutte le varianti'.",
+  "suggested_fix": "Soften to 'in tre delle quattro varianti'."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "L'hip thrust fa crescere il grande gluteo in RM quanto lo squat [[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]]; aggiunto a leg press e stacco a gambe tese lo porta da +6,0% a +9,3%, anche se quel gruppo faceva più serie [[addition-of-the-barbell-hip-thrust-elicits-greater-increases-in-gluteus-maximus]].",
+  "cited_note_id": "addition-of-the-barbell-hip-thrust-elicits-greater-increases-in-gluteus-maximus",
+  "correct_note_id": null,
+  "evidence": "Abstract gives +9.3% vs +6.0% (10 weeks, ultrasound) but never states the hip-thrust group performed more sets.",
+  "suggested_fix": "Remove the 'più serie' qualifier or support it elsewhere."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "Da seduti cresce di più tutto il gruppo (+14% contro +9%), e la differenza sta nei biarticolari, i muscoli che attraversano anca e ginocchio (capo lungo del bicipite femorale +14% contro +7%) [[greater-hamstrings-muscle-hypertrophy-but-similar-medicine-science-in-sports-exe]].",
+  "cited_note_id": "greater-hamstrings-muscle-hypertrophy-but-similar-medicine-science-in-sports-exe",
+  "correct_note_id": null,
+  "evidence": "Abstract supports whole hamstrings +14% vs +9% and biarticular +8-24% vs +4-19%; the specific BFlh +14% vs +7% figure is not in the note text.",
+  "suggested_fix": "Soften to the range reported or verify BFlh figure in full text."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "- **Co-principali solo facoltativi** (EMG senza crescita, grado debole): deltoide laterale nelle spinte sopra la testa, trapezio medio e romboidi nei rematori a presa prona, trapezio alto nelle tirate al mento, trapezio basso nella Y raise, tricipiti nel dip alle parallele, grande gluteo in affondi, step-up e stacco rumeno a una gamba [[frontiers-effects-of-loading-positions-on-the-activation-of-trunk-and-hip-muscle]].",
+  "cited_note_id": "frontiers-effects-of-loading-positions-on-the-activation-of-trunk-and-hip-muscle",
+  "correct_note_id": null,
+  "evidence": "Note is a single-leg Romanian deadlift EMG study (gluteus max/med, BF, ES, EO, AL); it does not address deltoid in overhead press, trapezius/rhomboids in rows, upright row, Y raise, dips, lunges or step-ups.",
+  "suggested_fix": "Cite appropriate sources for each co-principal item or restrict this citation to the single-leg RDL gluteus item."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P1|8|Dip alle parallele|Petto basso › petto_basso|correggere|Petto › petto (tutto); nome «busto inclinato»|debole|[[bench-bar-and-ring-dips-do-kinematics-and-muscle-activity-differ]]|",
+  "cited_note_id": "bench-bar-and-ring-dips-do-kinematics-and-muscle-activity-differ",
+  "correct_note_id": null,
+  "evidence": "Dip study reports triceps/PM/AD amplitudes and kinematics for bench/bar/ring dips but no pectoral sub-portion data or trunk-lean naming.",
+  "suggested_fix": "Soften: note supports triceps-dominant dips only; label the chest recommendation as inference."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P1|33|Spider curl|Bicipiti (capo breve) › bic_breve|correggere|Bicipiti › bicipiti; sec. brachiale, brachioradiale|moderata|[[frontiers-the-effects-of-shoulder-extension-angle-on-elbow-flexor-hypertrophy-in]]|",
+  "cited_note_id": "frontiers-the-effects-of-shoulder-extension-angle-on-elbow-flexor-hypertrophy-in",
+  "correct_note_id": null,
+  "evidence": "Study compares neutral vs extended shoulder cable curls on overall elbow flexor thickness (no difference); it does not measure biceps heads, brachialis or brachioradialis.",
+  "suggested_fix": "Soften to 'nessuna differenza di capo misurata'; secondary brachialis/brachioradialis needs other support."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P1|35|Hammer curl|Brachiale › brachiale|incerto|Gruppo Bicipiti › brachiale; muscolo da confermare|debole|[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]|",
+  "cited_note_id": "full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex",
+  "correct_note_id": null,
+  "evidence": "Note compares incline vs preacher curls; it contains no data on hammer curl or brachialis dominance in neutral-grip curls.",
+  "suggested_fix": "Mark as uncertain without citing this note, or cite a hammer curl source."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P1|43|Dip alle parallele (tricipiti)|sec. petto_basso, delt_ant|correggere|Petto senza porzione; nome «busto dritto»|moderata|[[electromyographic-analysis-of-the-triceps-brachii-muscle-during-a-variety-of-tri]]|",
+  "cited_note_id": "electromyographic-analysis-of-the-triceps-brachii-muscle-during-a-variety-of-tri",
+  "correct_note_id": null,
+  "evidence": "Triceps EMG study (triangle push-up, kickbacks, dips, pushdowns) has no pectoralis or anterior deltoid data, so it cannot support changing the pectoral secondaries.",
+  "suggested_fix": "Cite note for triceps only; support the petto change elsewhere."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P1|79|Step-up|Glutei › gluteo_grande; sec. vasti|correggere|come #76 (uguale al #204)|debole|[[comparison-of-thigh-muscle-activations-in-single-leg-exercises-bench-squat-step]]|",
+  "cited_note_id": "comparison-of-thigh-muscle-activations-in-single-leg-exercises-bench-squat-step",
+  "correct_note_id": null,
+  "evidence": "Study measured VM, VL, semitendinosus and biceps femoris only (step-up, bench squat, airborne lunge); no gluteus data.",
+  "suggested_fix": "Soften: supports quadriceps involvement, not the glute secondary ordering."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P1|102|Pullover manubrio|altri gran_dorsale; sec. gran_dorsale|correggere|Togliere gran_dorsale dai secondari|forte|[[effects-of-the-pullover-exercise-on-the-pectoralis-major-and-latissimus-dorsi-mu]]|",
+  "cited_note_id": "effects-of-the-pullover-exercise-on-the-pectoralis-major-and-latissimus-dorsi-mu",
+  "correct_note_id": null,
+  "evidence": "Abstract says barbell pullover emphasized pectoralis more than latissimus, but lat was still active; it does not support removing lat as a secondary, and the study is n=8 so 'forte' is overstated.",
+  "suggested_fix": "Soften evidence grade and wording."
+ }
+]

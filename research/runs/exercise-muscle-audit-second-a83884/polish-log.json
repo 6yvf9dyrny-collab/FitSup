@@ -1,0 +1,9 @@
+{"applied": [
+    {"category": "hygiene", "description": "framing quote marks removed: «normalizzata» (definition term, par. 1.A) and «attivo» (row #168) turned into italics; no YAML, scaffold headers, pipeline vocabulary or interim links found", "chars_removed": 0},
+    {"category": "filler", "description": "meta-discourse trimmed: 'Questo studio usa una definizione esplicita.' -> 'Qui vale questa definizione.' (1.B); 'Qui ci sono tutte le 109 righe...' -> 'Le 109 righe ... sono in ordine...' (8)", "chars_removed": 30},
+    {"category": "filler", "description": "section-number cross-references: cut redundant '(soglia in 3.C)' (3.B; the threshold is restated in 3.C); 'il capitolo 1' -> 'la regola della crescita' (3.J, refer by topic)", "chars_removed": 5},
+    {"category": "redundancy", "description": "cut 'Con due studi di crescita la prova è forte.' (3.I, grade already in the Corrette line); cut the re-definition 'I secondari sono i muscoli che aiutano' (5, already defined in 1.B); cut the sentence in 7 restating the A/B subheadings and the Sintesi", "chars_removed": 216},
+    {"category": "readability", "description": "split 4 paragraphs over ~200 words at natural hinges: 3.A (pullover), 3.H (hyperextensions), 3.J (lunges/step-ups), 3.K (Romanian deadlift); one '. Il' -> ': il' splice in 3.A", "chars_removed": -4}
+  ], "escalations": [
+    {"category": "quote_gate_risk", "issue": "«» marks around PROPOSED new labels/descriptions (e.g. «Cuffia dei rotatori», «Più glutei, meno semitendinoso del rumeno», «circa 30°», «corpo intero», the proposed names in table 6) and around the report's own grade words («debole», «moderata») are not verbatim source text. They were left in because they are database-style labels and there are dozens of them inside the tables. If the ship gate flags them, switch them to italics or plain text in bulk."}
+  ]}

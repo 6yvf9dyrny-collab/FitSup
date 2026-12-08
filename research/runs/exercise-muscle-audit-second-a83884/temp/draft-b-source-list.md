@@ -1,0 +1,41 @@
+# Draft B — must_read_note_ids (n=38)
+Angle: Depth-optimized: deepest treatment of the contested calls — what 'principale' means (growth vs EMG), glute/adductor co-primary in squats, rectus femoris removal, hamstring heads, regional pec, pullover, biceps heads, rows lats vs mid-trap. Steelman the side that loses each fight and grade evidence honestly.
+
+- interim-report-leg-compounds-vasti-rf-glutes-adductors-hamstrings
+- interim-report-posterior-chain-hamstring-heads-and-hinge-primaries
+- interim-report-pec-regional-and-pullover
+- interim-report-back-and-shoulders-rows-pulldowns-deltoid-heads
+- interim-report-arms-elbow-flexors-and-triceps-heads
+- interim-report-calves-adductors-trunk-and-ambiguous-names
+- final_report_muscle-taxonomy-exercise-emg-c4d762
+- hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise
+- effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur
+- frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper
+- hamstrings-hypertrophy-is-specific-to-the-medicine-science-in-sports-exercise
+- greater-hamstrings-muscle-hypertrophy-but-similar-medicine-science-in-sports-exe
+- hamstrings-muscle-architecture-and-morphology-medicine-science-in-sports-exercis
+- full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex
+- frontiers-dumbbell-versus-cable-lateral-raises-for-lateral-deltoid-hypertrophy-a
+- effects-of-the-pullover-exercise-on-the-pectoralis-major-and-latissimus-dorsi-mu
+- effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto
+- electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben
+- thieme-e-journals-sportverletzung-sportschaden-abstract
+- impact-of-exercise-selection-on-hamstring-muscle-activation-british-journal-of-s
+- kettlebell-swing-targets-semitendinosus-and-supine-leg-curl-targets-biceps-femor
+- a-comparison-of-gluteus-maximus-biceps-femoris-and-vastus-lateralis-electromyogr
+- addition-of-the-barbell-hip-thrust-elicits-greater-increases-in-gluteus-maximus
+- frontiers-the-impact-of-resistance-training-on-gluteus-maximus-hypertrophy-a-sys
+- muscle-activation-and-kinematic-analysis-during-the-inclined-leg-press-exercise
+- the-activation-of-gluteal-thigh-and-lower-back-muscles-in-different-squat-variat
+- full-article-knee-flexion-range-of-motion-does-not-influence-muscle-hypertrophy
+- comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-res-2
+- similar-regional-hypertrophy-of-the-elbow-flexor-muscles-in-response-to-low-load
+- specific-exercise-but-not-training-program-affects-regional-hypertrophy-a-case-s
+- dumbbell-bench-press-and-dumbbell-fly-elicit-journal-of-strength-conditioning-re
+- electromyographical-activity-of-the-pectoralis-journal-of-strength-and-condition
+- syal7537
+- comparación-de-la-actividad-electromiográfica-de-los-músculos-implicados-en-el-r
+- electromyographic-analysis-of-the-back-muscles-during-various-back-exercises
+- comparison-of-peak-force-and-myoelectric-activity-of-the-anterior-and-middle-del
+- effect-of-hamstring-exercises-on-morphological-parameters-of-the-hamstring-muscl
+- electromyographic-activity-of-the-rectus-abdominis-muscle-during-physical-condit

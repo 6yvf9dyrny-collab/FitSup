@@ -1,0 +1,21 @@
+[
+ {
+  "claim": "Pronated pulldown grip gave greater LD activity than supinated regardless of width.",
+  "stance": "supports",
+  "stance_target": "pronated grip for LD",
+  "evidence_type": "empirical",
+  "scope_conditions": "",
+  "quoted_support": "a pronated grip elicited greater LD activity than a supinated grip (p < 0.05)",
+  "numbers": [
+   "n=12",
+   "70% 1RM"
+  ],
+  "entities": [
+   "Lusk 2010"
+  ],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "grip-width-and-forearm-orientation-effects-on-journal-of-strength-and-conditioni"
+ }
+]

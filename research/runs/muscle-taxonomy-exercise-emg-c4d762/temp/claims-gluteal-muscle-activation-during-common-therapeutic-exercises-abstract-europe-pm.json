@@ -1,0 +1,34 @@
+[
+ {
+  "claim": "Side-lying hip abduction gave the highest gluteus medius activation (81±42% MVIC) vs clam 38-40%, lunge 48%, hop 48%.",
+  "stance": "supports",
+  "stance_target": "gluteus medius best isolated by hip abduction",
+  "evidence_type": "empirical",
+  "scope_conditions": "healthy young adults, small samples",
+  "quoted_support": "The best exercise for the gluteus medius was side-lying hip abduction, while the single-limb squat and single-limb deadlift exercises led to the greatest activation of the gluteus maximus.",
+  "numbers": [
+   "81±42% MVIC"
+  ],
+  "entities": [],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "gluteal-muscle-activation-during-common-therapeutic-exercises-abstract-europe-pm"
+ },
+ {
+  "claim": "Single-limb squat and single-limb deadlift gave the greatest gluteus maximus activation (59% MVIC each) vs lateral band walk 27%.",
+  "stance": "supports",
+  "stance_target": "glute max best loaded in single-limb hip-extension patterns",
+  "evidence_type": "empirical",
+  "scope_conditions": "healthy young adults, small samples",
+  "quoted_support": "The best exercise for the gluteus medius was side-lying hip abduction, while the single-limb squat and single-limb deadlift exercises led to the greatest activation of the gluteus maximus.",
+  "numbers": [
+   "59±27, 59±28, 27±16% MVIC"
+  ],
+  "entities": [],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "gluteal-muscle-activation-during-common-therapeutic-exercises-abstract-europe-pm"
+ }
+]

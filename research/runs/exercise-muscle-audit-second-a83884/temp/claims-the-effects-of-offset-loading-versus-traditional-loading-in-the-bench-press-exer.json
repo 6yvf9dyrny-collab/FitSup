@@ -1,0 +1,34 @@
+[
+ {
+  "claim": "Bench press hypertrophy was measured on pectoralis major only; anterior deltoid and triceps are acknowledged as secondary movers but unmeasured.",
+  "stance": "supports",
+  "stance_target": "bench press: pec primary, deltoid/triceps secondary",
+  "evidence_type": "empirical",
+  "scope_conditions": "20 trained men, 4 wk, ultrasound, MBI",
+  "quoted_support": "not conducting ultrasonography measures on secondary movers of the bench press (anterior deltoid and triceps brachii) may be considered limitations.",
+  "numbers": [
+   "n=20",
+   "4 wk",
+   "ES 0.70-0.80"
+  ],
+  "entities": [
+   "pectoralis major"
+  ],
+  "confidence": "low",
+  "source_note_id": "the-effects-of-offset-loading-versus-traditional-loading-in-the-bench-press-exer"
+ },
+ {
+  "claim": "Incline bench press produced greater upper-pectoral thickness change than horizontal (Chaves 2020, cited).",
+  "stance": "supports",
+  "stance_target": "incline = clavicular/upper chest",
+  "evidence_type": "empirical",
+  "scope_conditions": "secondhand citation",
+  "quoted_support": "subjects performing incline bench press exhibited significantly greater changes in upper pectoral muscle thickness compared to subjects performing horizontal bench press",
+  "numbers": [],
+  "entities": [
+   "Chaves 2020"
+  ],
+  "confidence": "medium",
+  "source_note_id": "the-effects-of-offset-loading-versus-traditional-loading-in-the-bench-press-exer"
+ }
+]

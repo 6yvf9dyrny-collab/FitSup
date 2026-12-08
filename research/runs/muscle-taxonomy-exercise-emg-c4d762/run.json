@@ -1,0 +1,123 @@
+{
+  "manifest_version": 1,
+  "vault_tag": "muscle-taxonomy-exercise-emg-c4d762",
+  "profile": "full",
+  "profile_steps": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16"
+  ],
+  "status": "done",
+  "started_at": "2026-12-05T08:19:49.967945+00:00",
+  "updated_at": "2026-12-05T09:51:32.296973+00:00",
+  "budget_usd": null,
+  "max_sources": null,
+  "max_notes": null,
+  "counts_force_cleared": 0,
+  "counts_clear_baselines": {},
+  "blocked_on": null,
+  "steps": {
+    "0": {
+      "status": "done",
+      "finished_at": "2026-12-05T08:19:50.227827+00:00"
+    },
+    "1": {
+      "status": "done",
+      "finished_at": "2026-12-05T08:20:26.297062+00:00"
+    },
+    "2": {
+      "status": "done",
+      "finished_at": "2026-12-05T08:36:45.736149+00:00"
+    },
+    "3": {
+      "status": "done",
+      "finished_at": "2026-12-05T08:38:46.871901+00:00"
+    },
+    "4": {
+      "status": "done",
+      "finished_at": "2026-12-05T08:40:31.764223+00:00"
+    },
+    "5": {
+      "status": "done",
+      "finished_at": "2026-12-05T08:47:16.598733+00:00"
+    },
+    "6": {
+      "status": "done",
+      "finished_at": "2026-12-05T08:47:47.183000+00:00"
+    },
+    "7": {
+      "status": "done",
+      "finished_at": "2026-12-05T08:49:23.207168+00:00"
+    },
+    "8": {
+      "status": "done",
+      "finished_at": "2026-12-05T08:56:22.471974+00:00"
+    },
+    "9": {
+      "status": "done",
+      "finished_at": "2026-12-05T08:57:45.169240+00:00"
+    },
+    "10": {
+      "status": "done",
+      "finished_at": "2026-12-05T09:12:45.613291+00:00"
+    },
+    "11": {
+      "status": "done",
+      "finished_at": "2026-12-05T09:27:04.972349+00:00"
+    },
+    "12": {
+      "status": "done",
+      "finished_at": "2026-12-05T09:30:46.362158+00:00"
+    },
+    "13": {
+      "status": "done",
+      "finished_at": "2026-12-05T09:31:02.073597+00:00"
+    },
+    "14": {
+      "status": "done",
+      "finished_at": "2026-12-05T09:39:08.435532+00:00"
+    },
+    "14.5": {
+      "status": "done",
+      "finished_at": "2026-12-05T09:43:11.591563+00:00"
+    },
+    "15": {
+      "status": "done",
+      "finished_at": "2026-12-05T09:47:51.666339+00:00"
+    },
+    "16": {
+      "status": "done",
+      "finished_at": "2026-12-05T09:50:38.498775+00:00"
+    }
+  },
+  "chapters": {},
+  "spend": {
+    "estimated_usd": 0.0,
+    "sources_fetched": 162,
+    "notes_written": 168,
+    "agents_spawned": 0
+  },
+  "levers": {
+    "register": "analyze",
+    "inference_depth": "standard",
+    "domain_notes": "Sourcing: scholarly APIs first (PubMed/OpenAlex/Europe PMC) for EMG and regional-hypertrophy studies, systematic reviews (e.g. exercise-selection and EMG reviews in sports-science journals), plus anatomy references for muscle subdivisions. Strong evidence = MRI/ultrasound regional hypertrophy and well-normalized EMG across multiple studies; single surface-EMG studies with small samples are weak. Recency: favour 2010-2026, but classic anatomy texts are timeless. Final report in Italian."
+  },
+  "verify": {
+    "passed": true,
+    "at": "2026-12-05T09:51:32.296791+00:00",
+    "failed_checks": []
+  }
+}

@@ -1,0 +1,25 @@
+[
+ {
+  "claim": "Hip thrust (est. 10RM) gives higher upper and lower gluteus maximus and biceps femoris sEMG than back squat; vastus lateralis equal.",
+  "stance": "supports",
+  "stance_target": "Hip thrust = glute-dominant; squat = quad+glute",
+  "evidence_type": "empirical",
+  "scope_conditions": "13 trained women, surface EMG, normalised to MVIC (values >100% = above MVIC)",
+  "quoted_support": "The barbell hip thrust elicited significantly greater mean (69.5% vs 29.4%) and peak (172% vs 84.9%) upper gluteus maximus, mean (86.8% vs 45.4%) and peak (216% vs 130%) lower gluteus maximus, and mean (40.8% vs 14.9%) and peak (86.9% vs 37.5%) biceps femoris EMG activity than the back squat.",
+  "numbers": [
+   "upper GMax 69.5 vs 29.4% mean",
+   "lower GMax 86.8 vs 45.4%",
+   "BF 40.8 vs 14.9%",
+   "VL 99.5 vs 110% ns"
+  ],
+  "entities": [
+   "gluteus maximus",
+   "biceps femoris",
+   "vastus lateralis"
+  ],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "a-comparison-of-gluteus-maximus-biceps-femoris-and-vastus-lateralis-electromyogr"
+ }
+]

@@ -1,0 +1,136 @@
+{
+ "tensions": [
+  {
+   "name": "EMG più alta ≠ più crescita (hip thrust vs squat)",
+   "side_a": {
+    "position": "L'esercizio con EMG più alta è il migliore per quel muscolo",
+    "evidence": "Hip thrust > squat per EMG del grande gluteo in revisione sistematica e studi acuti",
+    "proponents": [
+     "barbell-hip-thrust-muscular-activation-and-performance-a-systematic-review-pmc",
+     "activation-of-the-gluteus-maximus-during-journal-of-strength-conditioning-resear",
+     "gluteus-maximus-activation-during-common-strength-and-hypertrophy-exercises-a-sy"
+    ]
+   },
+   "side_b": {
+    "position": "L'EMG acuta non predice la crescita",
+    "evidence": "Plotkin 2023 RCT con RM: crescita dei glutei uguale, EMG più alta nell'hip thrust non predittiva; Vigotsky 2018/2022",
+    "proponents": [
+     "frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper",
+     "interpreting-signal-amplitudes-in-surface-electromyography-studies-in-sport-an-2",
+     "longing-for-a-longitudinal-proxy-acutely-measured-surface-emg-amplitude-is-not-a"
+    ]
+   },
+   "resolution": "Vince il lato B: è l'unico con misura diretta dell'esito (crescita). L'EMG resta utile per dire quali muscoli lavorano, non quanto crescono; per questo EMG da sola non supera 'moderata'.",
+   "origin": "comparisons",
+   "decision_relevance": "high"
+  },
+  {
+   "name": "Stacco: lombari (EMG) o glutei (motore)?",
+   "side_a": {
+    "position": "Erettori spinali e quadricipiti sono i più attivi nello stacco",
+    "evidence": "Revisione sistematica EMG degli stacchi",
+    "proponents": [
+     "electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re",
+     "electromyographic-comparison-of-barbell-deadlift-journal-of-strength-and-conditi"
+    ]
+   },
+   "side_b": {
+    "position": "Il motore è l'estensione d'anca (grande gluteo); gli erettori stabilizzano",
+    "evidence": "Analisi dei momenti articolari (Escamilla 2002, Hanen 2025 nell'interim), convenzione ExRx",
+    "proponents": [
+     "interim-report-hinge-squat-primary-mover",
+     "exrxnet-muscle-directory"
+    ]
+   },
+   "resolution": "Sintesi: con la definizione 'muscolo che produce il movimento' lo stacco va ai glutei, segnato discordante; gli erettori restano primo secondario. Nessuno dei due lati ha dati di crescita.",
+   "origin": "comparisons",
+   "decision_relevance": "high"
+  },
+  {
+   "name": "Capo lungo vs capo breve del bicipite",
+   "side_a": {
+    "position": "La posizione della spalla sposta la crescita tra regioni/capi",
+    "evidence": "Zabaleta-Korta 2023 (ecografia): solo la Scott fa crescere la regione distale, ma nessuna interazione gruppo×regione (p=0,367)",
+    "proponents": [
+     "regional-hypertrophy-the-effect-of-exercises-at-long-and-short-muscle-lengths-in"
+    ]
+   },
+   "side_b": {
+    "position": "Nessuna differenza regionale tra spalla flessa ed estesa",
+    "evidence": "RCT 2025: Scott e Bayesian crescita simile in tutte le regioni e nel brachiale; cavo vs bilanciere simile",
+    "proponents": [
+     "comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-resis",
+     "placing-greater-torque-at-shorter-or-longer-muscle-lengths-effects-of-cable-vs-b"
+    ]
+   },
+   "resolution": "Nessun capo va attribuito: i due studi con imaging non concordano e nessuno misura i capi separatamente. Bicipite intero, con brachiale/brachioradiale come primi secondari negli esercizi a braccio avanti.",
+   "origin": "contradiction-graph",
+   "decision_relevance": "high"
+  },
+  {
+   "name": "Petto per zone: inclinata sì, pec deck no",
+   "side_a": {
+    "position": "La panca inclinata fa crescere di più il petto alto",
+    "evidence": "Chaves 2020 RCT ecografia (+0,62 cm al 2° spazio intercostale); EMG concordi su 30°",
+    "proponents": [
+     "fdnb1158",
+     "effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto",
+     "nonuniform-excitation-of-the-pectoralis-major-muscle-during-flat-and-inclined-be"
+    ]
+   },
+   "side_b": {
+    "position": "Il petto cresce in modo uniforme",
+    "evidence": "12 settimane di pec deck: crescita uguale di fascio clavicolare e sternocostale",
+    "proponents": [
+     "pectoralis-clavicular-and-sternocostal-thicknesses-increase-similarly-in-respons"
+    ]
+   },
+   "resolution": "Entrambi validi nel proprio ambito: l'inclinazione della spinta sposta il lavoro sul fascio clavicolare; gli esercizi orizzontali (pec deck) non isolano una zona.",
+   "origin": "contradiction-graph",
+   "decision_relevance": "high"
+  },
+  {
+   "name": "Femorali nelle cerniere d'anca",
+   "side_a": {
+    "position": "Le cerniere colpiscono il capo lungo del bicipite femorale",
+    "evidence": "Bourne 2017 RM: estensione d'anca > Nordic per il capo lungo; T2-MRI acuto",
+    "proponents": [
+     "impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec",
+     "mri-based-regional-muscle-use-during-hamstring-strengthening-exercises-in-elite"
+    ]
+   },
+   "side_b": {
+    "position": "Nessun capo prevale nello stacco a gambe tese",
+    "evidence": "Hegyi 2018 EMG ad alta densità: SLDL bilanciato; revisione stacchi: semitendinoso appena sopra",
+    "proponents": [
+     "regiondependent-hamstrings-activity-in-nordic-hamstring-exercise-and-stiffleg-de",
+     "electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re"
+    ]
+   },
+   "resolution": "Sotto-muscolo non attribuito per stacco rumeno/gambe tese/good morning (debole): lo studio di crescita riguarda l'iperestensione a 45°, non lo stacco. Per i leg curl invece semitendinoso (convergente).",
+   "origin": "comparisons",
+   "decision_relevance": "medium"
+  },
+  {
+   "name": "Calf seduto: soleo isolato ma non più cresciuto",
+   "side_a": {
+    "position": "A ginocchio flesso il gastrocnemio si disattiva: il calf seduto allena il soleo",
+    "evidence": "Kinoshita 2023: gastrocnemio +0,6-1,7% da seduti",
+    "proponents": [
+     "introduction"
+    ]
+   },
+   "side_b": {
+    "position": "Il soleo non cresce più da seduti che in piedi",
+    "evidence": "Kinoshita 2023: soleo +2,9% vs +2,1% (n.s.); Hébert-Losier 2012",
+    "proponents": [
+     "introduction",
+     "influence-of-knee-flexion-angle-and-age-on-journal-of-strength-and-conditioning"
+    ]
+   },
+   "resolution": "Il calf seduto resta sul soleo (è il muscolo che lavora), evidenza moderata, con nota che non dà più crescita del soleo del calf in piedi.",
+   "origin": "contradiction-graph",
+   "decision_relevance": "medium"
+  }
+ ]
+}

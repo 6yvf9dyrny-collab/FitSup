@@ -1,0 +1,43 @@
+[
+ {
+  "claim": "Adding barbell hip thrust to 45-degree leg press + stiff-leg deadlift raised gluteus maximus ultrasound thickness more than leg press + SLDL alone.",
+  "stance": "supports",
+  "stance_target": "Hip thrust adds GMax hypertrophy",
+  "evidence_type": "empirical",
+  "scope_conditions": "33 untrained young women, 10 wk, 30 sessions, B-mode ultrasound",
+  "quoted_support": "Both training regimens elicited significant increases in gluteus maximus muscle thickness from pre to post-training (P < 0.001). Notably, L-S-BHT had superior augments (L-S-BHT = +9.3% vs. L-S = +6.0%, P = 0.016).",
+  "numbers": [
+   "+9.3% vs +6.0%",
+   "p=0.016",
+   "n=15 vs 18"
+  ],
+  "entities": [
+   "gluteus maximus",
+   "leg press",
+   "stiff-leg deadlift"
+  ],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "addition-of-the-barbell-hip-thrust-elicits-greater-increases-in-gluteus-maximus"
+ },
+ {
+  "claim": "Leg press and stiff-leg deadlift alone already grow the gluteus maximus (+6.0%).",
+  "stance": "supports",
+  "stance_target": "Leg press/RDL train glutes",
+  "evidence_type": "empirical",
+  "scope_conditions": "same",
+  "quoted_support": "Both training regimens elicited significant increases in gluteus maximus muscle thickness",
+  "numbers": [
+   "+6.0%"
+  ],
+  "entities": [
+   "leg press",
+   "stiff-leg deadlift"
+  ],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "addition-of-the-barbell-hip-thrust-elicits-greater-increases-in-gluteus-maximus"
+ }
+]

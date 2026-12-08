@@ -1,0 +1,23 @@
+[
+ {
+  "claim": "Dumbbell bench press and dumbbell fly produce similar pectoralis major hypertrophy at medial, intermediate and lateral sites over 10 weeks.",
+  "stance": "supports",
+  "stance_target": "fly and press both valid pectoralis major primary exercises; no regional split",
+  "evidence_type": "empirical",
+  "scope_conditions": "26 recreationally trained men, ultrasound MT at 30/50/70%, abstract only",
+  "quoted_support": "both exercises elicited similar general and regional hypertrophy on pectoralis major MT in recreationally trained individuals.",
+  "numbers": [
+   "n=26",
+   "10 wk",
+   "p=0.500 medial",
+   "p=0.864 intermediate",
+   "p=0.720 lateral"
+  ],
+  "entities": [
+   "pectoralis major",
+   "dumbbell fly"
+  ],
+  "confidence": "medium",
+  "source_note_id": "dumbbell-bench-press-and-dumbbell-fly-elicit-journal-of-strength-conditioning-re"
+ }
+]

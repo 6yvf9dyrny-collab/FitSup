@@ -1,0 +1,14 @@
+[
+ {
+  "claim": "Anterior deltoid activation ranks shoulder press > incline press > bench press; pec sternal head favours bench/incline.",
+  "stance": "supports",
+  "stance_target": "exercise-muscle region mapping",
+  "evidence_type": "empirical",
+  "scope_conditions": "surface EMG, resistance-trained",
+  "quoted_support": "For the upper trapezius and anterior deltoid muscles, shoulder press activation was significantly greater than incline press which in turn was significantly greater than bench press across both phases.",
+  "numbers": [],
+  "entities": [],
+  "confidence": "medium",
+  "source_note_id": "shoulder-muscle-activation-of-novice-and-resistance-trained-women-during-variati"
+ }
+]

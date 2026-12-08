@@ -1,0 +1,20 @@
+[
+ {
+  "claim": "Leg press knee flexion ROM (100 vs ~154 deg) does not change quadriceps hypertrophy in trained people (ultrasound).",
+  "stance": "supports",
+  "stance_target": "depth not decisive for quad hypertrophy in leg press",
+  "evidence_type": "empirical",
+  "scope_conditions": "resistance-trained; ultrasound thickness, no deep MRI volumes",
+  "quoted_support": "Univariate and multivariate analyses indicated ‘moderate’ (BF = 0.14 to 0.22) and ‘extreme’ (BF < 0.01) evidence in support of the null hypothesis, respectively.",
+  "numbers": [
+   "n=23",
+   "8 wk",
+   "1.08-1.91 mm"
+  ],
+  "entities": [],
+  "time_period": "",
+  "region": "",
+  "confidence": "high",
+  "source_note_id": "full-article-knee-flexion-range-of-motion-does-not-influence-muscle-hypertrophy"
+ }
+]

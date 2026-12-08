@@ -1,0 +1,416 @@
+[
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "Il retto dell'addome arriva all'81% MVIC nel curl-up e al 78% nel plank, ma resta intorno al 21% nei sollevamenti delle gambe, dove lavorano i flessori dell'anca [[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]].",
+  "cited_note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+  "correct_note_id": null,
+  "evidence": "Review gives 81% MVIC curl-up and ~78% front plank, but nowhere reports ~21% for leg raises or hip flexor dominance.",
+  "suggested_fix": "Drop the 21% leg-raise figure or soften to what the review states (curl-up 81%, plank ~78%)."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "Retto alto e basso si attivano allo stesso modo (69,6% contro 67,1%) e non si separano [[electromyographic-comparison-of-a-variety-of-abdominal-exercises-to-the-traditio]], come conferma una revisione sistematica sul retto [[electromyographic-activity-of-the-rectus-abdominis-muscle-during-physical-condit]].",
+  "cited_note_id": "electromyographic-activity-of-the-rectus-abdominis-muscle-during-physical-condit",
+  "correct_note_id": null,
+  "evidence": "Systematic review abstract only concludes ventral plank gives best RA results and calls for better studies; it says nothing on upper vs lower rectus being equal.",
+  "suggested_fix": "Remove 'come conferma una revisione sistematica' or cite a source that actually compares upper/lower RA."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "Nel plank laterale il retto lavora poco (5,7-6,8% MVIC) [[electromyographic-analysis-of-abdominal-muscle-activation-during-side-bridge-var]], mentre il medio gluteo supera il 69% MVIC in tutte le varianti [[surface-electromyographic-analysis-of-core-trunk-and-hip-muscles-during-selected]].",
+  "cited_note_id": "electromyographic-analysis-of-abdominal-muscle-activation-during-side-bridge-var",
+  "correct_note_id": null,
+  "evidence": "Source says gluteus medius exceeded 69% MVIC for TESS, FESS and RSB, not clamshell, so not 'tutte le varianti'.",
+  "suggested_fix": "Soften to 'in tre delle quattro varianti'."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "L'hip thrust fa crescere il grande gluteo in RM quanto lo squat [[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]]; aggiunto a leg press e stacco a gambe tese lo porta da +6,0% a +9,3%, anche se quel gruppo faceva più serie [[addition-of-the-barbell-hip-thrust-elicits-greater-increases-in-gluteus-maximus]].",
+  "cited_note_id": "addition-of-the-barbell-hip-thrust-elicits-greater-increases-in-gluteus-maximus",
+  "correct_note_id": null,
+  "evidence": "Abstract gives +9.3% vs +6.0% (10 weeks, ultrasound) but never states the hip-thrust group performed more sets.",
+  "suggested_fix": "Remove the 'più serie' qualifier or support it elsewhere."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "Da seduti cresce di più tutto il gruppo (+14% contro +9%), e la differenza sta nei biarticolari, i muscoli che attraversano anca e ginocchio (capo lungo del bicipite femorale +14% contro +7%) [[greater-hamstrings-muscle-hypertrophy-but-similar-medicine-science-in-sports-exe]].",
+  "cited_note_id": "greater-hamstrings-muscle-hypertrophy-but-similar-medicine-science-in-sports-exe",
+  "correct_note_id": null,
+  "evidence": "Abstract supports whole hamstrings +14% vs +9% and biarticular +8-24% vs +4-19%; the specific BFlh +14% vs +7% figure is not in the note text.",
+  "suggested_fix": "Soften to the range reported or verify BFlh figure in full text."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "- **Co-principali solo facoltativi** (EMG senza crescita, grado debole): deltoide laterale nelle spinte sopra la testa, trapezio medio e romboidi nei rematori a presa prona, trapezio alto nelle tirate al mento, trapezio basso nella Y raise, tricipiti nel dip alle parallele, grande gluteo in affondi, step-up e stacco rumeno a una gamba [[frontiers-effects-of-loading-positions-on-the-activation-of-trunk-and-hip-muscle]].",
+  "cited_note_id": "frontiers-effects-of-loading-positions-on-the-activation-of-trunk-and-hip-muscle",
+  "correct_note_id": null,
+  "evidence": "Note is a single-leg Romanian deadlift EMG study (gluteus max/med, BF, ES, EO, AL); it does not address deltoid in overhead press, trapezius/rhomboids in rows, upright row, Y raise, dips, lunges or step-ups.",
+  "suggested_fix": "Cite appropriate sources for each co-principal item or restrict this citation to the single-leg RDL gluteus item."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P1|8|Dip alle parallele|Petto basso › petto_basso|correggere|Petto › petto (tutto); nome «busto inclinato»|debole|[[bench-bar-and-ring-dips-do-kinematics-and-muscle-activity-differ]]|",
+  "cited_note_id": "bench-bar-and-ring-dips-do-kinematics-and-muscle-activity-differ",
+  "correct_note_id": null,
+  "evidence": "Dip study reports triceps/PM/AD amplitudes and kinematics for bench/bar/ring dips but no pectoral sub-portion data or trunk-lean naming.",
+  "suggested_fix": "Soften: note supports triceps-dominant dips only; label the chest recommendation as inference."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P1|33|Spider curl|Bicipiti (capo breve) › bic_breve|correggere|Bicipiti › bicipiti; sec. brachiale, brachioradiale|moderata|[[frontiers-the-effects-of-shoulder-extension-angle-on-elbow-flexor-hypertrophy-in]]|",
+  "cited_note_id": "frontiers-the-effects-of-shoulder-extension-angle-on-elbow-flexor-hypertrophy-in",
+  "correct_note_id": null,
+  "evidence": "Study compares neutral vs extended shoulder cable curls on overall elbow flexor thickness (no difference); it does not measure biceps heads, brachialis or brachioradialis.",
+  "suggested_fix": "Soften to 'nessuna differenza di capo misurata'; secondary brachialis/brachioradialis needs other support."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P1|35|Hammer curl|Brachiale › brachiale|incerto|Gruppo Bicipiti › brachiale; muscolo da confermare|debole|[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]|",
+  "cited_note_id": "full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex",
+  "correct_note_id": null,
+  "evidence": "Note compares incline vs preacher curls; it contains no data on hammer curl or brachialis dominance in neutral-grip curls.",
+  "suggested_fix": "Mark as uncertain without citing this note, or cite a hammer curl source."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P1|43|Dip alle parallele (tricipiti)|sec. petto_basso, delt_ant|correggere|Petto senza porzione; nome «busto dritto»|moderata|[[electromyographic-analysis-of-the-triceps-brachii-muscle-during-a-variety-of-tri]]|",
+  "cited_note_id": "electromyographic-analysis-of-the-triceps-brachii-muscle-during-a-variety-of-tri",
+  "correct_note_id": null,
+  "evidence": "Triceps EMG study (triangle push-up, kickbacks, dips, pushdowns) has no pectoralis or anterior deltoid data, so it cannot support changing the pectoral secondaries.",
+  "suggested_fix": "Cite note for triceps only; support the petto change elsewhere."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P1|79|Step-up|Glutei › gluteo_grande; sec. vasti|correggere|come #76 (uguale al #204)|debole|[[comparison-of-thigh-muscle-activations-in-single-leg-exercises-bench-squat-step]]|",
+  "cited_note_id": "comparison-of-thigh-muscle-activations-in-single-leg-exercises-bench-squat-step",
+  "correct_note_id": null,
+  "evidence": "Study measured VM, VL, semitendinosus and biceps femoris only (step-up, bench squat, airborne lunge); no gluteus data.",
+  "suggested_fix": "Soften: supports quadriceps involvement, not the glute secondary ordering."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P1|102|Pullover manubrio|altri gran_dorsale; sec. gran_dorsale|correggere|Togliere gran_dorsale dai secondari|forte|[[effects-of-the-pullover-exercise-on-the-pectoralis-major-and-latissimus-dorsi-mu]]|",
+  "cited_note_id": "effects-of-the-pullover-exercise-on-the-pectoralis-major-and-latissimus-dorsi-mu",
+  "correct_note_id": null,
+  "evidence": "Abstract says barbell pullover emphasized pectoralis more than latissimus, but lat was still active; it does not support removing lat as a secondary, and the study is n=8 so 'forte' is overstated.",
+  "suggested_fix": "Soften evidence grade and wording."
+ },
+ {
+  "verdict": "dangling",
+  "severity": "critical",
+  "sentence": "Qui ogni scelta è stata ricontrollata sulle ricerche, riga per riga, senza dare per buone le conclusioni del primo studio [[final_report_muscle-taxonomy-exercise-emg-c4d762]].",
+  "cited_note_id": "final_report_muscle-taxonomy-exercise-emg-c4d762",
+  "correct_note_id": null,
+  "evidence": "unknown-note-id: the first study's report exists at research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md but is not an indexed vault note (final reports carry no frontmatter), so the wikilink cannot resolve.",
+  "suggested_fix": "Remove the [[final_report_muscle-taxonomy-exercise-emg-c4d762]] marker. Where the sentence only reports what the first study decided, keep the words «il primo studio» in prose without a link (the report's §1 names the file once, as plain text: research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md). Where the sentence uses the first study as EVIDENCE for a muscle claim, swap to the primary source note if one is already cited elsewhere in the report for the same claim; otherwise keep it as «secondo il primo studio» without a link."
+ },
+ {
+  "verdict": "dangling",
+  "severity": "critical",
+  "sentence": "La definizione conta perché l'app calcola il volume settimanale: il primo studio dà 1 serie a principale e co-principali e ½ ai secondari [[final_report_muscle-taxonomy-exercise-emg-c4d762]].",
+  "cited_note_id": "final_report_muscle-taxonomy-exercise-emg-c4d762",
+  "correct_note_id": null,
+  "evidence": "unknown-note-id: the first study's report exists at research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md but is not an indexed vault note (final reports carry no frontmatter), so the wikilink cannot resolve.",
+  "suggested_fix": "Remove the [[final_report_muscle-taxonomy-exercise-emg-c4d762]] marker. Where the sentence only reports what the first study decided, keep the words «il primo studio» in prose without a link (the report's §1 names the file once, as plain text: research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md). Where the sentence uses the first study as EVIDENCE for a muscle claim, swap to the primary source note if one is already cited elsewhere in the report for the same claim; otherwise keep it as «secondo il primo studio» without a link."
+ },
+ {
+  "verdict": "dangling",
+  "severity": "critical",
+  "sentence": "Dei 27 cambi proposti dal primo studio [[final_report_muscle-taxonomy-exercise-emg-c4d762]], 19 sono nel database; gli 8 mancanti si raccolgono in cinque punti.",
+  "cited_note_id": "final_report_muscle-taxonomy-exercise-emg-c4d762",
+  "correct_note_id": null,
+  "evidence": "unknown-note-id: the first study's report exists at research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md but is not an indexed vault note (final reports carry no frontmatter), so the wikilink cannot resolve.",
+  "suggested_fix": "Remove the [[final_report_muscle-taxonomy-exercise-emg-c4d762]] marker. Where the sentence only reports what the first study decided, keep the words «il primo studio» in prose without a link (the report's §1 names the file once, as plain text: research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md). Where the sentence uses the first study as EVIDENCE for a muscle claim, swap to the primary source note if one is already cited elsewhere in the report for the same claim; otherwise keep it as «secondo il primo studio» without a link."
+ },
+ {
+  "verdict": "dangling",
+  "severity": "critical",
+  "sentence": "|P1|23|Lateral raises|cuffia stampata «Deltoidi posteriori»|correggere|Etichetta «Cuffia dei rotatori»; delt_post secondario facoltativo|forte|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+  "cited_note_id": "final_report_muscle-taxonomy-exercise-emg-c4d762",
+  "correct_note_id": null,
+  "evidence": "unknown-note-id: the first study's report exists at research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md but is not an indexed vault note (final reports carry no frontmatter), so the wikilink cannot resolve.",
+  "suggested_fix": "Remove the [[final_report_muscle-taxonomy-exercise-emg-c4d762]] marker. Where the sentence only reports what the first study decided, keep the words «il primo studio» in prose without a link (the report's §1 names the file once, as plain text: research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md). Where the sentence uses the first study as EVIDENCE for a muscle claim, swap to the primary source note if one is already cited elsewhere in the report for the same claim; otherwise keep it as «secondo il primo studio» without a link."
+ },
+ {
+  "verdict": "dangling",
+  "severity": "critical",
+  "sentence": "|P1|25|Lateral machine|come #23|correggere|come #23; nome «Alzate laterali alla macchina»|forte|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+  "cited_note_id": "final_report_muscle-taxonomy-exercise-emg-c4d762",
+  "correct_note_id": null,
+  "evidence": "unknown-note-id: the first study's report exists at research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md but is not an indexed vault note (final reports carry no frontmatter), so the wikilink cannot resolve.",
+  "suggested_fix": "Remove the [[final_report_muscle-taxonomy-exercise-emg-c4d762]] marker. Where the sentence only reports what the first study decided, keep the words «il primo studio» in prose without a link (the report's §1 names the file once, as plain text: research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md). Where the sentence uses the first study as EVIDENCE for a muscle claim, swap to the primary source note if one is already cited elsewhere in the report for the same claim; otherwise keep it as «secondo il primo studio» without a link."
+ },
+ {
+  "verdict": "dangling",
+  "severity": "critical",
+  "sentence": "|P1|42|French press manubrio|etichetta «Tricipiti», codice tri_lungo|correggere|Etichetta «Tricipiti (capo lungo)»|forte|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+  "cited_note_id": "final_report_muscle-taxonomy-exercise-emg-c4d762",
+  "correct_note_id": null,
+  "evidence": "unknown-note-id: the first study's report exists at research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md but is not an indexed vault note (final reports carry no frontmatter), so the wikilink cannot resolve.",
+  "suggested_fix": "Remove the [[final_report_muscle-taxonomy-exercise-emg-c4d762]] marker. Where the sentence only reports what the first study decided, keep the words «il primo studio» in prose without a link (the report's §1 names the file once, as plain text: research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md). Where the sentence uses the first study as EVIDENCE for a muscle claim, swap to the primary source note if one is already cited elsewhere in the report for the same claim; otherwise keep it as «secondo il primo studio» without a link."
+ },
+ {
+  "verdict": "dangling",
+  "severity": "critical",
+  "sentence": "|P1|53|Leg raises|altri ileopsoas; sec. ileopsoas, retto_femorale, obliqui|correggere|Togliere ileopsoas dai secondari|forte|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+  "cited_note_id": "final_report_muscle-taxonomy-exercise-emg-c4d762",
+  "correct_note_id": null,
+  "evidence": "unknown-note-id: the first study's report exists at research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md but is not an indexed vault note (final reports carry no frontmatter), so the wikilink cannot resolve.",
+  "suggested_fix": "Remove the [[final_report_muscle-taxonomy-exercise-emg-c4d762]] marker. Where the sentence only reports what the first study decided, keep the words «il primo studio» in prose without a link (the report's §1 names the file once, as plain text: research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md). Where the sentence uses the first study as EVIDENCE for a muscle claim, swap to the primary source note if one is already cited elsewhere in the report for the same claim; otherwise keep it as «secondo il primo studio» without a link."
+ },
+ {
+  "verdict": "dangling",
+  "severity": "critical",
+  "sentence": "|P1|86|Tibialis raise|Altro › tibiale_ant|correggere|Gruppo Tibiali|forte|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+  "cited_note_id": "final_report_muscle-taxonomy-exercise-emg-c4d762",
+  "correct_note_id": null,
+  "evidence": "unknown-note-id: the first study's report exists at research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md but is not an indexed vault note (final reports carry no frontmatter), so the wikilink cannot resolve.",
+  "suggested_fix": "Remove the [[final_report_muscle-taxonomy-exercise-emg-c4d762]] marker. Where the sentence only reports what the first study decided, keep the words «il primo studio» in prose without a link (the report's §1 names the file once, as plain text: research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md). Where the sentence uses the first study as EVIDENCE for a muscle claim, swap to the primary source note if one is already cited elsewhere in the report for the same claim; otherwise keep it as «secondo il primo studio» without a link."
+ },
+ {
+  "verdict": "dangling",
+  "severity": "critical",
+  "sentence": "|P1|134|Alzate laterali sedute|come #23|correggere|come #23|forte|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+  "cited_note_id": "final_report_muscle-taxonomy-exercise-emg-c4d762",
+  "correct_note_id": null,
+  "evidence": "unknown-note-id: the first study's report exists at research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md but is not an indexed vault note (final reports carry no frontmatter), so the wikilink cannot resolve.",
+  "suggested_fix": "Remove the [[final_report_muscle-taxonomy-exercise-emg-c4d762]] marker. Where the sentence only reports what the first study decided, keep the words «il primo studio» in prose without a link (the report's §1 names the file once, as plain text: research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md). Where the sentence uses the first study as EVIDENCE for a muscle claim, swap to the primary source note if one is already cited elsewhere in the report for the same claim; otherwise keep it as «secondo il primo studio» without a link."
+ },
+ {
+  "verdict": "dangling",
+  "severity": "critical",
+  "sentence": "|P1|136|Alzate laterali con elastico|come #23|correggere|come #23|forte|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+  "cited_note_id": "final_report_muscle-taxonomy-exercise-emg-c4d762",
+  "correct_note_id": null,
+  "evidence": "unknown-note-id: the first study's report exists at research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md but is not an indexed vault note (final reports carry no frontmatter), so the wikilink cannot resolve.",
+  "suggested_fix": "Remove the [[final_report_muscle-taxonomy-exercise-emg-c4d762]] marker. Where the sentence only reports what the first study decided, keep the words «il primo studio» in prose without a link (the report's §1 names the file once, as plain text: research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md). Where the sentence uses the first study as EVIDENCE for a muscle claim, swap to the primary source note if one is already cited elsewhere in the report for the same claim; otherwise keep it as «secondo il primo studio» without a link."
+ },
+ {
+  "verdict": "dangling",
+  "severity": "critical",
+  "sentence": "|P1|178|Leg raises alla sedia romana|altri ileopsoas; sec. ileopsoas|correggere|come #53|forte|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+  "cited_note_id": "final_report_muscle-taxonomy-exercise-emg-c4d762",
+  "correct_note_id": null,
+  "evidence": "unknown-note-id: the first study's report exists at research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md but is not an indexed vault note (final reports carry no frontmatter), so the wikilink cannot resolve.",
+  "suggested_fix": "Remove the [[final_report_muscle-taxonomy-exercise-emg-c4d762]] marker. Where the sentence only reports what the first study decided, keep the words «il primo studio» in prose without a link (the report's §1 names the file once, as plain text: research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md). Where the sentence uses the first study as EVIDENCE for a muscle claim, swap to the primary source note if one is already cited elsewhere in the report for the same claim; otherwise keep it as «secondo il primo studio» without a link."
+ },
+ {
+  "verdict": "dangling",
+  "severity": "critical",
+  "sentence": "|P3|120|Stacco da terra|Glutei › gluteo_grande|incerto|Tenere; nessuna crescita misurata|debole|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+  "cited_note_id": "final_report_muscle-taxonomy-exercise-emg-c4d762",
+  "correct_note_id": null,
+  "evidence": "unknown-note-id: the first study's report exists at research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md but is not an indexed vault note (final reports carry no frontmatter), so the wikilink cannot resolve.",
+  "suggested_fix": "Remove the [[final_report_muscle-taxonomy-exercise-emg-c4d762]] marker. Where the sentence only reports what the first study decided, keep the words «il primo studio» in prose without a link (the report's §1 names the file once, as plain text: research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md). Where the sentence uses the first study as EVIDENCE for a muscle claim, swap to the primary source note if one is already cited elsewhere in the report for the same claim; otherwise keep it as «secondo il primo studio» without a link."
+ },
+ {
+  "verdict": "dangling",
+  "severity": "critical",
+  "sentence": "|P3|121|Rack pull|Glutei › gluteo_grande|incerto|come #120|debole|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+  "cited_note_id": "final_report_muscle-taxonomy-exercise-emg-c4d762",
+  "correct_note_id": null,
+  "evidence": "unknown-note-id: the first study's report exists at research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md but is not an indexed vault note (final reports carry no frontmatter), so the wikilink cannot resolve.",
+  "suggested_fix": "Remove the [[final_report_muscle-taxonomy-exercise-emg-c4d762]] marker. Where the sentence only reports what the first study decided, keep the words «il primo studio» in prose without a link (the report's §1 names the file once, as plain text: research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md). Where the sentence uses the first study as EVIDENCE for a muscle claim, swap to the primary source note if one is already cited elsewhere in the report for the same claim; otherwise keep it as «secondo il primo studio» without a link."
+ },
+ {
+  "verdict": "dangling",
+  "severity": "critical",
+  "sentence": "|P3|237|Saltelli sul posto|Polpacci › polpacci; sec. vasti, gluteo_grande|correggere|Sotto gastrocnemio; togliere vasti e gluteo_grande|debole|[[final_report_muscle-taxonomy-exercise-emg-c4d762]]|",
+  "cited_note_id": "final_report_muscle-taxonomy-exercise-emg-c4d762",
+  "correct_note_id": null,
+  "evidence": "unknown-note-id: the first study's report exists at research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md but is not an indexed vault note (final reports carry no frontmatter), so the wikilink cannot resolve.",
+  "suggested_fix": "Remove the [[final_report_muscle-taxonomy-exercise-emg-c4d762]] marker. Where the sentence only reports what the first study decided, keep the words «il primo studio» in prose without a link (the report's §1 names the file once, as plain text: research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md). Where the sentence uses the first study as EVIDENCE for a muscle claim, swap to the primary source note if one is already cited elsewhere in the report for the same claim; otherwise keep it as «secondo il primo studio» without a link."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P1|176|Hanging knee raise|altri ileopsoas; sec. ileopsoas|correggere|come #53|forte|[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]|",
+  "cited_note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+  "correct_note_id": null,
+  "evidence": "The core review covers only six muscles (RA, IO, EO, TA, multifidus, ES) and does not measure iliopsoas/hip flexors or this exercise. Iliopsoas appears only in a definition of the core, so a 'forte' grade is not backed.",
+  "suggested_fix": "Cite a source that measures hip-flexor activity in hanging leg/knee raises, or downgrade evidence to debole/inferenza anatomica."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P1|177|Toes to bar|altri ileopsoas; sec. ileopsoas|correggere|come #53|forte|[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]|",
+  "cited_note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+  "correct_note_id": null,
+  "evidence": "The core review covers only six muscles (RA, IO, EO, TA, multifidus, ES) and does not measure iliopsoas/hip flexors or this exercise. Iliopsoas appears only in a definition of the core, so a 'forte' grade is not backed.",
+  "suggested_fix": "Cite a source that measures hip-flexor activity in hanging leg/knee raises, or downgrade evidence to debole/inferenza anatomica."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|29|Curl bilanciere EZ|sec. delt_ant|correggere|Togliere delt_ant (assente negli altri curl)|debole|[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]|",
+  "cited_note_id": "full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex",
+  "correct_note_id": null,
+  "evidence": "The note is an MRI study of incline vs preacher curl hypertrophy; it says nothing about anterior deltoid or EZ-bar curls.",
+  "suggested_fix": "Delete the citation or soften to an internal-consistency rationale; Coratella biceps-curl EMG note (biceps-brachii-and-brachioradialis...) reports anterior deltoid higher with pronated/neutral grip."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|191|Squat Smith|sec. soleo|correggere|Togliere soleo|debole|[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]|",
+  "cited_note_id": "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+  "correct_note_id": null,
+  "evidence": "The squat-depth MRI study measures knee extensors, hamstrings, adductors and gluteus maximus only; soleus is not examined.",
+  "suggested_fix": "Cite a source on soleus in squats or mark the removal as an anatomical judgement with weak evidence."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|192|Goblet squat|sec. soleo|correggere|Togliere soleo|debole|[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]|",
+  "cited_note_id": "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+  "correct_note_id": null,
+  "evidence": "The squat-depth MRI study measures knee extensors, hamstrings, adductors and gluteus maximus only; soleus is not examined.",
+  "suggested_fix": "Cite a source on soleus in squats or mark the removal as an anatomical judgement with weak evidence."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|193|Squat con kettlebell|sec. soleo|correggere|Togliere soleo; unire al #192|debole|[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]|",
+  "cited_note_id": "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+  "correct_note_id": null,
+  "evidence": "The squat-depth MRI study measures knee extensors, hamstrings, adductors and gluteus maximus only; soleus is not examined.",
+  "suggested_fix": "Cite a source on soleus in squats or mark the removal as an anatomical judgement with weak evidence."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|201|Squat a corpo libero|sec. soleo|correggere|Togliere soleo|debole|[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]|",
+  "cited_note_id": "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+  "correct_note_id": null,
+  "evidence": "The squat-depth MRI study measures knee extensors, hamstrings, adductors and gluteus maximus only; soleus is not examined.",
+  "suggested_fix": "Cite a source on soleus in squats or mark the removal as an anatomical judgement with weak evidence."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P2|62|Squat bilanciere|sec. gluteo_grande, grande_adduttore, soleo, erettori|correggere|Gluteo_grande e grande_adduttore in «altri» (almeno al parallelo); togliere soleo|moderata|[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]|",
+  "cited_note_id": "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+  "correct_note_id": null,
+  "evidence": "Note supports gluteus maximus and adductor growth with deeper squats (full 6.7%/6.2% vs half 2.2%/2.7%) but not the removal of soleus or erector spinae details.",
+  "suggested_fix": "Keep citation for glute/adductor part; remove or separately source the soleus claim."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P2|63|Front squat|sec. come #62 più retto_addome|correggere|come #62; togliere anche retto_addome|moderata|[[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]]|",
+  "cited_note_id": "frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper",
+  "correct_note_id": null,
+  "evidence": "Note compares hip thrust vs back squat hypertrophy (quads and adductors greater with squat); nothing on front squat or rectus abdominis.",
+  "suggested_fix": "Keep citation for glute/adductor reasoning only; drop the retto_addome claim or source it separately."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P3|80|Adductor machine|sec. gluteo_grande|correggere|Togliere gluteo_grande|debole|[[joint-torque-and-electromyographic-activity-during-eccentric-exercise-for-hip-ad]]|",
+  "cited_note_id": "joint-torque-and-electromyographic-activity-during-eccentric-exercise-for-hip-ad",
+  "correct_note_id": null,
+  "evidence": "Note is about adductor longus torque/EMG in eccentric hip adduction; it does not address gluteus maximus involvement.",
+  "suggested_fix": "Soften to what the source supports (adductor longus drives adduction) and state glute removal is judgement."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|174|Crunch inverso|sec. obliqui, ileopsoas|correggere|Aggiungere retto_femorale|debole|[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]|",
+  "cited_note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+  "correct_note_id": null,
+  "evidence": "The core review covers only six muscles (RA, IO, EO, TA, multifidus, ES) and does not measure iliopsoas/hip flexors or this exercise. Rectus femoris during reverse crunch is not reported.",
+  "suggested_fix": "Cite a study that measures rectus femoris in reverse crunch or soften."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|183|Dead bug con peso|sec. obliqui, trasverso|correggere|Aggiungere ileopsoas|debole|[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]|",
+  "cited_note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+  "correct_note_id": null,
+  "evidence": "The core review covers only six muscles (RA, IO, EO, TA, multifidus, ES) and does not measure iliopsoas/hip flexors or this exercise. Dead bug is not covered.",
+  "suggested_fix": "Cite a source on iliopsoas in dead bug or soften."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|184|Mountain climber|Addome › retto_addome|incerto|Ileopsoas possibile co-principale|debole|[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]|",
+  "cited_note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+  "correct_note_id": null,
+  "evidence": "The core review covers only six muscles (RA, IO, EO, TA, multifidus, ES) and does not measure iliopsoas/hip flexors or this exercise. Mountain climber is not covered.",
+  "suggested_fix": "Cite a source or soften."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P3|138|Y raise ai cavi|sec. trap_inf, delt_post|correggere|Aggiungere dentato_ant; trap_inf co-principale facoltativo|debole|[[electromyographic-analysis-of-the-back-muscles-during-various-back-exercises]]|",
+  "cited_note_id": "electromyographic-analysis-of-the-back-muscles-during-various-back-exercises",
+  "correct_note_id": null,
+  "evidence": "Back-muscle thesis supports lower trapezius greatest in I-Y-T raises, but serratus anterior was not measured.",
+  "suggested_fix": "Keep for trap_inf; cite a serratus source (e.g. push-up plus EMG) for dentato_ant or drop it."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P3|211|Kettlebell swing|Femorali › femorali; sec. gluteo_grande|incerto|Gluteo_grande possibile co-principale|debole|[[kettlebell-swing-targets-semitendinosus-and-supine-leg-curl-targets-biceps-femor]]|",
+  "cited_note_id": "kettlebell-swing-targets-semitendinosus-and-supine-leg-curl-targets-biceps-femor",
+  "correct_note_id": null,
+  "evidence": "Note shows swing targets semitendinosus (hamstring EMG); gluteus maximus is not measured in it.",
+  "suggested_fix": "Soften to what the source supports; source the glute co-principal claim elsewhere."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|223|Affondi laterali|Glutei › gluteo_grande; sec. vasti, adduttori|incerto|Quadricipiti › vasti; sec. gluteo_grande, grande_adduttore|debole|[[comparison-of-thigh-muscle-activations-in-single-leg-exercises-bench-squat-step]]|",
+  "cited_note_id": "comparison-of-thigh-muscle-activations-in-single-leg-exercises-bench-squat-step",
+  "correct_note_id": null,
+  "evidence": "Note compares bench squat, step-up and airborne lunge thigh activation; lateral lunges are not studied.",
+  "suggested_fix": "Cite a lateral-lunge study or flag as anatomical inference."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|224|Curtsy lunge|Glutei › gluteo_grande|incerto|come #223|debole|[[hip-muscle-activation-during-the-lunge-single-leg-squat-and-step-up-and-over-exe]]|",
+  "cited_note_id": "hip-muscle-activation-during-the-lunge-single-leg-squat-and-step-up-and-over-exe",
+  "correct_note_id": null,
+  "evidence": "Note examines lunge, single-leg squat and step-up gluteus medius activation; curtsy lunge is not studied.",
+  "suggested_fix": "Soften or find a curtsy/lateral lunge source."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|229|Cossack squat con peso|Adduttori › grande_adduttore|incerto|Quadricipiti › vasti; grande_adduttore in «altri»|debole|[[effect-of-hip-angle-on-neuromuscular-activation-of-the-adductor-longus-and-adduc]]|",
+  "cited_note_id": "effect-of-hip-angle-on-neuromuscular-activation-of-the-adductor-longus-and-adduc",
+  "correct_note_id": null,
+  "evidence": "Note is about adductor longus/magnus during isometric hip flexion/extension at different hip angles; says nothing about Cossack squat or vasti.",
+  "suggested_fix": "Cite a source for Cossack squat quad/adductor involvement or mark as inference."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P3|226|Reverse hyper ai cavi|Glutei › gluteo_grande|incerto|È un kickback: rinominare «Kickback glutei a busto inclinato»|debole|[[effect-of-load-on-muscle-activity-kinematics-and-force-production-during-the-rev]]|",
+  "cited_note_id": "effect-of-load-on-muscle-activity-kinematics-and-force-production-during-the-rev",
+  "correct_note_id": null,
+  "evidence": "Note reports muscle activity/kinematics in the reverse hyperextension; it does not state it is equivalent to a cable kickback or support the renaming.",
+  "suggested_fix": "Keep for glute activity; present rename as editorial judgement."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P1|151|Curl concentrato al cavo|Bicipiti (capo breve) › bic_breve|correggere|Bicipiti › bicipiti, come il #36|moderata|[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]|",
+  "cited_note_id": "full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex",
+  "correct_note_id": null,
+  "evidence": "Note concerns incline vs preacher curl regional hypertrophy of elbow flexors; concentration curl and short head specifically are not tested.",
+  "suggested_fix": "Soften: preacher (shortened-arm) position evidence only."
+ }
+]

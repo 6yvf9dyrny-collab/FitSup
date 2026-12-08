@@ -1,0 +1,16 @@
+[
+ {
+  "claim": "Triangle push-up, kickback and dip elicited highest triceps (long+lateral head) EMG; long vs lateral head differ in pushdowns and lying extension.",
+  "stance": "neutral",
+  "stance_target": "triceps exercise ranking",
+  "evidence_type": "empirical",
+  "quoted_support": "triangle pushups were the best triceps exercise, although kickbacks and dips were equally effective in targeting the triceps brachii muscle",
+  "numbers": [
+   "n=15 women",
+   "70% 1RM",
+   "7 reps"
+  ],
+  "source_note_id": "electromyographic-analysis-of-the-triceps-brachii-muscle-during-a-variety-of-tri",
+  "confidence": "low"
+ }
+]

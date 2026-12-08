@@ -1,0 +1,54 @@
+# Draft C — must_read_note_ids (n=50)
+Angle: Practitioner/reconciler: condizioni al contorno — quando il dettaglio regionale regge (petto inclinato, tricipite sopra la testa, retto femorale in leg extension, gastrocnemio in piedi) e quando no; traduce tutto in regole operative per il database dell'app e nomi italiani.
+
+- interim-report-hinge-squat-primary-mover: Interim report — hinge-squat-primary-mover
+- interim-report-upper-limb-regional-claims: Interim report — upper-limb-regional-claims
+- interim-report-trunk-core-evidence: Interim report — trunk-core-evidence
+- interim-report-lower-limb-regional-limits: Interim report — lower-limb-regional-limits
+- interim-report-back-scapular-muscles: Interim report — back-scapular-muscles
+- interim-report-emg-vs-hypertrophy-evidence-hierarchy: Interim report — emg-vs-hypertrophy-evidence-hierarchy
+- anatomical-variations-of-the-pectoralis-major-muscle-notes-on-their-impact-on-pe: Anatomical Variations of the Pectoralis Major Muscle: Notes on Their Impact on Pectoral Ne
+- electromyographic-analysis-of-the-three-subdivisions-of-gluteus-medius-during-we: Electromyographic analysis of the three subdivisions of gluteus medius during weight-beari
+- effects-of-grip-variation-on-biceps-brachii-and-brachioradialis-electromyographi: Effects of grip variation on biceps brachii and brachioradialis electromyographic activity
+- non-uniform-excitation-of-pectoralis-major-induced-by-changes-in-bench-press-inc: Non-uniform excitation of pectoralis major induced by changes in bench press inclination l
+- variations-in-muscle-activation-levels-during-traditional-latissimus-dorsi-weigh: Variations in muscle activation levels during traditional latissimus dorsi weight training
+- electromyographic-analysis-of-back-muscle-activation-during-lat-pulldown-exercis: Electromyographic Analysis of Back Muscle Activation During Lat Pulldown Exercise: Effects
+- gluteus-maximus-activation-during-common-strength-and-hypertrophy-exercises-a-sy: Gluteus Maximus Activation during Common Strength and Hypertrophy Exercises: A Systematic 
+- the-effects-of-bench-press-variations-in-competitive-athletes-on-muscle-activity: The Effects of Bench Press Variations in Competitive Athletes on Muscle Activity and Perfo
+- the-activation-of-gluteal-thigh-and-lower-back-muscles-in-different-squat-variat: The Activation of Gluteal, Thigh, and Lower Back Muscles in Different Squat Variations Per
+- effects-of-technique-variations-on-knee-medicine-science-in-sports-exercise: Effects of technique variations on knee... : Medicine & Science in Sports & Exercise
+- beyond-exercise-labels-a-critical-review-of-constraint-and-phase-dependent-biome: Beyond Exercise Labels: A Critical Review of Constraint- and Phase-Dependent Biomechanics 
+- exrxnet-muscle-directory: ExRx.net : Muscle Directory
+- exrxnet-kinesiology-glossary: ExRx.net : Kinesiology Glossary
+- muscolo-grande-pettorale-wikipedia: Muscolo grande pettorale - Wikipedia
+- muscolo-quadricipite-femorale-wikipedia: Muscolo quadricipite femorale - Wikipedia
+- an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-c: An Electromyographic Analysis of Lateral Raise Variations and Frontal Raise in Competitive
+- shoulder-muscle-activation-of-novice-and-resistance-trained-women-during-variati: Shoulder Muscle Activation of Novice and Resistance Trained Women during Variations of Dum
+- the-effects-of-handgrip-and-range-of-motion-variations-on-muscle-activity-in-dif: The effects of handgrip and range of motion variations on muscle activity in different del
+- deltoid-muscle-wikipedia: Deltoid muscle - Wikipedia
+- kinetic-chain-influences-on-upper-and-lower-trapezius-muscle-activation-during-e: Kinetic chain influences on upper and lower trapezius muscle activation during eight varia
+- erector-spinae-muscles-wikipedia: Erector spinae muscles - Wikipedia
+- training-in-the-initial-range-of-motion-promotes-greater-muscle-adaptations-than: Training in the Initial Range of Motion Promotes Greater Muscle Adaptations Than at Final 
+- biceps-wikipedia: Biceps - Wikipedia
+- triceps-wikipedia: Triceps - Wikipedia
+- frontiers-muscle-fatigue-in-the-three-heads-of-triceps-brachii-during-intensity: Frontiers | Muscle Fatigue in the Three Heads of Triceps Brachii During Intensity and Spee
+- placing-greater-torque-at-shorter-or-longer-muscle-lengths-effects-of-cable-vs-b: Placing Greater Torque at Shorter or Longer Muscle Lengths? Effects of Cable vs. Barbell P
+- muscle-activity-of-bulgarian-squat-effects-of-additional-vibration-suspension-an: Muscle activity of Bulgarian squat. Effects of additional vibration, suspension and unstab
+- medial-and-lateral-gastrocnemius-activation-journal-of-strength-and-conditioning: Medial and Lateral Gastrocnemius Activation... : Journal of Strength and Conditioning Rese
+- frontiers-triceps-surae-muscle-hypertrophy-is-greater-after-standing-versus-seat: Frontiers | Triceps surae muscle hypertrophy is greater after standing versus seated calf-
+- exercise-selection-differentially-influences-lower-body-regional-muscle-developm: Exercise Selection Differentially Influences Lower Body Regional Muscle Development | Jour
+- automated-analysis-of-pectoralis-major-thickness-in-pec-fly-exercises-evolving-f: Automated analysis of pectoralis major thickness in pec-fly exercises: evolving from manua
+- regional-hypertrophy-the-effect-of-exercises-at-long-and-short-muscle-lengths-in: Regional Hypertrophy: The Effect of Exercises at Long 
+and Short Muscle Lengths in Recreat
+- frontiers-the-effects-of-shoulder-extension-angle-on-elbow-flexor-hypertrophy-in: Frontiers | The effects of shoulder extension angle on elbow flexor hypertrophy in the cab
+- full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex: Full article: Exercise-specific preferential hypertrophy of individual elbow flexor muscle
+- vastus-lateralis-and-vastus-intermedius-as-predictors-of-quadriceps-femoris-musc: Vastus Lateralis and Vastus Intermedius as Predictors of Quadriceps Femoris Muscle Hypertr
+- effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-abs: Effects of squat training with different depths on lower limb muscle volumes. - Abstract -
+- squats-are-secretly-an-adductor-exercise-stronger-by-science: Squats Are Secretly an Adductor Exercise • Stronger by Science
+- the-quantification-of-muscle-activation-during-the-loaded-carry-movement-patte-2: The Quantification of Muscle Activation During the Loaded Carry Movement Pattern - PMC
+- time-course-for-arm-and-chest-muscle-thickness-changes-following-bench-press-tra: Time course for arm and chest muscle thickness changes following bench press training. - A
+- biceps-brachii-and-brachioradialis-excitation-in-biceps-curl-exercise-differen-2: Biceps Brachii and Brachioradialis Excitation in Biceps Curl Exercise: Different Handgrips
+- comparison-of-different-rowing-exercises-trunk-muscle-activation-and-lumbar-spin: Comparison of different rowing exercises: trunk muscle activation and lumbar spine motion,
+- electromyographic-analysis-of-the-rotator-cuff-and-deltoid-musculature-during-co: Electromyographic analysis of the rotator cuff and deltoid musculature during common shoul
+- gluteal-muscle-activation-during-common-therapeutic-exercises-abstract-europe-pm: Gluteal muscle activation during common therapeutic exercises. - Abstract - Europe PMC
+- nonuniform-changes-in-mri-measurements-of-the-thigh-muscles-after-two-hamstring: Nonuniform changes in MRI measurements of the thigh muscles after two hamstring strengthen

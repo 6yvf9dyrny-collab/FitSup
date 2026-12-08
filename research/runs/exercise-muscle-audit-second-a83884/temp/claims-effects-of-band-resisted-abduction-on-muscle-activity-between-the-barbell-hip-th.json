@@ -1,0 +1,22 @@
+[
+ {
+  "claim": "Band-resisted abduction during barbell hip thrust/glute bridge raised upper gluteus maximus sEMG; gluteus medius was not increased (glute bridge unbanded higher).",
+  "stance": "supports",
+  "stance_target": "Band abduction adds little for glute medius",
+  "evidence_type": "empirical",
+  "scope_conditions": "10 men, 5RM, sEMG; small sample",
+  "quoted_support": "both banded conditions eliciting greater sEMG activity in the Upper Gluteus Maximus compared to non-banded conditions. However, BGB unexpectedly elicited greater sEMG activity in the Gluteus Medius compared to BBGB.",
+  "numbers": [
+   "n=10",
+   "3 significant differences"
+  ],
+  "entities": [
+   "upper gluteus maximus",
+   "gluteus medius"
+  ],
+  "time_period": "",
+  "region": "",
+  "confidence": "low",
+  "source_note_id": "effects-of-band-resisted-abduction-on-muscle-activity-between-the-barbell-hip-th"
+ }
+]

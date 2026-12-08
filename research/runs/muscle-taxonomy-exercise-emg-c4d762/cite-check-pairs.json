@@ -1,0 +1,1098 @@
+{
+  "report": "/Users/fabianorossi/FitSup/research/notes/final_report_muscle-taxonomy-exercise-emg-c4d762.md",
+  "summary": {
+    "total": 102,
+    "supported_mechanical": 0,
+    "dangling": 0,
+    "needs_llm": 102
+  },
+  "sampled_for_llm": [
+    {
+      "sentence": "Già l'anatomia semplifica: il gran pettorale è «tipicamente composto da una parte clavicolare, sternocostale e addominale», ma solo il 63,75% dei campioni da cadavere ha la struttura tipica [[anatomical-variations-of-the-pectoralis-major-muscle-notes-on-their-impact-on-pe]].",
+      "marker": "[[anatomical-variations-of-the-pectoralis-major-muscle-notes-on-their-impact-on-pe]]",
+      "note_id": "anatomical-variations-of-the-pectoralis-major-muscle-notes-on-their-impact-on-pe",
+      "numbers": [
+        "63,75%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "**Vasti uniti.** In 43 soggetti i vasti crescono del 10,9-18,6% mentre il retto femorale non cambia [[vastus-lateralis-and-vastus-intermedius-as-predictors-of-quadriceps-femoris-musc]]; uno studio ecografico più piccolo (Kojic 2022, n = 18) vede invece crescere in modo uguale tutti e quattro i capi, retto femorale compreso [[does-back-squat-exercise-lead-to-regional-hypertrophy-among-quadriceps-femoris-m]].",
+      "marker": "[[vastus-lateralis-and-vastus-intermedius-as-predictors-of-quadriceps-femoris-musc]]",
+      "note_id": "vastus-lateralis-and-vastus-intermedius-as-predictors-of-quadriceps-femoris-musc",
+      "numbers": [
+        "43",
+        "10,9",
+        "18,6%",
+        "2022,",
+        "18"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "**Vasti uniti.** In 43 soggetti i vasti crescono del 10,9-18,6% mentre il retto femorale non cambia [[vastus-lateralis-and-vastus-intermedius-as-predictors-of-quadriceps-femoris-musc]]; uno studio ecografico più piccolo (Kojic 2022, n = 18) vede invece crescere in modo uguale tutti e quattro i capi, retto femorale compreso [[does-back-squat-exercise-lead-to-regional-hypertrophy-among-quadriceps-femoris-m]].",
+      "marker": "[[does-back-squat-exercise-lead-to-regional-hypertrophy-among-quadriceps-femoris-m]]",
+      "note_id": "does-back-squat-exercise-lead-to-regional-hypertrophy-among-quadriceps-femoris-m",
+      "numbers": [
+        "43",
+        "10,9",
+        "18,6%",
+        "2022,",
+        "18"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "**Gastrocnemio unico.** Un EMG su 20 soggetti lega le punte in fuori al capo mediale e le punte in dentro al laterale, ma gli autori avvertono che il dato non prevede adattamenti diversi [[medial-and-lateral-gastrocnemius-activation-journal-of-strength-and-conditioning]], e un altro EMG non trova alcun effetto della posizione dei piedi [[activation-of-triceps-surae-during-exercises-on-leg-press-smith-and-seated-calf]].",
+      "marker": "[[medial-and-lateral-gastrocnemius-activation-journal-of-strength-and-conditioning]]",
+      "note_id": "medial-and-lateral-gastrocnemius-activation-journal-of-strength-and-conditioning",
+      "numbers": [
+        "20"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "**Gastrocnemio unico.** Un EMG su 20 soggetti lega le punte in fuori al capo mediale e le punte in dentro al laterale, ma gli autori avvertono che il dato non prevede adattamenti diversi [[medial-and-lateral-gastrocnemius-activation-journal-of-strength-and-conditioning]], e un altro EMG non trova alcun effetto della posizione dei piedi [[activation-of-triceps-surae-during-exercises-on-leg-press-smith-and-seated-calf]].",
+      "marker": "[[activation-of-triceps-surae-during-exercises-on-leg-press-smith-and-seated-calf]]",
+      "note_id": "activation-of-triceps-surae-during-exercises-on-leg-press-smith-and-seated-calf",
+      "numbers": [
+        "20"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "**Petto basso declassato.** Funzionalmente «i fasci da considerare sono soltanto 2, in quanto lo sterno-costale e l'addominale compiono le medesime funzioni» [[muscolo-grande-pettorale-wikipedia]]; i tre esercizi attribuiti al petto basso hanno evidenza debole.",
+      "marker": "[[muscolo-grande-pettorale-wikipedia]]",
+      "note_id": "muscolo-grande-pettorale-wikipedia",
+      "numbers": [
+        "2,"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Le regole sono quattro: nome da palestra solo se corrisponde a una struttura reale (Petto alto = fascio clavicolare); nessun nome per regioni che non sono unità funzionali, quindi niente «addome alto/basso», perché il retto si attiva in modo simile nelle due zone in tutti e sei gli esercizi studiati [[efetchfcgi-2]]; niente anglicismi («lats», «delts») in lista; etichetta «enfasi» quando il sotto-muscolo è una preferenza e non un isolamento, come «Retto femorale (enfasi)» nella leg extension, dove i vasti crescono comunque [[exercise-selection-differentially-influences-lower-body-regional-muscle-developm]].",
+      "marker": "[[efetchfcgi-2]]",
+      "note_id": "efetchfcgi-2",
+      "numbers": [
+        "2"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Le regole sono quattro: nome da palestra solo se corrisponde a una struttura reale (Petto alto = fascio clavicolare); nessun nome per regioni che non sono unità funzionali, quindi niente «addome alto/basso», perché il retto si attiva in modo simile nelle due zone in tutti e sei gli esercizi studiati [[efetchfcgi-2]]; niente anglicismi («lats», «delts») in lista; etichetta «enfasi» quando il sotto-muscolo è una preferenza e non un isolamento, come «Retto femorale (enfasi)» nella leg extension, dove i vasti crescono comunque [[exercise-selection-differentially-influences-lower-body-regional-muscle-developm]].",
+      "marker": "[[exercise-selection-differentially-influences-lower-body-regional-muscle-developm]]",
+      "note_id": "exercise-selection-differentially-influences-lower-body-regional-muscle-developm",
+      "numbers": [
+        "2"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Per i ruoli conviene il lessico di ExRx: principale, secondario e stabilizzatore (si contrae senza muovere l'articolazione) [[exrxnet-kinesiology-glossary]].",
+      "marker": "[[exrxnet-kinesiology-glossary]]",
+      "note_id": "exrxnet-kinesiology-glossary",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "L'EMG concorda sulla direzione: il fascio clavicolare ha il massimo a 30°, le porzioni media e bassa a 0° [[effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto]]; con l'HD-EMG (EMG ad alta densità, una griglia di elettrodi) il baricentro dell'attività si sposta verso il clavicolare passando a 45° [[nonuniform-excitation-of-the-pectoralis-major-muscle-during-flat-and-inclined-be]], e il gonfiore acuto in ecografia segue lo stesso schema [[non-uniform-excitation-of-pectoralis-major-induced-by-changes-in-bench-press-inc]].",
+      "marker": "[[effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto]]",
+      "note_id": "effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto",
+      "numbers": [
+        "30",
+        "0",
+        "45"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "L'EMG concorda sulla direzione: il fascio clavicolare ha il massimo a 30°, le porzioni media e bassa a 0° [[effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto]]; con l'HD-EMG (EMG ad alta densità, una griglia di elettrodi) il baricentro dell'attività si sposta verso il clavicolare passando a 45° [[nonuniform-excitation-of-the-pectoralis-major-muscle-during-flat-and-inclined-be]], e il gonfiore acuto in ecografia segue lo stesso schema [[non-uniform-excitation-of-pectoralis-major-induced-by-changes-in-bench-press-inc]].",
+      "marker": "[[nonuniform-excitation-of-the-pectoralis-major-muscle-during-flat-and-inclined-be]]",
+      "note_id": "nonuniform-excitation-of-the-pectoralis-major-muscle-during-flat-and-inclined-be",
+      "numbers": [
+        "30",
+        "0",
+        "45"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "L'EMG concorda sulla direzione: il fascio clavicolare ha il massimo a 30°, le porzioni media e bassa a 0° [[effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto]]; con l'HD-EMG (EMG ad alta densità, una griglia di elettrodi) il baricentro dell'attività si sposta verso il clavicolare passando a 45° [[nonuniform-excitation-of-the-pectoralis-major-muscle-during-flat-and-inclined-be]], e il gonfiore acuto in ecografia segue lo stesso schema [[non-uniform-excitation-of-pectoralis-major-induced-by-changes-in-bench-press-inc]].",
+      "marker": "[[non-uniform-excitation-of-pectoralis-major-induced-by-changes-in-bench-press-inc]]",
+      "note_id": "non-uniform-excitation-of-pectoralis-major-induced-by-changes-in-bench-press-inc",
+      "numbers": [
+        "30",
+        "0",
+        "45"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "L'unica prova di crescita è un RCT (studio randomizzato controllato) su 47 uomini non allenati: l'inclinata aumenta di più lo spessore al 2° spazio intercostale (+0,62 cm, p = 0,003), ma solo in uno dei tre siti misurati [[fdnb1158]].",
+      "marker": "[[fdnb1158]]",
+      "note_id": "fdnb1158",
+      "numbers": [
+        "47",
+        "2",
+        "0,62",
+        "0,003",
+        "1158"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Negli atleti d'élite l'inclinazione non cambia l'EMG del pettorale e riduce il tricipite del 58,5-62,6% [[the-effects-of-bench-press-variations-in-competitive-athletes-on-muscle-activity]] (un EMG nullo non smentisce la crescita misurata, ma limita l'etichetta a chi non è avanzato); oltre i 45° sale soprattutto il deltoide anteriore [[shoulder-muscle-activation-of-novice-and-resistance-trained-women-during-variati]]; dopo 12 settimane di pec deck clavicolare (+17-18%) e sternocostale (+21%) crescono in modo uguale [[pectoralis-clavicular-and-sternocostal-thicknesses-increase-similarly-in-respons]].",
+      "marker": "[[the-effects-of-bench-press-variations-in-competitive-athletes-on-muscle-activity]]",
+      "note_id": "the-effects-of-bench-press-variations-in-competitive-athletes-on-muscle-activity",
+      "numbers": [
+        "58,5",
+        "62,6%",
+        "45",
+        "12",
+        "17",
+        "18%",
+        "21%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Negli atleti d'élite l'inclinazione non cambia l'EMG del pettorale e riduce il tricipite del 58,5-62,6% [[the-effects-of-bench-press-variations-in-competitive-athletes-on-muscle-activity]] (un EMG nullo non smentisce la crescita misurata, ma limita l'etichetta a chi non è avanzato); oltre i 45° sale soprattutto il deltoide anteriore [[shoulder-muscle-activation-of-novice-and-resistance-trained-women-during-variati]]; dopo 12 settimane di pec deck clavicolare (+17-18%) e sternocostale (+21%) crescono in modo uguale [[pectoralis-clavicular-and-sternocostal-thicknesses-increase-similarly-in-respons]].",
+      "marker": "[[shoulder-muscle-activation-of-novice-and-resistance-trained-women-during-variati]]",
+      "note_id": "shoulder-muscle-activation-of-novice-and-resistance-trained-women-during-variati",
+      "numbers": [
+        "58,5",
+        "62,6%",
+        "45",
+        "12",
+        "17",
+        "18%",
+        "21%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Negli atleti d'élite l'inclinazione non cambia l'EMG del pettorale e riduce il tricipite del 58,5-62,6% [[the-effects-of-bench-press-variations-in-competitive-athletes-on-muscle-activity]] (un EMG nullo non smentisce la crescita misurata, ma limita l'etichetta a chi non è avanzato); oltre i 45° sale soprattutto il deltoide anteriore [[shoulder-muscle-activation-of-novice-and-resistance-trained-women-during-variati]]; dopo 12 settimane di pec deck clavicolare (+17-18%) e sternocostale (+21%) crescono in modo uguale [[pectoralis-clavicular-and-sternocostal-thicknesses-increase-similarly-in-respons]].",
+      "marker": "[[pectoralis-clavicular-and-sternocostal-thicknesses-increase-similarly-in-respons]]",
+      "note_id": "pectoralis-clavicular-and-sternocostal-thicknesses-increase-similarly-in-respons",
+      "numbers": [
+        "58,5",
+        "62,6%",
+        "45",
+        "12",
+        "17",
+        "18%",
+        "21%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "La panca declinata passa a «Petto centrale», perché il fascio sternocostale lavora quanto in piana mentre clavicolare e deltoide anteriore lavorano meno [[full-terms-conditions-of-access-and-use-can-be-found-at]]; uno studio più vecchio (Glass e Armstrong, n = 15) trova invece più attivo il fascio basso in declinata [[electromyographical-activity-of-the-pectoralis-journal-of-strength-and-condition]], mentre a −15° Lauver non vede differenze dalla piana (100,4% contro 100,1% MVIC) [[influence-of-bench-angle-on-upper-extremity-muscular-activation-during-bench-pre]]: da qui «discordante».",
+      "marker": "[[full-terms-conditions-of-access-and-use-can-be-found-at]]",
+      "note_id": "full-terms-conditions-of-access-and-use-can-be-found-at",
+      "numbers": [
+        "15",
+        "15",
+        "100,4%",
+        "100,1%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "La panca declinata passa a «Petto centrale», perché il fascio sternocostale lavora quanto in piana mentre clavicolare e deltoide anteriore lavorano meno [[full-terms-conditions-of-access-and-use-can-be-found-at]]; uno studio più vecchio (Glass e Armstrong, n = 15) trova invece più attivo il fascio basso in declinata [[electromyographical-activity-of-the-pectoralis-journal-of-strength-and-condition]], mentre a −15° Lauver non vede differenze dalla piana (100,4% contro 100,1% MVIC) [[influence-of-bench-angle-on-upper-extremity-muscular-activation-during-bench-pre]]: da qui «discordante».",
+      "marker": "[[electromyographical-activity-of-the-pectoralis-journal-of-strength-and-condition]]",
+      "note_id": "electromyographical-activity-of-the-pectoralis-journal-of-strength-and-condition",
+      "numbers": [
+        "15",
+        "15",
+        "100,4%",
+        "100,1%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "La panca declinata passa a «Petto centrale», perché il fascio sternocostale lavora quanto in piana mentre clavicolare e deltoide anteriore lavorano meno [[full-terms-conditions-of-access-and-use-can-be-found-at]]; uno studio più vecchio (Glass e Armstrong, n = 15) trova invece più attivo il fascio basso in declinata [[electromyographical-activity-of-the-pectoralis-journal-of-strength-and-condition]], mentre a −15° Lauver non vede differenze dalla piana (100,4% contro 100,1% MVIC) [[influence-of-bench-angle-on-upper-extremity-muscular-activation-during-bench-pre]]: da qui «discordante».",
+      "marker": "[[influence-of-bench-angle-on-upper-extremity-muscular-activation-during-bench-pre]]",
+      "note_id": "influence-of-bench-angle-on-upper-extremity-muscular-activation-during-bench-pre",
+      "numbers": [
+        "15",
+        "15",
+        "100,4%",
+        "100,1%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "In panca piana pettorale e tricipite lavorano più del deltoide anteriore [[a-systematic-review-of-surface-electromyography-analyses-of-the-bench-press-move]]; il petto cresce dalla prima settimana, il tricipite dalla quinta, il bicipite mai [[time-course-for-arm-and-chest-muscle-thickness-changes-following-bench-press-tra]].",
+      "marker": "[[time-course-for-arm-and-chest-muscle-thickness-changes-following-bench-press-tra]]",
+      "note_id": "time-course-for-arm-and-chest-muscle-thickness-changes-following-bench-press-tra",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Il pullover va al petto con il gran dorsale co-principale: con il bilanciere prevale il pettorale, nel pulldown a braccia tese dorsale e tricipite [[comparison-of-electromyographic-activity-during-barbell-pullover-and-straight-ar]].",
+      "marker": "[[comparison-of-electromyographic-activity-during-barbell-pullover-and-straight-ar]]",
+      "note_id": "comparison-of-electromyographic-activity-during-barbell-pullover-and-straight-ar",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Il deltoide laterale lavora al 30,3% della MVIC (massima contrazione isometrica volontaria, riferimento 100%) nell'alzata laterale, contro il 5% della panca; la spinta sopra la testa porta l'anteriore al 33,3% [[different-shoulder-exercises-affect-the-activation-of-deltoid-portions-in-resist]].",
+      "marker": "[[different-shoulder-exercises-affect-the-activation-of-deltoid-portions-in-resist]]",
+      "note_id": "different-shoulder-exercises-affect-the-activation-of-deltoid-portions-in-resist",
+      "numbers": [
+        "30,3%",
+        "100%",
+        "5%",
+        "33,3%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Dietro la nuca il lavoro si sposta su posteriore, trapezio alto e tricipite [[high-density-surface-electromyography-excitation-in-front-vs-back-overhead-press]], e ruotare l'omero all'interno nell'alzata laterale fa lo stesso [[an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-c]].",
+      "marker": "[[an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-c]]",
+      "note_id": "an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-c",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Nell'alzata posteriore con manubri l'attività media è maggiore nel deltoide laterale (24,47%) che nel posteriore [[the-effects-of-handgrip-and-range-of-motion-variations-on-muscle-activity-in-dif]]: il Reverse fly è discordante, il reverse pec deck resta moderato.",
+      "marker": "[[the-effects-of-handgrip-and-range-of-motion-variations-on-muscle-activity-in-dif]]",
+      "note_id": "the-effects-of-handgrip-and-range-of-motion-variations-on-muscle-activity-in-dif",
+      "numbers": [
+        "24,47%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "L'extrarotazione passa alla cuffia: con EMG intramuscolare (elettrodi ad ago) infraspinato e piccolo rotondo arrivano al 62% e al 67% della MVIC [[electromyographic-analysis-of-the-rotator-cuff-and-deltoid-musculature-during-co]]; resta moderata, perché misura impegno e non crescita.",
+      "marker": "[[electromyographic-analysis-of-the-rotator-cuff-and-deltoid-musculature-during-co]]",
+      "note_id": "electromyographic-analysis-of-the-rotator-cuff-and-deltoid-musculature-during-co",
+      "numbers": [
+        "62%",
+        "67%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "In RM su 21 adulti, un braccio per condizione per 12 settimane, l'estensione sopra la testa ha fatto crescere il capo lungo del 28,5% contro il 19,6% del braccio neutro (d = 0,61; d e g sono dimensioni dell'effetto: 0,2 piccola, 0,5 media, 0,8 grande), con carichi inferiori del 34-39% [[full-article-triceps-brachii-hypertrophy-is-substantially-greater-after-elbow-ex]].",
+      "marker": "[[full-article-triceps-brachii-hypertrophy-is-substantially-greater-after-elbow-ex]]",
+      "note_id": "full-article-triceps-brachii-hypertrophy-is-substantially-greater-after-elbow-ex",
+      "numbers": [
+        "21",
+        "12",
+        "28,5%",
+        "19,6%",
+        "0,61",
+        "0,2",
+        "0,5",
+        "0,8",
+        "34",
+        "39%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Uno studio ecografico più piccolo (Stasinaki 2018, n = 9, 6 settimane) va nella stessa direzione (+13,7/19,4% contro +10,7/15,5%) senza significatività e senza misurare i capi [[triceps-brachii-muscle-strength-and-architectural-adaptations-with-resistance-tr]]: è sottodimensionato, non contrario, e la riga forte resta su un solo studio decisivo.",
+      "marker": "[[triceps-brachii-muscle-strength-and-architectural-adaptations-with-resistance-tr]]",
+      "note_id": "triceps-brachii-muscle-strength-and-architectural-adaptations-with-resistance-tr",
+      "numbers": [
+        "2018,",
+        "9,",
+        "6",
+        "13,7",
+        "19,4%",
+        "10,7",
+        "15,5%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "In 40 uomini allenati, sette varianti di lat machine non hanno cambiato l'attivazione del gran dorsale; è salito solo il deltoide posteriore con presa larga e busto a 30° [[electromyographic-analysis-of-back-muscle-activation-during-lat-pulldown-exercis]].",
+      "marker": "[[electromyographic-analysis-of-back-muscle-activation-during-lat-pulldown-exercis]]",
+      "note_id": "electromyographic-analysis-of-back-muscle-activation-during-lat-pulldown-exercis",
+      "numbers": [
+        "40",
+        "30"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Trazioni prone e supine danno lo stesso dorsale (117-130% MVIC); il chin-up aumenta bicipite (78-96%) e pettorale, la trazione prona il trapezio basso [[surface-electromyographic-activation-patterns-and-journal-of-strength-and-condit]].",
+      "marker": "[[surface-electromyographic-activation-patterns-and-journal-of-strength-and-condit]]",
+      "note_id": "surface-electromyographic-activation-patterns-and-journal-of-strength-and-condit",
+      "numbers": [
+        "117",
+        "130%",
+        "78",
+        "96%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "L'unica configurazione costantemente associata a più dorsale è la traiettoria davanti al viso [[electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan]].",
+      "marker": "[[electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan]]",
+      "note_id": "electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Con HD-EMG la presa stretta al pulley aumenta il gran dorsale del 23,7%, la presa larga il trapezio del 17-19% e il deltoide laterale del 19,8% [[high-density-surface-electromyography-excitation-of-prime-movers-in-the-narrow-v]]; retrarre volontariamente le scapole non cambia trapezio medio e romboidi [[variations-in-muscle-activation-levels-during-traditional-latissimus-dorsi-weigh]], e il rematore inverso dà il dorsale più alto con il carico lombare più basso [[comparison-of-different-rowing-exercises-trunk-muscle-activation-and-lumbar-spin]].",
+      "marker": "[[high-density-surface-electromyography-excitation-of-prime-movers-in-the-narrow-v]]",
+      "note_id": "high-density-surface-electromyography-excitation-of-prime-movers-in-the-narrow-v",
+      "numbers": [
+        "23,7%",
+        "17",
+        "19%",
+        "19,8%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Con HD-EMG la presa stretta al pulley aumenta il gran dorsale del 23,7%, la presa larga il trapezio del 17-19% e il deltoide laterale del 19,8% [[high-density-surface-electromyography-excitation-of-prime-movers-in-the-narrow-v]]; retrarre volontariamente le scapole non cambia trapezio medio e romboidi [[variations-in-muscle-activation-levels-during-traditional-latissimus-dorsi-weigh]], e il rematore inverso dà il dorsale più alto con il carico lombare più basso [[comparison-of-different-rowing-exercises-trunk-muscle-activation-and-lumbar-spin]].",
+      "marker": "[[variations-in-muscle-activation-levels-during-traditional-latissimus-dorsi-weigh]]",
+      "note_id": "variations-in-muscle-activation-levels-during-traditional-latissimus-dorsi-weigh",
+      "numbers": [
+        "23,7%",
+        "17",
+        "19%",
+        "19,8%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Con HD-EMG la presa stretta al pulley aumenta il gran dorsale del 23,7%, la presa larga il trapezio del 17-19% e il deltoide laterale del 19,8% [[high-density-surface-electromyography-excitation-of-prime-movers-in-the-narrow-v]]; retrarre volontariamente le scapole non cambia trapezio medio e romboidi [[variations-in-muscle-activation-levels-during-traditional-latissimus-dorsi-weigh]], e il rematore inverso dà il dorsale più alto con il carico lombare più basso [[comparison-of-different-rowing-exercises-trunk-muscle-activation-and-lumbar-spin]].",
+      "marker": "[[comparison-of-different-rowing-exercises-trunk-muscle-activation-and-lumbar-spin]]",
+      "note_id": "comparison-of-different-rowing-exercises-trunk-muscle-activation-and-lumbar-spin",
+      "numbers": [
+        "23,7%",
+        "17",
+        "19%",
+        "19,8%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "La sostengono lo studio ad alta densità, dove la presa larga era più leggera (41,4 contro 50,2 kg all'8RM, quindi niente artefatto di carico), e uno sull'angolo di abduzione da cui viene la soglia di 60-90° (de Abreu Vasconcelos 2023, riportato in [[electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan]]).",
+      "marker": "[[electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan]]",
+      "note_id": "electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan",
+      "numbers": [
+        "41,4",
+        "50,2",
+        "8",
+        "60",
+        "90",
+        "2023,"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Gli esercizi scapolari hanno picchi più specifici: la scrollata per il trapezio alto [[surface-electromyographic-analysis-of-exercises-for-the-trapezius-and-serratus-a]], prone row e prone cobra per il basso [[selective-recruitment-of-the-lower-fibers-of-the-trapezius-muscle-pubmed]] (su 12 esercizi i rapporti trapezio alto/basso migliori vengono dall'abduzione orizzontale prona con extrarotazione e dagli esercizi sul fianco [[rehabilitation-of-scapular-muscle-balance-ann-m-cools-vincent-dewitte-frederick]]), il push-up plus per il dentato (fino al 123% MVIC, rapporto trapezio/dentato sotto 0,2) [[relative-balance-of-serratus-anterior-and-upper-trapezius-muscle-activity-during]].",
+      "marker": "[[surface-electromyographic-analysis-of-exercises-for-the-trapezius-and-serratus-a]]",
+      "note_id": "surface-electromyographic-analysis-of-exercises-for-the-trapezius-and-serratus-a",
+      "numbers": [
+        "12",
+        "123%",
+        "0,2"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Gli esercizi scapolari hanno picchi più specifici: la scrollata per il trapezio alto [[surface-electromyographic-analysis-of-exercises-for-the-trapezius-and-serratus-a]], prone row e prone cobra per il basso [[selective-recruitment-of-the-lower-fibers-of-the-trapezius-muscle-pubmed]] (su 12 esercizi i rapporti trapezio alto/basso migliori vengono dall'abduzione orizzontale prona con extrarotazione e dagli esercizi sul fianco [[rehabilitation-of-scapular-muscle-balance-ann-m-cools-vincent-dewitte-frederick]]), il push-up plus per il dentato (fino al 123% MVIC, rapporto trapezio/dentato sotto 0,2) [[relative-balance-of-serratus-anterior-and-upper-trapezius-muscle-activity-during]].",
+      "marker": "[[selective-recruitment-of-the-lower-fibers-of-the-trapezius-muscle-pubmed]]",
+      "note_id": "selective-recruitment-of-the-lower-fibers-of-the-trapezius-muscle-pubmed",
+      "numbers": [
+        "12",
+        "123%",
+        "0,2"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Gli esercizi scapolari hanno picchi più specifici: la scrollata per il trapezio alto [[surface-electromyographic-analysis-of-exercises-for-the-trapezius-and-serratus-a]], prone row e prone cobra per il basso [[selective-recruitment-of-the-lower-fibers-of-the-trapezius-muscle-pubmed]] (su 12 esercizi i rapporti trapezio alto/basso migliori vengono dall'abduzione orizzontale prona con extrarotazione e dagli esercizi sul fianco [[rehabilitation-of-scapular-muscle-balance-ann-m-cools-vincent-dewitte-frederick]]), il push-up plus per il dentato (fino al 123% MVIC, rapporto trapezio/dentato sotto 0,2) [[relative-balance-of-serratus-anterior-and-upper-trapezius-muscle-activity-during]].",
+      "marker": "[[rehabilitation-of-scapular-muscle-balance-ann-m-cools-vincent-dewitte-frederick]]",
+      "note_id": "rehabilitation-of-scapular-muscle-balance-ann-m-cools-vincent-dewitte-frederick",
+      "numbers": [
+        "12",
+        "123%",
+        "0,2"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Gli esercizi scapolari hanno picchi più specifici: la scrollata per il trapezio alto [[surface-electromyographic-analysis-of-exercises-for-the-trapezius-and-serratus-a]], prone row e prone cobra per il basso [[selective-recruitment-of-the-lower-fibers-of-the-trapezius-muscle-pubmed]] (su 12 esercizi i rapporti trapezio alto/basso migliori vengono dall'abduzione orizzontale prona con extrarotazione e dagli esercizi sul fianco [[rehabilitation-of-scapular-muscle-balance-ann-m-cools-vincent-dewitte-frederick]]), il push-up plus per il dentato (fino al 123% MVIC, rapporto trapezio/dentato sotto 0,2) [[relative-balance-of-serratus-anterior-and-upper-trapezius-muscle-activity-during]].",
+      "marker": "[[relative-balance-of-serratus-anterior-and-upper-trapezius-muscle-activity-during]]",
+      "note_id": "relative-balance-of-serratus-anterior-and-upper-trapezius-muscle-activity-during",
+      "numbers": [
+        "12",
+        "123%",
+        "0,2"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Ma in otto varianti di retrazione «nessun esercizio ha attivato una particolare parte» del trapezio [[kinetic-chain-influences-on-upper-and-lower-trapezius-muscle-activation-during-e]]: Kelso shrug, Face pull e Y raise restano deboli.",
+      "marker": "[[kinetic-chain-influences-on-upper-and-lower-trapezius-muscle-activation-during-e]]",
+      "note_id": "kinetic-chain-influences-on-upper-and-lower-trapezius-muscle-activation-during-e",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "- inclinato contro Scott in 38 donne: cresce in modo significativo solo la regione distale del gruppo Scott, senza interazione gruppo × regione (p = 0,367) [[regional-hypertrophy-the-effect-of-exercises-at-long-and-short-muscle-lengths-in]];",
+      "marker": "[[regional-hypertrophy-the-effect-of-exercises-at-long-and-short-muscle-lengths-in]]",
+      "note_id": "regional-hypertrophy-the-effect-of-exercises-at-long-and-short-muscle-lengths-in",
+      "numbers": [
+        "38",
+        "0,367"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "- Scott contro Bayesian in 15 soggetti: crescita uguale in tutte le regioni [[comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-resis]];",
+      "marker": "[[comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-resis]]",
+      "note_id": "comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-resis",
+      "numbers": [
+        "15"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "- spalla neutra contro estesa in 24 soggetti: il fattore di Bayes (quanto i dati preferiscono un'ipotesi all'altra) favorisce l'assenza di differenze [[frontiers-the-effects-of-shoulder-extension-angle-on-elbow-flexor-hypertrophy-in]];",
+      "marker": "[[frontiers-the-effects-of-shoulder-extension-angle-on-elbow-flexor-hypertrophy-in]]",
+      "note_id": "frontiers-the-effects-of-shoulder-extension-angle-on-elbow-flexor-hypertrophy-in",
+      "numbers": [
+        "24"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "- inclinato contro Scott in RM su 21 soggetti: più bicipite con l'inclinato (+22,1% contro +18,9%, g = 0,33), più brachiale (+21,1% contro +17,1%) e brachioradiale (+17,6% contro +13,5%) con lo Scott, crescita totale uguale [[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]].",
+      "marker": "[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]",
+      "note_id": "full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex",
+      "numbers": [
+        "21",
+        "22,1%",
+        "18,9%",
+        "0,33",
+        "21,1%",
+        "17,1%",
+        "17,6%",
+        "13,5%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Sulla presa l'EMG contraddice la convenzione: la supinazione aumenta il bicipite del 19% rispetto alla prona, ma anche il brachioradiale è più attivo in supinazione, di appena il 5-6% [[biceps-brachii-and-brachioradialis-excitation-in-biceps-curl-exercise-differen-2]].",
+      "marker": "[[biceps-brachii-and-brachioradialis-excitation-in-biceps-curl-exercise-differen-2]]",
+      "note_id": "biceps-brachii-and-brachioradialis-excitation-in-biceps-curl-exercise-differen-2",
+      "numbers": [
+        "19%",
+        "5",
+        "6%",
+        "2"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Negli avambracci la rotazione modifica l'attività dei flessori ed estensori del polso [[effects-of-forearm-rotation-on-wrist-flexor-and-extensor-muscle-activities-journ]], ma mancano studi di crescita.",
+      "marker": "[[effects-of-forearm-rotation-on-wrist-flexor-and-extensor-muscle-activities-journ]]",
+      "note_id": "effects-of-forearm-rotation-on-wrist-flexor-and-extensor-muscle-activities-journ",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Lo squat fa crescere gli estensori del ginocchio del 4,6-4,9% in RM senza crescita del retto femorale [[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-abs]], risultato replicato in ecografia su 36 soggetti [[inhomogeneous-quadriceps-femoris-hypertrophy-in-medicine-science-in-sports-exerc]].",
+      "marker": "[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-abs]]",
+      "note_id": "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-abs",
+      "numbers": [
+        "4,6",
+        "4,9%",
+        "36"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Lo squat fa crescere gli estensori del ginocchio del 4,6-4,9% in RM senza crescita del retto femorale [[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-abs]], risultato replicato in ecografia su 36 soggetti [[inhomogeneous-quadriceps-femoris-hypertrophy-in-medicine-science-in-sports-exerc]].",
+      "marker": "[[inhomogeneous-quadriceps-femoris-hypertrophy-in-medicine-science-in-sports-exerc]]",
+      "note_id": "inhomogeneous-quadriceps-femoris-hypertrophy-in-medicine-science-in-sports-exerc",
+      "numbers": [
+        "4,6",
+        "4,9%",
+        "36"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "All'inverso, la leg extension eccentrica fa crescere il retto femorale del 7,3% contro il 2,9-3,7% dei vasti [[singlejoint-eccentric-knee-extension-training-preferentially-trains-the-rectus-f]], di più con lo schienale reclinato (anca a 40° invece di 90°) [[full-article-the-effects-of-hip-flexion-angle-on-quadriceps-femoris-muscle-hyper]], e in soggetti allenati la leg extension favorisce il retto femorale, la leg press il vasto laterale [[exercise-selection-differentially-influences-lower-body-regional-muscle-developm]].",
+      "marker": "[[singlejoint-eccentric-knee-extension-training-preferentially-trains-the-rectus-f]]",
+      "note_id": "singlejoint-eccentric-knee-extension-training-preferentially-trains-the-rectus-f",
+      "numbers": [
+        "7,3%",
+        "2,9",
+        "3,7%",
+        "40",
+        "90"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "All'inverso, la leg extension eccentrica fa crescere il retto femorale del 7,3% contro il 2,9-3,7% dei vasti [[singlejoint-eccentric-knee-extension-training-preferentially-trains-the-rectus-f]], di più con lo schienale reclinato (anca a 40° invece di 90°) [[full-article-the-effects-of-hip-flexion-angle-on-quadriceps-femoris-muscle-hyper]], e in soggetti allenati la leg extension favorisce il retto femorale, la leg press il vasto laterale [[exercise-selection-differentially-influences-lower-body-regional-muscle-developm]].",
+      "marker": "[[full-article-the-effects-of-hip-flexion-angle-on-quadriceps-femoris-muscle-hyper]]",
+      "note_id": "full-article-the-effects-of-hip-flexion-angle-on-quadriceps-femoris-muscle-hyper",
+      "numbers": [
+        "7,3%",
+        "2,9",
+        "3,7%",
+        "40",
+        "90"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "All'inverso, la leg extension eccentrica fa crescere il retto femorale del 7,3% contro il 2,9-3,7% dei vasti [[singlejoint-eccentric-knee-extension-training-preferentially-trains-the-rectus-f]], di più con lo schienale reclinato (anca a 40° invece di 90°) [[full-article-the-effects-of-hip-flexion-angle-on-quadriceps-femoris-muscle-hyper]], e in soggetti allenati la leg extension favorisce il retto femorale, la leg press il vasto laterale [[exercise-selection-differentially-influences-lower-body-regional-muscle-developm]].",
+      "marker": "[[exercise-selection-differentially-influences-lower-body-regional-muscle-developm]]",
+      "note_id": "exercise-selection-differentially-influences-lower-body-regional-muscle-developm",
+      "numbers": [
+        "7,3%",
+        "2,9",
+        "3,7%",
+        "40",
+        "90"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Ma nella leg extension cresce anche il vasto laterale (10-11% contro il 17% del retto femorale) [[regional-and-muscle-specific-adaptations-in-knee-extensor-hypertrophy-using-flyw]]: la riga è moderata, con etichetta «enfasi», mentre lo squat è forte come «vasti» perché tutti gli studi di imaging vedono crescere i vasti; Kojic 2022, che vede crescere anche il retto femorale, smentisce che lo squat lo risparmi, non l'attribuzione principale.",
+      "marker": "[[regional-and-muscle-specific-adaptations-in-knee-extensor-hypertrophy-using-flyw]]",
+      "note_id": "regional-and-muscle-specific-adaptations-in-knee-extensor-hypertrophy-using-flyw",
+      "numbers": [
+        "10",
+        "11%",
+        "17%",
+        "2022,"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Lo squat profondo aggiunge crescita di grande gluteo (+6,7%) e adduttori (+6,2%) rispetto al mezzo squat (+2,2% e +2,7%) [[squats-are-secretly-an-adductor-exercise-stronger-by-science]], e i modelli indicano il grande adduttore come estensore d'anca in fondo al movimento [[hip-adductor-muscle-forces-during-strength-medicine-science-in-sports-exercise]]: è secondario fisso degli squat, i femorali no.",
+      "marker": "[[squats-are-secretly-an-adductor-exercise-stronger-by-science]]",
+      "note_id": "squats-are-secretly-an-adductor-exercise-stronger-by-science",
+      "numbers": [
+        "6,7%",
+        "6,2%",
+        "2,2%",
+        "2,7%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Lo squat profondo aggiunge crescita di grande gluteo (+6,7%) e adduttori (+6,2%) rispetto al mezzo squat (+2,2% e +2,7%) [[squats-are-secretly-an-adductor-exercise-stronger-by-science]], e i modelli indicano il grande adduttore come estensore d'anca in fondo al movimento [[hip-adductor-muscle-forces-during-strength-medicine-science-in-sports-exercise]]: è secondario fisso degli squat, i femorali no.",
+      "marker": "[[hip-adductor-muscle-forces-during-strength-medicine-science-in-sports-exercise]]",
+      "note_id": "hip-adductor-muscle-forces-during-strength-medicine-science-in-sports-exercise",
+      "numbers": [
+        "6,7%",
+        "6,2%",
+        "2,2%",
+        "2,7%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Nella flessione del ginocchio la RM acuta (aumento del segnale T2, indice dell'uso del muscolo) mostra il leg curl concentrato su semitendinoso (+60-69%) e capo breve del bicipite femorale (+41-71%) [[mri-based-regional-muscle-use-during-hamstring-strengthening-exercises-in-elite]]; nel Nordic l'HD-EMG dà il semitendinoso molto sopra il capo lungo (d = 1,06) [[regiondependent-hamstrings-activity-in-nordic-hamstring-exercise-and-stiffleg-de]]; il leg curl da seduti fa crescere più di quello da proni l'intero gruppo (+14% contro +9%) [[greater-hamstrings-muscle-hypertrophy-but-similar-damage-protection-after-traini]].",
+      "marker": "[[mri-based-regional-muscle-use-during-hamstring-strengthening-exercises-in-elite]]",
+      "note_id": "mri-based-regional-muscle-use-during-hamstring-strengthening-exercises-in-elite",
+      "numbers": [
+        "2,",
+        "60",
+        "69%",
+        "41",
+        "71%",
+        "1,06",
+        "14%",
+        "9%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Nella flessione del ginocchio la RM acuta (aumento del segnale T2, indice dell'uso del muscolo) mostra il leg curl concentrato su semitendinoso (+60-69%) e capo breve del bicipite femorale (+41-71%) [[mri-based-regional-muscle-use-during-hamstring-strengthening-exercises-in-elite]]; nel Nordic l'HD-EMG dà il semitendinoso molto sopra il capo lungo (d = 1,06) [[regiondependent-hamstrings-activity-in-nordic-hamstring-exercise-and-stiffleg-de]]; il leg curl da seduti fa crescere più di quello da proni l'intero gruppo (+14% contro +9%) [[greater-hamstrings-muscle-hypertrophy-but-similar-damage-protection-after-traini]].",
+      "marker": "[[regiondependent-hamstrings-activity-in-nordic-hamstring-exercise-and-stiffleg-de]]",
+      "note_id": "regiondependent-hamstrings-activity-in-nordic-hamstring-exercise-and-stiffleg-de",
+      "numbers": [
+        "2,",
+        "60",
+        "69%",
+        "41",
+        "71%",
+        "1,06",
+        "14%",
+        "9%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Nella flessione del ginocchio la RM acuta (aumento del segnale T2, indice dell'uso del muscolo) mostra il leg curl concentrato su semitendinoso (+60-69%) e capo breve del bicipite femorale (+41-71%) [[mri-based-regional-muscle-use-during-hamstring-strengthening-exercises-in-elite]]; nel Nordic l'HD-EMG dà il semitendinoso molto sopra il capo lungo (d = 1,06) [[regiondependent-hamstrings-activity-in-nordic-hamstring-exercise-and-stiffleg-de]]; il leg curl da seduti fa crescere più di quello da proni l'intero gruppo (+14% contro +9%) [[greater-hamstrings-muscle-hypertrophy-but-similar-damage-protection-after-traini]].",
+      "marker": "[[greater-hamstrings-muscle-hypertrophy-but-similar-damage-protection-after-traini]]",
+      "note_id": "greater-hamstrings-muscle-hypertrophy-but-similar-damage-protection-after-traini",
+      "numbers": [
+        "2,",
+        "60",
+        "69%",
+        "41",
+        "71%",
+        "1,06",
+        "14%",
+        "9%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "L'estensione d'anca fa crescere il capo lungo più del Nordic in RM (d = 1,03) [[impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec]], un EMG non normalizzato vede il semitendinoso sopra il bicipite femorale in tutte le cerniere [[muscle-activation-during-various-hamstring-journal-of-strength-and-conditioning]], ma nello stacco a gambe tese la differenza tra semitendinoso e capo lungo è trascurabile (d = 0,19) [[regiondependent-hamstrings-activity-in-nordic-hamstring-exercise-and-stiffleg-de]], la revisione sugli stacchi dà il semitendinoso solo «leggermente» sopra [[electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re]], e nel Nordic i picchi di forza modellati coincidono con EMG bassa del capo lungo [[muscle-forces-and-fascicle-behavior-during-three-hamstring-exercises-van-hooren]].",
+      "marker": "[[impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec]]",
+      "note_id": "impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec",
+      "numbers": [
+        "1,03",
+        "0,19"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "L'estensione d'anca fa crescere il capo lungo più del Nordic in RM (d = 1,03) [[impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec]], un EMG non normalizzato vede il semitendinoso sopra il bicipite femorale in tutte le cerniere [[muscle-activation-during-various-hamstring-journal-of-strength-and-conditioning]], ma nello stacco a gambe tese la differenza tra semitendinoso e capo lungo è trascurabile (d = 0,19) [[regiondependent-hamstrings-activity-in-nordic-hamstring-exercise-and-stiffleg-de]], la revisione sugli stacchi dà il semitendinoso solo «leggermente» sopra [[electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re]], e nel Nordic i picchi di forza modellati coincidono con EMG bassa del capo lungo [[muscle-forces-and-fascicle-behavior-during-three-hamstring-exercises-van-hooren]].",
+      "marker": "[[muscle-activation-during-various-hamstring-journal-of-strength-and-conditioning]]",
+      "note_id": "muscle-activation-during-various-hamstring-journal-of-strength-and-conditioning",
+      "numbers": [
+        "1,03",
+        "0,19"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "L'estensione d'anca fa crescere il capo lungo più del Nordic in RM (d = 1,03) [[impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec]], un EMG non normalizzato vede il semitendinoso sopra il bicipite femorale in tutte le cerniere [[muscle-activation-during-various-hamstring-journal-of-strength-and-conditioning]], ma nello stacco a gambe tese la differenza tra semitendinoso e capo lungo è trascurabile (d = 0,19) [[regiondependent-hamstrings-activity-in-nordic-hamstring-exercise-and-stiffleg-de]], la revisione sugli stacchi dà il semitendinoso solo «leggermente» sopra [[electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re]], e nel Nordic i picchi di forza modellati coincidono con EMG bassa del capo lungo [[muscle-forces-and-fascicle-behavior-during-three-hamstring-exercises-van-hooren]].",
+      "marker": "[[regiondependent-hamstrings-activity-in-nordic-hamstring-exercise-and-stiffleg-de]]",
+      "note_id": "regiondependent-hamstrings-activity-in-nordic-hamstring-exercise-and-stiffleg-de",
+      "numbers": [
+        "1,03",
+        "0,19"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "L'estensione d'anca fa crescere il capo lungo più del Nordic in RM (d = 1,03) [[impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec]], un EMG non normalizzato vede il semitendinoso sopra il bicipite femorale in tutte le cerniere [[muscle-activation-during-various-hamstring-journal-of-strength-and-conditioning]], ma nello stacco a gambe tese la differenza tra semitendinoso e capo lungo è trascurabile (d = 0,19) [[regiondependent-hamstrings-activity-in-nordic-hamstring-exercise-and-stiffleg-de]], la revisione sugli stacchi dà il semitendinoso solo «leggermente» sopra [[electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re]], e nel Nordic i picchi di forza modellati coincidono con EMG bassa del capo lungo [[muscle-forces-and-fascicle-behavior-during-three-hamstring-exercises-van-hooren]].",
+      "marker": "[[electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re]]",
+      "note_id": "electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re",
+      "numbers": [
+        "1,03",
+        "0,19"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "L'estensione d'anca fa crescere il capo lungo più del Nordic in RM (d = 1,03) [[impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec]], un EMG non normalizzato vede il semitendinoso sopra il bicipite femorale in tutte le cerniere [[muscle-activation-during-various-hamstring-journal-of-strength-and-conditioning]], ma nello stacco a gambe tese la differenza tra semitendinoso e capo lungo è trascurabile (d = 0,19) [[regiondependent-hamstrings-activity-in-nordic-hamstring-exercise-and-stiffleg-de]], la revisione sugli stacchi dà il semitendinoso solo «leggermente» sopra [[electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re]], e nel Nordic i picchi di forza modellati coincidono con EMG bassa del capo lungo [[muscle-forces-and-fascicle-behavior-during-three-hamstring-exercises-van-hooren]].",
+      "marker": "[[muscle-forces-and-fascicle-behavior-during-three-hamstring-exercises-van-hooren]]",
+      "note_id": "muscle-forces-and-fascicle-behavior-during-three-hamstring-exercises-van-hooren",
+      "numbers": [
+        "1,03",
+        "0,19"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "La distribuzione della crescita tra i capi, poi, «varia molto tra individui» [[individual-distribution-of-muscle-hypertrophy-among-hamstring-muscle-heads-addin]].",
+      "marker": "[[individual-distribution-of-muscle-hypertrophy-among-hamstring-muscle-heads-addin]]",
+      "note_id": "individual-distribution-of-muscle-hypertrophy-among-hamstring-muscle-heads-addin",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Good morning e kettlebell swing, a ginocchia quasi tese, restano ai femorali [[hamstring-myoelectrical-activity-during-three-journal-of-strength-and-conditioni]] ma discordanti: resta aperto quale estensore d'anca sia primario.",
+      "marker": "[[hamstring-myoelectrical-activity-during-three-journal-of-strength-and-conditioni]]",
+      "note_id": "hamstring-myoelectrical-activity-during-three-journal-of-strength-and-conditioni",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "La revisione sistematica trova il grande gluteo più attivo che nello squat [[barbell-hip-thrust-muscular-activation-and-performance-a-systematic-review-pmc]], ma l'RCT con RM su 34 soggetti trova crescita dei glutei simile, con EMG iniziale poco predittiva (r da −0,03 a 0,50), e più crescita di quadricipiti e adduttori con lo squat [[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]]; anche la meta-analisi trova che hip thrust, squat, leg press ed estensioni d'anca fanno tutti crescere il grande gluteo [[frontiers-the-impact-of-resistance-training-on-gluteus-maximus-hypertrophy-a-sys]].",
+      "marker": "[[barbell-hip-thrust-muscular-activation-and-performance-a-systematic-review-pmc]]",
+      "note_id": "barbell-hip-thrust-muscular-activation-and-performance-a-systematic-review-pmc",
+      "numbers": [
+        "34",
+        "0,03",
+        "0,50"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "La revisione sistematica trova il grande gluteo più attivo che nello squat [[barbell-hip-thrust-muscular-activation-and-performance-a-systematic-review-pmc]], ma l'RCT con RM su 34 soggetti trova crescita dei glutei simile, con EMG iniziale poco predittiva (r da −0,03 a 0,50), e più crescita di quadricipiti e adduttori con lo squat [[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]]; anche la meta-analisi trova che hip thrust, squat, leg press ed estensioni d'anca fanno tutti crescere il grande gluteo [[frontiers-the-impact-of-resistance-training-on-gluteus-maximus-hypertrophy-a-sys]].",
+      "marker": "[[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]]",
+      "note_id": "frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper",
+      "numbers": [
+        "34",
+        "0,03",
+        "0,50"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "La revisione sistematica trova il grande gluteo più attivo che nello squat [[barbell-hip-thrust-muscular-activation-and-performance-a-systematic-review-pmc]], ma l'RCT con RM su 34 soggetti trova crescita dei glutei simile, con EMG iniziale poco predittiva (r da −0,03 a 0,50), e più crescita di quadricipiti e adduttori con lo squat [[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]]; anche la meta-analisi trova che hip thrust, squat, leg press ed estensioni d'anca fanno tutti crescere il grande gluteo [[frontiers-the-impact-of-resistance-training-on-gluteus-maximus-hypertrophy-a-sys]].",
+      "marker": "[[frontiers-the-impact-of-resistance-training-on-gluteus-maximus-hypertrophy-a-sys]]",
+      "note_id": "frontiers-the-impact-of-resistance-training-on-gluteus-maximus-hypertrophy-a-sys",
+      "numbers": [
+        "34",
+        "0,03",
+        "0,50"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Se «principale» significa «più attivo all'EMG», lo stacco è un esercizio lombare; se significa «muscolo che produce il movimento», è un esercizio di glutei, perché con schiena neutra ed esecuzione esperta gli erettori tengono ferma la colonna in isometria, da stabilizzatori, mentre il momento che solleva il bilanciere è l'estensione d'anca, più alto nello stacco convenzionale che nel sumo [[frontiers-biomechanical-analysis-of-conventional-and-sumo-deadlift]].",
+      "marker": "[[frontiers-biomechanical-analysis-of-conventional-and-sumo-deadlift]]",
+      "note_id": "frontiers-biomechanical-analysis-of-conventional-and-sumo-deadlift",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Tra gli estensori d'anca il grande gluteo prevale al distacco, a ginocchia molto flesse, mentre i femorali salgono verso il blocco [[search]]; i modelli danno però una quota ampia anche al grande adduttore [[hip-adductor-muscle-forces-during-strength-medicine-science-in-sports-exercise]].",
+      "marker": "[[hip-adductor-muscle-forces-during-strength-medicine-science-in-sports-exercise]]",
+      "note_id": "hip-adductor-muscle-forces-during-strength-medicine-science-in-sports-exercise",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Lo stacco con trap bar va ai vasti (discordante) per meccanica: è lo stacco più dominato dal ginocchio, con più momento di estensione del ginocchio, e il vasto laterale lavora più che con il bilanciere [[search-2]], mentre il bicipite femorale lavora meno [[electromyographic-comparison-of-barbell-deadlift-journal-of-strength-and-conditi]].",
+      "marker": "[[search-2]]",
+      "note_id": "search-2",
+      "numbers": [
+        "2"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Lo stacco con trap bar va ai vasti (discordante) per meccanica: è lo stacco più dominato dal ginocchio, con più momento di estensione del ginocchio, e il vasto laterale lavora più che con il bilanciere [[search-2]], mentre il bicipite femorale lavora meno [[electromyographic-comparison-of-barbell-deadlift-journal-of-strength-and-conditi]].",
+      "marker": "[[electromyographic-comparison-of-barbell-deadlift-journal-of-strength-and-conditi]]",
+      "note_id": "electromyographic-comparison-of-barbell-deadlift-journal-of-strength-and-conditi",
+      "numbers": [
+        "2"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Cambia la quota, non il motore: l'anca resta co-motrice, gli studi usano la barra esagonale e i carichi assoluti più alti gonfiano l'EMG [[differences-in-muscle-activation-and-joint-kinematics-between-deadlift-styles-wh]].",
+      "marker": "[[differences-in-muscle-activation-and-joint-kinematics-between-deadlift-styles-wh]]",
+      "note_id": "differences-in-muscle-activation-and-joint-kinematics-between-deadlift-styles-wh",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Per il medio gluteo il massimo è l'abduzione in decubito laterale (81% MVIC) [[gluteal-muscle-activation-during-common-therapeutic-exercises-abstract-europe-pm]].",
+      "marker": "[[gluteal-muscle-activation-during-common-therapeutic-exercises-abstract-europe-pm]]",
+      "note_id": "gluteal-muscle-activation-during-common-therapeutic-exercises-abstract-europe-pm",
+      "numbers": [
+        "81%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Sulla abductor machine manca l'EMG, ma bloccando i nervi la forza di abduzione scende da 220 a 83 N senza medio e piccolo gluteo, a 97 N senza grande gluteo e solo a 187 N senza TFL [[tensor-fasciae-latae-and-gluteus-maximus-muscles-do-they-contribute-to-hip-abduc]]: la riga resta debole, con piccolo gluteo, grande gluteo e TFL secondari.",
+      "marker": "[[tensor-fasciae-latae-and-gluteus-maximus-muscles-do-they-contribute-to-hip-abduc]]",
+      "note_id": "tensor-fasciae-latae-and-gluteus-maximus-muscles-do-they-contribute-to-hip-abduc",
+      "numbers": [
+        "220",
+        "83",
+        "97",
+        "187"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Il passo sumo aumenta l'EMG di vasto laterale e adduttore lungo in 10 bodybuilder [[the-activation-of-gluteal-thigh-and-lower-back-muscles-in-different-squat-variat]], senza dati di crescita: lo squat sumo passa ai vasti (discordante), con grande adduttore e adduttore lungo primi secondari.",
+      "marker": "[[the-activation-of-gluteal-thigh-and-lower-back-muscles-in-different-squat-variat]]",
+      "note_id": "the-activation-of-gluteal-thigh-and-lower-back-muscles-in-different-squat-variat",
+      "numbers": [
+        "10"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Il Copenhagen plank va all'adduttore lungo (moderata; EMG degli adduttori +108%) [[the-neuromuscular-effects-of-the-copenhagen-adductor-exercise-a-systematic-revie]]; macchine e cavi per adduttori restano deboli.",
+      "marker": "[[the-neuromuscular-effects-of-the-copenhagen-adductor-exercise-a-systematic-revie]]",
+      "note_id": "the-neuromuscular-effects-of-the-copenhagen-adductor-exercise-a-systematic-revie",
+      "numbers": [
+        "108%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Il calf in piedi fa crescere il gastrocnemio laterale del 12,4% contro l'1,7% da seduti e il mediale del 9,2% contro lo 0,6%, mentre il soleo cresce poco e in modo simile (+2,1% contro +2,9%, p = 0,41) [[frontiers-triceps-surae-muscle-hypertrophy-is-greater-after-standing-versus-seat]].",
+      "marker": "[[frontiers-triceps-surae-muscle-hypertrophy-is-greater-after-standing-versus-seat]]",
+      "note_id": "frontiers-triceps-surae-muscle-hypertrophy-is-greater-after-standing-versus-seat",
+      "numbers": [
+        "12,4%",
+        "1,7%",
+        "9,2%",
+        "0,6%",
+        "2,1%",
+        "2,9%",
+        "0,41"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "In nessuno di sei esercizi c'è differenza significativa tra retto alto e basso [[efetchfcgi-2]]; roll-out e pike danno i valori più alti di retto e obliqui, con i paravertebrali sotto il 10% MVIC [[efetchfcgi]], e il crunch è tra i migliori per il retto [[an-electromyographic-analysis-of-commercial-and-common-abdominal-exercises-impli]].",
+      "marker": "[[efetchfcgi-2]]",
+      "note_id": "efetchfcgi-2",
+      "numbers": [
+        "2",
+        "10%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "In nessuno di sei esercizi c'è differenza significativa tra retto alto e basso [[efetchfcgi-2]]; roll-out e pike danno i valori più alti di retto e obliqui, con i paravertebrali sotto il 10% MVIC [[efetchfcgi]], e il crunch è tra i migliori per il retto [[an-electromyographic-analysis-of-commercial-and-common-abdominal-exercises-impli]].",
+      "marker": "[[efetchfcgi]]",
+      "note_id": "efetchfcgi",
+      "numbers": [
+        "2",
+        "10%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "In nessuno di sei esercizi c'è differenza significativa tra retto alto e basso [[efetchfcgi-2]]; roll-out e pike danno i valori più alti di retto e obliqui, con i paravertebrali sotto il 10% MVIC [[efetchfcgi]], e il crunch è tra i migliori per il retto [[an-electromyographic-analysis-of-commercial-and-common-abdominal-exercises-impli]].",
+      "marker": "[[an-electromyographic-analysis-of-commercial-and-common-abdominal-exercises-impli]]",
+      "note_id": "an-electromyographic-analysis-of-commercial-and-common-abdominal-exercises-impli",
+      "numbers": [
+        "2",
+        "10%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Nei sollevamenti delle gambe il motore è un altro: con EMG intramuscolare lo psoas lavora al 15-35% della contrazione massima nei sit-up, contro meno del 10% nel curl-up [[quantitative-intramuscular-myoelectric-activity-of-lumbar-portions-of-psoas-and]], e il knee raise appeso alza molto il retto femorale [[electromyographic-analysis-of-traditional-and-nontraditional-abdominal-exercises]].",
+      "marker": "[[quantitative-intramuscular-myoelectric-activity-of-lumbar-portions-of-psoas-and]]",
+      "note_id": "quantitative-intramuscular-myoelectric-activity-of-lumbar-portions-of-psoas-and",
+      "numbers": [
+        "15",
+        "35%",
+        "10%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Nei sollevamenti delle gambe il motore è un altro: con EMG intramuscolare lo psoas lavora al 15-35% della contrazione massima nei sit-up, contro meno del 10% nel curl-up [[quantitative-intramuscular-myoelectric-activity-of-lumbar-portions-of-psoas-and]], e il knee raise appeso alza molto il retto femorale [[electromyographic-analysis-of-traditional-and-nontraditional-abdominal-exercises]].",
+      "marker": "[[electromyographic-analysis-of-traditional-and-nontraditional-abdominal-exercises]]",
+      "note_id": "electromyographic-analysis-of-traditional-and-nontraditional-abdominal-exercises",
+      "numbers": [
+        "15",
+        "35%",
+        "10%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Il plank laterale supera il 45% MVIC in obliquo esterno e medio gluteo [[electromyographic-analysis-of-core-trunk-hip-and-thigh-muscles-during-9-rehabili]], e il suitcase carry aumenta retto e obliquo esterno dal lato del peso [[the-quantification-of-muscle-activation-during-the-loaded-carry-movement-patte-2]], quindi passa agli obliqui.",
+      "marker": "[[electromyographic-analysis-of-core-trunk-hip-and-thigh-muscles-during-9-rehabili]]",
+      "note_id": "electromyographic-analysis-of-core-trunk-hip-and-thigh-muscles-during-9-rehabili",
+      "numbers": [
+        "45%",
+        "9",
+        "2"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Il plank laterale supera il 45% MVIC in obliquo esterno e medio gluteo [[electromyographic-analysis-of-core-trunk-hip-and-thigh-muscles-during-9-rehabili]], e il suitcase carry aumenta retto e obliquo esterno dal lato del peso [[the-quantification-of-muscle-activation-during-the-loaded-carry-movement-patte-2]], quindi passa agli obliqui.",
+      "marker": "[[the-quantification-of-muscle-activation-during-the-loaded-carry-movement-patte-2]]",
+      "note_id": "the-quantification-of-muscle-activation-during-the-loaded-carry-movement-patte-2",
+      "numbers": [
+        "45%",
+        "9",
+        "2"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Il quadrato dei lombi compensa gli abduttori nello yoke walk [[comparison-of-different-strongman-events-trunk-muscle-activation-and-lumbar-spin]], ma è profondo e resta secondario.",
+      "marker": "[[comparison-of-different-strongman-events-trunk-muscle-activation-and-lumbar-spin]]",
+      "note_id": "comparison-of-different-strongman-events-trunk-muscle-activation-and-lumbar-spin",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Il trasverso non è mai principale: non si misura in superficie, e per la stabilità il bracing (contrazione globale della parete) aumenta la stabilità del 32% nel modello, mentre il trasverso da solo vi contribuisce per lo 0,14%, senza «ragione meccanica» per isolarlo [[quantification-of-lumbar-stability-by-using-2-different-abdominal-activation-str]].",
+      "marker": "[[quantification-of-lumbar-stability-by-using-2-different-abdominal-activation-str]]",
+      "note_id": "quantification-of-lumbar-stability-by-using-2-different-abdominal-activation-str",
+      "numbers": [
+        "32%",
+        "0,14%",
+        "2"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Gli erettori sono principali solo dove muovono la colonna; nelle cerniere sono stabilizzatori, per cui good morning e iperestensioni inverse passano a femorali e glutei, e con l'anca flessa a 40° alla sedia romana il bicipite femorale lavora meno [[effect-of-pelvic-stabilization-and-hip-position-on-trunk-extensor-activity-durin]].",
+      "marker": "[[effect-of-pelvic-stabilization-and-hip-position-on-trunk-extensor-activity-durin]]",
+      "note_id": "effect-of-pelvic-stabilization-and-hip-position-on-trunk-extensor-activity-durin",
+      "numbers": [
+        "40"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Per Hyperext e back extension a 45° con peso, però, l'unico dato di crescita riguarda i femorali (capo lungo, d = 1,03 contro il Nordic) [[impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec]]: restano agli erettori, che lavorano soprattutto se la schiena si arrotonda, ma come righe discordanti.",
+      "marker": "[[impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec]]",
+      "note_id": "impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec",
+      "numbers": [
+        "45",
+        "1,03"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "L'ampiezza non è forza, che dipende anche da lunghezza e velocità delle fibre, e le conclusioni tratte dal confronto delle ampiezze tra esercizi sono «spesso infondate» [[interpreting-signal-amplitudes-in-surface-electromyography-studies-in-sport-an-2]].",
+      "marker": "[[interpreting-signal-amplitudes-in-surface-electromyography-studies-in-sport-an-2]]",
+      "note_id": "interpreting-signal-amplitudes-in-surface-electromyography-studies-in-sport-an-2",
+      "numbers": [
+        "2"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "La normalizzazione sulla MVIC vale solo per contrazioni isometriche nella stessa posizione: la revisione sul grande gluteo ammette che 16 varianti raggiungono livelli simili «forse per la grande variabilità dei metodi di normalizzazione» [[gluteus-maximus-activation-during-common-strength-and-hypertrophy-exercises-a-sy]].",
+      "marker": "[[gluteus-maximus-activation-during-common-strength-and-hypertrophy-exercises-a-sy]]",
+      "note_id": "gluteus-maximus-activation-during-common-strength-and-hypertrophy-exercises-a-sy",
+      "numbers": [
+        "16"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "I due studi che legano attivazione acuta e crescita regionale trovano un legame da debole a moderato, senza usare l'EMG di superficie: l'attivazione in RM ha previsto la crescita regionale del tricipite in 12 soggetti (Wakahara 2013), il gonfiore acuto quella del quadricipite in 22 (rho = 0,44; Hirono 2022), riportati in [[longing-for-a-longitudinal-proxy-acutely-measured-surface-emg-amplitude-is-not-a]] e [[placing-greater-torque-at-shorter-or-longer-muscle-lengths-effects-of-cable-vs-b]].",
+      "marker": "[[longing-for-a-longitudinal-proxy-acutely-measured-surface-emg-amplitude-is-not-a]]",
+      "note_id": "longing-for-a-longitudinal-proxy-acutely-measured-surface-emg-amplitude-is-not-a",
+      "numbers": [
+        "12",
+        "2013",
+        "22",
+        "0,44",
+        "2022"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "I due studi che legano attivazione acuta e crescita regionale trovano un legame da debole a moderato, senza usare l'EMG di superficie: l'attivazione in RM ha previsto la crescita regionale del tricipite in 12 soggetti (Wakahara 2013), il gonfiore acuto quella del quadricipite in 22 (rho = 0,44; Hirono 2022), riportati in [[longing-for-a-longitudinal-proxy-acutely-measured-surface-emg-amplitude-is-not-a]] e [[placing-greater-torque-at-shorter-or-longer-muscle-lengths-effects-of-cable-vs-b]].",
+      "marker": "[[placing-greater-torque-at-shorter-or-longer-muscle-lengths-effects-of-cable-vs-b]]",
+      "note_id": "placing-greater-torque-at-shorter-or-longer-muscle-lengths-effects-of-cable-vs-b",
+      "numbers": [
+        "12",
+        "2013",
+        "22",
+        "0,44",
+        "2022"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Gli studi riguardano quasi sempre 7-30 giovani uomini, non allenati in quelli di imaging e spesso bodybuilder in quelli EMG, per 8-12 settimane; l'esperienza cambia i risultati (le differenze di inclinazione spariscono negli atleti d'élite), e instabilità o vibrazione alzano l'EMG senza cambiare il bersaglio [[muscle-activity-of-bulgarian-squat-effects-of-additional-vibration-suspension-an]].",
+      "marker": "[[muscle-activity-of-bulgarian-squat-effects-of-additional-vibration-suspension-an]]",
+      "note_id": "muscle-activity-of-bulgarian-squat-effects-of-additional-vibration-suspension-an",
+      "numbers": [
+        "7",
+        "30",
+        "8",
+        "12"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    }
+  ],
+  "dangling": []
+}

@@ -1,0 +1,214 @@
+[
+ {
+  "cluster_id": "emg-vs-growth-glutes",
+  "fight": "Does higher EMG in the hip thrust mean it is the gluteus maximus exercise par excellence, or do squat/leg press grow the gluteus maximus as much?",
+  "side_a": {
+   "position": "Hip thrust is superior for gluteus maximus (EMG much higher)",
+   "sources": [
+    "a-comparison-of-gluteus-maximus-biceps-femoris-and-vastus-lateralis-electromyogr",
+    "addition-of-the-barbell-hip-thrust-elicits-greater-increases-in-gluteus-maximus"
+   ]
+  },
+  "side_b": {
+   "position": "Measured growth is similar for hip thrust and squat; leg press also grows gluteus maximus",
+   "sources": [
+    "frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper",
+    "hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise",
+    "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur"
+   ]
+  },
+  "evidence_quality_delta": "side B (MRI RCTs) > side A (EMG + one US add-on trial)",
+  "scope_overlap": "genuine; affects whether squat/leg press list gluteus maximus as co-primary",
+  "decision_relevance": "high"
+ },
+ {
+  "cluster_id": "rf-in-compound-legs",
+  "fight": "Is the rectus femoris a main muscle in squat and leg press?",
+  "side_a": {
+   "position": "Quadriceps as a whole (incl. RF) are main movers of squat/leg press (EMG shows RF active)",
+   "sources": [
+    "muscle-activation-and-kinematic-analysis-during-the-inclined-leg-press-exercise",
+    "the-activation-of-gluteal-thigh-and-lower-back-muscles-in-different-squat-variat"
+   ]
+  },
+  "side_b": {
+   "position": "RF barely grows with squat/leg press; vasti grow; RF grows with leg extension, more when reclined",
+   "sources": [
+    "hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise",
+    "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+    "full-article-the-effects-of-hip-flexion-angle-on-quadriceps-femoris-muscle-hyper",
+    "unique-activation-of-the-quadriceps-femoris-during-single-and-multi-joint-exerci"
+   ]
+  },
+  "evidence_quality_delta": "side B MRI/US strong",
+  "scope_overlap": "genuine",
+  "decision_relevance": "high"
+ },
+ {
+  "cluster_id": "hamstrings-in-squat",
+  "fight": "Should hamstrings be a secondary of squat/leg press?",
+  "side_a": {
+   "position": "Hamstrings listed as synergists of squat (classic catalogues, some EMG)",
+   "sources": [
+    "comparison-of-thigh-muscle-activations-in-single-leg-exercises-bench-squat-step"
+   ]
+  },
+  "side_b": {
+   "position": "Hamstrings do not grow with squat (0.1 cm2, Kubo no change)",
+   "sources": [
+    "frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper",
+    "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur"
+   ]
+  },
+  "evidence_quality_delta": "side B MRI",
+  "scope_overlap": "stabilizer vs trained secondary",
+  "decision_relevance": "high"
+ },
+ {
+  "cluster_id": "hamstring-heads-by-exercise",
+  "fight": "Which hamstring head does each exercise favour (Nordic, leg curl, hip hinge, kettlebell)?",
+  "side_a": {
+   "position": "Leg curl targets biceps femoris; kettlebell swing targets semitendinosus (Zebis)",
+   "sources": [
+    "thieme-e-journals-sportverletzung-sportschaden-abstract"
+   ]
+  },
+  "side_b": {
+   "position": "Nordic/knee-flexion favour semitendinosus and BF short head; hip-flexed leg curl and hip hinges favour BF long head and semimembranosus",
+   "sources": [
+    "hamstrings-hypertrophy-is-specific-to-the-medicine-science-in-sports-exercise",
+    "greater-hamstrings-muscle-hypertrophy-but-similar-medicine-science-in-sports-exe",
+    "impact-of-exercise-selection-on-hamstring-muscle-activation-british-journal-of-s",
+    "hamstring-muscle-architecture-and-microstructure-changes-following-nordic-hamstr"
+   ]
+  },
+  "evidence_quality_delta": "side B MRI RCTs > side A EMG digest",
+  "scope_overlap": "partly; prone leg curl vs seated",
+  "decision_relevance": "high"
+ },
+ {
+  "cluster_id": "regional-pec",
+  "fight": "Does incline press target the clavicular pec and decline the lower pec?",
+  "side_a": {
+   "position": "Incline ~30° raises clavicular pec; decline raises sternal/lower",
+   "sources": [
+    "effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto",
+    "12",
+    "electromyographical-activity-of-the-pectoralis-journal-of-strength-and-condition"
+   ]
+  },
+  "side_b": {
+   "position": "Meta-analysis: incline does not significantly raise clavicular EMG; electrodes may not separate portions; flat vs fly grow pec similarly without regional split",
+   "sources": [
+    "electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben",
+    "dumbbell-bench-press-and-dumbbell-fly-elicit-journal-of-strength-conditioning-re"
+   ]
+  },
+  "evidence_quality_delta": "mixed; Chaves US supports upper; meta EMG heterogeneous",
+  "scope_overlap": "incline-upper moderately supported; decline-lower weak",
+  "decision_relevance": "high"
+ },
+ {
+  "cluster_id": "pullover-prime",
+  "fight": "Is the pullover a lat or a chest exercise?",
+  "side_a": {
+   "position": "Lats (traditional catalogue)",
+   "sources": []
+  },
+  "side_b": {
+   "position": "EMG favours pectoralis major over LD, angle-dependent",
+   "sources": [
+    "effects-of-the-pullover-exercise-on-the-pectoralis-major-and-latissimus-dorsi-mu",
+    "syal7537",
+    "electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan"
+   ]
+  },
+  "evidence_quality_delta": "EMG only, small n",
+  "scope_overlap": "depends on variant (straight-arm cable pulldown vs dumbbell pullover)",
+  "decision_relevance": "medium"
+ },
+ {
+  "cluster_id": "biceps-regional",
+  "fight": "Do curl variations change which part of the elbow flexors grows?",
+  "side_a": {
+   "position": "Preacher grows distal/brachialis; incline grows biceps/proximal",
+   "sources": [
+    "full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex",
+    "specific-exercise-but-not-training-program-affects-regional-hypertrophy-a-case-s"
+   ]
+  },
+  "side_b": {
+   "position": "With matched resistance profile, shoulder angle makes no regional difference",
+   "sources": [
+    "frontiers-the-effects-of-shoulder-extension-angle-on-elbow-flexor-hypertrophy-in",
+    "comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-res-2",
+    "similar-regional-hypertrophy-of-the-elbow-flexor-muscles-in-response-to-low-load"
+   ]
+  },
+  "evidence_quality_delta": "both MRI/US; small effects",
+  "scope_overlap": "resistance profile confound",
+  "decision_relevance": "medium"
+ },
+ {
+  "cluster_id": "deltoid-raises",
+  "fight": "Front vs lateral raise and humeral rotation: which head?",
+  "side_a": {
+   "position": "Lateral raise = medial deltoid",
+   "sources": [
+    "frontiers-dumbbell-versus-cable-lateral-raises-for-lateral-deltoid-hypertrophy-a"
+   ]
+  },
+  "side_b": {
+   "position": "Externally rotated lateral raise shifts to anterior; internal rotation adds posterior; isometric planes similar",
+   "sources": [
+    "an-electromyographic-analysis-of-lateral-raise-variations-and-frontal-raise-in-2",
+    "comparison-of-peak-force-and-myoelectric-activity-of-the-anterior-and-middle-del"
+   ]
+  },
+  "evidence_quality_delta": "US growth for lateral raise; EMG for variants",
+  "scope_overlap": "complementary",
+  "decision_relevance": "medium"
+ },
+ {
+  "cluster_id": "glute-medius-attribution",
+  "fight": "Do squat/hip thrust train the gluteus medius?",
+  "side_a": {
+   "position": "Gmed high EMG in single-leg and abduction work",
+   "sources": [
+    "rehabilitation-exercises-for-the-gluteus-medius-muscle-segments-an-electromyogra",
+    "electromyographic-analysis-of-gluteus-medius-and-gluteus-maximus-during-rehabili",
+    "surface-electromyographic-analysis-of-core-trunk-and-hip-muscles-during-selected"
+   ]
+  },
+  "side_b": {
+   "position": "Gmed+min do not grow with hip thrust or squat",
+   "sources": [
+    "frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper"
+   ]
+  },
+  "evidence_quality_delta": "complementary",
+  "scope_overlap": "bilateral vs unilateral",
+  "decision_relevance": "medium"
+ },
+ {
+  "cluster_id": "rows-prime",
+  "fight": "Horizontal rows: lats or mid-back (trapezius/rhomboids) as prime?",
+  "side_a": {
+   "position": "Lats primary",
+   "sources": [
+    "electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan"
+   ]
+  },
+  "side_b": {
+   "position": "Mid trapezius most activated; lat grip-insensitive",
+   "sources": [
+    "comparación-de-la-actividad-electromiográfica-de-los-músculos-implicados-en-el-r",
+    "technique-or-body-proportions-segment-lengths-execution-variants-and-muscle-acti",
+    "electromyographic-analysis-of-the-back-muscles-during-various-back-exercises"
+   ]
+  },
+  "evidence_quality_delta": "EMG only both sides",
+  "scope_overlap": "co-primary likely",
+  "decision_relevance": "medium"
+ }
+]

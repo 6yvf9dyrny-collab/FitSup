@@ -1,0 +1,19 @@
+[
+ {
+  "claim": "RF activation is much lower in leg press than knee extension because hip extension torque suppresses RF; vasti equal.",
+  "stance": "supports",
+  "stance_target": "RF is not a main muscle of leg press/squat",
+  "evidence_type": "empirical",
+  "scope_conditions": "men; sEMG",
+  "quoted_support": "the rectus femoris activation was significantly higher during knee extension than during leg press, whereas no differences were observed in the vasti.",
+  "numbers": [
+   "n=15",
+   "20-80% 1RM"
+  ],
+  "entities": [],
+  "time_period": "",
+  "region": "",
+  "confidence": "high",
+  "source_note_id": "unique-activation-of-the-quadriceps-femoris-during-single-and-multi-joint-exerci"
+ }
+]

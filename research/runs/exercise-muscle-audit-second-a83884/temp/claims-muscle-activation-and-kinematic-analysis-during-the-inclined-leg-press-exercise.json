@@ -1,0 +1,33 @@
+[
+ {
+  "claim": "In inclined leg press VMO showed highest %MVC vs VL, RF, gluteus medius; stance width/foot rotation did not change activation pattern.",
+  "stance": "supports",
+  "stance_target": "stance/foot angle do not shift vasti emphasis; VMO not selectively targeted by variants",
+  "evidence_type": "empirical",
+  "scope_conditions": "trained young women, EMG only",
+  "quoted_support": "The vastus medialis oblique presented the greatest muscle activation, followed by the rectus femoris, vastus lateralis and, the gluteus medialis.",
+  "numbers": [
+   "n=10",
+   "5 conditions"
+  ],
+  "entities": [],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "muscle-activation-and-kinematic-analysis-during-the-inclined-leg-press-exercise"
+ },
+ {
+  "claim": "Gluteus medius has lowest activation (secondary at most) in inclined leg press.",
+  "stance": "supports",
+  "stance_target": "gluteus medius not a leg press secondary",
+  "evidence_type": "empirical",
+  "scope_conditions": "",
+  "quoted_support": "The VMO showed greater muscle activation in terms of %MVC compared to the VL, RF and GMED.",
+  "numbers": [],
+  "entities": [],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "muscle-activation-and-kinematic-analysis-during-the-inclined-leg-press-exercise"
+ }
+]

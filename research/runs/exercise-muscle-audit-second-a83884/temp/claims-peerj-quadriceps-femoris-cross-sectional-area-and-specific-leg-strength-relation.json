@@ -1,0 +1,33 @@
+[
+ {
+  "claim": "Rectus femoris CSA is not associated with squat 1RM, while vasti CSA (VM highest) is.",
+  "stance": "supports",
+  "stance_target": "vasti, not RF, drive squat",
+  "evidence_type": "empirical",
+  "scope_conditions": "cross-sectional correlational; distal CSA only",
+  "quoted_support": "In contrast to the vastii muscles, RF showed no significant association with 1RM in either squat variation.",
+  "numbers": [
+   "r=0.65 parallel VL",
+   "r=0.55 deep VL"
+  ],
+  "entities": [],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "peerj-quadriceps-femoris-cross-sectional-area-and-specific-leg-strength-relation"
+ },
+ {
+  "claim": "Deep squat requires more hip/back extensor contribution than parallel; supplementary exercises needed for RF.",
+  "stance": "supports",
+  "stance_target": "hip extensors secondary in squat",
+  "evidence_type": "expert-opinion",
+  "scope_conditions": "",
+  "quoted_support": "the deep squat performance requires additional function of other muscle groups, especially the hip and back extensors",
+  "numbers": [],
+  "entities": [],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "peerj-quadriceps-femoris-cross-sectional-area-and-specific-leg-strength-relation"
+ }
+]

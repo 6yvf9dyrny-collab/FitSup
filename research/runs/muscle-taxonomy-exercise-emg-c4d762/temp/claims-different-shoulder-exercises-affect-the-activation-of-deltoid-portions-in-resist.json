@@ -1,0 +1,14 @@
+[
+ {
+  "claim": "Shoulder press gives highest anterior deltoid activation (33.3% MVIC); lateral raise and press are best for medial deltoid; bench and fly barely load medial/posterior deltoid.",
+  "stance": "supports",
+  "stance_target": "exercise-muscle region mapping",
+  "evidence_type": "empirical",
+  "scope_conditions": "surface EMG, resistance-trained",
+  "quoted_support": "For the medial deltoid, the lateral raise (30.3% MVIC) and shoulder press (27.9% MVIC) presented a significantly higher level of activity than the bench press (5% MVIC) and dumbbell fly (3.4% MVIC).",
+  "numbers": [],
+  "entities": [],
+  "confidence": "medium",
+  "source_note_id": "different-shoulder-exercises-affect-the-activation-of-deltoid-portions-in-resist"
+ }
+]

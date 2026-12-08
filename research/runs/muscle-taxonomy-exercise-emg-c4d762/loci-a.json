@@ -1,0 +1,81 @@
+{
+ "analyst_id": "a",
+ "loci": [
+  {
+   "name": "emg-vs-hypertrophy-evidence-hierarchy",
+   "flavor": "dialectical",
+   "one_line": "Quando l'ampiezza sEMG acuta puo' guidare l'attribuzione 'sotto-muscolo piu' coinvolto' e quando va declassata a evidenza debole rispetto a MRI/ecografia longitudinale?",
+   "rationale": "Side A (hip thrust review, glute-max EMG review, five bench inclinations) ranks exercises by normalized amplitude; side B (Vigotsky 'Longing for a longitudinal proxy', 'Interpreting signal amplitudes', Frontiers hip thrust vs squat MRI, 'Beyond exercise labels') shows acute sEMG is not a validated proxy and MRI finds similar glute growth. Corpus does not give a rule for tiering confidence per exercise, which the report needs to flag 'evidenza debole/discordante'.",
+   "corpus_evidence": ["longing-for-a-longitudinal-proxy-acutely-measured-surface-emg-amplitude-is-not-a","interpreting-signal-amplitudes-in-surface-electromyography-studies-in-sport-an-2","frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper","barbell-hip-thrust-muscular-activation-and-performance-a-systematic-review-pmc","gluteus-maximus-activation-during-common-strength-and-hypertrophy-exercises-a-sy","beyond-exercise-labels-a-critical-review-of-constraint-and-phase-dependent-biome"],
+   "opposing_positions": [
+    {"position": "Normalized sEMG ranking is a usable basis for exercise selection per muscle/region", "sources": ["barbell-hip-thrust-muscular-activation-and-performance-a-systematic-review-pmc","gluteus-maximus-activation-during-common-strength-and-hypertrophy-exercises-a-sy","effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto"]},
+    {"position": "Acute sEMG amplitude does not predict regional growth; only longitudinal MRI/US counts", "sources": ["longing-for-a-longitudinal-proxy-acutely-measured-surface-emg-amplitude-is-not-a","interpreting-signal-amplitudes-in-surface-electromyography-studies-in-sport-an-2","frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper"]}
+   ],
+   "suggested_starting_urls": [],
+   "suggested_searches": ["Vigotsky surface EMG amplitude hypertrophy prediction critique","Plotkin hip thrust squat gluteus hypertrophy RCT","Contreras hip thrust EMG vs growth rebuttal","regional hypertrophy EMG agreement MRI concordance resistance exercise"]
+  },
+  {
+   "name": "pectoral-regions-incline-vs-pec-deck",
+   "flavor": "dialectical",
+   "one_line": "Le varianti inclinata/piana/croci/pec deck fanno crescere in modo diverso fascio clavicolare e sternale, e quale evidenza longitudinale esiste per il fascio addominale?",
+   "rationale": "Acute EMG (Lauver, Rodriguez-Ridao, Stastny, Cabral) and one US RCT (fdnb1158) favour upper-pec bias on incline; the pec deck study finds clavicular and sternocostal thickness rise equally and elite-athlete EMG shows no angle effect. Different exercises and methods, never reconciled; abdominal (costal) head essentially unevidenced.",
+   "corpus_evidence": ["fdnb1158","non-uniform-excitation-of-pectoralis-major-induced-by-changes-in-bench-press-inc","effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto","pectoralis-clavicular-and-sternocostal-thicknesses-increase-similarly-in-respons","the-effects-of-bench-press-variations-in-competitive-athletes-on-muscle-activity","distinct-activation-patterns-of-the-clavicular-and-sternal-regions-of-the-pector"],
+   "opposing_positions": [
+    {"position": "Incline shifts activation and growth toward clavicular fibres", "sources": ["fdnb1158","non-uniform-excitation-of-pectoralis-major-induced-by-changes-in-bench-press-inc","effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto"]},
+    {"position": "Regional differences small/absent (pec deck equal growth; competitive athletes no EMG difference)", "sources": ["pectoralis-clavicular-and-sternocostal-thicknesses-increase-similarly-in-respons","the-effects-of-bench-press-variations-in-competitive-athletes-on-muscle-activity"]}
+   ],
+   "suggested_starting_urls": [],
+   "suggested_searches":["Pectoralis major regional hypertrophy incline decline ultrasound","pectoralis major sternocostal abdominal portion decline press EMG","Costa fly vs press pectoralis clavicular thickness","pectoralis major innervation compartments anatomy Fung"]
+  },
+  {
+   "name": "biceps-heads-and-elbow-flexor-synergists",
+   "flavor": "dialectical",
+   "one_line": "Posizione della spalla e presa (supina/neutra/prona) spostano il carico tra capo lungo/breve del bicipite, brachiale e brachioradiale, o la distinzione e' non supportata?",
+   "rationale": "Incline vs preacher (regional hypertrophy long/short length) shows distal growth bias, while shoulder flexed vs extended and cable vs barbell studies find similar growth; none measure heads separately. Brachioradialis grip data conflict: Strategies (isometric) says supination lowers BR share, Biceps and BR excitation / Forearm rotation papers show higher BR with supination. coverage-gaps notes no MRI on brachialis/BR and no head-specific EMG.",
+   "corpus_evidence": ["regional-hypertrophy-the-effect-of-exercises-at-long-and-short-muscle-lengths-in","comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-resis","placing-greater-torque-at-shorter-or-longer-muscle-lengths-effects-of-cable-vs-b","strategies-for-muscle-activation-during-isometric-torque-generation-at-the-human","biceps-brachii-and-brachioradialis-excitation-in-biceps-curl-exercise-different","forearm-rotation-and-elbow-angle-differentially-modulate-biceps-brachii-and-brac","the-effects-of-the-biceps-brachii-and-brachioradialis-on-elbow-flexor-muscle-str"],
+   "opposing_positions": [
+    {"position": "Long-length (incline) curls bias distal biceps; supination favours biceps over BR/brachialis", "sources": ["regional-hypertrophy-the-effect-of-exercises-at-long-and-short-muscle-lengths-in","strategies-for-muscle-activation-during-isometric-torque-generation-at-the-human"]},
+    {"position": "Preacher/Bayesian/cable/barbell yield similar growth; BR excitation highest in supination in dynamic curls", "sources": ["comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-resis","placing-greater-torque-at-shorter-or-longer-muscle-lengths-effects-of-cable-vs-b","biceps-brachii-and-brachioradialis-excitation-in-biceps-curl-exercise-different","forearm-rotation-and-elbow-angle-differentially-modulate-biceps-brachii-and-brac"]}
+   ],
+   "suggested_starting_urls": [],
+   "suggested_searches":["Hammer curl brachialis brachioradialis MRI T2 elbow flexors","biceps long head short head EMG preacher incline curl","Oliveira Bayesian curl elbow flexor hypertrophy","brachialis cross-sectional area neutral grip training"]
+  },
+  {
+   "name": "deadlift-hinge-primary-muscle-convention",
+   "flavor": "dialectical",
+   "one_line": "Per stacco, RDL, good morning, trap bar: quale muscolo va dichiarato principale (glutei, femorali, erettori, quadricipite) e con quale livello di confidenza?",
+   "rationale": "Deadlift SR and the JSCR barbell/hex comparison report erectors and quadriceps with highest normalized EMG; ExRx and the glute-max review frame glute max as target, hamstrings/erectors as synergists. Hamstring group is split further (ST vs BF long head). No hypertrophy data either way; partly definitional (prime mover vs stabilizer). Directly decides ~10-20 rows of the 250 exercises.",
+   "corpus_evidence": ["electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re","electromyographic-comparison-of-barbell-deadlift-journal-of-strength-and-conditi","exrxnet-muscle-directory","gluteus-maximus-activation-during-common-strength-and-hypertrophy-exercises-a-sy","comparison-between-back-squat-romanian-deadlift-journal-of-strength-and-conditio","electromyographic-analysis-of-the-lumbar-extensor-muscles-during-dynamic-exercis","impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec"],
+   "opposing_positions": [
+    {"position": "EMG: erectors/quadriceps (and ST/BF) peak in deadlift; glutes not dominant", "sources": ["electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re","electromyographic-comparison-of-barbell-deadlift-journal-of-strength-and-conditi"]},
+    {"position": "Convention: gluteus maximus (and adductor magnus) target, hamstrings/erectors synergists/stabilizers", "sources": ["exrxnet-muscle-directory","gluteus-maximus-activation-during-common-strength-and-hypertrophy-exercises-a-sy"]}
+   ],
+   "suggested_starting_urls": [],
+   "suggested_searches":["Romanian deadlift hamstring vs gluteus hypertrophy MRI","stiff-leg deadlift hip extensor moment contributions glute max adductor magnus","deadlift musculoskeletal modeling muscle forces gluteus maximus hamstrings","good morning exercise EMG erector hamstrings"]
+  },
+  {
+   "name": "quadriceps-adductor-squat-regional",
+   "flavor": "convergent",
+   "one_line": "Per squat, leg press, leg extension, affondi: quali capi del quadricipite (retto femorale vs vasti) e quanto adduttore magno/glutei sono realmente evidenziati da MRI/US, e ruolo di profondita' e ROM?",
+   "rationale": "Regional hypertrophy of quads (back squat, flywheel, hip-flexion-angle leg extension, rectus femoris eccentric knee extension) plus depth studies and the SbS 'squats are an adductor exercise' piece point at rectus femoris vs vasti and adductor magnus involvement, but exercise-by-exercise mapping (leg press, hack, lunge, Bulgarian) is not resolved and adductor evidence is only 3 sources.",
+   "corpus_evidence": ["does-back-squat-exercise-lead-to-regional-hypertrophy-among-quadriceps-femoris-m","inhomogeneous-quadriceps-femoris-hypertrophy-in-medicine-science-in-sports-exerc","full-article-the-effects-of-hip-flexion-angle-on-quadriceps-femoris-muscle-hyper","singlejoint-eccentric-knee-extension-training-preferentially-trains-the-rectus-f","squats-are-secretly-an-adductor-exercise-stronger-by-science","hip-adductor-muscle-forces-during-strength-medicine-science-in-sports-exercise","effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur","regional-and-muscle-specific-adaptations-in-knee-extensor-hypertrophy-using-flyw"],
+   "suggested_starting_urls": [],
+   "suggested_searches":["leg press hack squat vastus lateralis rectus femoris hypertrophy MRI","adductor magnus hypertrophy squat depth","lunge split squat gluteus maximus quadriceps EMG systematic review","leg extension rectus femoris vastus intermedius ultrasound regional growth"]
+  },
+  {
+   "name": "scapular-back-muscles-trapezius-rhomboids-lats",
+   "flavor": "convergent",
+   "one_line": "Quali esercizi di rematura, pulldown, face pull, shrug e pullover sostengono attribuzioni a trapezio superiore/medio/inferiore, romboidi, dentato anteriore e dorsale (e il pullover e' petto o dorso)?",
+   "rationale": "Corpus has Ekstrom/Cools/Youdas-type trapezius/serratus EMG, lat pulldown HDEMG, and pullover vs straight-arm comparison (pec favoured) contradicting ExRx's lat classification, but rhomboids have almost no direct EMG, rowing mappings rely on trunk-load studies, and lower trap evidence rests on prone-arm positions that do not transfer to gym cables/machines.",
+   "corpus_evidence": ["surface-electromyographic-analysis-of-exercises-for-the-trapezius-and-serratus-a","selective-recruitment-of-the-lower-fibers-of-the-trapezius-muscle-pubmed","kinetic-chain-influences-on-upper-and-lower-trapezius-muscle-activation-during-e","comparison-of-electromyographic-activity-during-barbell-pullover-and-straight-ar","electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan","high-density-electromyography-excitation-in-front-vs-back-lat-pull-down-prime-mo","relative-balance-of-serratus-anterior-and-upper-trapezius-muscle-activity-during","comparison-of-different-rowing-exercises-trunk-muscle-activation-and-lumbar-spin","exrxnet-muscle-directory"],
+   "suggested_starting_urls": [],
+   "suggested_searches":["rhomboid EMG seated row cable row","face pull EMG rear deltoid lower trapezius","shrug upper trapezius EMG dumbbell vs barbell","serratus anterior EMG gym exercises punch cable"]
+  }
+ ],
+ "skip_loci": [
+  {"slug":"calf-knee-angle","reason":"Scope mismatch resolved in the graph itself: gastrocnemius growth higher standing, soleus specificity unsupported; only 2 sources and medium relevance, answerable at synthesis with a caveat."},
+  {"slug":"rear-delt-raise","reason":"Low decision relevance; technique-dependent (fine-wire vs surface), handled by confidence tag."},
+  {"slug":"hamstring-regional","reason":"Mostly consensus with caveats (multi-method MRI/T2 convergent); folded into the deadlift/hinge locus."},
+  {"slug":"abdominals-forearms-erectors","reason":"Adequate coverage; genuine gaps (erector hypertrophy, forearm) are data-absent, so extra searching unlikely to help; report should mark evidence as weak."}
+ ]
+}

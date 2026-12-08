@@ -1,0 +1,37 @@
+# Draft C — must_read_note_ids (n=34)
+Angle: Practitioner-optimized: organized around what the app owner must change in the DB — invalid codes, duplicates, inconsistent rows, the empty 'altri principali' column, first-study decisions never applied — with one concrete action per row, priority order, and plain Italian.
+
+- interim-report-leg-compounds-vasti-rf-glutes-adductors-hamstrings
+- interim-report-posterior-chain-hamstring-heads-and-hinge-primaries
+- interim-report-pec-regional-and-pullover
+- interim-report-back-and-shoulders-rows-pulldowns-deltoid-heads
+- interim-report-arms-elbow-flexors-and-triceps-heads
+- interim-report-calves-adductors-trunk-and-ambiguous-names
+- final_report_muscle-taxonomy-exercise-emg-c4d762
+- hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise
+- effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur
+- frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper
+- hamstrings-hypertrophy-is-specific-to-the-medicine-science-in-sports-exercise
+- greater-hamstrings-muscle-hypertrophy-but-similar-medicine-science-in-sports-exe
+- hamstrings-muscle-architecture-and-morphology-medicine-science-in-sports-exercis
+- full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex
+- frontiers-dumbbell-versus-cable-lateral-raises-for-lateral-deltoid-hypertrophy-a
+- effects-of-the-pullover-exercise-on-the-pectoralis-major-and-latissimus-dorsi-mu
+- effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto
+- electromyographic-activity-of-the-pectoralis-major-muscle-during-traditional-ben
+- calculating-set-volume-for-the-limb-muscles-with-the-performance-of-multi-joint
+- hip-muscle-activation-during-the-lunge-single-leg-squat-and-step-up-and-over-exe
+- comparison-of-thigh-muscle-activations-in-single-leg-exercises-bench-squat-step
+- effect-of-backward-versus-forward-lunge-exercises-on-trunk-muscle-activities-in
+- adductor-longus-activation-during-two-common-hip-adduction-exercises-british-jou
+- joint-torque-and-electromyographic-activity-during-eccentric-exercise-for-hip-ad
+- electromyographic-analysis-of-gluteus-medius-and-gluteus-maximus-during-rehabili
+- selective-activation-of-the-infraspinatus-during-various-shoulder-external-rotat
+- regional-electromyography-of-the-infraspinatus-and-supraspinatus-muscles-during
+- electromyography-activation-of-shoulder-and-trunk-muscles-is-greater-during-clos
+- grip-width-and-forearm-orientation-effects-on-journal-of-strength-and-conditioni
+- electromyographic-comparison-of-a-variety-of-abdominal-exercises-to-the-traditio
+- comparing-the-electromyography-activity-of-core-muscles-during-side-plank-exerci
+- differences-in-muscle-activation-of-hip-extensors-and-erector-spinae-during-the
+- effect-of-load-on-muscle-activity-kinematics-and-force-production-during-the-rev
+- bench-bar-and-ring-dips-do-kinematics-and-muscle-activity-differ

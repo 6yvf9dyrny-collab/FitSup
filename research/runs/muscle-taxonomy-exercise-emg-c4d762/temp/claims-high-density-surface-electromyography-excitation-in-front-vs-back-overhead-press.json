@@ -1,0 +1,14 @@
+[
+ {
+  "claim": "Front overhead press favours anterior deltoid; behind-neck press shifts excitation to posterior deltoid, upper trapezius and triceps.",
+  "stance": "supports",
+  "stance_target": "exercise-muscle region mapping",
+  "evidence_type": "empirical",
+  "scope_conditions": "surface EMG, resistance-trained",
+  "quoted_support": "During the ascending phase, the front-OHP showed a superior HD-sEMG amplitude of the anterior deltoid (ES = 1.03)",
+  "numbers": [],
+  "entities": [],
+  "confidence": "medium",
+  "source_note_id": "high-density-surface-electromyography-excitation-in-front-vs-back-overhead-press"
+ }
+]

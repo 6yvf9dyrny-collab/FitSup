@@ -1,0 +1,182 @@
+[
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P1|176|Hanging knee raise|altri ileopsoas; sec. ileopsoas|correggere|come #53|forte|[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]|",
+  "cited_note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+  "correct_note_id": null,
+  "evidence": "The core review covers only six muscles (RA, IO, EO, TA, multifidus, ES) and does not measure iliopsoas/hip flexors or this exercise. Iliopsoas appears only in a definition of the core, so a 'forte' grade is not backed.",
+  "suggested_fix": "Cite a source that measures hip-flexor activity in hanging leg/knee raises, or downgrade evidence to debole/inferenza anatomica."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P1|177|Toes to bar|altri ileopsoas; sec. ileopsoas|correggere|come #53|forte|[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]|",
+  "cited_note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+  "correct_note_id": null,
+  "evidence": "The core review covers only six muscles (RA, IO, EO, TA, multifidus, ES) and does not measure iliopsoas/hip flexors or this exercise. Iliopsoas appears only in a definition of the core, so a 'forte' grade is not backed.",
+  "suggested_fix": "Cite a source that measures hip-flexor activity in hanging leg/knee raises, or downgrade evidence to debole/inferenza anatomica."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|29|Curl bilanciere EZ|sec. delt_ant|correggere|Togliere delt_ant (assente negli altri curl)|debole|[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]|",
+  "cited_note_id": "full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex",
+  "correct_note_id": null,
+  "evidence": "The note is an MRI study of incline vs preacher curl hypertrophy; it says nothing about anterior deltoid or EZ-bar curls.",
+  "suggested_fix": "Delete the citation or soften to an internal-consistency rationale; Coratella biceps-curl EMG note (biceps-brachii-and-brachioradialis...) reports anterior deltoid higher with pronated/neutral grip."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|191|Squat Smith|sec. soleo|correggere|Togliere soleo|debole|[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]|",
+  "cited_note_id": "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+  "correct_note_id": null,
+  "evidence": "The squat-depth MRI study measures knee extensors, hamstrings, adductors and gluteus maximus only; soleus is not examined.",
+  "suggested_fix": "Cite a source on soleus in squats or mark the removal as an anatomical judgement with weak evidence."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|192|Goblet squat|sec. soleo|correggere|Togliere soleo|debole|[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]|",
+  "cited_note_id": "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+  "correct_note_id": null,
+  "evidence": "The squat-depth MRI study measures knee extensors, hamstrings, adductors and gluteus maximus only; soleus is not examined.",
+  "suggested_fix": "Cite a source on soleus in squats or mark the removal as an anatomical judgement with weak evidence."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|193|Squat con kettlebell|sec. soleo|correggere|Togliere soleo; unire al #192|debole|[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]|",
+  "cited_note_id": "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+  "correct_note_id": null,
+  "evidence": "The squat-depth MRI study measures knee extensors, hamstrings, adductors and gluteus maximus only; soleus is not examined.",
+  "suggested_fix": "Cite a source on soleus in squats or mark the removal as an anatomical judgement with weak evidence."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|201|Squat a corpo libero|sec. soleo|correggere|Togliere soleo|debole|[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]|",
+  "cited_note_id": "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+  "correct_note_id": null,
+  "evidence": "The squat-depth MRI study measures knee extensors, hamstrings, adductors and gluteus maximus only; soleus is not examined.",
+  "suggested_fix": "Cite a source on soleus in squats or mark the removal as an anatomical judgement with weak evidence."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P2|62|Squat bilanciere|sec. gluteo_grande, grande_adduttore, soleo, erettori|correggere|Gluteo_grande e grande_adduttore in «altri» (almeno al parallelo); togliere soleo|moderata|[[effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur]]|",
+  "cited_note_id": "effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-eur",
+  "correct_note_id": null,
+  "evidence": "Note supports gluteus maximus and adductor growth with deeper squats (full 6.7%/6.2% vs half 2.2%/2.7%) but not the removal of soleus or erector spinae details.",
+  "suggested_fix": "Keep citation for glute/adductor part; remove or separately source the soleus claim."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P2|63|Front squat|sec. come #62 più retto_addome|correggere|come #62; togliere anche retto_addome|moderata|[[frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper]]|",
+  "cited_note_id": "frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper",
+  "correct_note_id": null,
+  "evidence": "Note compares hip thrust vs back squat hypertrophy (quads and adductors greater with squat); nothing on front squat or rectus abdominis.",
+  "suggested_fix": "Keep citation for glute/adductor reasoning only; drop the retto_addome claim or source it separately."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P3|80|Adductor machine|sec. gluteo_grande|correggere|Togliere gluteo_grande|debole|[[joint-torque-and-electromyographic-activity-during-eccentric-exercise-for-hip-ad]]|",
+  "cited_note_id": "joint-torque-and-electromyographic-activity-during-eccentric-exercise-for-hip-ad",
+  "correct_note_id": null,
+  "evidence": "Note is about adductor longus torque/EMG in eccentric hip adduction; it does not address gluteus maximus involvement.",
+  "suggested_fix": "Soften to what the source supports (adductor longus drives adduction) and state glute removal is judgement."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|174|Crunch inverso|sec. obliqui, ileopsoas|correggere|Aggiungere retto_femorale|debole|[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]|",
+  "cited_note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+  "correct_note_id": null,
+  "evidence": "The core review covers only six muscles (RA, IO, EO, TA, multifidus, ES) and does not measure iliopsoas/hip flexors or this exercise. Rectus femoris during reverse crunch is not reported.",
+  "suggested_fix": "Cite a study that measures rectus femoris in reverse crunch or soften."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|183|Dead bug con peso|sec. obliqui, trasverso|correggere|Aggiungere ileopsoas|debole|[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]|",
+  "cited_note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+  "correct_note_id": null,
+  "evidence": "The core review covers only six muscles (RA, IO, EO, TA, multifidus, ES) and does not measure iliopsoas/hip flexors or this exercise. Dead bug is not covered.",
+  "suggested_fix": "Cite a source on iliopsoas in dead bug or soften."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|184|Mountain climber|Addome › retto_addome|incerto|Ileopsoas possibile co-principale|debole|[[core-muscle-activity-during-physical-fitness-exercises-a-systematic-review]]|",
+  "cited_note_id": "core-muscle-activity-during-physical-fitness-exercises-a-systematic-review",
+  "correct_note_id": null,
+  "evidence": "The core review covers only six muscles (RA, IO, EO, TA, multifidus, ES) and does not measure iliopsoas/hip flexors or this exercise. Mountain climber is not covered.",
+  "suggested_fix": "Cite a source or soften."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P3|138|Y raise ai cavi|sec. trap_inf, delt_post|correggere|Aggiungere dentato_ant; trap_inf co-principale facoltativo|debole|[[electromyographic-analysis-of-the-back-muscles-during-various-back-exercises]]|",
+  "cited_note_id": "electromyographic-analysis-of-the-back-muscles-during-various-back-exercises",
+  "correct_note_id": null,
+  "evidence": "Back-muscle thesis supports lower trapezius greatest in I-Y-T raises, but serratus anterior was not measured.",
+  "suggested_fix": "Keep for trap_inf; cite a serratus source (e.g. push-up plus EMG) for dentato_ant or drop it."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P3|211|Kettlebell swing|Femorali › femorali; sec. gluteo_grande|incerto|Gluteo_grande possibile co-principale|debole|[[kettlebell-swing-targets-semitendinosus-and-supine-leg-curl-targets-biceps-femor]]|",
+  "cited_note_id": "kettlebell-swing-targets-semitendinosus-and-supine-leg-curl-targets-biceps-femor",
+  "correct_note_id": null,
+  "evidence": "Note shows swing targets semitendinosus (hamstring EMG); gluteus maximus is not measured in it.",
+  "suggested_fix": "Soften to what the source supports; source the glute co-principal claim elsewhere."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|223|Affondi laterali|Glutei › gluteo_grande; sec. vasti, adduttori|incerto|Quadricipiti › vasti; sec. gluteo_grande, grande_adduttore|debole|[[comparison-of-thigh-muscle-activations-in-single-leg-exercises-bench-squat-step]]|",
+  "cited_note_id": "comparison-of-thigh-muscle-activations-in-single-leg-exercises-bench-squat-step",
+  "correct_note_id": null,
+  "evidence": "Note compares bench squat, step-up and airborne lunge thigh activation; lateral lunges are not studied.",
+  "suggested_fix": "Cite a lateral-lunge study or flag as anatomical inference."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|224|Curtsy lunge|Glutei › gluteo_grande|incerto|come #223|debole|[[hip-muscle-activation-during-the-lunge-single-leg-squat-and-step-up-and-over-exe]]|",
+  "cited_note_id": "hip-muscle-activation-during-the-lunge-single-leg-squat-and-step-up-and-over-exe",
+  "correct_note_id": null,
+  "evidence": "Note examines lunge, single-leg squat and step-up gluteus medius activation; curtsy lunge is not studied.",
+  "suggested_fix": "Soften or find a curtsy/lateral lunge source."
+ },
+ {
+  "verdict": "unsupported",
+  "severity": "major",
+  "sentence": "|P3|229|Cossack squat con peso|Adduttori › grande_adduttore|incerto|Quadricipiti › vasti; grande_adduttore in «altri»|debole|[[effect-of-hip-angle-on-neuromuscular-activation-of-the-adductor-longus-and-adduc]]|",
+  "cited_note_id": "effect-of-hip-angle-on-neuromuscular-activation-of-the-adductor-longus-and-adduc",
+  "correct_note_id": null,
+  "evidence": "Note is about adductor longus/magnus during isometric hip flexion/extension at different hip angles; says nothing about Cossack squat or vasti.",
+  "suggested_fix": "Cite a source for Cossack squat quad/adductor involvement or mark as inference."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P3|226|Reverse hyper ai cavi|Glutei › gluteo_grande|incerto|È un kickback: rinominare «Kickback glutei a busto inclinato»|debole|[[effect-of-load-on-muscle-activity-kinematics-and-force-production-during-the-rev]]|",
+  "cited_note_id": "effect-of-load-on-muscle-activity-kinematics-and-force-production-during-the-rev",
+  "correct_note_id": null,
+  "evidence": "Note reports muscle activity/kinematics in the reverse hyperextension; it does not state it is equivalent to a cable kickback or support the renaming.",
+  "suggested_fix": "Keep for glute activity; present rename as editorial judgement."
+ },
+ {
+  "verdict": "partially-supported",
+  "severity": "major",
+  "sentence": "|P1|151|Curl concentrato al cavo|Bicipiti (capo breve) › bic_breve|correggere|Bicipiti › bicipiti, come il #36|moderata|[[full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex]]|",
+  "cited_note_id": "full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex",
+  "correct_note_id": null,
+  "evidence": "Note concerns incline vs preacher curl regional hypertrophy of elbow flexors; concentration curl and short head specifically are not tested.",
+  "suggested_fix": "Soften: preacher (shortened-arm) position evidence only."
+ }
+]

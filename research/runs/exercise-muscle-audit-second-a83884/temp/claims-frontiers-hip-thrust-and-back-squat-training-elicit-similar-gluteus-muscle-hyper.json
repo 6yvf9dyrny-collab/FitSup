@@ -1,0 +1,64 @@
+[
+ {
+  "claim": "9 weeks of hip thrust or back squat (set-equated) produced similar MRI gluteus maximus CSA growth; squat grew quadriceps and adductors more.",
+  "stance": "supports",
+  "stance_target": "Squat: glutes+quads+adductors; hip thrust: glutes",
+  "evidence_type": "empirical",
+  "scope_conditions": "untrained college-aged, n=34 (HT 18, SQ 16), 9 wk, MRI mCSA",
+  "quoted_support": "Gluteus mCSA increases were similar across both groups.",
+  "numbers": [
+   "lower GMax -1.6±2.1 cm2",
+   "mid -0.5±1.7",
+   "upper -0.5±2.6",
+   "quadriceps +3.6±1.5 cm2 favors SQ",
+   "adductors +2.5±0.7 cm2 favors SQ"
+  ],
+  "entities": [
+   "gluteus maximus",
+   "quadriceps",
+   "adductors"
+  ],
+  "time_period": "",
+  "region": "",
+  "confidence": "high",
+  "source_note_id": "frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper"
+ },
+ {
+  "claim": "Gluteus medius+minimus and hamstrings showed little to no hypertrophy in either hip thrust or squat.",
+  "stance": "supports",
+  "stance_target": "Glute med/min and hamstrings are not primary growers in HT/squat",
+  "evidence_type": "empirical",
+  "scope_conditions": "MRI, 9 wk, untrained",
+  "quoted_support": "Gluteus medius + minimus [−1.8 ± 1.5 cm2; CI95% (−4.6, 1.4)] and hamstrings [0.1 ± 0.6 cm2; CI95% (−0.9, 1.4)] mCSA demonstrated little to no growth with small differences between groups.",
+  "numbers": [
+   "med+min -1.8±1.5 cm2",
+   "hamstrings 0.1±0.6 cm2"
+  ],
+  "entities": [
+   "gluteus medius",
+   "gluteus minimus",
+   "hamstrings"
+  ],
+  "time_period": "",
+  "region": "",
+  "confidence": "high",
+  "source_note_id": "frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper"
+ },
+ {
+  "claim": "sEMG amplitude was higher in hip thrust at all gluteal sites yet did not predict hypertrophy differences.",
+  "stance": "supports",
+  "stance_target": "EMG poorly predicts hypertrophy",
+  "evidence_type": "empirical",
+  "scope_conditions": "sEMG vs MRI same trial",
+  "quoted_support": "All measured gluteal sites showed greater mean sEMG amplitudes during the first bout hip thrust versus squat set, but this did not consistentl",
+  "numbers": [],
+  "entities": [
+   "sEMG",
+   "gluteus maximus"
+  ],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper"
+ }
+]

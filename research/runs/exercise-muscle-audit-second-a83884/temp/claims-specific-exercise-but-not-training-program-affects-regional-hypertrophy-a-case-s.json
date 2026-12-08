@@ -1,0 +1,17 @@
+[
+ {
+  "claim": "Preacher curl preferentially grows the distal biceps brachii (MRI CSA and US).",
+  "stance": "supports",
+  "stance_target": "preacher curl = distal biceps/brachialis region",
+  "evidence_type": "empirical",
+  "quoted_support": "the preacher curl exercise per se induced regional hypertrophy preferentially in the distal region of the biceps brachii muscle",
+  "numbers": [
+   "distal CSA +12.15% vs proximal +8.26% (MT)",
+   "+16.92% vs +9.02% (MTMS)",
+   "US distal +25.95%, +21.76%",
+   "n=20, 6 weeks"
+  ],
+  "source_note_id": "specific-exercise-but-not-training-program-affects-regional-hypertrophy-a-case-s",
+  "confidence": "medium"
+ }
+]

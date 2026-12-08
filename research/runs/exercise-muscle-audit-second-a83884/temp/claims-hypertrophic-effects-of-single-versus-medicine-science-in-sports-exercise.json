@@ -1,0 +1,53 @@
+[
+ {
+  "claim": "Leg extension hypertrophies rectus femoris far more than leg press (MRI).",
+  "stance": "supports",
+  "stance_target": "RF is prime mover of leg extension but not leg press",
+  "evidence_type": "empirical",
+  "scope_conditions": "",
+  "quoted_support": "Rectus femoris volume gains were greater for KE than LP (+13.2% vs +1.1%, P ≤ 0.001), but gains in the vasti muscles (+5.0%–7.2% vs +4.4%–6.2%) and whole QF (+7.1% vs +4.9%) were comparable between conditions",
+  "numbers": [
+   "+13.2% vs +1.1%",
+   "+7.1% vs +4.9%"
+  ],
+  "entities": [],
+  "time_period": "",
+  "region": "",
+  "confidence": "high",
+  "source_note_id": "hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise"
+ },
+ {
+  "claim": "Leg press grows gluteus maximus and adductor magnus, leg extension does not; glute max and adductor magnus are real secondaries of leg press.",
+  "stance": "supports",
+  "stance_target": "add glute max/adductor magnus as leg press secondaries",
+  "evidence_type": "empirical",
+  "scope_conditions": "",
+  "quoted_support": "LP, but not KE, increased volumes of the gluteus maximus (+15.4%) and the adductor magnus (+6.2%) (P ≤ 0.001).",
+  "numbers": [
+   "+15.4%",
+   "+6.2%",
+   "n=17",
+   "12 wk",
+   "70% 1RM, 5x10, 2x/wk"
+  ],
+  "entities": [],
+  "time_period": "",
+  "region": "",
+  "confidence": "high",
+  "source_note_id": "hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise"
+ },
+ {
+  "claim": "Biarticular RF hypertrophies minimally in multi-joint exercise where its hip action conflicts with knee action.",
+  "stance": "supports",
+  "stance_target": "RF not a main target of leg press/squat",
+  "evidence_type": "empirical",
+  "scope_conditions": "untrained adults; short term",
+  "quoted_support": "biarticular muscles undergo minimal hypertrophy when trained with multi-joint exercises in which their action at one joint conflicts with the required action at the other joint",
+  "numbers": [],
+  "entities": [],
+  "time_period": "",
+  "region": "",
+  "confidence": "high",
+  "source_note_id": "hypertrophic-effects-of-single-versus-medicine-science-in-sports-exercise"
+ }
+]

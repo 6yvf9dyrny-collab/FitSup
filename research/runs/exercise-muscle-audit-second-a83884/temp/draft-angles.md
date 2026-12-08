@@ -1,0 +1,5 @@
+Draft A: Breadth-optimized: cover EVERY one of the 250 DB rows. Section 3 is a per-family walkthrough; section 8 the complete corrections table built from the six interim verdict tables. Favour completeness and consistency of codes over long argument.
+
+Draft B: Depth-optimized: deepest treatment of the contested calls — what 'principale' means (growth vs EMG), glute/adductor co-primary in squats, rectus femoris removal, hamstring heads, regional pec, pullover, biceps heads, rows lats vs mid-trap. Steelman the side that loses each fight and grade evidence honestly.
+
+Draft C: Practitioner-optimized: organized around what the app owner must change in the DB — invalid codes, duplicates, inconsistent rows, the empty 'altri principali' column, first-study decisions never applied — with one concrete action per row, priority order, and plain Italian.

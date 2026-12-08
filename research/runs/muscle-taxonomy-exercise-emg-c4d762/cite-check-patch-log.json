@@ -1,0 +1,17 @@
+{"total_findings": 11,
+ "applied": [
+  {"finding": "critical: Wakahara 2013 / Hirono 2022 (sec 7.1)", "action": "deleted", "detail": "Whole sentence with n=12, n=22, rho=0.44 and both citations removed; no vault note reports these results. Paragraph still closes on longing-for-a-longitudinal-proxy cite earlier in 7.1 for 'not a validated predictor'."},
+  {"finding": "critical: sample-size/experience sentence (sec 7.3)", "action": "softened+recited", "detail": "Dropped unsupported '7-30', 'untrained imaging vs bodybuilder EMG', '8-12 weeks'; replaced with generic 'piccoli campioni di giovani uomini seguiti per poche settimane'. Elite-athlete inclination clause now cites the-effects-of-bench-press-variations-in-competitive-athletes-on-muscle-activity (already cited in 3.1 for this finding). Bulgarian-squat cite retained only for instability/vibration."},
+  {"finding": "major: leg extension 'vasti crescono comunque' (sec 2.1)", "action": "recited", "detail": "Kept exercise-selection cite for RF emphasis; added regional-and-muscle-specific-adaptations-in-knee-extensor-hypertrophy-using-flyw (verified: VL 10/11%, VM 6/8%, VI 5/5%, RF 17/17%) for vasti growth. Critic's guessed id corrected to the existing one."},
+  {"finding": "major: squat half-squat percentages (sec 5.1)", "action": "softened", "detail": "Removed half-squat +2.2%/+2.7% and the deep-vs-half framing; kept +6.7%/+6.2% as squat growth."},
+  {"finding": "major: 'EMG non normalizzato' (sec 5.2)", "action": "softened", "detail": "Removed 'non normalizzato'."},
+  {"finding": "major: good morning / kettlebell swing (sec 5.2)", "action": "scoped", "detail": "Citation now attached only to the kettlebell swing finding (hip-hinge swing highest hamstring EMG); good morning/discordance left as report judgement."},
+  {"finding": "major: deadlift erectors as isometric stabilizers (sec 5.3) + orch-1 [[search]]", "action": "scoped+deleted", "detail": "Erector-stabilizer clause labelled as biomechanical reading (R1), Frontiers cite kept only for hip-moment CDL>sumo. Sentence citing [[search]] (glute at lift-off, hamstrings toward lockout) deleted."},
+  {"finding": "major: trap bar [[search-2]] + orch-1", "action": "deleted+softened", "detail": "Removed 'most knee-dominated', 'more knee extension moment', VL claim and [[search-2]]; kept only BF lower vs barbell with its proper cite."},
+  {"finding": "major: Roman chair / erectors in hinges (sec 6)", "action": "scoped", "detail": "Split: hinge-stabilizer claim marked as R1 rule (no cite); Roman chair cite limited to 40 deg BF reduction."},
+  {"finding": "major: Bourne 2017 equated with Hyperext/45 deg (sec 6)", "action": "softened", "detail": "Now 'un esercizio di estensione d'anca fa crescere il capo lungo'; removed 'unico dato di crescita' and equation with weighted 45 deg back extension."}
+ ],
+ "skipped": [],
+ "conflicts": [{"note": "orch-1 merged with the [[search-2]] trap-bar finding and the deadlift sentence containing [[search]]; both markers removed."}],
+ "orchestrator_escalated": [],
+ "word_count_note": "Net change approx -110 words (draft ~6240 -> ~6130). Still above 6000; polish step must cut ~130+ more."}

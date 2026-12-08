@@ -1,0 +1,21 @@
+[
+ {
+  "claim": "Biceps brachii thickness gains were similar for cable vs barbell preacher curl",
+  "stance": "supports",
+  "stance_target": "muscle activation/hypertrophy by variant",
+  "evidence_type": "empirical",
+  "scope_conditions": "see summary",
+  "quoted_support": "biceps brachii thickness (CAB: 7%; BAR = 8%; p = 0.346)",
+  "numbers": [
+   "n=35",
+   "10 weeks",
+   "ultrasound"
+  ],
+  "entities": [
+   "biceps brachii",
+   "brachioradialis"
+  ],
+  "confidence": "medium",
+  "source_note_id": "placing-greater-torque-at-shorter-or-longer-muscle-lengths-effects-of-cable-vs-b"
+ }
+]

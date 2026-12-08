@@ -1,0 +1,195 @@
+[
+ {
+  "cluster_id": "emg-vs-hypertrophy",
+  "fight": "Does higher sEMG amplitude identify which muscle/region an exercise grows?",
+  "side_a": {
+   "position": "Yes \u2014 exercise selection by EMG amplitude (hip thrust > squat for glutes; incline > flat for upper pec)",
+   "sources": [
+    "barbell-hip-thrust-muscular-activation-and-performance-a-systematic-review-pmc",
+    "gluteus-maximus-activation-during-common-strength-and-hypertrophy-exercises-a-sy",
+    "effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto",
+    "activation-of-the-gluteus-maximus-during-journal-of-strength-conditioning-resear"
+   ]
+  },
+  "side_b": {
+   "position": "No \u2014 acute sEMG is not a validated predictor; MRI shows similar glute growth hip thrust vs squat",
+   "sources": [
+    "longing-for-a-longitudinal-proxy-acutely-measured-surface-emg-amplitude-is-not-a",
+    "interpreting-signal-amplitudes-in-surface-electromyography-studies-in-sport-an-2",
+    "frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper",
+    "beyond-exercise-labels-a-critical-review-of-constraint-and-phase-dependent-biome"
+   ]
+  },
+  "evidence_quality_delta": "side_b stronger (RCT MRI + methodological reviews) vs acute sEMG",
+  "scope_overlap": "genuine",
+  "decision_relevance": "high"
+ },
+ {
+  "cluster_id": "deadlift-primary",
+  "fight": "Which muscle is primary in the conventional/trap-bar deadlift?",
+  "side_a": {
+   "position": "Erector spinae and quadriceps show highest normalized EMG; barbell > hex for BF/erectors",
+   "sources": [
+    "electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re",
+    "electromyographic-comparison-of-barbell-deadlift-journal-of-strength-and-conditi"
+   ]
+  },
+  "side_b": {
+   "position": "Convention/taxonomy templates list gluteus maximus as target, hamstrings/erectors as synergists/stabilizers",
+   "sources": [
+    "exrxnet-muscle-directory",
+    "gluteus-maximus-activation-during-common-strength-and-hypertrophy-exercises-a-sy"
+   ]
+  },
+  "evidence_quality_delta": "EMG side empirical but no hypertrophy data either way",
+  "scope_overlap": "partly definitional (prime mover vs stabilizer)",
+  "decision_relevance": "high"
+ },
+ {
+  "cluster_id": "biceps-head-specificity",
+  "fight": "Do shoulder position curls (incline/Bayesian vs preacher/spider) bias long vs short head?",
+  "side_a": {
+   "position": "Incline curl (long length) grows distal biceps more than preacher",
+   "sources": [
+    "regional-hypertrophy-the-effect-of-exercises-at-long-and-short-muscle-lengths-in"
+   ]
+  },
+  "side_b": {
+   "position": "Preacher vs Bayesian yield similar regional hypertrophy; cable vs barbell similar",
+   "sources": [
+    "comparison-between-shoulder-flexed-and-extended-positions-in-elbow-flexion-resis",
+    "placing-greater-torque-at-shorter-or-longer-muscle-lengths-effects-of-cable-vs-b"
+   ]
+  },
+  "evidence_quality_delta": "both ultrasound RCTs, small n",
+  "scope_overlap": "different comparisons; neither measures heads separately",
+  "decision_relevance": "high"
+ },
+ {
+  "cluster_id": "calf-knee-angle",
+  "fight": "Does knee angle shift work from gastrocnemius to soleus?",
+  "side_a": {
+   "position": "Standing grows gastrocnemius far more; seated barely grows gastrocnemius",
+   "sources": [
+    "introduction"
+   ]
+  },
+  "side_b": {
+   "position": "Soleus growth not greater seated; knee angle did not change fatigue patterns",
+   "sources": [
+    "introduction",
+    "influence-of-knee-flexion-angle-and-age-on-journal-of-strength-and-conditioning"
+   ]
+  },
+  "evidence_quality_delta": "MRI side_a strong for gastrocnemius; soleus specificity unsupported",
+  "scope_overlap": "both right: gastroc yes, soleus no",
+  "decision_relevance": "medium"
+ },
+ {
+  "cluster_id": "pullover-pec-vs-lat",
+  "fight": "Is the pullover a chest or back exercise?",
+  "side_a": {
+   "position": "Pullover favours pectoralis major; straight-arm pulldown favours lats",
+   "sources": [
+    "comparison-of-electromyographic-activity-during-barbell-pullover-and-straight-ar",
+    "electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan",
+    "brasil-comparison-of-electromyographic-activity-during-the-bench-press-and-barbe"
+   ]
+  },
+  "side_b": {
+   "position": "Popular classification as lat exercise",
+   "sources": [
+    "exrxnet-muscle-directory"
+   ]
+  },
+  "evidence_quality_delta": "empirical side_a",
+  "scope_overlap": "genuine",
+  "decision_relevance": "medium"
+ },
+ {
+  "cluster_id": "brachioradialis-grip",
+  "fight": "Does neutral/pronated grip increase brachioradialis?",
+  "side_a": {
+   "position": "Supination raises biceps and lowers brachialis/brachioradialis share",
+   "sources": [
+    "strategies-for-muscle-activation-during-isometric-torque-generation-at-the-human"
+   ]
+  },
+  "side_b": {
+   "position": "Brachioradialis excitation higher with supinated than neutral/pronated grip",
+   "sources": [
+    "biceps-brachii-and-brachioradialis-excitation-in-biceps-curl-exercise-different",
+    "forearm-rotation-and-elbow-angle-differentially-modulate-biceps-brachii-and-brac"
+   ]
+  },
+  "evidence_quality_delta": "both sEMG; relative vs absolute measures",
+  "scope_overlap": "partly (relative share vs absolute amplitude)",
+  "decision_relevance": "medium"
+ },
+ {
+  "cluster_id": "hamstring-regional",
+  "fight": "Which hamstring muscle do curls vs hinges target?",
+  "side_a": {
+   "position": "Curls/Nordic \u2192 semitendinosus & BF short head; hip extension \u2192 BF long head (MRI, T2)",
+   "sources": [
+    "impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec",
+    "mri-based-regional-muscle-use-during-hamstring-strengthening-exercises-in-elite",
+    "regiondependent-hamstrings-activity-in-nordic-hamstring-exercise-and-stiffleg-de",
+    "highdensity-electromyography-activity-in-various-hamstring-exercises-hegyi-2019",
+    "nonuniform-changes-in-mri-measurements-of-the-thigh-muscles-after-two-hamstring"
+   ]
+  },
+  "side_b": {
+   "position": "Large individual variability; load type changes which head grows; deadlift review ST slightly > BF",
+   "sources": [
+    "individual-distribution-of-muscle-hypertrophy-among-hamstring-muscle-heads-addin",
+    "electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re"
+   ]
+  },
+  "evidence_quality_delta": "side_a convergent multi-method",
+  "scope_overlap": "mostly consensus with caveats",
+  "decision_relevance": "high"
+ },
+ {
+  "cluster_id": "pec-regional-growth",
+  "fight": "Do incline/flat/fly variants grow different pec regions?",
+  "side_a": {
+   "position": "Incline grows upper pec more (US RCT); acute CSA/EMG regional shifts",
+   "sources": [
+    "fdnb1158",
+    "non-uniform-excitation-of-pectoralis-major-induced-by-changes-in-bench-press-inc",
+    "nonuniform-excitation-of-the-pectoralis-major-muscle-during-flat-and-inclined-be",
+    "effect-of-five-bench-inclinations-on-the-electromyographic-activity-of-the-pecto"
+   ]
+  },
+  "side_b": {
+   "position": "Pec deck grows clavicular and sternal equally; elite athletes no EMG difference by angle",
+   "sources": [
+    "pectoralis-clavicular-and-sternocostal-thicknesses-increase-similarly-in-respons",
+    "the-effects-of-bench-press-variations-in-competitive-athletes-on-muscle-activity"
+   ]
+  },
+  "evidence_quality_delta": "comparable; different exercises",
+  "scope_overlap": "scoped differently (incline press vs pec deck)",
+  "decision_relevance": "high"
+ },
+ {
+  "cluster_id": "rear-delt-raise",
+  "fight": "Do rear-delt raises target posterior deltoid?",
+  "side_a": {
+   "position": "Prone horizontal abduction gives high posterior deltoid (fine-wire)",
+   "sources": [
+    "electromyographic-analysis-of-the-rotator-cuff-and-deltoid-musculature-during-co"
+   ]
+  },
+  "side_b": {
+   "position": "Rear raise activated medial deltoid more than posterior",
+   "sources": [
+    "the-effects-of-handgrip-and-range-of-motion-variations-on-muscle-activity-in-dif"
+   ]
+  },
+  "evidence_quality_delta": "fine-wire > surface",
+  "scope_overlap": "technique-dependent",
+  "decision_relevance": "low"
+ }
+]

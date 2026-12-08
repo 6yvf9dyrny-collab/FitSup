@@ -1,0 +1,64 @@
+{
+  "sub_questions": [
+    "Quale tassonomia muscolare granulare e anatomicamente corretta (gruppi principali + sotto-muscoli/capi/fasci) è adatta a un'app di allenamento in palestra?",
+    "Quali nomi italiani chiari per l'utente usare per ogni gruppo e sotto-muscolo (con corrispondenza al nome anatomico latino/inglese)?",
+    "Per ciascun esercizio del database (250 esercizi: pressioni, tirate, squat, hinge, isolamenti, core, polpacci...), qual è il muscolo principale?",
+    "Per ciascun esercizio, quale sotto-muscolo/capo/fascio è più coinvolto?",
+    "Per ciascun esercizio, quali sono i muscoli secondari (sinergisti)?",
+    "Quali evidenze biomeccaniche (EMG, revisioni sistematiche, studi di ipertrofia regionale, testi di anatomia/biomeccanica) supportano queste attribuzioni?",
+    "Dove l'evidenza è debole, discordante o limitata dai metodi (es. EMG di superficie ≠ ipertrofia, crosstalk, normalizzazione MVIC)?"
+  ],
+  "entities": [
+    {"name": "Petto / gran pettorale (fasci clavicolare, sternale, addominale)", "type": "muscle_group", "required_fields": ["sotto-muscoli", "nome italiano", "esercizi che lo enfatizzano", "evidenza"]},
+    {"name": "Deltoide (anteriore, laterale, posteriore)", "type": "muscle_group", "required_fields": ["sotto-muscoli", "nome italiano", "esercizi", "evidenza"]},
+    {"name": "Dorsale (gran dorsale)", "type": "muscle_group", "required_fields": ["sotto-muscoli", "nome italiano", "esercizi", "evidenza"]},
+    {"name": "Trapezio (superiore, medio, inferiore) e romboidi", "type": "muscle_group", "required_fields": ["sotto-muscoli", "nome italiano", "esercizi", "evidenza"]},
+    {"name": "Bicipite (capo lungo, capo breve), brachiale, brachioradiale", "type": "muscle_group", "required_fields": ["sotto-muscoli", "nome italiano", "esercizi", "evidenza"]},
+    {"name": "Tricipite (capo lungo, laterale, mediale)", "type": "muscle_group", "required_fields": ["sotto-muscoli", "nome italiano", "esercizi", "evidenza"]},
+    {"name": "Quadricipite (retto femorale e vasti)", "type": "muscle_group", "required_fields": ["sotto-muscoli", "nome italiano", "esercizi", "evidenza"]},
+    {"name": "Femorali (bicipite femorale, semitendinoso, semimembranoso)", "type": "muscle_group", "required_fields": ["sotto-muscoli", "nome italiano", "esercizi", "evidenza"]},
+    {"name": "Glutei (grande, medio, piccolo)", "type": "muscle_group", "required_fields": ["sotto-muscoli", "nome italiano", "esercizi", "evidenza"]},
+    {"name": "Adduttori", "type": "muscle_group", "required_fields": ["sotto-muscoli", "nome italiano", "esercizi", "evidenza"]},
+    {"name": "Polpacci (gastrocnemio, soleo)", "type": "muscle_group", "required_fields": ["sotto-muscoli", "nome italiano", "esercizi", "evidenza"]},
+    {"name": "Addome (retto, obliqui, trasverso)", "type": "muscle_group", "required_fields": ["sotto-muscoli", "nome italiano", "esercizi", "evidenza"]},
+    {"name": "Erettori spinali / lombari", "type": "muscle_group", "required_fields": ["sotto-muscoli", "nome italiano", "esercizi", "evidenza"]},
+    {"name": "Dentato anteriore", "type": "muscle_group", "required_fields": ["nome italiano", "esercizi", "evidenza"]},
+    {"name": "Avambracci (flessori, estensori)", "type": "muscle_group", "required_fields": ["sotto-muscoli", "nome italiano", "esercizi", "evidenza"]},
+    {"name": "250 esercizi del database FitSup", "type": "dataset", "required_fields": ["muscolo principale", "sotto-muscolo più coinvolto", "muscoli secondari", "forza dell'evidenza"]}
+  ],
+  "required_formats": [
+    "tabella tassonomia: gruppo → sotto-muscoli con nome italiano e nome anatomico",
+    "tabelle per famiglia di movimento con esercizio → principale / sotto-muscolo / secondari / evidenza",
+    "segnalazione esplicita di evidenza debole o discordante"
+  ],
+  "required_sections": [
+    "Sezione sui limiti dell'evidenza (EMG debole/discordante) — il prompt chiede di segnalarla"
+  ],
+  "required_section_headings": [
+    "## 1. Tassonomia muscolare granulare per un'app di palestra",
+    "## 2. Nomi italiani per l'utente e corrispondenze anatomiche",
+    "## 3. Esercizi di spinta: petto, spalle, tricipiti",
+    "## 4. Esercizi di tirata: dorsale, trapezio, romboidi, deltoide posteriore, bicipiti, avambracci",
+    "## 5. Esercizi per gli arti inferiori: quadricipiti, femorali, glutei, adduttori, polpacci",
+    "## 6. Core: addome, obliqui, erettori spinali",
+    "## 7. Dove l'evidenza è debole o discordante",
+    "## 8. Regole di classificazione per il database degli esercizi"
+  ],
+  "time_horizons": [],
+  "time_periods": [],
+  "scope_conditions": [
+    "esercizi da palestra (pesi liberi, macchine, cavi, corpo libero) come nel database FitSup",
+    "tassonomia utile per un utente non specialista ma anatomicamente corretta",
+    "evidenza: EMG di superficie e intramuscolare, risonanza/ipertrofia regionale, anatomia funzionale"
+  ],
+  "pipeline_tier": "full",
+  "response_format": "structured",
+  "citation_style": "wikilink",
+  "levers": {
+    "register": "analyze",
+    "register_confidence": "high",
+    "domain_notes": "Sourcing: scholarly APIs first (PubMed/OpenAlex/Europe PMC) for EMG and regional-hypertrophy studies, systematic reviews (e.g. exercise-selection and EMG reviews in sports-science journals), plus anatomy references for muscle subdivisions. Strong evidence = MRI/ultrasound regional hypertrophy and well-normalized EMG across multiple studies; single surface-EMG studies with small samples are weak. Recency: favour 2010-2026, but classic anatomy texts are timeless. Final report in Italian.",
+    "inference_depth": "standard",
+    "rationale": {"register": "query asks to determine the correct primary/secondary muscles from evidence and flag weak evidence — evaluation-shaped", "inference_depth": "EMG literature is abundant on the clear web"}
+  }
+}

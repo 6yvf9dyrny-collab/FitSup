@@ -1,0 +1,18 @@
+[
+ {
+  "claim": "Inverted row elicited the highest activation of latissimus dorsi, upper back and hip extensors, with lower lumbar erector activity and spine load.",
+  "stance": "supports",
+  "stance_target": "inverted row = lat/upper-back exercise with low lumbar load",
+  "evidence_type": "empirical",
+  "scope_conditions": "healthy young adults, small samples",
+  "quoted_support": "The inverted row elicited the highest activation of the latissimus dorsi muscles, upper back, and hip extensor muscles.",
+  "numbers": [
+   "n=7"
+  ],
+  "entities": [],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "comparison-of-different-rowing-exercises-trunk-muscle-activation-and-lumbar-spin"
+ }
+]

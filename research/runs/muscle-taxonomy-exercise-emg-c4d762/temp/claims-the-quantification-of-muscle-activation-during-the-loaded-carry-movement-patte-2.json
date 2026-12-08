@@ -1,0 +1,18 @@
+[
+ {
+  "claim": "Farmer carry gave higher bilateral activation of longissimus, multifidus, RA and EO than farmer hold; suitcase carry raised ipsilateral RA/EO.",
+  "stance": "supports",
+  "stance_target": "carries train erectors and anti-lateral-flexion core",
+  "evidence_type": "empirical",
+  "scope_conditions": "healthy young adults, small samples",
+  "quoted_support": "The FC elicited higher activation bilaterally in the LT, MF, RA, and EO, compared to the FH.",
+  "numbers": [
+   "load 50.7±1.9 kg / 25.3±0.95 kg"
+  ],
+  "entities": [],
+  "time_period": "",
+  "region": "",
+  "confidence": "medium",
+  "source_note_id": "the-quantification-of-muscle-activation-during-the-loaded-carry-movement-patte-2"
+ }
+]

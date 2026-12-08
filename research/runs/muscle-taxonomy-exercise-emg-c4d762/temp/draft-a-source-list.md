@@ -1,0 +1,54 @@
+# Draft A — must_read_note_ids (n=50)
+Angle: Strongest-thesis: classificazione esercizio per esercizio con la gerarchia delle prove (crescita con imaging > EMG ben normalizzata > anatomia). Difende le regole adottate (motore primario, sotto-muscolo solo se le prove separano le porzioni) e le applica a tutti i gruppi.
+
+- interim-report-hinge-squat-primary-mover: Interim report — hinge-squat-primary-mover
+- interim-report-upper-limb-regional-claims: Interim report — upper-limb-regional-claims
+- interim-report-trunk-core-evidence: Interim report — trunk-core-evidence
+- interim-report-lower-limb-regional-limits: Interim report — lower-limb-regional-limits
+- interim-report-back-scapular-muscles: Interim report — back-scapular-muscles
+- interim-report-emg-vs-hypertrophy-evidence-hierarchy: Interim report — emg-vs-hypertrophy-evidence-hierarchy
+- muscle-activity-of-bulgarian-squat-effects-of-additional-vibration-suspension-an: Muscle activity of Bulgarian squat. Effects of additional vibration, suspension and unstab
+- medial-and-lateral-gastrocnemius-activation-journal-of-strength-and-conditioning: Medial and Lateral Gastrocnemius Activation... : Journal of Strength and Conditioning Rese
+- frontiers-triceps-surae-muscle-hypertrophy-is-greater-after-standing-versus-seat: Frontiers | Triceps surae muscle hypertrophy is greater after standing versus seated calf-
+- exercise-selection-differentially-influences-lower-body-regional-muscle-developm: Exercise Selection Differentially Influences Lower Body Regional Muscle Development | Jour
+- automated-analysis-of-pectoralis-major-thickness-in-pec-fly-exercises-evolving-f: Automated analysis of pectoralis major thickness in pec-fly exercises: evolving from manua
+- regional-hypertrophy-the-effect-of-exercises-at-long-and-short-muscle-lengths-in: Regional Hypertrophy: The Effect of Exercises at Long 
+and Short Muscle Lengths in Recreat
+- frontiers-the-effects-of-shoulder-extension-angle-on-elbow-flexor-hypertrophy-in: Frontiers | The effects of shoulder extension angle on elbow flexor hypertrophy in the cab
+- full-article-exercise-specific-preferential-hypertrophy-of-individual-elbow-flex: Full article: Exercise-specific preferential hypertrophy of individual elbow flexor muscle
+- vastus-lateralis-and-vastus-intermedius-as-predictors-of-quadriceps-femoris-musc: Vastus Lateralis and Vastus Intermedius as Predictors of Quadriceps Femoris Muscle Hypertr
+- effects-of-squat-training-with-different-depths-on-lower-limb-muscle-volumes-abs: Effects of squat training with different depths on lower limb muscle volumes. - Abstract -
+- squats-are-secretly-an-adductor-exercise-stronger-by-science: Squats Are Secretly an Adductor Exercise • Stronger by Science
+- the-quantification-of-muscle-activation-during-the-loaded-carry-movement-patte-2: The Quantification of Muscle Activation During the Loaded Carry Movement Pattern - PMC
+- time-course-for-arm-and-chest-muscle-thickness-changes-following-bench-press-tra: Time course for arm and chest muscle thickness changes following bench press training. - A
+- biceps-brachii-and-brachioradialis-excitation-in-biceps-curl-exercise-differen-2: Biceps Brachii and Brachioradialis Excitation in Biceps Curl Exercise: Different Handgrips
+- comparison-of-different-rowing-exercises-trunk-muscle-activation-and-lumbar-spin: Comparison of different rowing exercises: trunk muscle activation and lumbar spine motion,
+- electromyographic-analysis-of-the-rotator-cuff-and-deltoid-musculature-during-co: Electromyographic analysis of the rotator cuff and deltoid musculature during common shoul
+- gluteal-muscle-activation-during-common-therapeutic-exercises-abstract-europe-pm: Gluteal muscle activation during common therapeutic exercises. - Abstract - Europe PMC
+- nonuniform-changes-in-mri-measurements-of-the-thigh-muscles-after-two-hamstring: Nonuniform changes in MRI measurements of the thigh muscles after two hamstring strengthen
+- effect-of-range-of-motion-in-heavy-load-squatting-on-muscle-and-tendon-adaptatio: Effect of range of motion in heavy load squatting on muscle and tendon adaptations. - Abst
+- effect-of-grip-width-on-electromyographic-activity-during-the-upright-row-abstra: Effect of grip width on electromyographic activity during the upright row. - Abstract - Eu
+- comparison-of-different-strongman-events-trunk-muscle-activation-and-lumbar-spin: Comparison of different strongman events: trunk muscle activation and lumbar spine motion,
+- non-uniform-excitation-of-pectoralis-major-induced-by-changes-in-bench-press-inc: Non-uniform excitation of pectoralis major induced by changes in bench press inclination l
+- pectoralis-clavicular-and-sternocostal-thicknesses-increase-similarly-in-respons: Pectoralis Clavicular and Sternocostal Thicknesses Increase Similarly in Response to One a
+- mri-based-regional-muscle-use-during-hamstring-strengthening-exercises-in-elite: MRI-Based Regional Muscle Use during Hamstring Strengthening Exercises in Elite Soccer Pla
+- impact-of-the-nordic-hamstring-and-hip-extension-exercises-on-hamstring-architec: Impact of the Nordic hamstring and hip extension exercises on hamstring architecture and m
+- regiondependent-hamstrings-activity-in-nordic-hamstring-exercise-and-stiffleg-de: Region‐dependent hamstrings activity in Nordic hamstring exercise and stiff‐leg deadlift d
+- highdensity-electromyography-activity-in-various-hamstring-exercises-hegyi-2019: High‐density electromyography activity in various hamstring exercises - Hegyi - 2019 - Sca
+- muscle-forces-and-fascicle-behavior-during-three-hamstring-exercises-van-hooren: Muscle forces and fascicle behavior during three hamstring exercises - Van Hooren - 2022 -
+- individual-distribution-of-muscle-hypertrophy-among-hamstring-muscle-heads-addin: Individual distribution of muscle hypertrophy among hamstring muscle heads: Adding muscle 
+- electromyographic-activity-in-deadlift-exercise-and-its-variants-a-systematic-re: Electromyographic activity in deadlift exercise and its variants. A systematic review | PL
+- electromyographic-comparison-of-barbell-deadlift-journal-of-strength-and-conditi: Electromyographic Comparison of Barbell Deadlift,... : Journal of Strength and Conditionin
+- greater-hamstrings-muscle-hypertrophy-but-similar-damage-protection-after-traini: Greater Hamstrings Muscle Hypertrophy but Similar Damage Protection after Training at Long
+- variations-in-muscle-activation-levels-during-traditional-latissimus-dorsi-weigh: Variations in muscle activation levels during traditional latissimus dorsi weight training
+- surface-electromyographic-activation-patterns-and-journal-of-strength-and-condit: Surface Electromyographic Activation Patterns and... : Journal of Strength and Conditionin
+- high-density-electromyography-excitation-in-front-vs-back-lat-pull-down-prime-mo: High-Density Electromyography Excitation in Front vs. Back Lat Pull-Down Prime Movers
+- electromyographic-analysis-of-back-muscle-activation-during-lat-pulldown-exercis: Electromyographic Analysis of Back Muscle Activation During Lat Pulldown Exercise: Effects
+- electromyographic-analysis-of-latissimus-dorsi-activation-during-common-resistan: Electromyographic Analysis of Latissimus Dorsi Activation During Common Resistance Trainin
+- comparison-of-electromyographic-activity-during-barbell-pullover-and-straight-ar: Comparison of Electromyographic Activity during Barbell Pullover and Straight Arm Pulldown
+- muscle-activity-and-spine-load-during-pulling-exercises-influence-of-stable-and: Muscle activity and spine load during pulling exercises: influence of stable and labile co
+- barbell-hip-thrust-muscular-activation-and-performance-a-systematic-review-pmc: Barbell Hip Thrust, Muscular Activation and Performance: A Systematic Review - PMC
+- frontiers-hip-thrust-and-back-squat-training-elicit-similar-gluteus-muscle-hyper: Frontiers | Hip thrust and back squat training elicit similar gluteus muscle hypertrophy a
+- frontiers-the-impact-of-resistance-training-on-gluteus-maximus-hypertrophy-a-sys: Frontiers | The impact of resistance training on gluteus maximus hypertrophy: a systematic
+- comparison-between-back-squat-romanian-deadlift-journal-of-strength-and-conditio: Comparison Between Back Squat, Romanian Deadlift,... : Journal of Strength and Conditionin
+- activation-of-the-gluteus-maximus-during-journal-of-strength-conditioning-resear: Activation of the Gluteus Maximus During... : Journal of Strength & Conditioning Research
