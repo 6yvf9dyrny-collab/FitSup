@@ -139,7 +139,7 @@ html.dragging,html.dragging *{-webkit-user-select:none;user-select:none;cursor:g
 .sspk{display:flex;flex-direction:column;gap:6px;padding:var(--s2) var(--s3);border:1px dashed var(--acc);border-radius:var(--r);margin:var(--s2) 0}.ssw{margin-top:6px;padding:8px;border-radius:var(--r);background:var(--acc-soft);font-size:var(--t-s)}.ssb2{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .sspk .ssck{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:12px;min-height:48px;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);font-weight:600;text-align:left;cursor:pointer}.sspk .ssck:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}.sspk .ssck input{flex:none;width:22px!important;height:22px!important;min-height:0!important;margin:0;padding:0;accent-color:var(--acc)}.sspk .ssck .tg{font-weight:400}
 .exl li.ssg{border-left:4px solid var(--acc);padding-left:8px}
-.exe.ssg{border-left:4px solid var(--acc)}.exs .ssb{align-self:flex-start;margin-bottom:2px;white-space:nowrap;font-size:10px;letter-spacing:0}
+.exe.ssg{border-left:4px solid var(--acc)}.eagain{margin:10px 0 0;text-align:center;font-size:var(--t-s)}.svl{list-style:none;margin:var(--s2) 0 0;padding:0}.svl li{padding:var(--s2) 0;border-top:1px solid var(--line)}.exs .ssb{align-self:flex-start;margin-bottom:2px;white-space:nowrap;font-size:10px;letter-spacing:0}
 
 /* tastiera aperta: il recupero va in cima alla parte visibile, sotto la barra di stato (notch) del telefono.
    body.kb = la pagina si è rimpicciolita (iPhone, browser); html.kb = un campo di testo ha il fuoco su telefono (vale anche quando
@@ -2710,9 +2710,9 @@ function homeHtml(dn){
  var ic=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'};
  var hero='<section class="ecard ehero ehome"><p class="ekick">'+kick+'</p><h2 class="eh ebig">'+esc(s?s.label:'Allenamento')+'</h2>'+(meta?'<p class="tg">'+meta+'</p>':'')
   +'<button class="btnp btnw estart" type="button" data-start="1">▶ Inizia allenamento</button><p class="tg stg">Segna data e ora di inizio: finiscono nel registro quando salvi l’allenamento.</p></section>';
- /* allenamento di oggi già salvato: la home resta, in alto c'è «fatto» e si può avviarne un altro */
+ /* allenamento di oggi già salvato: la home resta, in alto c'è «fatto», il tasto apre il riepilogo; sotto, piccolo, si può avviarne un altro */
  if(dn)hero='<section class="ecard ehero ehome edone"><p class="ekick">✓ Allenamento completato'+(dn.start?' · '+hhmm(dn.start)+'–'+hhmm(dn.end||dn.ts):'')+'</p><h2 class="eh ebig">'+esc(dn.label||'Allenamento')+'</h2>'+(NEXTMSG?'<p class="tg">Il prossimo: '+esc(NEXTMSG)+'</p>':'')
-  +'<button class="btns btnw estart" type="button" data-start="1">Avvia un altro</button></section>';
+  +'<button class="btnp btnw estart" type="button" data-chk="'+esc(dn.id)+'">Controlla allenamento salvato</button><p class="eagain"><button class="linkb" type="button" data-start="1">Avvia un altro allenamento</button></p></section>';
  return hero
   +'<div class="emini"><div><span>Settimana</span><b>'+wk+'<small class="eunit">'+(wk==1?'allenamento':'allenamenti')+'</small></b></div><div><span>Ultimo</span><b class="esm">'+lt+'</b></div><div><span>'+MESIL[now.getMonth()].replace(/^./,function(c){return c.toUpperCase()})+'</span><b>'+mo+'<small class="eunit">'+(mo==1?'allenamento':'allenamenti')+'</small></b></div></div>'
   +homeHof()
@@ -2762,7 +2762,14 @@ function startPick(){
   var go=document.createElement('button');go.setAttribute('data-start','1');go.setAttribute('data-go','1');$('startB').appendChild(go);go.click();go.remove()});
  $('cfmOk').textContent='▶ Inizia';
 }
-function onStart(ev){if(ev.target.closest('[data-goscheda]')){if(window.showTab)window.showTab('ps');return}var hm=ev.target.closest('[data-home]');if(hm){var hv=hm.getAttribute('data-home');if(hv=='pres')presForm(presDay());else if(window.showTab)window.showTab(hv);return}var b=ev.target.closest('[data-start],[data-stop]');if(!b)return;
+/* «Controlla allenamento salvato»: riepilogo di quello che è stato registrato, con Modifica */
+function svOpen(id){var s=SESS[id];if(!s)return;var ns=0,li='';
+ (s.ex||[]).forEach(function(e){var st=(e.sets||[]).filter(function(x){return !x.skip});ns+=st.length;
+  li+='<li><b>'+esc(eBase(e))+'</b>'+(e.vr?' <span class="vchip">'+esc(e.vr)+'</span>':'')+(e.sub?' <span class="tg">· al posto di '+esc(e.sub)+'</span>':'')
+   +'<br><span class="tg">'+(e.mu?esc(e.mu)+' · ':'')+esc(summ(e.sets||[]))+'</span></li>'});
+ cfmOpen('Allenamento salvato','<p><b>'+esc(s.label||'Allenamento')+'</b> · '+(s.ex||[]).length+' esercizi · '+ns+' serie</p><p class="tg">'+esc(dL(s.date))+(s.start?' · '+hhmm(s.start)+'–'+hhmm(s.end||s.ts)+' ('+durTxt((s.end||s.ts)-s.start)+')':'')+(s.pn?' · '+esc(s.pn):'')+'</p><ul class="svl">'+li+'</ul>',function(){startEdit(id)});
+ $('cfmOk').textContent='Modifica';$('cfmNo').textContent='Chiudi'}
+function onStart(ev){var ck=ev.target.closest('[data-chk]');if(ck){svOpen(ck.getAttribute('data-chk'));return}if(ev.target.closest('[data-goscheda]')){if(window.showTab)window.showTab('ps');return}var hm=ev.target.closest('[data-home]');if(hm){var hv=hm.getAttribute('data-home');if(hv=='pres')presForm(presDay());else if(window.showTab)window.showTab(hv);return}var b=ev.target.closest('[data-start],[data-stop]');if(!b)return;
  if(b.hasAttribute('data-start')){if(!START&&!editId&&!b.hasAttribute('data-go')){startPick();return}START={t:Date.now(),date:today()};stStore();if(!editId&&cur.date!=START.date){cur.date=START.date;$('gDate').value=cur.date;refreshLast()}renderStart();msg('Allenamento avviato alle '+hhmm(START.t)+'.');return}
  if(FORMLIVE)awSave();var cn=AW&&!editId?awCount(AW):{d:0,n:0};
  cfmOpen('Annullare l’allenamento?','<p>'+(cn.d?'Perdi '+(cn.d==1?'la serie fatta':'le '+cn.d+' serie fatte')+' e l’ora di inizio.':'Perdi l’ora di inizio.')+'</p><p class="tg">Subito dopo puoi ancora toccare «Ripristina» per 10 secondi.</p>',stopWorkout);
