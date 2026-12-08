@@ -1122,6 +1122,29 @@ function dS(d){var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0].slice(2)}
 function dL(d){var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
 function norm0(n){return n.replace(/\s*\(.*?\)\s*/g,' ').replace(/\s+/g,' ').trim()}
 function norm(n){var k=norm0(n);return (RINK&&RINK[k])||k}
+/* un angolo nel nome scritto a mano («Spinte 30º multi») è una variante: esercizio «Spinte multi», variante «30°».
+   Non vale per i nomi del database («Iperestensioni a 45°»). ANGKEEP: nomi lasciati come sono (stesso giorno con già l'esercizio base, o variante fissa) */
+var ANGKEEP={},ANGADD=[],ANGDB=null;
+function angSplit(n){n=String(n||'');var m=n.match(/(^|\s)(?:(?:a|ad|da|su|con|in|al|alla)\s+)?(\d{1,2})\s*(?:°|º|gradi(?![a-zà-ù]))(?=\s|$)/i);if(!m||+m[2]>90)return null;
+ if(!ANGDB){ANGDB={};DBX.forEach(function(d){ANGDB[norm0(d[0]).toLowerCase()]=1});Object.keys(RIN).forEach(function(o){ANGDB[norm0(o).toLowerCase()]=1})}
+ if(ANGDB[norm0(n).toLowerCase()])return null;
+ var b=(n.slice(0,m.index)+' '+n.slice(m.index+m[0].length)).replace(/\s+/g,' ').trim();if(!/[a-zà-ù]{2}/i.test(b))return null;
+ return {b:b.charAt(0).toUpperCase()+b.slice(1),v:(+m[2])+'°'}}
+function angPlan(s){var has={};s.ex.forEach(function(e){if(!angSplit(e.name))has[norm(e.name)]=1});
+ s.ex.forEach(function(e){var sp=angSplit(e.name);if(!sp)return;var bk=norm(sp.b);
+  if(has[bk]||e.vr){ANGKEEP[norm(e.name)]=1;return}has[bk]=1;
+  var mu=e.mu||guess(e.name);e.name=sp.b;e.vars=e.vars||[];
+  if(!e.vars.some(function(v){return v.l==sp.v}))e.vars.push({l:sp.v,mu:mu});
+  e.vr=sp.v;ANGADD.push({bk:bk,v:sp.v,mu:mu})})}
+/* la variante va anche nelle altre righe della scheda con lo stesso esercizio */
+function angSpread(){ANGADD.forEach(function(a){PROGS.forEach(function(p){p.sessions.forEach(function(s){s.ex.forEach(function(e){
+ if(norm(e.name)==a.bk){e.vars=e.vars||[];if(!e.vars.some(function(v){return v.l==a.v}))e.vars.push({l:a.v,mu:a.mu})}})})})})}
+/* storico, report e allenamento in corso: «Spinte 30º multi» senza variante diventa «Spinte multi · 30°», così la storia continua */
+function angEx(e,q){if(e.vr)return;var nm=q?e.name:eBase(e),sp=angSplit(nm);if(!sp||ANGKEEP[norm(nm)])return;
+ e.vr=sp.v;e.k=norm(sp.b)+' · '+sp.v;if(q)e.name=sp.b;else{e.b=sp.b;e.name=sp.b+' · '+sp.v}}
+function angHist(){Object.keys(SESS).forEach(function(id){(SESS[id].ex||[]).forEach(function(e){angEx(e)})});
+ (QR.list||[]).forEach(function(r){(r.exercises||[]).forEach(function(x){angEx(x,1)})});
+ if(AW&&AW.items)AW.items.forEach(function(x){if(x.vr||x.dup)return;var sp=angSplit(x.base);if(!sp||ANGKEEP[norm(x.base)])return;x.base=sp.b;x.bk=norm(sp.b);x.vr=sp.v})}
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function newId(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function summ(sets){return sets.map(function(s){return s.skip?'—':(s.t=='w'?'R ':s.t=='f'?'C ':'')+(s.lb?s.lb+' lb':(s.w||'–'))+'/'+(s.r||'–')}).join(' ')}
@@ -1246,7 +1269,7 @@ function sessionsOf(id){var p=prog(id);return p?p.sessions:[]}
 
 /* ---------- programmi: caricamento e salvataggio ---------- */
 function normProg(p){p.sessions=p.sessions||[];p.notes=typeof p.notes=='string'?p.notes:'';
- p.sessions.forEach(function(s){s.ex=s.ex||[];if(s.day==null)s.day=-1;if(s.time==null)s.time='';if(s.mob==null)s.mob='';s.ex.forEach(function(e){if(RIN[e.name])e.name=RIN[e.name];e.note=e.note||'';e.mu=muFix(e.mu);if(!e.mu)e.mu=guess(e.name);if(e.vars===undefined)e.vars=catVars(e.name)})})}
+ p.sessions.forEach(function(s){s.ex=s.ex||[];if(s.day==null)s.day=-1;if(s.time==null)s.time='';if(s.mob==null)s.mob='';s.ex.forEach(function(e){if(RIN[e.name])e.name=RIN[e.name];e.note=e.note||'';e.mu=muFix(e.mu);if(!e.mu)e.mu=guess(e.name);if(e.vars===undefined)e.vars=catVars(e.name)});angPlan(s)})}
 function fromLegacy(o,base){
  base.forEach(function(p){if(o[p.id]&&o[p.id].length)p.sessions=o[p.id].map(function(s){var d=p.sessions.filter(function(x){return x.label==s.label})[0];return {label:s.label,day:d?d.day:-1,mob:d?d.mob:'',ex:s.ex}})});
  return base;
@@ -1256,7 +1279,7 @@ function loadProgs(){
  if(Array.isArray(OVR)&&OVR.length)PROGS=clone(OVR);
  else if(OVR&&typeof OVR=='object'&&!Array.isArray(OVR))PROGS=fromLegacy(OVR,base);
  else PROGS=base;
- PROGS.forEach(normProg);
+ ANGKEEP={};ANGADD=[];PROGS.forEach(normProg);angSpread();angHist();
  if(!prog(ACT))ACT=f0();
  if(!prog(cur.plan))cur.plan=f0();
 }
@@ -3435,7 +3458,7 @@ function syPull(){
    else if(d.kind=='pres'){if(!d.data||!d.data.d)return;
     if(mine){PRES.d=Object.assign({},d.data.d,PRES.d);PRES.x=Object.assign({},d.data.x||{},PRES.x)}else PRES=d.data;pre=true}});
   SYNC.since=j.now||Date.now();SYNC.last=Date.now();sySave();
-  if(reg){lsSet();setTimeout(qrCheck,800)}if(plan){lsPlanSet();if(!EDITP){loadProgs();afterPlanChange()}}
+  if(reg){angHist();lsSet();setTimeout(qrCheck,800)}if(plan){lsPlanSet();if(!EDITP){loadProgs();afterPlanChange()}}
   if(mob){try{localStorage.setItem(MKEY,JSON.stringify(MOBX))}catch(e){}mobChanged()}
   if(pre){try{localStorage.setItem(PRKEY,JSON.stringify(PRES))}catch(e){}}
   if(reg||pre){renderReg();renderPres();if(!dirty&&!editId)buildForm()}
@@ -4014,7 +4037,7 @@ function icsDownload(){
 if(!$('pgBody')||!$('prBody')||!$('progBody'))return;
 OVR=lsPlanGet();loadProgs();
 MOBX=mobNorm(lsMGet());
-SESS=lsGet();presLoad();authLoad();ntLoad();bksLoad();awLoad();stLoad();qrLoad();
+SESS=lsGet();presLoad();authLoad();ntLoad();bksLoad();awLoad();stLoad();qrLoad();angHist();
 setTimeout(function(){ping('o')},3000);
 $('progBody').addEventListener('click',onProgClick);
 $('progBody').addEventListener('input',onProgInput);$('progBody').addEventListener('mousedown',exPick);$('progBody').addEventListener('click',exPick);
