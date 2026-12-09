@@ -1055,27 +1055,29 @@ var FIL={view:'e',pr:'',sed:'',ex:'',vr:'',from:'',to:'',ord:'plan',met:'e1',q:'
 var MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],GG=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
 var GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
 var MUSCOLI=['Petto','Petto alto','Petto basso','Schiena','Trapezio','Deltoidi anteriori','Deltoidi laterali','Deltoidi posteriori','Cuffia dei rotatori','Bicipiti','Bicipiti (capo lungo)','Bicipiti (capo breve)','Brachiale','Tricipiti','Tricipiti (capo lungo)','Avambracci','Dentato','Addome','Lombari','Quadricipiti','Femorali','Glutei','Adduttori','Polpacci','Tibiali','Altro'];
-var VARC=[[/squat|leg press/i,[['Piedi bassi e stretti','Quadricipiti'],['Piedi medi','Quadricipiti'],['Piedi alti e larghi','Glutei'],['Piedi larghi, punte fuori','Adduttori']]],
- [/^chest|panca|distension/i,[['Panca piana','Petto'],['Inclinata 30-45°','Petto alto'],['Declinata','Petto basso']]],
+var VARC=[[/shoulder press|lento avanti|military|overhead press|spint\w* (sopra la testa|per le spalle|spalle)/i,[['Macchina','Deltoidi anteriori'],['Manubri seduto','Deltoidi anteriori'],['Manubri in piedi','Deltoidi anteriori'],['Bilanciere in piedi','Deltoidi anteriori'],['Multipower','Deltoidi anteriori']]],
+ [/leg press/i,[['Piedi bassi e stretti','Quadricipiti'],['Piedi medi','Quadricipiti'],['Piedi alti e larghi','Glutei'],['Piedi larghi, punte fuori','Adduttori']]],
+ [/squat/i,[['Piedi bassi e stretti','Quadricipiti'],['Piedi medi','Quadricipiti'],['Piedi alti e larghi','Glutei'],['Piedi larghi, punte fuori','Adduttori'],['Bilanciere','Quadricipiti'],['Multipower','Quadricipiti']]],
+ [/^chest|panca|distension|spint/i,[['Panca piana','Petto'],['Inclinata 30-45°','Petto alto'],['Declinata','Petto basso'],['Manubri','Petto'],['Bilanciere','Petto'],['Multipower','Petto'],['Macchina','Petto']]],
  [/^croci/i,[['Cavo alto (verso il basso)','Petto basso'],['Cavo medio','Petto'],['Cavo basso (verso l’alto)','Petto alto']]],
  [/lat machine|pulldown/i,[['Presa larga prona','Schiena'],['Presa neutra stretta','Schiena'],['Presa supina','Bicipiti']]],
- [/rematore|low row/i,[['Gomiti stretti al busto','Schiena'],['Gomiti larghi','Deltoidi posteriori']]],
+ [/rematore|low row/i,[['Gomiti stretti al busto','Schiena'],['Gomiti larghi','Deltoidi posteriori'],['Manubrio','Schiena'],['Bilanciere','Schiena'],['Macchina','Schiena'],['Cavo','Schiena'],['Multipower','Schiena']]],
  [/scott|^curl (bilanciere|manubri|ai cavi)/i,[['Gomito dietro (allungamento)','Bicipiti (capo lungo)'],['Gomito davanti (Scott)','Bicipiti (capo breve)'],['Presa neutra (hammer)','Brachiale'],['Presa prona (reverse)','Avambracci']]],
  [/skull|french/i,[['Davanti alla fronte','Tricipiti'],['Oltre la testa','Tricipiti (capo lungo)']]],
- [/lateral raise|alzate laterali/i,[['Busto dritto','Deltoidi laterali'],['Busto inclinato in avanti','Deltoidi posteriori']]],
+ [/lateral raise|alzate laterali/i,[['Busto dritto','Deltoidi laterali'],['Busto inclinato in avanti','Deltoidi posteriori'],['Manubri','Deltoidi laterali'],['Cavo','Deltoidi laterali'],['Macchina','Deltoidi laterali']]],
  [/romanian|stacco rum/i,[['Gambe quasi tese','Femorali'],['Gambe piegate, bacino indietro','Glutei']]],
  [/hyperext|iperestensioni a 45/i,[['Schiena dritta','Lombari'],['Schiena arrotondata, punte fuori','Glutei']]]];
-function catVars(name){for(var i=0;i<VARC.length;i++)if(VARC[i][0].test(name))return VARC[i][1].map(function(x){return {l:x[0],mu:x[1]}});return []}
+function catVars(name){var f=' '+fold(name)+' ';for(var i=0;i<VARC.length;i++)if(VARC[i][0].test(name))return VARC[i][1].filter(function(x){var w=fold(x[0]).split(' ')[0];if(/^(panca piana|inclinata 30|declinata)/.test(fold(x[0]))&&/inclin|declin|piana|\d\s*(°|º|gradi)/.test(f))return false;return f.indexOf(' '+w)<0&&!(w=='multipower'&&/multi|smith/.test(f))&&!(w=='macchina'&&/machine/.test(f))}).map(function(x){return {l:x[0],mu:x[1]}});return []}
 function varsToText(v){return (v||[]).map(function(x){return x.l+'='+x.mu}).join('; ')}
 function parseVars(t,e){var out=[];String(t||'').split(';').forEach(function(p){p=p.trim();if(!p)return;var i=p.lastIndexOf('='),l=i>=0?p.slice(0,i).trim():p,m=i>=0?p.slice(i+1).trim():'',mu=null;
   if(m)for(var j=0;j<MUSCOLI.length;j++)if(MUSCOLI[j].toLowerCase()==m.toLowerCase())mu=MUSCOLI[j];
   if(!mu){var g=guess(l);mu=g!='Altro'?g:(e.mu||'Altro')}
   if(l)out.push({l:l,mu:mu})});return out}
 var MUR=[['Cuffia dei rotatori',/extrarot|intrarot|rotazione (esterna|interna)|external rot|internal rot|cuffia/i],['Tibiali',/tibial|sollevamento delle punte/i],['Avambracci',/wrist|kitty|avambrac/i],['Deltoidi posteriori',/reverse fly|face pull|posterior|rear delt/i],['Deltoidi laterali',/lateral|alzate lat/i],
- ['Deltoidi anteriori',/lento avanti|shoulder press|military|arnold|alzate fron/i],['Addome',/crunch|leg raise|knee raise|dragon|plank|addom|ab wheel|sit-?up/i],['Dentato',/serratus|dentato/i],
+ ['Deltoidi anteriori',/lento avanti|shoulder press|military|arnold|alzate fron|overhead press|spint\w* (sopra la testa|per le spalle|spalle)/i],['Addome',/crunch|leg raise|knee raise|dragon|plank|addom|ab wheel|sit-?up/i],['Dentato',/serratus|dentato/i],
  ['Polpacci',/calf|polpacc/i],['Adduttori',/adduct|addutt/i],['Glutei',/abduct|abdutt|hip thrust|glute|gluteo/i],['Femorali',/leg curl|romanian|stacco rum|femoral|nordic/i],
  ['Quadricipiti',/squat|leg extension|leg press|affond|lunge|quadric/i],['Lombari',/hyperext|iperest|back ext|lombar|good morning/i],['Tricipiti',/skull|pushdown|overhead ext|estension[ei] sopra la testa|french|tricip|dip|kickback/i],
- ['Bicipiti',/curl|bicip|\bchin/i],['Petto alto',/^(?!.*(row|rematore|alzat|raise|shrug|y-?raise)).*inclin/i],['Petto basso',/^(?!.*(row|rematore|alzat|raise|shrug|crunch|sit-?up)).*declin/i],['Petto',/chest|croci|panca|petto|push-?up|fly|bench|pectoral/i],['Schiena',/lat |lat$|pulldown|rematore|row|trazion|pull-?up|dorsal/i],['Trapezio',/shrug|trapez/i]];
+ ['Bicipiti',/curl|bicip|\bchin/i],['Petto alto',/^(?!.*(row|rematore|alzat|raise|shrug|y-?raise|lat |pulldown|trazion|curl)).*(inclin|(^|\s)(1[5-9]|[2-5]\d|60)\s*(°|º|gradi))/i],['Petto basso',/^(?!.*(row|rematore|alzat|raise|shrug|crunch|sit-?up)).*declin/i],['Petto',/chest|croci|panca|petto|push-?up|fly|bench|pectoral|spint|distension/i],['Schiena',/lat |lat$|pulldown|rematore|row|trazion|pull-?up|dorsal/i],['Trapezio',/shrug|trapez/i]];
 /* database di esercizi, mobilità e routine pronte: file separato esercizi.json (lo genera tools/db_build.py).
    Si legge all'avvio, prima di disegnare l'app (richiesta sincrona: i dati servono subito, e il service worker
    la serve dalla copia offline). Se non arriva, si usa la copia salvata nel telefono all'ultima lettura riuscita.
@@ -1154,7 +1156,8 @@ function angSpread(){ANGADD.forEach(function(a){PROGS.forEach(function(p){p.sess
 /* storico, report e allenamento in corso: «Spinte 30º multi» senza variante diventa «Spinte multi · 30°», così la storia continua */
 function angEx(e,q){if(e.vr)return;var nm=q?e.name:eBase(e),sp=angSplit(nm);if(!sp||ANGKEEP[norm(nm)])return;
  e.vr=sp.v;e.k=norm(sp.b)+' · '+sp.v;if(q)e.name=sp.b;else{e.b=sp.b;e.name=sp.b+' · '+sp.v}}
-function angHist(){Object.keys(SESS).forEach(function(id){(SESS[id].ex||[]).forEach(function(e){angEx(e)})});
+function muFill(e){if(e.mu&&e.mu!='Altro')return;var b=eBase(e),d=dbFind(b),pe=planEx(norm(b)),m=d?d[1]:pe&&pe.mu&&pe.mu!='Altro'?pe.mu:guess(e.name||b);if(m&&m!='Altro')e.mu=m}
+function angHist(){Object.keys(SESS).forEach(function(id){(SESS[id].ex||[]).forEach(function(e){angEx(e);muFill(e)})});
  (QR.list||[]).forEach(function(r){(r.exercises||[]).forEach(function(x){angEx(x,1)})});
  if(AW&&AW.items)AW.items.forEach(function(x){if(x.vr||x.dup)return;var sp=angSplit(x.base);if(!sp||ANGKEEP[norm(x.base)])return;x.base=sp.b;x.bk=norm(sp.b);x.vr=sp.v})}
 function clone(o){return JSON.parse(JSON.stringify(o))}
@@ -1164,13 +1167,13 @@ function slots(sr){var m=String(sr).match(/^(\d+)(?:-(\d+))?\s*x\s*(.*)$/i);if(!
 function fold(s){return nk(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function muExact(v){var f=fold(v);if(!f)return '';for(var i=0;i<MUSCOLI.length;i++)if(fold(MUSCOLI[i])==f&&MUSCOLI[i]!='Altro')return MUSCOLI[i];return ''}
 /* elenco esercizi suggeriti mentre scrivi il nome (cerca nel nome e nel muscolo) */
-function exMatches(v){var f=fold(v);if(f.length<2)return [];var w=f.split(' ');
+function exMatches(v){var f=fold(v).replace(/\b(smith|multi)\b/g,'multipower');if(f.length<2)return [];var w=f.split(' ');
  return DBX.map(function(d,i){var t=fold(d[0]),m=fold(d[1]),ok=w.every(function(x){return t.indexOf(x)>=0||m.indexOf(x)>=0});
   return ok?{i:i,sc:(t.indexOf(f)==0?0:m.indexOf(f)==0?1:2)}:null}).filter(Boolean).sort(function(a,b){return a.sc-b.sc}).slice(0,12).map(function(o){return o.i})}
 /* ricerca fuzzy per i nomi scritti a mano: senza virgole, accenti e ordine delle parole, con piccoli errori di battitura.
    Le parole generiche (attrezzi, preposizioni) non bastano da sole a collegare due esercizi */
 var FZP={con:1,a:1,al:1,alla:1,ai:1,agli:1,allo:1,un:1,una:1,su:1,di:1,da:1,in:1,e:1,il:1,la:1,le:1,lo:1,per:1,the:1,with:1},
- FZG={manubri:1,manubrio:1,cavi:1,cavo:1,corda:1,fune:1,disco:1,palla:1,bilanciere:1,macchina:1,machine:1,elastico:1,kettlebell:1,smith:1,panca:1,presa:1,corpo:1,libero:1,singolo:1,braccio:1,press:1};
+ FZG={manubri:1,manubrio:1,cavi:1,cavo:1,corda:1,fune:1,disco:1,palla:1,bilanciere:1,macchina:1,machine:1,elastico:1,kettlebell:1,smith:1,multipower:1,multi:1,panca:1,presa:1,corpo:1,libero:1,singolo:1,braccio:1,press:1};
 /* sinonimi italiano/inglese dei nomi più comuni: contano come nomi alternativi dell'esercizio del database */
 var FZA={'Panca piana manubri':['chest manubri','panca manubri','panca piana manubri','distensioni manubri','dumbbell bench press'],
  'Panca inclinata manubri':['chest manubri 45°','panca inclinata manubri','distensioni inclinate manubri','incline dumbbell press'],
@@ -1286,12 +1289,23 @@ function fromLegacy(o,base){
  base.forEach(function(p){if(o[p.id]&&o[p.id].length)p.sessions=o[p.id].map(function(s){var d=p.sessions.filter(function(x){return x.label==s.label})[0];return {label:s.label,day:d?d.day:-1,mob:d?d.mob:'',ex:s.ex}})});
  return base;
 }
+/* muscoli della scheda (una volta per scheda, p.muv): un esercizio del database prende il muscolo del database (ricerca),
+   tranne se l'utente ha tenuto il muscolo di prima della revisione; «Altro» si ricalcola dal nome; le varianti senza muscolo
+   prendono quello dell'esercizio; si aggiungono le varianti di attrezzo (macchina, manubri, multipower…) che mancano */
+function muPlan(){var ch=false;PROGS.forEach(function(p){if(p.muv>=2)return;p.muv=2;ch=true;
+ p.sessions.forEach(function(s){s.ex.forEach(function(e){var d=dbFind(e.name);
+  if(d&&d[1]&&e.mu!=d[1]&&!(d[8]&&e.mu==d[8]))e.mu=d[1];
+  if(!e.mu||e.mu=='Altro'){var g=guess(e.name+(e.vr?' '+e.vr:''));if(g!='Altro')e.mu=g}
+  e.vars=(e.vars||[]).map(function(v){if(v.mu&&v.mu!='Altro')return v;var g=guess(v.l);return {l:v.l,mu:g!='Altro'?g:e.mu}});
+  catVars(e.name).forEach(function(v){if(!e.vars.some(function(x){return nk(x.l)==nk(v.l)}))e.vars.push(v)})})})});return ch}
 function loadProgs(){
  var base=clone(DEFP);
  if(Array.isArray(OVR)&&OVR.length)PROGS=clone(OVR);
  else if(OVR&&typeof OVR=='object'&&!Array.isArray(OVR))PROGS=fromLegacy(OVR,base);
  else PROGS=base;
- ANGKEEP={};ANGADD=[];PROGS.forEach(normProg);angSpread();angHist();
+ ANGKEEP={};ANGADD=[];PROGS.forEach(normProg);angSpread();
+ if(muPlan()&&OVR){OVR=clone(PROGS);lsPlanSet();try{syMark('plan','all')}catch(e){}}
+ angHist();
  if(!prog(ACT))ACT=f0();
  if(!prog(cur.plan))cur.plan=f0();
 }
@@ -2268,7 +2282,7 @@ function fillDays(){var dl=$('gDay').parentNode;if(dl)dl.style.display=PROGS.len
 function refreshPlanUse(){if(!$('gDay'))return;if(!prog(cur.plan))cur.plan=f0();fillProgs();fillDays();if(cur.idx>=sessionsOf(cur.plan).length)cur.idx=0;$('gDay').value=cur.idx}
 function lastFor(k,exId,date){
  var best=null;
- Object.keys(SESS).forEach(function(id){var s=SESS[id];if(id==exId||s.date>date)return;
+ Object.keys(SESS).forEach(function(id){var s=SESS[id];if(id==exId||(exId&&s.date>date))return;
   s.ex.forEach(function(e){if(e.k==k&&(!best||s.date>best.date||(s.date==best.date&&(s.ts||0)>(best.ts||0))))best={date:s.date,ts:s.ts,sets:e.sets}})});
  return best||qrLast(k,date);
 }
@@ -2320,7 +2334,7 @@ function buildUI(){
   if(nv=='__new'){sel.value=it.vr;vrWrite(i);return}
   var clash=ITEMS.some(function(x,j){return j!=i&&x.bk==it.bk&&x.vr==nv&&document.querySelector('.exc[data-i="'+j+'"]')});
   if(clash){sel.value=it.vr;msg('Questa variante è già presente in questo allenamento.');return}
-  it.vr=nv;dirty=true;msg('');updMu(i);var l=document.querySelector('.exc[data-i="'+i+'"] .last');if(l)l.innerHTML=lastHtml(i)});
+  it.vr=nv;dirty=true;msg('');updMu(i);var l=document.querySelector('.exc[data-i="'+i+'"] .last');if(l)l.innerHTML=lastHtml(i);phSet(i);awSoon()});
 }
 /* una riga per serie: numero · chili · ripetizioni · fatta. Le caselle vuote mostrano i valori della volta scorsa */
 /* peso della scheda per serie: «45» tutte a 45; «45→40» le prime a 45 e l'ultima a 40; «50→45→40» una per serie in fondo */
@@ -2344,7 +2358,14 @@ function slotHtml(j,st,ls,pk,ad,u,uni){u=u||'kg';var sd=st.sd||'';
   +'<button class="del" type="button" data-del="1" aria-label="Togli la serie '+n+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg></button></div>'}
 function snHtml(j,t){return '<button class="sn" type="button" data-sty="'+j+'" aria-label="Serie '+(j+1)+(t=='w'?', riscaldamento':t=='f'?', a cedimento':'')+': tocca per cambiare tipo">'+(t=='w'?'R':t=='f'?'C':j+1)+'</button>'}
 function slotT(x){return x.classList.contains('wu')?'w':x.classList.contains('fl')?'f':''}
-function addSlot(c,st){var box=c.querySelector('.slots'),j=box.children.length,i=+c.getAttribute('data-i');box.insertAdjacentHTML('beforeend',slotHtml(j,st||{w:'',r:''},(LASTV[i]||[])[j],ITEMS[i]?kgAt((planExIn(cur.plan,ITEMS[i].bk)||planEx(ITEMS[i].bk)||{}).kg,j,j+1):'',1,unitOf(ITEMS[i]),uniOf(ITEMS[i])))}
+function addSlot(c,st){var box=c.querySelector('.slots'),j=box.children.length,i=+c.getAttribute('data-i');box.insertAdjacentHTML('beforeend',slotHtml(j,st||{w:'',r:''},lsAt(i,j),ITEMS[i]?kgAt((planExIn(cur.plan,ITEMS[i].bk)||planEx(ITEMS[i].bk)||{}).kg,j,j+1):'',1,unitOf(ITEMS[i]),uniOf(ITEMS[i])))}
+function lsAt(i,j){var l=LASTV[i]||[],x=l[j];if(x&&!x.skip&&(x.w||x.r))return x;for(var k=l.length-1;k>=0;k--){var y=l[k];if(y&&!y.skip&&y.t!='w'&&(y.w||y.r))return y}return x||null}
+/* dopo un cambio di variante i valori in grigio seguono la variante scelta */
+function phSet(i){var c=document.querySelector('#gForm .exc[data-i="'+i+'"]'),it=ITEMS[i];if(!c||!it)return;var u=unitOf(it),pk=(planExIn(cur.plan,it.bk)||planEx(it.bk)||{}).kg||'',sl=c.querySelectorAll('.slot');
+ [].forEach.call(sl,function(x,j){if(x.classList.contains('done'))return;var w=x.querySelector('[data-w]'),r=x.querySelector('[data-r]');if(!w||!r)return;
+  if(x.classList.contains('cp')){w.value='';r.value='';x.classList.remove('cp')}if(w.value.trim()||r.value.trim())return;
+  var ls=lsAt(i,j),ok=ls&&!ls.skip,lw=ok?(u=='lb'?(ls.lb||(num(ls.w)!==null?String(toLb(num(ls.w))):'')):ls.w):'';
+  w.placeholder=lw||kgAt(pk,j,sl.length)||u;r.placeholder=ok&&ls.r?ls.r:'rep'})}
 function uniPe(it){return it?(planExIn(cur.plan,it.bk)||planEx(it.bk)||{}):{}}
 function uniOf(it){return !!uniPe(it).uni}
 /* «Ricopia»: scrive pesi e ripetizioni dell'ultima volta nelle serie non ancora fatte, senza spuntarle */
@@ -2567,32 +2588,37 @@ function crHtml(t){var L=t.replace(/\r/g,'').split('\n'),h='';
    Serie e progressi vanno sull'esercizio scelto. Se sul primo ci sono già serie fatte, restano lì e il sostituto si aggiunge sotto con le serie che mancano */
 var SW=null;
 function swCands(it){var m=curMu(it),g=grp(m),seen={},inW={},out=[];seen[it.bk]=1;if(it.subk)seen[it.subk]=1;
- ITEMS.forEach(function(x,j){if(!x.vr&&document.querySelector('#gForm .exc[data-i="'+j+'"]'))inW[x.bk]=1});
- PROGS.forEach(function(p){p.sessions.forEach(function(s){s.ex.forEach(function(e){var bk=norm(e.name),mu=muFix(e.mu||guess(e.name));if(seen[bk]||inW[bk]||grp(mu)!=g)return;seen[bk]=1;out.push({n:e.name,mu:mu,a:'nella tua scheda',s:mu==m?0:2})})})});
+ ITEMS.forEach(function(x,j){if(document.querySelector('#gForm .exc[data-i="'+j+'"]'))inW[x.bk]=1});
+ var p0=prog(cur.plan);(p0?[p0]:PROGS).forEach(function(p){p.sessions.forEach(function(s){s.ex.forEach(function(e){var bk=norm(e.name),mu=muFix(e.mu||guess(e.name));if(seen[bk]||inW[bk]||grp(mu)!=g)return;seen[bk]=1;out.push({n:e.name,mu:mu,a:'nella tua scheda · '+s.label,s:mu==m?0:2})})})});
+ SW.pl=out.length>0;if(out.length){out.sort(function(a,b){return a.s-b.s});return out}
  DBX.forEach(function(d){var bk=norm(d[0]);if(seen[bk]||inW[bk]||grp(d[1])!=g)return;seen[bk]=1;out.push({n:d[0],mu:d[1],a:d[2],s:d[1]==m?1:3})});
  out.sort(function(a,b){return a.s-b.s});return out}
 function swList(l,q){if(!l.length)return '<p class="tg">Nessun esercizio trovato.</p>';var h='',hd='',m=SW.m;
  l.slice(0,60).forEach(function(x,k){var t=q?'':(x.s<2?'Stesso muscolo: '+m:'Stesso gruppo: '+grp(m));if(t&&t!=hd){hd=t;h+='<div class="exgh">'+esc(t)+'</div>'}
   h+='<button type="button" data-swp="'+k+'"><b>'+esc(x.n)+'</b><span class="tg">'+esc(x.mu)+(x.a?' · '+esc(x.a):'')+'</span></button>'});return h}
-function swOpen(i){var it=ITEMS[i];if(!it)return;SW={i:i,m:curMu(it)};SW.l=swCands(it);SW.cur=SW.l;
+function swOpen(i){var it=ITEMS[i];if(!it)return;SW={i:i,m:curMu(it)};SW.l=swCands(it);SW.cur=SW.l;var pl=SW.pl;
  cfmOpen('Sostituisci per oggi','<p class="tg">Al posto di <b>«'+esc(it.base+(it.vr?' · '+it.vr:''))+'»</b>. Vale solo per oggi: la scheda non cambia. Serie, record e progressi vanno sull’esercizio che scegli.</p>'
   +'<label class="avlb">Cerca o scrivi un esercizio<input id="swTxt" class="avin" placeholder="es. chest press, croci ai cavi" autocomplete="off" enterkeyhint="done"></label>'
+  +'<p class="tg">'+(pl?'Ti proponiamo gli esercizi simili della tua scheda: prendono le loro serie e i loro progressi. Per altri esercizi cerca qui sopra.':'Nella tua scheda non ci sono esercizi simili: ecco quelli del database.')+'</p>'
   +'<div id="swAsk"></div><div class="exsug xtsug" id="swL">'+swList(SW.l)+'</div>',null)}
 function swFilter(){var t=$('swTxt'),v=t?t.value.trim():'';if(!SW||!$('swL'))return;$('swAsk').innerHTML='';
  if(v.length<2){SW.cur=SW.l;$('swL').innerHTML=swList(SW.l);return}
- var lbl=v.charAt(0).toUpperCase()+v.slice(1),l=exMatches(v).slice(0,20).map(function(i){var d=DBX[i];return {n:d[0],mu:d[1],a:d[2]}}).filter(function(x){return norm(x.n)!=ITEMS[SW.i].bk});
- if(!dbFind(v))l.push({n:lbl,mu:guess(lbl)!='Altro'?guess(lbl):SW.m,a:'scritto da te'});
+ var lbl=v.charAt(0).toUpperCase()+v.slice(1),w=fold(v).split(' '),pl=[],seen={},p0=prog(cur.plan);
+ (p0?[p0]:PROGS).forEach(function(p){p.sessions.forEach(function(s){s.ex.forEach(function(e){var bk=norm(e.name),f=fold(e.name);if(seen[bk]||bk==ITEMS[SW.i].bk||!w.every(function(x){return f.indexOf(x)>=0}))return;seen[bk]=1;pl.push({n:e.name,mu:muFix(e.mu||guess(e.name)),a:'nella tua scheda · '+s.label})})})});
+ var l=pl.concat(exMatches(v).slice(0,20).map(function(i){var d=DBX[i];return {n:d[0],mu:d[1],a:d[2]}}).filter(function(x){return norm(x.n)!=ITEMS[SW.i].bk&&!seen[norm(x.n)]}));
+ if(!dbFind(v)&&!seen[norm(lbl)])l.push({n:lbl,mu:guess(lbl)!='Altro'?guess(lbl):SW.m,a:'scritto da te'});
  SW.cur=l;$('swL').innerHTML=swList(l,1)}
 function swGo(){var t=$('swTxt'),v=t?t.value.trim():'';if(!v){if(t)t.focus();return}var d=dbFind(v),m=d?null:fzFind(v);
  if(!d&&m&&m.same)d=DBX[m.i];if(d)return swDo(d[0],d[1]);var lbl=v.charAt(0).toUpperCase()+v.slice(1);swDo(lbl,guess(lbl)!='Altro'?guess(lbl):SW.m)}
-function swDo(base,mu){var i=SW&&SW.i,it=ITEMS[i],c=document.querySelector('#gForm .exc[data-i="'+i+'"]');if(!it||!c)return;var bk=norm(base);
+function swDo(base,mu){var i=SW&&SW.i,it=ITEMS[i],c=document.querySelector('#gForm .exc[data-i="'+i+'"]');if(!it||!c)return;var bk=norm(base),pp=planExIn(cur.plan,bk)||planEx(bk);if(pp)base=pp.name;
  if(ITEMS.some(function(x,j){return x.bk==bk&&!x.vr&&document.querySelector('#gForm .exc[data-i="'+j+'"]')})){$('swAsk').innerHTML='<p class="tg">«'+esc(base)+'» è già nell’allenamento di oggi: usa «+ Serie» sul suo esercizio.</p>';return}
- var pe=planEx(bk),vars=(pe?(pe.vars||[]):catVars(base)).slice();mu=MUSCOLI.indexOf(mu)>=0?mu:(pe&&pe.mu)||guess(base);
+ var pe=pp,vars=(pe?(pe.vars||[]):catVars(base)).slice();mu=MUSCOLI.indexOf(mu)>=0?mu:(pe&&pe.mu)||guess(base);
+ if(pp&&pp.mu)mu=pp.mu;var sr=pp&&pp.sr?pp.sr:it.sr,vr=pp&&pp.vr&&vars.some(function(v){return v.l==pp.vr})?pp.vr:lastVar(bk);if(!vars.some(function(v){return v.l==vr}))vr='';
  var all=c.querySelectorAll('.slot').length,dn=c.querySelectorAll('.slot.done').length,j=i;cfmClose();
  if(dn){[].forEach.call(c.querySelectorAll('.slot:not(.done)'),function(x){var w=x.querySelector('[data-w]'),r=x.querySelector('[data-r]');if(x.classList.contains('cp')||!((w&&w.value.trim())||(r&&r.value.trim())))x.parentNode.removeChild(x)});
-  ITEMS.push({base:base,bk:bk,sr:it.sr,vr:'',vars:vars,mu:mu,sets:[],ns:Math.max(1,all-dn),sub:it.sub||it.base,subk:it.subk||it.bk});j=ITEMS.length-1;
+  ITEMS.push({base:base,bk:bk,sr:sr,vr:vr,vars:vars,mu:mu,sets:[],ns:Math.max(1,(pp?slots(pp.sr):all)-dn),sub:it.sub||it.base,subk:it.subk||it.bk});j=ITEMS.length-1;
   updSum(i);c.open=false;c.insertAdjacentHTML('afterend',cardHtml(j,true))}
- else{ITEMS[i]={base:base,bk:bk,sr:it.sr,vr:'',vars:vars,mu:mu,sets:[],ns:all||slots(it.sr),sub:it.sub||it.base,subk:it.subk||it.bk,subo:it.subo||{base:it.base,bk:it.bk,vr:it.vr,vars:it.vars,mu:it.mu},dup:!!it.dup};
+ else{ITEMS[i]={base:base,bk:bk,sr:sr,vr:vr,vars:vars,mu:mu,sets:[],ns:pp?slots(pp.sr):(all||slots(it.sr)),sub:it.sub||it.base,subk:it.subk||it.bk,subo:it.subo||{base:it.base,bk:it.bk,vr:it.vr,vars:it.vars,mu:it.mu},dup:!!it.dup};
   c.insertAdjacentHTML('afterend',cardHtml(i,true));c.parentNode.removeChild(c)}
  updSum(j);updMu(j);dirty=true;awSoon();msg('«'+base+'» al posto di «'+(ITEMS[j].sub)+'»: serie e progressi vanno su «'+base+'».');
  var nc=document.querySelector('#gForm .exc[data-i="'+j+'"]');if(nc)nc.scrollIntoView({block:'center',behavior:'smooth'})}
@@ -2683,7 +2709,7 @@ function cardHtml(i,open){
   +'<div class="vrow"><label>Variante <select data-vr="'+i+'">'+opts+'</select></label></div>'
   +'<div class="last">'+lh+'</div><div class="slots">';
  var pk=(planExIn(cur.plan,it.bk)||planEx(it.bk)||{}).kg||'';
- var un=unitOf(it),uu=uniOf(it);for(var j=0;j<n;j++)h+=slotHtml(j,it.sets[j]||{w:'',r:''},ls[j],kgAt(pk,j,n),0,un,uu);
+ var un=unitOf(it),uu=uniOf(it);for(var j=0;j<n;j++)h+=slotHtml(j,it.sets[j]||{w:'',r:''},lsAt(i,j),kgAt(pk,j,n),0,un,uu);
  h+='</div><div class="addrow"><button class="btns" type="button" data-add="'+i+'">+ Serie</button>'
   +'<button class="btns" type="button" data-addvar="'+i+'">+ Variante</button>'
   +(it.xt?'':'<button class="btns" type="button" data-swap="'+i+'">⇄ Sostituisci</button>')
@@ -2848,7 +2874,8 @@ var MANORD=false,AWKEY='nu_attivo_v1',AW=null,FORMLIVE=false,LIVE=null,AWT=0,TAB
 function awLoad(){try{var o=JSON.parse(localStorage.getItem(AWKEY)||'null');AW=o&&o.v==1&&Array.isArray(o.items)?o:null}catch(e){AW=null}}
 function awStore(){try{if(AW)localStorage.setItem(AWKEY,JSON.stringify(AW));else localStorage.removeItem(AWKEY)}catch(e){}}
 function awCount(a){var d=0,n=0;a.items.forEach(function(it){it.slots.forEach(function(s){n++;if(s.done)d++})});return {d:d,n:n}}
-function awAny(a){return a.items.some(function(it){return it.slots.some(function(s){return s.done||s.w||s.r})})}
+/* da tenere: serie scritte, ma anche un esercizio sostituito o aggiunto (se no ricaricando l'app si perde) */
+function awAny(a){return a.items.some(function(it){return it.sub||it.xt||it.slots.some(function(s){return s.done||s.w||s.r})})}
 function awSnap(){
  var items=[];
  [].forEach.call($('gForm').querySelectorAll('.exc'),function(c){var it=ITEMS[+c.getAttribute('data-i')];if(!it)return;
@@ -2871,7 +2898,7 @@ function awAlign(){if(!AW||AW.man)return false;var p=prog(AW.plan);if(!p)return 
   var mine=left.filter(function(x){return x.bk==bk||x.subk==bk});left=left.filter(function(x){return x.bk!=bk&&x.subk!=bk});
   mine.sort(function(a,b){function o(x){return x.sub&&!x.subo?2:x.dup?1:0}return o(a)-o(b)});
   if(!mine.length){var n=slots(e.sr),sl=[];for(var q=0;q<n;q++)sl.push({w:'',r:'',done:false});mine=[{base:e.name,bk:bk,sr:e.sr,vr:'',vars:e.vars||[],mu:e.mu||guess(e.name),dup:false,open:false,slots:sl}]}
-  else mine.forEach(function(x){if(x.sub){if(x.subo){x.subo.base=e.name;x.subo.vars=e.vars||[]}x.sr=e.sr;return}if(!x.xt)x.sr=e.sr;x.vars=e.vars||[];if(!x.dup)x.base=e.name});
+  else mine.forEach(function(x){if(x.sub){if(x.subo){x.subo.base=e.name;x.subo.vars=e.vars||[]}if(!planEx(x.bk))x.sr=e.sr;return}if(!x.xt)x.sr=e.sr;x.vars=e.vars||[];if(!x.dup)x.base=e.name});
   out=out.concat(mine)});
  left.forEach(function(x){if(x.xt||x.slots.some(function(t){return t.done||t.w||t.r}))out.push(x)});
  AW.items=out;awStore();return out.map(function(x){return x.bk+'|'+x.vr}).join(',')!=before}
@@ -4164,6 +4191,12 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Oggi raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
+ {v:'2026-12-za',d:'2026-12-09',it:[
+  ['⇄','Sostituisci più sensato','Ti propone prima gli esercizi simili della tua scheda. Se scegli un esercizio che hai già in scheda, prende le sue serie, la sua variante e i suoi progressi.'],
+  ['🏋️','Pesi giusti','I valori in grigio sono sempre quelli dell’ultima volta che hai fatto quell’esercizio (e quella variante), anche se cambi variante o aggiungi serie.'],
+  ['🔀','Attrezzo come variante','Shoulder press, panca, squat, rematore e alzate laterali hanno le varianti Macchina, Manubri, Bilanciere, Multipower…: l’esercizio resta lo stesso e i progressi restano separati per variante.'],
+  ['🧱','Esercizi al multipower','Gli esercizi «Smith» ora si chiamano «al multipower» (lo storico resta) e ce ne sono di nuovi: rematore, stacco rumeno, shrug, panca declinata e presa stretta, bulgarian split squat, tirata al mento. Cerca anche «multi».'],
+  ['💪','Muscoli giusti','Ogni esercizio della scheda prende i muscoli del database. «Spinte…» ora è petto, e con l’angolo (30°, 45°) petto alto.']]},
  {v:'2026-12-z',d:'2026-12-08',it:[
   ['⇄','Macchina occupata?','In Oggi tocca «⇄ Sostituisci» su un esercizio e scegline uno dello stesso muscolo o gruppo. Vale solo per oggi; serie e progressi vanno sull’esercizio che hai fatto davvero.'],
   ['💪','Muscolo giusto anche per gli extra','Gli esercizi extra e sostitutivi entrano nella mappa dei muscoli. Se l’app non riconosce il nome ti chiede il muscolo, e con «Cambia muscolo» lo correggi quando vuoi, anche dopo aver salvato.'],

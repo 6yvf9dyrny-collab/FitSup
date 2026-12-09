@@ -597,7 +597,8 @@ CAPO_IN_ETICHETTA = {41}
 def main():
     db = json.load(open(os.path.join(ROOT, "public", "esercizi.json"), encoding="utf-8"))
     ex = db["esercizi"]
-    assert len(ex) == len(M_) == 250, (len(ex), len(M_))
+    assert len(M_) == 250 and len(ex) >= 250, (len(ex), len(M_))
+    ex = ex[:250]  # i successivi (es. multipower) prendono i muscoli dall’esercizio libero corrispondente in db_build.py (TAX_COME)
     labels = {g: l for g, l, _ in GRUPPI}
     sublabels = {s[0]: s[1] for _, _, subs in GRUPPI for s in subs}
     out, cambi = [], []
