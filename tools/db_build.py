@@ -111,8 +111,8 @@ NUOVI = [
 # Petto
 ('Panca inclinata bilanciere','Petto alto','Bilanciere','4x6-8','Panca a 30°, bilanciere verso la parte alta del petto.','H',0),
 ('Panca declinata bilanciere','Petto basso','Bilanciere','3x8','Panca declinata, scendi sulla parte bassa dello sterno.','M',0),
-('Panca piana Smith','Petto','Smith machine','3x8','Guida fissa: utile per spingere forte senza assistente.','M',0),
-('Panca inclinata Smith','Petto alto','Smith machine','3x8','Panca a 30° sotto il bilanciere guidato.','M',0),
+('Panca piana Smith','Petto','Multipower','3x8','Guida fissa: utile per spingere forte senza assistente.','M',0),
+('Panca inclinata Smith','Petto alto','Multipower','3x8','Panca a 30° sotto il bilanciere guidato.','M',0),
 ('Chest press inclinata macchina','Petto alto','Macchina','3x10','Spingi in alto e in avanti, scapole ferme.','M',0),
 ('Chest press a un braccio','Petto','Macchina','3x10','Un braccio alla volta, busto fermo sul sedile.','M',1),
 ('Croci manubri panca piana','Petto','Manubri','3x12','Gomiti morbidi, apri finché senti l’allungamento.','I',0),
@@ -147,13 +147,13 @@ NUOVI = [
 ('Rack pull','Schiena','Bilanciere','3x5','Stacco parziale dai fermi all’altezza delle ginocchia.','H',0),
 ('Pullover macchina','Schiena','Macchina','3x12','Gomiti sui cuscinetti, porta le braccia verso il basso.','I',0),
 ('Shrugs con bilanciere','Trapezio','Bilanciere','3x10','Solleva le spalle, pausa in alto.','S',0),
-('Shrugs alla macchina','Trapezio','Macchina','3x12','Alla Smith o alla macchina, spalle verso le orecchie.','S',0),
+('Shrugs alla macchina','Trapezio','Macchina','3x12','Alla macchina, spalle verso le orecchie.','S',0),
 ('Kelso shrug','Trapezio','Manubri','3x12','Petto sulla panca inclinata, stringi le scapole indietro.','S',0),
 ('Tirata al mento con cavo','Trapezio','Cavi','3x12','Barra larga, porta i gomiti in alto e in fuori.','I',0),
 # Spalle
 ('Arnold press','Deltoidi anteriori','Manubri','3x10','Parti con i palmi verso di te e ruota salendo.','M',0),
 ('Shoulder press macchina','Deltoidi anteriori','Macchina','3x10','Spingi sopra la testa senza staccare la schiena.','M',0),
-('Lento avanti Smith','Deltoidi anteriori','Smith machine','3x8','Da seduto, bilanciere guidato davanti al viso.','M',0),
+('Lento avanti Smith','Deltoidi anteriori','Multipower','3x8','Da seduto, bilanciere guidato davanti al viso.','M',0),
 ('Landmine press','Deltoidi anteriori','Bilanciere','3x10','Bilanciere in un angolo, spingi in alto e in avanti.','M',1),
 ('Push press','Deltoidi anteriori','Bilanciere','4x5','Piccola spinta delle gambe per sollevare più peso.','H',0),
 ('Alzate frontali ai cavi','Deltoidi anteriori','Cavi','3x12','Cavo basso tra le gambe, sali fino alle spalle.','I',0),
@@ -220,7 +220,7 @@ NUOVI = [
 ('Bird dog con peso','Lombari','Corpo libero','3x8 per lato','In quadrupedia, allunga braccio e gamba opposti.','S',0),
 ('Back extension 45° con peso','Lombari','Corpo libero','3x12','Disco al petto, sali fino all’allineamento.','I',0),
 # Quadricipiti
-('Squat Smith','Quadricipiti','Smith machine','4x8','Piedi leggermente avanti, scendi controllato.','H',0),
+('Squat Smith','Quadricipiti','Multipower','4x8','Piedi leggermente avanti, scendi controllato.','H',0),
 ('Goblet squat','Quadricipiti','Manubri','3x10','Manubrio al petto, gomiti tra le ginocchia.','M',0),
 ('Squat con kettlebell','Quadricipiti','Kettlebell','3x12','Kettlebell al petto, busto dritto.','M',0),
 ('Pendulum squat','Quadricipiti','Macchina','3x10','Scendi profondo, spingi con tutto il piede.','H',0),
@@ -229,7 +229,7 @@ NUOVI = [
 ('Leg extension a una gamba','Quadricipiti','Macchina','3x12','Una gamba alla volta, pausa in alto.','I',1),
 ('Affondi in avanti','Quadricipiti','Manubri','3x10','Passo avanti, torna spingendo con il tallone.','M',1),
 ('Affondi statici','Quadricipiti','Manubri','3x10','Piedi fermi, scendi e sali sul posto.','M',1),
-('Affondi al Smith','Quadricipiti','Smith machine','3x10','Bilanciere guidato, passo lungo.','M',1),
+('Affondi al Smith','Quadricipiti','Multipower','3x10','Bilanciere guidato, passo lungo.','M',1),
 ('Squat a corpo libero','Quadricipiti','Corpo libero','3x15','Scendi profondo, talloni a terra.','I',0),
 ('Pistol squat','Quadricipiti','Corpo libero','3xMAX','Squat su una gamba, l’altra tesa in avanti.','M',1),
 ('Wall sit','Quadricipiti','Corpo libero','3x45s','Schiena al muro, cosce parallele a terra.','S',0),
@@ -246,7 +246,7 @@ NUOVI = [
 ('Leg curl con elastico','Femorali','Elastico','3x15','Da prono, elastico alle caviglie, porta i talloni ai glutei.','I',0),
 # Glutei
 ('Hip thrust macchina','Glutei','Macchina','3x10','Spingi con i talloni, pausa in alto.','M',0),
-('Hip thrust Smith','Glutei','Smith machine','3x10','Bilanciere guidato sul bacino.','M',0),
+('Hip thrust Smith','Glutei','Multipower','3x10','Bilanciere guidato sul bacino.','M',0),
 ('Hip thrust a una gamba','Glutei','Corpo libero','3x12','Schiena sulla panca, spingi con una gamba sola.','I',1),
 ('Glute bridge con bilanciere','Glutei','Bilanciere','3x10','Da terra, bilanciere sul bacino.','M',0),
 ('Pull-through al cavo','Glutei','Cavi','3x12','Di spalle al cavo basso, porta le anche avanti.','I',0),
@@ -265,7 +265,7 @@ NUOVI = [
 ('Adduzioni a terra','Adduttori','Corpo libero','3x15','Sdraiato su un fianco, solleva la gamba sotto.','S',1),
 ('Squeeze con pallone','Adduttori','Altro','3x20s','Sdraiato, ginocchia piegate, stringi un pallone tra le ginocchia.','S',0),
 # Polpacci
-('Calf al Smith','Polpacci','Smith machine','3x12','Punte su un rialzo, sali del tutto.','S',0),
+('Calf al Smith','Polpacci','Multipower','3x12','Punte su un rialzo, sali del tutto.','S',0),
 ('Calf su gradino a una gamba','Polpacci','Corpo libero','3x15','Un piede sul gradino, scendi e sali del tutto.','S',1),
 ('Calf con manubri','Polpacci','Manubri','3x15','Manubri in mano, punte su un rialzo.','S',0),
 ('Donkey calf','Polpacci','Macchina','3x15','Busto in avanti, ginocchia tese.','S',0),
@@ -285,6 +285,14 @@ NUOVI = [
 ('Kettlebell rematore','Schiena','Kettlebell','3x10','Busto inclinato, tira la kettlebell verso l’anca.','M',1),
 ('Kettlebell press','Deltoidi anteriori','Kettlebell','3x8','Dalla spalla sopra la testa, polso dritto.','M',1),
 ('Windmill con kettlebell','Addome','Kettlebell','3x6 per lato','Kettlebell sopra la testa, piegati di lato verso il piede opposto.','S',1),
+# esercizi al multipower (bilanciere guidato): stessi muscoli dell'esercizio libero corrispondente
+('Panca declinata al multipower','Petto basso','Multipower','3x8','Panca declinata sotto il bilanciere guidato, scendi al petto basso.','M',0),
+('Panca presa stretta al multipower','Tricipiti','Multipower','3x8','Mani alla larghezza delle spalle, gomiti vicini al busto.','M',0),
+('Rematore al multipower','Schiena','Multipower','3x10','Busto a 45°, tira il bilanciere guidato verso l’ombelico.','M',0),
+('Stacco rumeno al multipower','Femorali','Multipower','3x10','Anche indietro, bilanciere guidato vicino alle gambe.','M',0),
+('Shrug al multipower','Trapezio','Multipower','3x12','Spalle verso le orecchie, pausa in alto.','S',0),
+('Bulgarian split squat al multipower','Quadricipiti','Multipower','3x10','Piede dietro su una panca, bilanciere guidato sulle spalle.','M',1),
+('Tirata al mento al multipower','Deltoidi laterali','Multipower','3x12','Presa larga, gomiti in alto fino al petto.','I',0),
 ]
 
 # ---------------------------------------------------------------- mobilità
@@ -498,6 +506,24 @@ RINOMINATI = {
     'Tibialis raise': 'Sollevamento delle punte',
     'Saltelli sul posto': 'Saltelli sulle punte',
     'Bicicletta': 'Crunch bicicletta',
+    # multipower: in palestra in Italia si chiama così (Smith machine)
+    'Panca piana Smith': 'Panca piana al multipower',
+    'Panca inclinata Smith': 'Panca inclinata al multipower',
+    'Lento avanti Smith': 'Lento avanti al multipower',
+    'Squat Smith': 'Squat al multipower',
+    'Affondi al Smith': 'Affondi al multipower',
+    'Hip thrust Smith': 'Hip thrust al multipower',
+    'Calf al Smith': 'Calf al multipower',
+}
+# muscoli dei nuovi esercizi al multipower: come l'esercizio libero corrispondente (stessi dati della ricerca)
+TAX_COME = {
+    'Panca declinata al multipower': 'Panca declinata bilanciere',
+    'Panca presa stretta al multipower': 'Panca presa stretta',
+    'Rematore al multipower': 'Rematore con bilanciere',
+    'Stacco rumeno al multipower': 'Stacco rumeno manubri',
+    'Shrug al multipower': 'Shrugs con bilanciere',
+    'Bulgarian split squat al multipower': 'Bulgarian split squat',
+    'Tirata al mento al multipower': 'Tirata al mento manubri',
 }
 RINOMINATI_INV = {v: k for k, v in RINOMINATI.items()}
 
@@ -543,6 +569,9 @@ def carica_tassonomia():
         sec[e['nome']] = z
     # capi per la vista di dettaglio della mappa: [principale (sotto-muscolo o gruppo), co-principali, secondari]
     cap = {e['nome']: [e['sotto_muscolo'] or e['gruppo'], e.get('co_principale', []), e.get('secondari', [])] for e in t['esercizi']}
+    for n, m in TAX_COME.items():
+        for d in (princ, sec, co, cap):
+            if m in d and n not in d: d[n] = d[m]
     return princ, sec, co, cap
 
 def main():

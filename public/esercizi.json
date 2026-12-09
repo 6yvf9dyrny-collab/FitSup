@@ -1773,9 +1773,9 @@
    ]
   },
   {
-   "nome": "Panca piana Smith",
+   "nome": "Panca piana al multipower",
    "muscolo": "Petto",
-   "attrezzo": "Smith machine",
+   "attrezzo": "Multipower",
    "serie": "3x8",
    "descrizione": "Guida fissa: utile per spingere forte senza assistente.",
    "rec": 120,
@@ -1793,9 +1793,9 @@
    ]
   },
   {
-   "nome": "Panca inclinata Smith",
+   "nome": "Panca inclinata al multipower",
    "muscolo": "Petto alto",
-   "attrezzo": "Smith machine",
+   "attrezzo": "Multipower",
    "serie": "3x8",
    "descrizione": "Panca a 30° sotto il bilanciere guidato.",
    "rec": 120,
@@ -2556,7 +2556,7 @@
    "muscolo": "Trapezio",
    "attrezzo": "Macchina",
    "serie": "3x12",
-   "descrizione": "Alla Smith o alla macchina, spalle verso le orecchie.",
+   "descrizione": "Alla macchina, spalle verso le orecchie.",
    "rec": 60,
    "cap": [
     "trap_sup",
@@ -2652,9 +2652,9 @@
    ]
   },
   {
-   "nome": "Lento avanti Smith",
+   "nome": "Lento avanti al multipower",
    "muscolo": "Deltoidi anteriori",
-   "attrezzo": "Smith machine",
+   "attrezzo": "Multipower",
    "serie": "3x8",
    "descrizione": "Da seduto, bilanciere guidato davanti al viso.",
    "rec": 120,
@@ -3858,9 +3858,9 @@
    ]
   },
   {
-   "nome": "Squat Smith",
+   "nome": "Squat al multipower",
    "muscolo": "Quadricipiti",
-   "attrezzo": "Smith machine",
+   "attrezzo": "Multipower",
    "serie": "4x8",
    "descrizione": "Piedi leggermente avanti, scendi controllato.",
    "rec": 180,
@@ -4045,9 +4045,9 @@
    ]
   },
   {
-   "nome": "Affondi al Smith",
+   "nome": "Affondi al multipower",
    "muscolo": "Quadricipiti",
-   "attrezzo": "Smith machine",
+   "attrezzo": "Multipower",
    "serie": "3x10",
    "descrizione": "Bilanciere guidato, passo lungo.",
    "rec": 120,
@@ -4346,9 +4346,9 @@
    ]
   },
   {
-   "nome": "Hip thrust Smith",
+   "nome": "Hip thrust al multipower",
    "muscolo": "Glutei",
-   "attrezzo": "Smith machine",
+   "attrezzo": "Multipower",
    "serie": "3x10",
    "descrizione": "Bilanciere guidato sul bacino.",
    "rec": 120,
@@ -4656,9 +4656,9 @@
    ]
   },
   {
-   "nome": "Calf al Smith",
+   "nome": "Calf al multipower",
    "muscolo": "Polpacci",
-   "attrezzo": "Smith machine",
+   "attrezzo": "Multipower",
    "serie": "3x12",
    "descrizione": "Punte su un rialzo, sali del tutto.",
    "rec": 60,
@@ -5069,6 +5069,154 @@
      "femorali",
      "quadrato_lombi",
      "cuffia"
+    ]
+   ]
+  },
+  {
+   "nome": "Panca declinata al multipower",
+   "muscolo": "Petto",
+   "attrezzo": "Multipower",
+   "serie": "3x8",
+   "descrizione": "Panca declinata sotto il bilanciere guidato, scendi al petto basso.",
+   "rec": 120,
+   "prima": "Petto basso",
+   "sec": [
+    "Tricipiti"
+   ],
+   "cap": [
+    "petto_medio",
+    [],
+    [
+     "petto_basso",
+     "tricipiti"
+    ]
+   ]
+  },
+  {
+   "nome": "Panca presa stretta al multipower",
+   "muscolo": "Tricipiti",
+   "attrezzo": "Multipower",
+   "serie": "3x8",
+   "descrizione": "Mani alla larghezza delle spalle, gomiti vicini al busto.",
+   "rec": 120,
+   "sec": [
+    "Petto",
+    "Deltoidi anteriori"
+   ],
+   "cap": [
+    "tricipiti",
+    [],
+    [
+     "petto_medio",
+     "delt_ant"
+    ]
+   ]
+  },
+  {
+   "nome": "Rematore al multipower",
+   "muscolo": "Schiena",
+   "attrezzo": "Multipower",
+   "serie": "3x10",
+   "descrizione": "Busto a 45°, tira il bilanciere guidato verso l’ombelico.",
+   "rec": 120,
+   "sec": [
+    "Trapezio",
+    "Deltoidi posteriori",
+    "Bicipiti",
+    "Lombari"
+   ],
+   "cap": [
+    "gran_dorsale",
+    [],
+    [
+     "trap_medio",
+     "romboidi",
+     "delt_post",
+     "bicipiti",
+     "erettori"
+    ]
+   ]
+  },
+  {
+   "nome": "Stacco rumeno al multipower",
+   "muscolo": "Femorali",
+   "attrezzo": "Multipower",
+   "serie": "3x10",
+   "descrizione": "Anche indietro, bilanciere guidato vicino alle gambe.",
+   "rec": 120,
+   "sec": [
+    "Glutei",
+    "Adduttori",
+    "Lombari"
+   ],
+   "cap": [
+    "femorali",
+    [],
+    [
+     "gluteo_grande",
+     "grande_adduttore",
+     "erettori"
+    ]
+   ]
+  },
+  {
+   "nome": "Shrug al multipower",
+   "muscolo": "Trapezio",
+   "attrezzo": "Multipower",
+   "serie": "3x12",
+   "descrizione": "Spalle verso le orecchie, pausa in alto.",
+   "rec": 60,
+   "sec": [
+    "Avambracci"
+   ],
+   "cap": [
+    "trap_sup",
+    [],
+    [
+     "flessori_polso",
+     "trap_medio"
+    ]
+   ]
+  },
+  {
+   "nome": "Bulgarian split squat al multipower",
+   "muscolo": "Quadricipiti",
+   "attrezzo": "Multipower",
+   "serie": "3x10",
+   "descrizione": "Piede dietro su una panca, bilanciere guidato sulle spalle.",
+   "rec": 120,
+   "uni": 1,
+   "sec": [
+    "Glutei",
+    "Adduttori"
+   ],
+   "cap": [
+    "vasti",
+    [],
+    [
+     "gluteo_grande",
+     "grande_adduttore",
+     "gluteo_medio"
+    ]
+   ]
+  },
+  {
+   "nome": "Tirata al mento al multipower",
+   "muscolo": "Deltoidi laterali",
+   "attrezzo": "Multipower",
+   "serie": "3x12",
+   "descrizione": "Presa larga, gomiti in alto fino al petto.",
+   "rec": 90,
+   "sec": [
+    "Trapezio",
+    "Deltoidi anteriori"
+   ],
+   "cap": [
+    "delt_lat",
+    [],
+    [
+     "trap_sup",
+     "delt_ant"
     ]
    ]
   }
@@ -5988,7 +6136,14 @@
   "Alzate laterali su panca inclinata": "Alzata laterale sdraiato su un fianco",
   "Tibialis raise": "Sollevamento delle punte",
   "Saltelli sul posto": "Saltelli sulle punte",
-  "Bicicletta": "Crunch bicicletta"
+  "Bicicletta": "Crunch bicicletta",
+  "Panca piana Smith": "Panca piana al multipower",
+  "Panca inclinata Smith": "Panca inclinata al multipower",
+  "Lento avanti Smith": "Lento avanti al multipower",
+  "Squat Smith": "Squat al multipower",
+  "Affondi al Smith": "Affondi al multipower",
+  "Hip thrust Smith": "Hip thrust al multipower",
+  "Calf al Smith": "Calf al multipower"
  },
  "routine": [
   {
