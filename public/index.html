@@ -2397,7 +2397,13 @@ function uniPe(it){return it?(planExIn(cur.plan,it.bk)||planEx(it.bk)||{}):{}}
 function uniOf(it){return !!uniPe(it).uni}
 /* corpo libero / zavorrata: esercizi a corpo libero o alla sbarra (trazioni, dip, crunch…). Nella scheda e.zv=1 zavorrata, e.zv=0 corpo libero;
    senza scelta vale zavorrata solo se la scheda ha un peso o l'ultima volta si è usato un peso. A corpo libero in Oggi restano solo le ripetizioni */
-function bwOk(n){var d=dbFind(n);return !!d&&(d[2]=='Corpo libero'||d[2]=='Sbarra')&&!/con peso/i.test(d[0])}
+var BWC={};
+function bwOk(n){n=String(n||'').trim();if(!n)return false;if(n in BWC)return BWC[n];var d=dbFind(n),r;
+ if(!d){var f=fzFind(n);if(f&&f.same)d=DBX[f.i]}
+ if(d)r=(d[2]=='Corpo libero'||d[2]=='Sbarra')&&!/con peso/i.test(d[0]);
+ /* nomi scritti dall'utente che non sono nel database: si riconoscono dalle parole */
+ else{var t=fold(n);r=/trazion|pull ?-?up|chin ?-?up|\bdips?\b|crunch|push ?-?up|piegament|flession|plank|leg raise|knee raise|toes to bar|sit ?-?up|burpee|pistol|nordic|hollow|mountain climber|muscle ?-?up|rematore inverso|australian/.test(t)&&!/con peso|macchina|machine|assistit|cav[oi]|manubri|bilanciere|multipower|kettlebell|smith/.test(t)}
+ return BWC[n]=!!r}
 function zvOf(e,n){n=n||(e&&e.name)||'';if(!bwOk(n))return true;if(e&&e.zv!=null)return !!e.zv;if(e&&e.kg)return true;var l=lastW(n);return !!(l&&num(l.w)>0)}
 function bwOf(it){if(!it||zvOf(uniPe(it),it.base))return false;return !(it.sets||[]).some(function(t){return t&&num(t.w)>0})}
 /* «Ricopia»: scrive pesi e ripetizioni dell'ultima volta nelle serie non ancora fatte, senza spuntarle */
@@ -4223,7 +4229,8 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Oggi raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
- {v:'2026-12-zd',d:'2026-12-10',it:[
+ {v:'2026-12-ze',d:'2026-12-10',it:[
+  ['✍️','Anche con i tuoi nomi','La scelta del carico vale anche per gli esercizi scritti da te, come «Dip», «Trazioni» o «Piegamenti».'],
   ['❓','Ti chiediamo il carico','Se nella tua scheda ci sono esercizi a corpo libero, all’apertura scegli per ognuno corpo libero, elastico o zavorrata: la scheda si aggiorna da sola.'],
   ['🤸','Corpo libero, elastico o zavorra','Trazioni, dip, crunch e gli altri esercizi a corpo libero: in Scheda → Modifica, alla voce «Carico», scegli corpo libero, con elastico o zavorrata. Senza zavorra in Oggi segni solo le ripetizioni.']]},
  {v:'2026-12-zb',d:'2026-12-09',it:[
