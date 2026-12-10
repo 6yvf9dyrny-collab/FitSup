@@ -1415,6 +1415,26 @@ function mrApply(l){var dn=mrDone(),ch={};l.forEach(function(x,i){dn[x.k]=MRV[i]
  try{localStorage.setItem(MRKEY,JSON.stringify(dn))}catch(e){}window.uiSync();
  if(Object.keys(ch).length){PROGS.forEach(function(p){p.sessions.forEach(function(s){s.ex.forEach(function(e){var x=ch[e.name];if(x&&e.mu===x.da)e.mu=x.a})})});savePlans()}
  MRV=null;renderProg()}
+/* carico degli esercizi a corpo libero: per quelli delle schede senza una scelta (e.zv mancante) all'ingresso nell'app
+   si chiede una volta corpo libero, con elastico o zavorrata. «Più tardi» lo richiede al prossimo ingresso */
+var CARV=null,CARASK=false,CART=0;
+function carList(){var out=[],seen={};PROGS.forEach(function(p){p.sessions.forEach(function(s){s.ex.forEach(function(e){
+ if(e.zv!=null||!e.name||seen[e.name]||!bwOk(e.name))return;seen[e.name]=1;out.push({n:e.name,v:zvOf(e)?'z':e.el?'e':''})})})});return out}
+function carCheck(){if(CARASK||EDITP||document.documentElement.classList.contains('locked'))return false;var l=carList();if(!l.length)return true;
+ var c=$('cfm');if((c&&c.className.indexOf('show')>=0)||document.querySelector('.tut'))return false;
+ CARASK=true;CARV=l.map(function(x){return x.v});
+ cfmOpen('Come fai questi esercizi?',carHtml(l),function(){carApply(l)});$('cfmOk').textContent='Salva';$('cfmNo').textContent='Più tardi';return true}
+function carHtml(l){return '<p class="tg">Per gli esercizi a corpo libero ora puoi scegliere il carico. A corpo libero o con l’elastico segni solo le ripetizioni; zavorrata anche i chili. Puoi cambiarlo quando vuoi in Scheda → Modifica.</p>'
+ +'<ul class="mrev">'+l.map(function(x,i){return '<li><b>'+esc(x.n)+'</b><div class="chips">'+[['','Corpo libero'],['e','Elastico'],['z','Zavorrata']].map(function(o){var on=CARV[i]==o[0];
+  return '<button type="button" data-carv="'+i+'" data-v="'+o[0]+'" aria-pressed="'+on+'"'+(on?' class="on"':'')+'>'+o[1]+'</button>'}).join('')+'</div></li>'}).join('')+'</ul>'}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#cfmBody [data-carv]');if(!b||!CARV)return;
+ CARV[+b.getAttribute('data-carv')]=b.getAttribute('data-v');var l=carList();if(l.length!=CARV.length)return;$('cfmBody').innerHTML=carHtml(l)});
+function carApply(l){var ch={};l.forEach(function(x,i){ch[x.n]=CARV[i]});
+ PROGS.forEach(function(p){p.sessions.forEach(function(s){s.ex.forEach(function(e){if(e.zv!=null||!(e.name in ch))return;var v=ch[e.name];
+  e.zv=v=='z'?1:0;if(v=='e')e.el=1;else delete e.el;if(!e.zv){delete e.kg;delete e.u}})})});
+ savePlans();CARV=null;renderProg();if(!editId&&!FORMLIVE)buildForm()}
+/* all'ingresso: aspetta che tutorial, novità e altri messaggi siano chiusi */
+(function(){var n=0;CART=setInterval(function(){if(++n>60||carCheck())clearInterval(CART)},2000)})();
 function askAdd(d,si){
  var opts='';
  if(EDITP){var p=DRAFT;opts='<optgroup label="'+esc(p.name)+'">'+p.sessions.map(function(s,i){return '<option value="'+esc(p.id)+':'+i+'"'+(i==si?' selected':'')+'>'+esc(s.label)+'</option>'}).join('')+'</optgroup>'}
@@ -4203,7 +4223,8 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Oggi raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
- {v:'2026-12-zc',d:'2026-12-10',it:[
+ {v:'2026-12-zd',d:'2026-12-10',it:[
+  ['❓','Ti chiediamo il carico','Se nella tua scheda ci sono esercizi a corpo libero, all’apertura scegli per ognuno corpo libero, elastico o zavorrata: la scheda si aggiorna da sola.'],
   ['🤸','Corpo libero, elastico o zavorra','Trazioni, dip, crunch e gli altri esercizi a corpo libero: in Scheda → Modifica, alla voce «Carico», scegli corpo libero, con elastico o zavorrata. Senza zavorra in Oggi segni solo le ripetizioni.']]},
  {v:'2026-12-zb',d:'2026-12-09',it:[
   ['⇄','Sostituisci più sensato','Ti propone prima gli esercizi simili della tua scheda. Se scegli un esercizio che hai già in scheda, prende le sue serie, la sua variante e i suoi progressi.'],
