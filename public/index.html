@@ -242,7 +242,11 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .exs2 .spk{width:44px;height:22px;display:block}.exs2{flex:0 0 auto}.exs2.up2{color:#39FF2A}.exs2.dn{color:#ff4d5e}.exs2.eq{color:#9b9b9b}
 .exb2{flex:0 0 auto;font-size:var(--t-xs,12px);font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid currentColor;min-width:44px;text-align:center;font-variant-numeric:tabular-nums}.exb2.up2{color:#39FF2A}.exb2.dn{color:#ff4d5e}.exb2.eq{color:#9b9b9b}
 .exdb{padding:0 10px 10px}.exd[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
-.bgrp{margin:0 0 var(--s3)}.bgrp .bh{font-size:var(--t-m);margin:var(--s2) 0 6px}.fbox>summary{font-weight:600}
+.bgrp{margin:0 0 var(--s3)}.bgrp .bh{font-size:var(--t-m);margin:var(--s2) 0 6px}
+details.bgrp>summary.bh{list-style:none;display:flex;align-items:center;gap:var(--s2);margin:0;padding:var(--s3);border:1px solid var(--line);border-radius:var(--r);background:var(--card);cursor:pointer}
+details.bgrp>summary.bh::-webkit-details-marker{display:none}details.bgrp>summary .pxl{flex:1;display:flex;flex-direction:column;gap:2px}
+details.bgrp .bgc{width:10px;height:10px;border-right:2px solid var(--ink2,currentColor);border-bottom:2px solid var(--ink2,currentColor);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+details.bgrp[open] .bgc{transform:rotate(-135deg)}details.bgrp .bgl{margin:var(--s2) 0 0 var(--s3);padding-left:var(--s2);border-left:2px solid var(--line)}.fbox>summary{font-weight:600}
 .req{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);flex-wrap:wrap;margin:var(--s3) 0;padding:var(--s3);border:1px dashed var(--line);border-radius:var(--r-card);font-size:var(--t-s);color:var(--mute)}
 .cfl input,.cfl textarea{min-height:var(--hit);font-size:var(--t-in);padding:var(--s2);border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);width:100%;font-family:inherit}
 .acc{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3);background:var(--card);border:1px solid var(--line);border-radius:var(--r-card)}
@@ -3224,7 +3228,9 @@ function viewE(list){
   v.rows.push({date:s.date,ts:s.ts||0,sets:e.sets,sr:e.sr,m:met(e.sets)})})});
  Object.keys(B).sort(function(a,b){return B[a].name.localeCompare(B[b].name,'it')}).forEach(function(bk){
   var b=B[bk],vks=Object.keys(b.v).sort(function(x,y){return x===''?-1:(y===''?1:x.localeCompare(y,'it'))}),multi=vks.length>1||vks[0]!=='';
-  if(multi)h+='<div class="bgrp"><h3 class="bh">'+esc(b.name)+' <small class="tg">· '+vks.length+' variant'+(vks.length==1?'e':'i')+'</small></h3>';
+  /* più varianti dello stesso esercizio: una tendina chiusa con nome, varianti e ultima volta; aperta mostra le schede delle varianti */
+  if(multi){var lst=null;vks.forEach(function(vk){b.v[vk].rows.forEach(function(r){if(!lst||r.date>lst.date||(r.date==lst.date&&r.ts>lst.ts))lst={date:r.date,ts:r.ts,vk:vk}})});
+   h+='<details class="bgrp" data-bg="'+esc(bk)+'"'+(OPEN['g:'+bk]?' open':'')+'><summary class="bh"><span class="pxl"><b>'+esc(b.name)+'</b><small class="tg">'+vks.length+' variant'+(vks.length==1?'e':'i')+(lst?' · ultima: '+esc(lst.vk||'Standard')+' · '+dS(lst.date):'')+'</small></span><span class="bgc" aria-hidden="true"></span></summary><div class="bgl">'}
   vks.forEach(function(vk){
    var v=b.v[vk],rs=v.rows.sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:a.ts-b.ts)});
    rs.forEach(function(r,i){r.p=progr(r.m,i?rs[i-1].m:null)});
@@ -3238,7 +3244,7 @@ function viewE(list){
     +(sp?'<span class="exs2 '+tc+'">'+sp+'</span>':'')+(tb?'<span class="exb2 '+tc+'">'+(tc=='up2'?'▲ ':tc=='dn'?'▼ ':'')+esc(tb)+'</span>':'')
     +'</summary><div class="exdb">'+(OPEN['e:'+ek]?exDet(ek):'')+'</div></details>';
   });
-  if(multi)h+='</div>';
+  if(multi)h+='</div></details>';
  });
  return h;
 }
@@ -3378,7 +3384,7 @@ function buildReg(){
  $('fMet').onchange=function(){FIL.met=this.value;renderReg()};
  $('fQ').oninput=function(){FIL.q=this.value;renderReg()};
  $('fMu').onclick=function(ev){var b=ev.target.closest('button[data-mu]');if(!b)return;FIL.mu=b.getAttribute('data-mu');renderReg()};
- $('rgList').addEventListener('toggle',function(ev){var d=ev.target;if(!d.classList||!d.classList.contains('exd'))return;var ek=d.getAttribute('data-ek');OPEN['e:'+ek]=d.open;var bd=d.querySelector('.exdb');if(d.open&&bd&&!bd.innerHTML)bd.innerHTML=exDet(ek)},true);
+ $('rgList').addEventListener('toggle',function(ev){var d=ev.target;if(d.classList&&d.classList.contains('bgrp')){OPEN['g:'+d.getAttribute('data-bg')]=d.open;return}if(!d.classList||!d.classList.contains('exd'))return;var ek=d.getAttribute('data-ek');OPEN['e:'+ek]=d.open;var bd=d.querySelector('.exdb');if(d.open&&bd&&!bd.innerHTML)bd.innerHTML=exDet(ek)},true);
  $('fReset').onclick=function(){FIL.q='';FIL.mu='';$('fQ').value='';FIL.pr='';FIL.sed='';FIL.ex='';FIL.vr='';FIL.from='';FIL.to='';FIL.ord='plan';FIL.met='e1';$('fFrom').value='';$('fTo').value='';$('fOrd').value='plan';$('fMet').value='e1';renderReg()};
  $('rgList').addEventListener('toggle',function(ev){var d=ev.target;if(d.getAttribute&&d.getAttribute('data-wk'))OPEN[d.getAttribute('data-wk')]=d.open},true);
 }
@@ -4232,6 +4238,8 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Oggi raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
+ {v:'2026-12-zg',d:'2026-12-12',it:[
+  ['🔽','Varianti a tendina','In Progressi → Per esercizio, un esercizio con più varianti (es. Lat machine) è una sola riga: toccala per aprire le varianti.']]},
  {v:'2026-12-zf',d:'2026-12-11',it:[
   ['📐','30° e 45° separati','Panca inclinata a 30 e a 45 (anche scritte senza °) hanno ciascuna il suo progresso e il suo peso proposto.'],
   ['🎯','Variante dalla scheda','Se in Modifica scheda scegli una variante, Oggi la mette da sola, anche ad allenamento già iniziato (se non hai ancora fatto serie di quell’esercizio).'],
