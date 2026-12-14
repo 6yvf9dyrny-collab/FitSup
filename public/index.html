@@ -241,7 +241,19 @@ input[type=file]{min-height:var(--hit);font-size:var(--t-in);max-width:100%}
 .pxk{display:flex;flex-direction:column;align-items:flex-end;flex:0 0 auto}.pxk b{font-size:var(--t-m);font-variant-numeric:tabular-nums}
 .exs2 .spk{width:44px;height:22px;display:block}.exs2{flex:0 0 auto}.exs2.up2{color:#39FF2A}.exs2.dn{color:#ff4d5e}.exs2.eq{color:#9b9b9b}
 .exb2{flex:0 0 auto;font-size:var(--t-xs,12px);font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid currentColor;min-width:44px;text-align:center;font-variant-numeric:tabular-nums}.exb2.up2{color:#39FF2A}.exb2.dn{color:#ff4d5e}.exb2.eq{color:#9b9b9b}
-.exdb{padding:0 10px 10px}.exd[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.exdb{padding:0 10px 10px}
+.exk{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);margin:0 0 var(--s3);padding:var(--s3) var(--s3) var(--s2);position:relative}
+.exh{all:unset;box-sizing:border-box;display:flex;align-items:flex-start;gap:var(--s3);width:100%;cursor:pointer}
+.exh:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:6px}
+.exn{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.exn b{font-size:var(--t-m);line-height:1.25}.exn small{font-size:12px}
+.exv{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:0 0 auto}.exv b{font-size:24px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}.exv b small{font-size:13px;font-weight:600;opacity:.7}
+.exv>small{font-size:12px;font-weight:700;white-space:nowrap}.exv>small.up2{color:#39FF2A}.exv>small.dn{color:#ff4d5e}.exv>small.eq{color:#9b9b9b;font-weight:500}
+.exrec{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:var(--gold-tx);border:1px solid currentColor;border-radius:999px;padding:1px 8px}.exrec.mx{color:#9b9b9b;font-weight:500}
+.exsp{margin:8px 0 2px}.exsp .spk{width:100%;height:30px;display:block}.exsp.up2{color:#39FF2A}.exsp.dn{color:#ff4d5e}.exsp.eq{color:#9b9b9b}
+.exch{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px -2px 4px;padding:0 2px}.exch::-webkit-scrollbar{display:none}
+.exch button{flex:0 0 auto;font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.exch button.on{background:var(--acc);border-color:var(--acc);color:#000;font-weight:700}
+.exk .exdb{padding:var(--s2) 0 0;margin-top:var(--s2);border-top:1px solid var(--line)}.exd[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
 .bgrp{margin:0 0 var(--s3)}.bgrp .bh{font-size:var(--t-m);margin:var(--s2) 0 6px}
 details.bgrp>summary.bh{list-style:none;display:flex;align-items:center;gap:var(--s2);margin:0;padding:var(--s3);border:1px solid var(--line);border-radius:var(--r);background:var(--card);cursor:pointer}
 details.bgrp>summary.bh::-webkit-details-marker{display:none}details.bgrp>summary .pxl{flex:1;display:flex;flex-direction:column;gap:2px}
@@ -3040,6 +3052,9 @@ function progr(c,p){
  if(c.top===null||p.top===null){var dr=c.reps-p.reps;dir=dr>0?1:(dr<0?-1:0);parts=[dr==0?'ripetizioni invariate':sg(dr)+fmt(Math.abs(dr))+' rep.']}
  return {t:(dir>0?'▲ ':dir<0?'▼ ':'= ')+parts.join(' · '),c:dir>0?'up2':dir<0?'dn':'eq'};
 }
+/* grafico largo delle schede esercizio: stessa linea, su tutta la larghezza */
+function sparkW(v){if(v.length<2)return '';var W=320,mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),rg=mx-mn||1,pts=v.map(function(x,i){return (5+i*((W-10)/(v.length-1))).toFixed(1)+','+(25-(x-mn)/rg*20).toFixed(1)});var l=pts[pts.length-1].split(',');
+ return '<svg class="spk" viewBox="0 0 '+W+' 30" aria-hidden="true"><polyline points="'+pts.join(' ')+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="'+l[0]+'" cy="'+l[1]+'" r="3.5" fill="currentColor"/></svg>'}
 function spark(v){
  if(v.length<2)return '';
  var mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),rg=mx-mn||1,pts=v.map(function(x,i){return (4+i*(92/(v.length-1))).toFixed(1)+','+(24-(x-mn)/rg*20).toFixed(1)});
@@ -3226,28 +3241,37 @@ function viewE(list){
  list.forEach(function(s){s.ex.forEach(function(e){if(!matchEx(e))return;
   var bk=eBk(e),vk=e.vr||'',b=(B[bk]=B[bk]||{name:eBase(e),v:{}}),v=(b.v[vk]=b.v[vk]||{mu:e.mu,rows:[]});
   v.rows.push({date:s.date,ts:s.ts||0,sets:e.sets,sr:e.sr,m:met(e.sets)})})});
+ /* una scheda per esercizio: in alto nome e carico attuale, sotto muscolo, volte e data con la variazione dall'ultima volta,
+    poi il grafico largo; con più varianti delle linguette scelgono quale mostrare. Tocca la scheda per grafico e storico */
  Object.keys(B).sort(function(a,b){return B[a].name.localeCompare(B[b].name,'it')}).forEach(function(bk){
-  var b=B[bk],vks=Object.keys(b.v).sort(function(x,y){return x===''?-1:(y===''?1:x.localeCompare(y,'it'))}),multi=vks.length>1||vks[0]!=='';
-  /* più varianti dello stesso esercizio: una tendina chiusa con nome, varianti e ultima volta; aperta mostra le schede delle varianti */
-  if(multi){var lst=null;vks.forEach(function(vk){b.v[vk].rows.forEach(function(r){if(!lst||r.date>lst.date||(r.date==lst.date&&r.ts>lst.ts))lst={date:r.date,ts:r.ts,vk:vk}})});
-   h+='<details class="bgrp" data-bg="'+esc(bk)+'"'+(OPEN['g:'+bk]?' open':'')+'><summary class="bh"><span class="pxl"><b>'+esc(b.name)+'</b><small class="tg">'+vks.length+' variant'+(vks.length==1?'e':'i')+(lst?' · ultima: '+esc(lst.vk||'Standard')+' · '+dS(lst.date):'')+'</small></span><span class="bgc" aria-hidden="true"></span></summary><div class="bgl">'}
-  vks.forEach(function(vk){
-   var v=b.v[vk],rs=v.rows.sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:a.ts-b.ts)});
-   rs.forEach(function(r,i){r.p=progr(r.m,i?rs[i-1].m:null)});
-   var title=multi?(vk||'Standard'):b.name,ek=bk+'|'+vk,L=rs[rs.length-1],P=rs.length>1?rs[rs.length-2]:null,best=null;
-   rs.forEach(function(r){if(r.m.top!==null&&(best===null||r.m.top>best))best=r.m.top});EXD[ek]=rs;
-   var main=L.m.top!==null?fmt(L.m.top)+' kg':(L.m.reps?L.m.reps+' rep.':'–'),tb='',tc='eq';
-   if(P){var kg=L.m.top!==null&&P.m.top!==null,d0=kg?L.m.top-P.m.top:L.m.reps-P.m.reps;tb=d0?sg(d0)+fmt(Math.abs(d0))+(kg?' kg':' rep'):'=';tc=d0>0?'up2':(d0<0?'dn':'eq')}
-   var sp=spark(rs.map(function(r){return mval(r,FIL.met)}).filter(function(y){return y!==null&&isFinite(y)}));
-   h+='<details class="exr exd" data-ek="'+esc(ek)+'"'+(OPEN['e:'+ek]?' open':'')+'><summary><span class="pxl"><b>'+esc(title)+'</b><small class="tg">'+(v.mu?esc(v.mu)+' · ':'')+esc(L.sr||'')+' · '+dS(L.date)+'</small></span>'
-    +'<span class="pxk'+(best!==null&&L.m.top!==null&&best<=L.m.top?' rec':'')+'"><b>'+main+'</b><small class="tg">'+(best!==null&&L.m.top!==null?(best>L.m.top?'max '+fmt(best):'🏆 record'):rs.length+' volt'+(rs.length==1?'a':'e'))+'</small></span>'
-    +(sp?'<span class="exs2 '+tc+'">'+sp+'</span>':'')+(tb?'<span class="exb2 '+tc+'">'+(tc=='up2'?'▲ ':tc=='dn'?'▼ ':'')+esc(tb)+'</span>':'')
-    +'</summary><div class="exdb">'+(OPEN['e:'+ek]?exDet(ek):'')+'</div></details>';
-  });
-  if(multi)h+='</div></details>';
- });
- return h;
+  var b=B[bk],vks=Object.keys(b.v).sort(function(x,y){return x===''?-1:(y===''?1:x.localeCompare(y,'it'))}),multi=vks.length>1||vks[0]!=='',lst=null;
+  vks.forEach(function(vk){var v=b.v[vk];v.rows.sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:a.ts-b.ts)});
+   v.rows.forEach(function(r,i){r.p=progr(r.m,i?v.rows[i-1].m:null)});EXD[bk+'|'+vk]=v.rows;
+   var L=v.rows[v.rows.length-1];if(!lst||L.date>lst.date||(L.date==lst.date&&L.ts>lst.ts))lst={date:L.date,ts:L.ts,vk:vk}});
+  var sel=SELV[bk]!=null&&b.v[SELV[bk]]?SELV[bk]:lst.vk;
+  SELV[bk]=sel;h+='<div class="exk" data-bk="'+esc(bk)+'">'+exkBody(bk,b,vks,sel,multi)+'</div>'});
+ EXB=B;return h;
 }
+var SELV={},EXB={};
+function exkRender(bk){var b=EXB[bk];if(!b)return '';var vks=Object.keys(b.v).sort(function(x,y){return x===''?-1:(y===''?1:x.localeCompare(y,'it'))});return exkBody(bk,b,vks,SELV[bk],vks.length>1||vks[0]!=='')}
+function exkBody(bk,b,vks,sel,multi){var v=b.v[sel],rs=v.rows,ek=bk+'|'+sel,L=rs[rs.length-1],P=rs.length>1?rs[rs.length-2]:null,best=null;
+ rs.forEach(function(r){if(r.m.top!==null&&(best===null||r.m.top>best))best=r.m.top});
+ var kg=L.m.top!==null,main=kg?fmt(L.m.top)+'<small> kg</small>':(L.m.reps?L.m.reps+'<small> rep</small>':'–'),rec=kg&&best!==null&&best<=L.m.top&&rs.length>1,tb='',tc='eq';
+ if(P){var k2=kg&&P.m.top!==null,d0=k2?L.m.top-P.m.top:L.m.reps-P.m.reps;tb=d0?(d0>0?'▲ ':'▼ ')+fmt(Math.abs(d0))+(k2?' kg':' rep'):'= come l’ultima volta';tc=d0>0?'up2':(d0<0?'dn':'eq')}
+ else tb='prima volta';
+ var sp=sparkW(rs.map(function(r){return mval(r,FIL.met)}).filter(function(y){return y!==null&&isFinite(y)})),op=!!OPEN['e:'+ek];
+ return '<button class="exh" type="button" data-exo="'+esc(ek)+'" aria-expanded="'+op+'"><span class="exn"><b>'+esc(b.name)+'</b>'
+  +'<small class="tg">'+(v.mu?esc(v.mu)+' · ':'')+rs.length+' volt'+(rs.length==1?'a':'e')+' · '+dS(L.date)+'</small></span>'
+  +'<span class="exv"><b>'+main+'</b><small class="'+tc+'">'+esc(tb)+'</small></span></button>'
+  +(rec?'<span class="exrec">🏆 Record</span>':(best!==null&&kg&&best>L.m.top?'<span class="exrec mx">Record '+fmt(best)+' kg</span>':''))
+  +(sp?'<div class="exsp '+tc+'">'+sp+'</div>':'')
+  +(multi?'<div class="exch" role="group" aria-label="Varianti">'+vks.map(function(vk){var on=vk==sel;return '<button type="button" data-exv="'+esc(vk)+'" aria-pressed="'+on+'"'+(on?' class="on"':'')+'>'+esc(vk||'Standard')+'</button>'}).join('')+'</div>':'')
+  +'<div class="exdb"'+(op?'':' hidden')+'>'+(op?exDet(ek):'')+'</div>'}
+function exkClick(ev){var t=ev.target,k=t.closest&&t.closest('.exk');if(!k)return;var bk=k.getAttribute('data-bk'),b;
+ var vb=t.closest('[data-exv]');if(vb){SELV[bk]=vb.getAttribute('data-exv');k.innerHTML=exkRender(bk);return}
+ var hb=t.closest('[data-exo]');if(!hb)return;var ek=hb.getAttribute('data-exo'),op=!OPEN['e:'+ek];OPEN['e:'+ek]=op;
+ var bd=k.querySelector('.exdb');hb.setAttribute('aria-expanded',op);bd.hidden=!op;if(op&&!bd.innerHTML)bd.innerHTML=exDet(ek)}
+
 function fillSel(id,vals,cur0,all){
  var el=$(id),h='<option value="">'+all+'</option>',ok=false;
  vals.forEach(function(v){var val=Array.isArray(v)?v[0]:v,lab=Array.isArray(v)?v[1]:v;if(val==cur0)ok=true;h+='<option value="'+esc(val)+'">'+esc(lab)+'</option>'});
@@ -3384,6 +3408,7 @@ function buildReg(){
  $('fMet').onchange=function(){FIL.met=this.value;renderReg()};
  $('fQ').oninput=function(){FIL.q=this.value;renderReg()};
  $('fMu').onclick=function(ev){var b=ev.target.closest('button[data-mu]');if(!b)return;FIL.mu=b.getAttribute('data-mu');renderReg()};
+ $('rgList').addEventListener('click',exkClick);
  $('rgList').addEventListener('toggle',function(ev){var d=ev.target;if(d.classList&&d.classList.contains('bgrp')){OPEN['g:'+d.getAttribute('data-bg')]=d.open;return}if(!d.classList||!d.classList.contains('exd'))return;var ek=d.getAttribute('data-ek');OPEN['e:'+ek]=d.open;var bd=d.querySelector('.exdb');if(d.open&&bd&&!bd.innerHTML)bd.innerHTML=exDet(ek)},true);
  $('fReset').onclick=function(){FIL.q='';FIL.mu='';$('fQ').value='';FIL.pr='';FIL.sed='';FIL.ex='';FIL.vr='';FIL.from='';FIL.to='';FIL.ord='plan';FIL.met='e1';$('fFrom').value='';$('fTo').value='';$('fOrd').value='plan';$('fMet').value='e1';renderReg()};
  $('rgList').addEventListener('toggle',function(ev){var d=ev.target;if(d.getAttribute&&d.getAttribute('data-wk'))OPEN[d.getAttribute('data-wk')]=d.open},true);
@@ -4238,6 +4263,8 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Oggi raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
+ {v:'2026-12-zh',d:'2026-12-14',it:[
+  ['💪','Esercizi più chiari','In Progressi → Per esercizio ogni esercizio è una scheda: carico attuale in grande, quanto è cambiato, grafico e record. Le varianti si scelgono con le linguette; tocca la scheda per lo storico.']]},
  {v:'2026-12-zg',d:'2026-12-12',it:[
   ['🔽','Varianti a tendina','In Progressi → Per esercizio, un esercizio con più varianti (es. Lat machine) è una sola riga: toccala per aprire le varianti.']]},
  {v:'2026-12-zf',d:'2026-12-11',it:[
