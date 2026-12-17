@@ -215,6 +215,7 @@ body.kb .rest.show{position:fixed;left:8px;right:8px;top:calc(var(--kbtop,0px) +
 .book .dcard{margin:var(--s2) 0 0}.book .dcard .dnum{display:none}
 .dcard .shd{margin-top:var(--s1)}.dcard .exl,.dcard .exe{background:var(--card)}
 .dnum{margin:0;font-size:var(--t-s);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--acc-tx)}
+.dch{display:inline-flex;flex-wrap:wrap;gap:4px}.dchb{min-width:40px;min-height:40px;padding:0 6px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}.dchb[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
 .shd{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:var(--s4) 0 var(--s2);padding-bottom:var(--s2);border-bottom:1px solid var(--line)}
 .shd .nm{flex:1;min-width:140px;font-weight:700}
 .sh{font-size:var(--t-l);margin:var(--s2) 0}
@@ -1080,6 +1081,14 @@ var cur={plan:'',idx:0,date:''},editId=null,ITEMS=[];
 var FIL={view:'e',pr:'',sed:'',ex:'',vr:'',from:'',to:'',ord:'plan',met:'e1',q:'',mu:''},OPEN={},EXD={};
 var MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],GG=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
 var GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+/* un giorno di scheda può cadere in più giorni della settimana (es. Giorno A lunedì e venerdì): s.days; s.day resta il primo, per compatibilità */
+function wdo(d){return (d+6)%7}
+function sDays(s){if(!s)return [];var a=Array.isArray(s.days)?s.days.filter(function(d){return d>=0&&d<7}):[];if(!a.length&&s.day>=0)a=[s.day];var u=[];a.forEach(function(d){if(u.indexOf(d)<0)u.push(d)});return u.sort(function(x,y){return wdo(x)-wdo(y)})}
+function sHas(s,wd){return sDays(s).indexOf(wd)>=0}
+function setDays(s,a){var u=[];(a||[]).forEach(function(d){d=+d;if(d>=0&&d<7&&u.indexOf(d)<0)u.push(d)});u.sort(function(x,y){return wdo(x)-wdo(y)});s.days=u;s.day=u.length?u[0]:-1}
+function sDaysTxt(s){var a=sDays(s);return a.map(function(d){return a.length>1?GIORNI[d].slice(0,3):GIORNI[d]}).join(', ')}
+function nDays(p){var n=0;(p&&p.sessions||[]).forEach(function(x){n+=sDays(x).length});return n}
+function dayChips(s,i,nt){return '<span class="dch" role="group" aria-label="Giorni della settimana di '+esc(s.label||'')+'" data-dsi="'+i+'"'+(nt?' data-dnt="1"':'')+'>'+[1,2,3,4,5,6,0].map(function(k){var on=sHas(s,k);return '<button type="button" class="dchb" data-dch="'+k+'" aria-pressed="'+on+'" aria-label="'+GIORNI[k]+'">'+GIORNI[k].charAt(0).toUpperCase()+GIORNI[k].charAt(1)+'</button>'}).join('')+'</span>'}
 var MUSCOLI=['Petto','Petto alto','Petto basso','Schiena','Trapezio','Deltoidi anteriori','Deltoidi laterali','Deltoidi posteriori','Cuffia dei rotatori','Bicipiti','Bicipiti (capo lungo)','Bicipiti (capo breve)','Brachiale','Tricipiti','Tricipiti (capo lungo)','Avambracci','Dentato','Addome','Lombari','Quadricipiti','Femorali','Glutei','Adduttori','Polpacci','Tibiali','Altro'];
 var VARC=[[/shoulder press|lento avanti|military|overhead press|spint\w* (sopra la testa|per le spalle|spalle)/i,[['Macchina','Deltoidi anteriori'],['Manubri seduto','Deltoidi anteriori'],['Manubri in piedi','Deltoidi anteriori'],['Bilanciere in piedi','Deltoidi anteriori'],['Multipower','Deltoidi anteriori']]],
  [/leg press/i,[['Piedi bassi e stretti','Quadricipiti'],['Piedi medi','Quadricipiti'],['Piedi alti e larghi','Glutei'],['Piedi larghi, punte fuori','Adduttori']]],
@@ -1283,6 +1292,10 @@ function fvrAdd(tr){var e=fvrEx(tr),x=tr.querySelector('.fvrin'),v=x?x.value.tri
  var sm=tr.querySelector('.exs b');if(sm)sm.textContent=(e.name||'Nuovo esercizio')+' · '+v}
 document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('#progBody [data-fvra],#progBody [data-fvrx]');if(!t||!EDITP)return;var tr=t.closest('.exe');
  if(t.hasAttribute('data-fvra'))fvrAdd(tr);else tr.querySelector('.vrsel').innerHTML=vrSel(fvrEx(tr))});
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-dch]');if(!b)return;var w=b.closest('[data-dsi]');if(!w)return;
+ var i=+w.getAttribute('data-dsi'),d=+b.getAttribute('data-dch'),nt=w.hasAttribute('data-dnt'),pp=nt?(prog(ACT)||prog(f0())):null,s=nt?(pp&&pp.sessions[i]):(EDITP&&DRAFT?DRAFT.sessions[i]:null);if(!s)return;
+ var a=sDays(s),k=a.indexOf(d);if(k>=0)a.splice(k,1);else a.push(d);setDays(s,a);b.setAttribute('aria-pressed',k<0?'true':'false');
+ if(nt){savePlans();ntApply();renderProg();var og=OGRP.not;renderSettings();OGRP.not=og}});
 document.addEventListener('keydown',function(ev){var t=ev.target;if(ev.key=='Enter'&&t&&t.classList&&t.classList.contains('fvrin')&&EDITP){ev.preventDefault();fvrAdd(t.closest('.exe'))}});
 document.addEventListener('change',function(ev){var el=ev.target;if(!el.matches||!el.matches('#progBody .exe select[data-fvr]')||!EDITP)return;var tr=el.closest('.exe'),e=DRAFT.sessions[+tr.getAttribute('data-i')].ex[+tr.getAttribute('data-j')];
  if(el.value=='__new'){var sp=el.closest('.vrsel');sp.innerHTML='<span class="fvrw"><input class="fvrin" placeholder="es. presa larga, al multipower" autocomplete="off" aria-label="Nome della variante"><button class="btnp" type="button" data-fvra="1">Aggiungi</button><button class="btns" type="button" data-fvrx="1">Annulla</button></span>';sp.querySelector('.fvrin').focus();return}
@@ -1316,7 +1329,7 @@ function sessionsOf(id){var p=prog(id);return p?p.sessions:[]}
 
 /* ---------- programmi: caricamento e salvataggio ---------- */
 function normProg(p){p.sessions=p.sessions||[];p.notes=typeof p.notes=='string'?p.notes:'';
- p.sessions.forEach(function(s){s.ex=s.ex||[];if(s.day==null)s.day=-1;if(s.time==null)s.time='';if(s.mob==null)s.mob='';s.ex.forEach(function(e){if(RIN[e.name])e.name=RIN[e.name];e.note=e.note||'';e.mu=muFix(e.mu);if(!e.mu)e.mu=guess(e.name);if(e.vars===undefined)e.vars=catVars(e.name)});angPlan(s)})}
+ p.sessions.forEach(function(s){s.ex=s.ex||[];if(s.day==null)s.day=-1;setDays(s,sDays(s));if(s.time==null)s.time='';if(s.mob==null)s.mob='';s.ex.forEach(function(e){if(RIN[e.name])e.name=RIN[e.name];e.note=e.note||'';e.mu=muFix(e.mu);if(!e.mu)e.mu=guess(e.name);if(e.vars===undefined)e.vars=catVars(e.name)});angPlan(s)})}
 function fromLegacy(o,base){
  base.forEach(function(p){if(o[p.id]&&o[p.id].length)p.sessions=o[p.id].map(function(s){var d=p.sessions.filter(function(x){return x.label==s.label})[0];return {label:s.label,day:d?d.day:-1,mob:d?d.mob:'',ex:s.ex}})});
  return base;
@@ -1770,7 +1783,7 @@ function range(t){var a=Math.round(t*.94/5)*5,b=Math.round(t*1.06/5)*5;return a=
 
 /* ---------- Scheda: vista e modifica ---------- */
 function daysLine(p){
- var a=[];p.sessions.forEach(function(s){if(s.day>=0)a.push({d:s.day,t:GIORNI[s.day]+' ('+s.label.replace(/\s*\(.*?\)\s*/g,' ').trim()+')'})});
+ var a=[];p.sessions.forEach(function(s){sDays(s).forEach(function(d){a.push({d:d,t:GIORNI[d]+' ('+s.label.replace(/\s*\(.*?\)\s*/g,' ').trim()+')'})})});
  a.sort(function(x,y){return ((x.d+6)%7)-((y.d+6)%7)});
  return a.length?'Giorni consigliati: '+a.map(function(x){return x.t}).join(', ')+'.':'';
 }
@@ -1782,7 +1795,7 @@ function mobNote(s,si){
 /* ordine dei giorni: in modifica cambia la bozza (si salva con «Salva modifiche»), fuori dalla modifica si salva subito */
 var ORD=null;
 function ordHtml(){var p=EDITP?DRAFT:prog(ACT);return '<p class="tg">Sposta i giorni con le frecce. Esercizi, orari e mobilità restano con il loro giorno.</p><ol class="mlist">'+ORD.map(function(si,k){var s=p.sessions[si];
-  return '<li class="mi"><span class="mn" aria-hidden="true">'+(k+1)+'</span><div class="mt"><b>'+esc(s.label)+'</b><span class="tg">'+(s.day>=0?GIORNI[s.day]+(s.time?' '+esc(s.time):'')+' · ':'')+s.ex.length+' eserciz'+(s.ex.length==1?'io':'i')+'</span></div><span class="ma">'
+  return '<li class="mi"><span class="mn" aria-hidden="true">'+(k+1)+'</span><div class="mt"><b>'+esc(s.label)+'</b><span class="tg">'+(sDays(s).length?sDaysTxt(s)+(s.time?' '+esc(s.time):'')+' · ':'')+s.ex.length+' eserciz'+(s.ex.length==1?'io':'i')+'</span></div><span class="ma">'
   +'<button class="btns" type="button" data-ordup="'+k+'" aria-label="Sposta su: '+esc(s.label)+'"'+(k?'':' disabled')+'>↑</button><button class="btns" type="button" data-orddn="'+k+'" aria-label="Sposta giù: '+esc(s.label)+'"'+(k<ORD.length-1?'':' disabled')+'>↓</button></span></li>'}).join('')+'</ol>'}
 function ordOpen(){
  var p=EDITP?DRAFT:prog(ACT);if(!p||p.sessions.length<2)return;ORD=p.sessions.map(function(x,i){return i});
@@ -1887,7 +1900,7 @@ function renderProg(){
    /* in modifica si vede un giorno alla volta, come nella Scheda: si cambia con le frecce, i pallini o scorrendo col dito */
    if(i!=BOOK.i)return;
    h+='<section class="dcard"><p class="dnum">Giorno '+(i+1)+' di '+p.sessions.length+'</p><div class="shd" data-si="'+i+'"><input class="nm" data-sf="label" value="'+esc(s.label)+'" aria-label="Nome del giorno">'
-    +'<select data-sf="day" aria-label="Giorno consigliato"><option value="-1">Nessun giorno</option>'+GIORNI.map(function(g,k){return '<option value="'+k+'"'+(s.day==k?' selected':'')+'>'+g+'</option>'}).join('')+'</select>'
+    +dayChips(s,i)
     +'<span class="tmw'+(s.time?'':' empty')+'"><input type="time" data-sf="time" value="'+esc(s.time||'')+'" aria-label="Orario medio"></span>'
     +'<select data-sf="moff" aria-label="Mobilità"><option value=""'+(s.moff?'':' selected')+'>Con mobilità</option><option value="1"'+(s.moff?' selected':'')+'>Senza mobilità</option></select>'
     +'</div>';
@@ -2132,9 +2145,9 @@ function mapHtml(p){
   +'<ul class="mlist2">'+MAPG.map(function(g){var n=o[g]||0;return '<li data-mu="'+g+'" role="checkbox" tabindex="0" aria-checked="'+mapSel(g)+'"'+(mapSel(g)?' class="sel"':'')+'><i class="mu'+mapLevel(n,g)+'"></i><span>'+esc(g)+'</span><b>'+nS(n)+'</b></li>'}).join('')+'</ul></details>'+'</section>';
  return h}
 
-function bookStart(p){var wd=new Date().getDay();for(var i=0;i<p.sessions.length;i++)if(p.sessions[i].day==wd)return i;return 0}
+function bookStart(p){var wd=new Date().getDay();for(var i=0;i<p.sessions.length;i++)if(sHas(p.sessions[i],wd))return i;return 0}
 /* tre numeri della scheda: sedute a settimana, esercizi, durata media di una seduta */
-function pstats(p){var n=p.sessions.length;if(!n)return '';var fx=p.sessions.filter(function(x){return x.day>=0}).length,ne=0,mn=0;
+function pstats(p){var n=p.sessions.length;if(!n)return '';var fx=nDays(p),ne=0,mn=0;
  p.sessions.forEach(function(x){ne+=x.ex.length;try{mn+=sessMin(x)}catch(e){}});mn=Math.round(mn/n/5)*5;
  return '<div class="emini"><div><span>Sedute</span><b>'+(fx||n)+'<small class="eunit">'+(fx?'a settimana':(n==1?'seduta':'sedute'))+'</small></b></div><div><span>Esercizi</span><b>'+ne+'<small class="eunit">in tutto</small></b></div><div><span>Durata</span><b>'+(mn?'~'+mn:'—')+'<small class="eunit">min a seduta</small></b></div></div>'}
 function bookHtml(p){
@@ -2143,7 +2156,7 @@ function bookHtml(p){
  var i=BOOK.i,s=p.sessions[i],anim=BOOK.dir?(BOOK.dir>0?' bnext':' bprev'):'';BOOK.dir=0;
  return '<section class="book ecard" id="book" aria-roledescription="libro dei giorni">'
   +bnavHtml(p,i)
-  +'<div class="bpage'+anim+'"><div class="dayh"><h2>'+esc(s.label)+'</h2><span class="tg">'+(s.day>=0?GIORNI[s.day]+(s.time?' '+esc(s.time):'')+' · ':'')+range(sessMin(s))+'</span></div>'+mobNote(s,i)+ptable(p,i)+'</div></section>'}
+  +'<div class="bpage'+anim+'"><div class="dayh"><h2>'+esc(s.label)+'</h2><span class="tg">'+(sDays(s).length?sDaysTxt(s)+(s.time?' '+esc(s.time):'')+' · ':'')+range(sessMin(s))+'</span></div>'+mobNote(s,i)+ptable(p,i)+'</div></section>'}
 function bnavHtml(p,i){var n=p.sessions.length;
  return '<div class="bnav"><button class="bar" type="button" data-bpg="-1" aria-label="Giorno precedente"'+(i?'':' disabled')+'>‹</button>'
   +'<div class="bmid"><span class="tg">'+(EDITP?esc(p.sessions[i].label||('Giorno '+(i+1)))+' · ':'')+'Giorno '+(i+1)+' di '+n+'</span><span class="dots">'+p.sessions.map(function(x,k){return '<button type="button" class="dot'+(k==i?' on':'')+'" data-bgo="'+k+'" aria-label="Vai a '+esc(x.label)+'"></button>'}).join('')+'</span></div>'
@@ -2328,7 +2341,7 @@ function tempiHtml(list,one){var h='';
 /* se oggi la seduta proposta è già stata fatta, si propone la successiva */
 function suggest(){suggest0();var d=cur.date==today()?doneToday():null,ss=sessionsOf(cur.plan);if(d&&!AW&&ss.length>1&&ss[cur.idx]&&ss[cur.idx].label==d.label){cur.idx=(cur.idx+1)%ss.length;NEXTMSG=ss[cur.idx].label}}
 function suggest0(){var x=PRES.x[cur.date],sx=sessionsOf(cur.plan);if(x)for(var q=0;q<sx.length;q++)if(sx[q].label==x.label){cur.idx=q;return}
- var p=cur.date.split('-'),wd=new Date(+p[0],+p[1]-1,+p[2]).getDay(),ss=sessionsOf(cur.plan);for(var i=0;i<ss.length;i++)if(ss[i].day==wd){cur.idx=i;return}}
+ var p=cur.date.split('-'),wd=new Date(+p[0],+p[1]-1,+p[2]).getDay(),ss=sessionsOf(cur.plan);for(var i=0;i<ss.length;i++)if(sHas(ss[i],wd)){cur.idx=i;return}}
 function fillProgs(){var pl=$('gPlanL');if(pl)pl.style.display=PROGS.length?'':'none';$('gPlan').innerHTML=PROGS.map(function(p){return '<option value="'+esc(p.id)+'">Scheda: '+esc(p.name)+'</option>'}).join('')+'<option value="__new">＋ Nuova scheda…</option>';$('gPlan').value=cur.plan}
 /* la scheda scelta in Oggi diventa quella che segui: va in cima all'elenco, così resta scelta alla prossima apertura e sugli altri dispositivi */
 function followProg(id){for(var k=1;k<PROGS.length;k++)if(PROGS[k].id==id){PROGS.unshift(PROGS.splice(k,1)[0]);savePlans();renderProg();return}}
@@ -3336,7 +3349,7 @@ function medKg(x){var n=parseFloat(String(x==null?'':x).replace(',','.'));return
 function medBW(){try{return medKg(localStorage.getItem('nu_pesocorp_v1'))}catch(e){return 0}}
 /* nome di un livello: «Oro · 100 allenamenti»; le medaglie singole hanno solo il nome */
 /* sedute a settimana della scheda che segui: i giorni fissati nel calendario, altrimenti tutte le sedute */
-function medWk(){var cp=prog(ACT)||prog(f0());if(!cp)return 0;var n=cp.sessions.filter(function(x){return x.day>=0}).length;return n||cp.sessions.length}
+function medWk(){var cp=prog(ACT)||prog(f0());if(!cp)return 0;var n=nDays(cp);return n||cp.sessions.length}
 function medName(md,j){return md.t.length>1?MEDL[j]+' · '+md.l(md.t[j]):md.n}
 function medScan(){
  var ss=Object.keys(SESS).map(function(k){return SESS[k]}).filter(function(o){return o.date}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.ts||0)-(b.ts||0)});
@@ -3356,7 +3369,7 @@ function medScan(){
   up('r',v.r+(rc[o.id]||0),o.id,o.date);up('mr',rc[o.id]||0,o.id,o.date);up('cc',Object.keys(gs).length,o.id,o.date);
   up('ex',Object.keys(exs).length,o.id,o.date);up('va',Object.keys(vas).length,o.id,o.date);});
  /* calendario: recuperi, settimane senza saltare, mesi perfetti (solo settimane e mesi già finiti) */
- var T=trainedSet(),td=today(),st0=startDay(),d=mon(st0),rec=0,fe=0,mp=0,wsi=0,wno=0,msi=0,mno=0,cp=prog(ACT)||prog(f0()),np=cp?cp.sessions.filter(function(x){return x.day>=0}).length:0;
+ var T=trainedSet(),td=today(),st0=startDay(),d=mon(st0),rec=0,fe=0,mp=0,wsi=0,wno=0,msi=0,mno=0,cp=prog(ACT)||prog(f0()),np=cp?nDays(cp):0;
  /* «Fedele» e «Mese perfetto» solo con giorni della scheda nel calendario: senza, non c'è niente da rispettare */
  while(d<td){var s=d>=st0?dayStatus(d,T,st0,td):'rest',nx=addD(d,1);
   if(s=='rec')up('rc',++rec,null,d);
@@ -3837,7 +3850,7 @@ function csvCell(v){v=String(v==null?'':v);return /[;"\n\r]/.test(v)?'"'+v.repla
 function exportCsv(p){
  var rows=[['Giorno','Giorno della settimana','Orario','Esercizio','Serie','Ripetizioni','Note','Muscolo']];
  p.sessions.forEach(function(s){s.ex.forEach(function(e){var m=String(e.sr||'').match(/^\s*(\d+(?:-\d+)?)\s*[x×]\s*(.+)$/i);
-  rows.push([s.label,s.day>=0?GIORNI[s.day]:'',s.time||'',e.name,m?m[1]:e.sr,m?m[2].trim():'',e.note||'',e.mu||''])})});
+  rows.push([s.label,sDays(s).map(function(d){return GIORNI[d]}).join(', '),s.time||'',e.name,m?m[1]:e.sr,m?m[2].trim():'',e.note||'',e.mu||''])})});
  dlFile(fileName(p.name)+'.csv','\ufeff'+rows.map(function(r){return r.map(csvCell).join(';')}).join('\r\n'),'text/csv')}
 function exportJson(p){dlFile(fileName(p.name)+'.fitsup.json',JSON.stringify({fitsup:1,programs:[p]},null,1),'application/json')}
 /* importa: da file (CSV, TSV, testo delle Note, Excel, FitSup) o testo incollato */
@@ -3853,6 +3866,7 @@ function parseDelimited(t){
  if(cell||row.length){row.push(cell);rows.push(row)}
  return rows}
 var SETRE=/(\d+(?:\s*-\s*\d+)?)\s*[x×*]\s*(\d+(?:\s*-\s*\d+)?|max)(\s*\+\s*max)?/i;
+function dayIdxs(t){t=fold(t||'');var o=[];for(var i=0;i<7;i++){var g=fold(GIORNI[i]);if(new RegExp('(^|[^a-z])('+g+'|'+g.slice(0,3)+')([^a-z]|$)').test(t))o.push(i)}return o}
 function dayIdx(t){t=String(t||'').toLowerCase();for(var i=0;i<7;i++){var g=GIORNI[i].replace('ì','i');if(t.indexOf(g)>=0||t.indexOf(GIORNI[i])>=0)return i}
  var ab={lun:1,mar:2,mer:3,gio:4,ven:5,sab:6,dom:0,mon:1,tue:2,wed:3,thu:4,fri:5,sat:6,sun:0};var m=t.match(/^(lun|mar|mer|gio|ven|sab|dom|mon|tue|wed|thu|fri|sat|sun)\b/);return m?ab[m[1]]:-1}
 function cleanName(s){return String(s||'').replace(/^[\s\-•*·–—>\d.)]+/,'').replace(/[\s:\-–—,;]+$/,'').trim()}
@@ -3865,7 +3879,7 @@ function rowsToSessions(rows){
  var cE=col(/eserciz|exercise|nome/),cG=col(/^(giorno|seduta|day|session|allenamento)$|^giorno$|seduta|workout/),cW=col(/settimana|weekday/),cS=col(/^serie|sets?$/),cR=col(/rip|reps?/),cN=col(/note|notes/),cT=col(/orario|ora|time/),cM=col(/muscol/);
  var sess=[],cur=null;function day(l){var wd=dayIdx((String(l||'').match(/(lun|mar|mer|gio|ven|sab|dom|mon|tue|wed|thu|fri|sat|sun)\w*\.?\)?\s*$/i)||[''])[0]);if(wd>=0){var l2=String(l).replace(/\s*[-–—,:(]?\s*(lun|mar|mer|gio|ven|sab|dom|mon|tue|wed|thu|fri|sat|sun)\w*\.?\)?\s*$/i,'').trim();if(l2)l=l2}l=l||'Giorno '+(sess.length+1);for(var i=0;i<sess.length;i++)if(sess[i].label==l)return sess[i];var s={label:l,day:wd>=0?wd:dayIdx(l),mob:'UL',time:'',ex:[]};sess.push(s);return s}
  if(cE>=0){rows.slice(1).forEach(function(r){if(!r[cE])return;var s=day(cG>=0?r[cG]:'');
-   if(cW>=0&&r[cW]&&s.day<0)s.day=dayIdx(r[cW]);if(cT>=0&&/^\d{1,2}[:.]\d{2}$/.test(r[cT]||''))s.time=r[cT].replace('.',':').padStart(5,'0');
+   if(cW>=0&&r[cW]){var dd=dayIdxs(r[cW]);if(dd.length)setDays(s,sDays(s).concat(dd))}if(cT>=0&&/^\d{1,2}[:.]\d{2}$/.test(r[cT]||''))s.time=r[cT].replace('.',':').padStart(5,'0');
    var sr=cS>=0&&r[cS]?(SETRE.test(r[cS])?r[cS].replace(/\s+/g,''):r[cS]+(cR>=0&&r[cR]?'x'+r[cR]:'x10')):'';
    var e=mkEx(r[cE],sr,cN>=0?r[cN]:'');if(cM>=0&&MUSCOLI.indexOf(r[cM])>=0)e.mu=r[cM];s.ex.push(e)});
   return sess.filter(function(s){return s.ex.length})}
@@ -3901,13 +3915,13 @@ function impPreview(sess,name){
  impMsg('');IMP={name:name||'Scheda importata',sessions:sess};
  var n=0;sess.forEach(function(s){n+=s.ex.length});var old=prog(ACT);
  var h='<label class="cfl">Nome della scheda<input id="impName" value="'+esc(IMP.name)+'"></label><p class="tg">'+sess.length+(sess.length==1?' giorno':' giorni')+', '+n+' esercizi. Controlla e conferma: potrai modificarla dopo nella Scheda.</p>';
- sess.forEach(function(s,i){h+='<p class="imph"><b>'+esc(s.label)+'</b>'+(s.day>=0?' · '+GIORNI[s.day]:'')+(s.time?' '+esc(s.time):'')+' <span class="imps" id="imps'+i+'"></span></p><ul class="exl">'+s.ex.map(function(e){return '<li><div><b>'+esc(e.name)+'</b><div class="tg">'+esc(e.mu)+(e.note?' · '+esc(e.note):'')+'</div></div><span class="srb">'+esc(e.sr)+'</span></li>'}).join('')+'</ul>'});
+ sess.forEach(function(s,i){h+='<p class="imph"><b>'+esc(s.label)+'</b>'+(sDays(s).length?' · '+sDaysTxt(s):'')+(s.time?' '+esc(s.time):'')+' <span class="imps" id="imps'+i+'"></span></p><ul class="exl">'+s.ex.map(function(e){return '<li><div><b>'+esc(e.name)+'</b><div class="tg">'+esc(e.mu)+(e.note?' · '+esc(e.note):'')+'</div></div><span class="srb">'+esc(e.sr)+'</span></li>'}).join('')+'</ul>'});
  if(old){var few=sess.length<old.sessions.length;
   h+='<label class="swrow impk"><span><b>Mantieni gli altri giorni attivi</b><br><span class="tg">Cambia solo i giorni importati nella scheda «'+esc(old.name)+'» e lascia com’è il resto.</span></span><input type="checkbox" id="impKeep"'+(few?' checked':'')+'></label>'
    +'<p class="tg" id="impHint">Se un giorno nel file ha <b>lo stesso nome</b> che ha nella Scheda viene sostituito da solo; altrimenti scegli tu quale giorno sovrascrivere. I giorni della scheda «'+esc(old.name)+'» sono: <b>'+old.sessions.map(function(x){return esc(x.label)}).join(', ')+'</b>.</p>'}
  cfmOpen('Importa la scheda',h,function(){
   var keep=!!($('impKeep')&&$('impKeep').checked);
-  var p={id:newId('p'),name:($('impName').value||IMP.name).trim(),notes:'',sessions:IMP.sessions.map(function(s){return {label:s.label,day:s.day==null?-1:s.day,mob:s.mob||'',time:s.time||'',ex:s.ex}})};
+  var p={id:newId('p'),name:($('impName').value||IMP.name).trim(),notes:'',sessions:IMP.sessions.map(function(s){return {label:s.label,day:s.day==null?-1:s.day,days:sDays(s),mob:s.mob||'',time:s.time||'',ex:s.ex}})};
   normProg(p);var old=prog(ACT);if(!old){impApply(p,false);return}
   IMP.ready=p;IMP.keep=keep;IMP.map=keep?impPicks():null;
   if(keep){var m=impMatch(old,p.sessions,IMP.map),rep=m.filter(function(x){return x.i>=0}).map(function(x){return old.sessions[x.i].label}),add=m.filter(function(x){return x.i<0}).map(function(x){return x.s.label});
@@ -3940,8 +3954,8 @@ function impMerge(p,backup){
  if(backup)bksAdd(old,impBkName(old,rep));
  var np=clone(old);
  m.forEach(function(x){var s=x.s;
-  if(x.i>=0){var t=np.sessions[x.i];t.ex=s.ex;if(s.day>=0)t.day=s.day;if(s.time)t.time=s.time}
-  else np.sessions.push({label:s.label,day:s.day,time:s.time||'',mob:s.mob||'UL',ex:s.ex})});
+  if(x.i>=0){var t=np.sessions[x.i];t.ex=s.ex;if(sDays(s).length)setDays(t,sDays(s));if(s.time)t.time=s.time}
+  else np.sessions.push({label:s.label,day:s.day,days:sDays(s),time:s.time||'',mob:s.mob||'UL',ex:s.ex})});
  normProg(np);
  for(var i=0;i<PROGS.length;i++)if(PROGS[i].id==old.id){PROGS[i]=np;break}
  savePlans();afterPlanChange();IMP=null;
@@ -3950,7 +3964,7 @@ function impMerge(p,backup){
  if(window.showTab)window.showTab('ps')}
 /* notifiche: nell'app iPhone sono vere notifiche del sistema; nel browser solo mentre l'app è aperta */
 function ntItems(){var p=prog(ACT)||prog(f0()),out=[];if(!p)return out;
- p.sessions.forEach(function(s){if(s.day<0||!s.time)return;var t=s.time.split(':');out.push({weekday:s.day+1,hour:+t[0],minute:+t[1],title:'FitSup',body:'È l’ora di '+s.label+'. Buon allenamento!'})});return out}
+ p.sessions.forEach(function(s){if(!s.time)return;var t=s.time.split(':');sDays(s).forEach(function(d){out.push({weekday:d+1,hour:+t[0],minute:+t[1],title:'FitSup',body:'È l’ora di '+s.label+'. Buon allenamento!'})})});return out}
 function ntApply(){
  if(isNative()){try{window.webkit.messageHandlers.fitsup.postMessage({type:'schedule',enabled:!!NOTIF.on,items:NOTIF.on?ntItems():[]})}catch(e){}return}
  clearTimeout(NTT);if(!NOTIF.on||!('Notification' in window)||Notification.permission!='granted')return;
@@ -3982,7 +3996,7 @@ function renderSettings(){
   +'<h3>Backup completo</h3><p class="tg">Un file FitSup (.fitsup) con allenamenti e progressi, schede, mobilità, presenze e archivio dei trimestri. Si apre solo con FitSup: per riprendere tutto, anche su un altro telefono, usa «Ripristina un backup».'+(bkHint()?' '+bkHint():'')+'</p><div class="ptool"><button class="btns" type="button" data-qrbk="1">Salva backup</button><label class="btns filebtn">Ripristina un backup<input type="file" id="bkFileIn"></label></div><p class="msg" id="bkRM"></p>'
   +(REQ_URL?'<h3>Esercizio mancante</h3><p class="tg">Non trovi un esercizio nel database? Descrivilo e mandacelo: lo valutiamo e lo aggiungiamo.</p><div class="ptool"><button class="btns" type="button" data-req="1">Chiedi un esercizio</button></div>':'')
   +'</details>'+'<details class="ogrp" data-og="not"'+(OGRP.not?' open':'')+'><summary><span><b>Promemoria</b><br><span class="tg">avvisi agli orari degli allenamenti</span></span></summary>'
-  +(p&&p.sessions.length?'<h3>Giorni e orari'+(PROGS.length>1?' · '+esc(p.name):'')+'</h3><div class="ntd">'+p.sessions.map(function(se,i){return '<div class="ntr"><b>'+esc(se.label)+'</b><select data-ntd="'+i+'" aria-label="Giorno di '+esc(se.label)+'"><option value="-1">—</option>'+[1,2,3,4,5,6,0].map(function(k){return '<option value="'+k+'"'+(se.day==k?' selected':'')+'>'+GIORNI[k]+'</option>'}).join('')+'</select><input type="time" data-ntt="'+i+'" value="'+esc(se.time||'')+'" aria-label="Orario di '+esc(se.label)+'"></div>'}).join('')+'</div>':'')
+  +(p&&p.sessions.length?'<h3>Giorni e orari'+(PROGS.length>1?' · '+esc(p.name):'')+'</h3><div class="ntd">'+p.sessions.map(function(se,i){return '<div class="ntr"><b>'+esc(se.label)+'</b>'+dayChips(se,i,1)+'<input type="time" data-ntt="'+i+'" value="'+esc(se.time||'')+'" aria-label="Orario di '+esc(se.label)+'"></div>'}).join('')+'</div>':'')
   +'<label class="swrow"><span><b>Promemoria degli allenamenti</b><br><span class="tg">'+(items.length?'Avviso all’orario di '+items.length+(items.length==1?' allenamento':' allenamenti')+' a settimana. Il permesso per le notifiche si chiede quando lo attivi.':'Scegli sopra giorno e orario di almeno un allenamento.')+'</span></span><input type="checkbox" id="ntOn"'+(NOTIF.on?' checked':'')+(items.length?'':' disabled')+'></label>'
   +'<p class="tg">'+(isNative()?'Sei nell’app FitSup: i promemoria arrivano anche con l’app chiusa.':'Nel browser i promemoria arrivano solo con l’app aperta. Per riceverli sempre usa il calendario del telefono o l’app FitSup per iPhone o Android.')+'</p>'
   +'<p class="msg" id="ntM"></p>'
@@ -4051,7 +4065,7 @@ function startDay(){var s=null,t=today();try{s=localStorage.getItem(STKEY)}catch
 function trainedSet(){var o={};QR.list.forEach(function(r){(r.dates||[]).forEach(function(d){o[d]=1})});Object.keys(SESS).forEach(function(k){if(SESS[k].date)o[SESS[k].date]=1});Object.keys(PRES.d).forEach(function(d){if(PRES.d[d].st=='si')o[d]=1});return o}
 function plannedOn(ds){var x=PRES.x[ds];if(x)return {label:x.label,time:x.time||'',from:x.from};
  var p=prog(ACT)||prog(f0());if(!p)return null;var wd=dOf(ds).getDay();
- for(var i=0;i<p.sessions.length;i++){var s=p.sessions[i];if(s.day==wd)return {label:s.label,time:s.time||''}}return null}
+ for(var i=0;i<p.sessions.length;i++){var s=p.sessions[i];if(sHas(s,wd))return {label:s.label,time:s.time||''}}return null}
 /* giorni saltati recuperati: con un recupero segnato e fatto, oppure in automatico quando nella stessa settimana
    (lunedì-domenica) c'è un allenamento in un giorno non previsto. Es. previsti 4, fatti 4 ma uno di domenica invece
    che di venerdì: il venerdì diventa «recuperato» e la costanza resta al 100%. I primi saltati si coprono per primi. */
@@ -4230,11 +4244,11 @@ function icsMake(){
  var p=prog(ACT)||prog(f0());if(!p)return null;
  var map=['SU','MO','TU','WE','TH','FR','SA'],url=location.href.split('#')[0]+'#pg',stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',n=0,
   L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FitSup//IT','CALSCALE:GREGORIAN','X-WR-CALNAME:FitSup'];
- p.sessions.forEach(function(s,i){if(s.day<0||!s.time)return;
-  var t=s.time.split(':'),d=dOf(today());while(d.getDay()!=s.day)d.setDate(d.getDate()+1);
+ p.sessions.forEach(function(s,i){var sd=sDays(s);if(!sd.length||!s.time)return;
+  var t=s.time.split(':'),d=dOf(today());while(sd.indexOf(d.getDay())<0)d.setDate(d.getDate()+1);
   var ds=dStr(d).replace(/-/g,''),dur=Math.max(30,Math.round(sessMin(s)/5)*5);
   L.push('BEGIN:VEVENT','UID:'+p.id+'-'+i+'@scheda-allenamento','DTSTAMP:'+stamp,'DTSTART:'+ds+'T'+pad(+t[0])+pad(+t[1])+'00','DURATION:PT'+dur+'M',
-   'RRULE:FREQ=WEEKLY;BYDAY='+map[s.day],'SUMMARY:'+icsEsc('Allenamento: '+s.label),
+   'RRULE:FREQ=WEEKLY;BYDAY='+sd.map(function(x){return map[x]}).join(','),'SUMMARY:'+icsEsc('Allenamento: '+s.label),
    'DESCRIPTION:'+icsEsc('Apri l’app per segnare la presenza: '+url),'URL:'+url,
    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('È l’ora di '+s.label),'TRIGGER:PT0M','END:VALARM','END:VEVENT');n++});
  L.push('END:VCALENDAR');return n?L.join('\r\n')+'\r\n':null}
@@ -4290,6 +4304,8 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Oggi raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
+ {v:'2026-12-zi',d:'2026-12-17',it:[
+  ['📅','Più giorni per lo stesso allenamento','In Scheda → Modifica puoi scegliere più giorni della settimana per ogni giorno di scheda: per esempio Giorno A lunedì e venerdì. Oggi, promemoria e calendario li seguono tutti.']]},
  {v:'2026-12-zh',d:'2026-12-14',it:[
   ['💪','Esercizi più chiari','In Progressi → Per esercizio ogni esercizio è una riga compatta, con i più recenti in cima: carico attuale (in oro se è un record) e quanto è cambiato. Tocca la riga (freccia ⌄) per record, grafico (carico, forza stimata o volume) e storico in breve.']]},
  {v:'2026-12-zg',d:'2026-12-12',it:[
