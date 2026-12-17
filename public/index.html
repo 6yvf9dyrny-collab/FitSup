@@ -3892,8 +3892,35 @@ function rowsToSessions(rows){
 function textToRows(t){if(/[;\t]/.test(t)&&t.split(/\r?\n/).filter(function(l){return /[;\t]/.test(l)}).length>=2)return parseDelimited(t);return t.split(/\r?\n/).map(function(l){return [l]})}
 function loadXlsx(cb){if(window.XLSX)return cb();var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=cb;s.onerror=function(){impMsg('Per leggere i file Excel serve la connessione.')};document.head.appendChild(s)}
 function impMsg(t){var m=$('impM');if(m)m.textContent=t}
+/* scheda da foto: il testo si legge sul telefono (Tesseract, gratis, la foto non esce dal dispositivo);
+   il testo letto finisce nel riquadro «Incolla testo» per correggerlo prima di importare */
+function loadOcr(cb){if(window.Tesseract)return cb();var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=cb;s.onerror=function(){impMsg('Per leggere la foto serve la connessione: la prima volta si scarica il lettore.')};document.head.appendChild(s)}
+function ocrPrep(f,cb){var u=URL.createObjectURL(f),img=new Image();
+ img.onload=function(){var mx=Math.max(img.width,img.height)||1,m=Math.min(2,2000/mx),w=Math.round(img.width*m),h=Math.round(img.height*m),c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.drawImage(img,0,0,w,h);
+  try{var d=x.getImageData(0,0,w,h),p=d.data,sum=0;for(var i=0;i<p.length;i+=4){var g=.299*p[i]+.587*p[i+1]+.114*p[i+2];p[i]=g;sum+=g}var avg=sum/(p.length/4);
+   for(i=0;i<p.length;i+=4){var v=(p[i]-avg)*1.6+150;v=v<0?0:v>255?255:v;p[i]=p[i+1]=p[i+2]=v}x.putImageData(d,0,0)}catch(e){}
+  URL.revokeObjectURL(u);cb(c)};
+ img.onerror=function(){URL.revokeObjectURL(u);impMsg('Questa foto non si riesce ad aprire: prova con una foto JPG o PNG.')};img.src=u}
+/* nome letto male (scrittura a mano): se è vicino a un esercizio della scheda o del database, si usa quello */
+function lev(a,b){if(a==b)return 0;var m=a.length,n=b.length,d=[],i,j;for(j=0;j<=n;j++)d[j]=j;for(i=1;i<=m;i++){var pr=d[0];d[0]=i;for(j=1;j<=n;j++){var t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,pr+(a.charAt(i-1)==b.charAt(j-1)?0:1));pr=t}}return d[n]}
+function ocrName(n){var f=fold(n).trim();if(f.length<4)return n;var names=[];PROGS.forEach(function(p){p.sessions.forEach(function(s){s.ex.forEach(function(e){names.push(e.name)})})});DBX.forEach(function(d){names.push(d[0])});
+ var best=null,bd=99;for(var i=0;i<names.length;i++){var g=fold(names[i]);if(g==f)return names[i];var dd=lev(f,g);if(dd<bd){bd=dd;best=names[i]}}
+ return best&&bd<=Math.max(1,Math.floor(f.length*.18))?best:n}
+function ocrClean(t){var out=[];String(t||'').split(/\r?\n/).forEach(function(l){
+  l=l.replace(/[|_~=«»“”"\[\]{}]+/g,' ').replace(/(\d)\s*[x×X*]\s*(\d)/g,'$1x$2').replace(/(\d)[oO]\b/g,function(a,b){return b+'0'}).replace(/\b[oO](\d)/g,function(a,b){return '0'+b}).replace(/(\d)[lI](\d)/g,function(a,b,c){return b+'1'+c}).replace(/\s+/g,' ').trim();
+  if(!l)return;
+  if(!/[a-zà-ù]{2}/i.test(l)&&!/\d+x\d+/.test(l))return;var m=l.match(SETRE);if(m&&m.index>2){var nm=l.slice(0,m.index).replace(/[\s\-–—:,.]+$/,''),fx=ocrName(nm);if(fx!=nm)l=fx+' '+l.slice(m.index)}out.push(l)});
+ while(out.length&&out[out.length-1]==='')out.pop();return out.join('\n')}
+function ocrFile(f){if(!f)return;if(!/^image\//.test(f.type||'image/')){impMsg('Scegli una foto.');return}
+ impMsg('Preparo la foto…');ocrPrep(f,function(c){loadOcr(function(){impMsg('Leggo la foto… la prima volta scarico il lettore (qualche MB).');
+  var t0=Date.now();Tesseract.recognize(c,'ita',{logger:function(m){if(m&&m.status=='recognizing text')impMsg('Leggo la foto… '+Math.round((m.progress||0)*100)+'%')}}).then(function(r){
+   var t=ocrClean(r&&r.data&&r.data.text),cf=r&&r.data?r.data.confidence:0,box=$('pasteBox'),ta=$('pasteT');
+   if(!t){impMsg('Non sono riuscito a leggere testo in questa foto. Prova con più luce, il foglio dritto e inquadrato da vicino.');return}
+   if(box&&ta){box.hidden=false;ta.value=t;ta.focus();try{ta.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
+   impMsg((cf<60?'La foto è difficile da leggere (scrittura a mano o foto storta): controlla bene ogni riga. ':'')+'Ecco il testo letto dalla foto: correggi gli errori (una riga per esercizio, per esempio «Panca piana 4x8», e il nome del giorno sopra ogni gruppo), poi tocca «Analizza il testo».')
+  }).catch(function(){impMsg('Lettura della foto non riuscita. Controlla la connessione e riprova.')})})})}
 function impFile(f){
- if(!f)return;var n=f.name.toLowerCase(),base=f.name.replace(/\.[^.]+$/,'');
+ if(!f)return;if(/^image\//.test(f.type||'')){ocrFile(f);return}var n=f.name.toLowerCase(),base=f.name.replace(/\.[^.]+$/,'');
  if(/\.(xlsx|xls|ods|numbers)$/.test(n)){if(/\.numbers$/.test(n)){impMsg('Da Numbers: File → Esporta come → CSV o Excel, poi importa quel file.');return}
   impMsg('Lettura del file Excel…');loadXlsx(function(){var r=new FileReader();r.onload=function(){try{var wb=XLSX.read(new Uint8Array(r.result),{type:'array'});
    var rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:''});impPreview(rowsToSessions(rows),base)}catch(e){impMsg('Questo file Excel non si riesce a leggere.')}};r.readAsArrayBuffer(f)});return}
@@ -3989,7 +4016,8 @@ function renderSettings(){
   +'<details class="ogrp" data-og="sch"'+(OGRP.sch?' open':'')+'><summary><span><b>Schede e backup</b><br><span class="tg">importa una scheda, backup, esercizio mancante</span></span></summary>'
   +'<h3>Importa una scheda</h3>'
   +'<p class="tg">Importa una scheda da un file Excel, CSV o da una nota (testo). Basta una riga per esercizio con le serie, per esempio «Panca piana 4x8», e una riga con il nome del giorno sopra ogni gruppo.</p><p class="tg"><b>Per cambiare solo uno o due giorni</b>, nel file dai al giorno lo stesso nome che ha nella Scheda (per esempio «Giorno 1») e, prima di importare, lascia attivo «Mantieni gli altri giorni attivi».</p>'
-  +'<div class="ptool"><label class="btns filebtn">Scegli un file<input type="file" id="impFileIn" accept=".csv,.tsv,.txt,.md,.xlsx,.xls,.ods,text/plain,text/csv"></label><button class="btns" type="button" data-set="paste">Incolla testo</button></div>'
+  +'<div class="ptool"><label class="btns filebtn">Scegli un file<input type="file" id="impFileIn" accept=".csv,.tsv,.txt,.md,.xlsx,.xls,.ods,text/plain,text/csv"></label><label class="btns filebtn">📷&nbsp;Leggi da foto<input type="file" id="impImgIn" accept="image/*"></label><button class="btns" type="button" data-set="paste">Incolla testo</button></div>'
+  +'<p class="tg">Con «Leggi da foto» il testo della scheda si legge sul telefono, gratis: la foto non viene inviata a nessuno. Funziona bene con le schede stampate; con quelle scritte a mano solo se la scrittura è ordinata. Prima di importare puoi correggere il testo letto.</p>'
   +'<div id="pasteBox" hidden><textarea id="pasteT" rows="7" placeholder="Upper A&#10;Panca piana 4x8&#10;Lat machine 3x10&#10;&#10;Lower A&#10;Squat 4x6"></textarea><button class="btnp btnw" type="button" data-set="pasteok">Analizza il testo</button></div>'
   +'<p class="msg" id="impM"></p>'
   +'<h3>Backup della scheda</h3>'+bksHtml()+'<p class="msg" id="bkM2"></p>'
@@ -4006,6 +4034,7 @@ function renderSettings(){
   +'<div id="segRow"><h3>Aiutaci a migliorare</h3><p class="tg">Hai trovato un problema o hai un’idea? Mandacela: arriva direttamente a chi sviluppa FitSup.</p><div class="ptool"><button class="btns" type="button" data-segn="1">Segnala un bug o un’idea</button>'+((function(){try{return localStorage.getItem('nu_parere_v1')!='ok'}catch(e){return false}})()?'<button class="btns" type="button" data-parst="1">Rispondi al questionario</button>':'')+'</div></div>'
   +'<h3>Crediti e licenze</h3><p class="tg">Autori e licenze dei materiali di terze parti: mappa anatomica Z-Anatomy, font, librerie.</p><div class="ptool"><button class="btns" type="button" data-credits="1">Crediti e licenze</button></div></details>';
  var f=$('impFileIn');if(f)f.onchange=function(){impFile(this.files&&this.files[0]);this.value=''};
+ var fi=$('impImgIn');if(fi)fi.onchange=function(){ocrFile(this.files&&this.files[0]);this.value=''};
  var bf=$('bkFileIn');if(bf)bf.onchange=function(){bkFile(this.files&&this.files[0]);this.value=''};
  var n=$('ntOn');if(n)n.onchange=function(){ntToggle(this.checked)};
  /* giorno e orario di ogni allenamento, direttamente nei promemoria (gli stessi della Scheda) */
@@ -4304,7 +4333,8 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Oggi raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
- {v:'2026-12-zi',d:'2026-12-17',it:[
+ {v:'2026-12-zj',d:'2026-12-17',it:[
+  ['📷','Scheda da foto','Opzioni → Schede e backup → «Leggi da foto»: fotografa la scheda stampata e il testo si legge sul telefono, gratis, senza inviare la foto. Correggi il testo letto e importa. Con la scrittura a mano funziona solo se è ordinata.'],
   ['📅','Più giorni per lo stesso allenamento','In Scheda → Modifica puoi scegliere più giorni della settimana per ogni giorno di scheda: per esempio Giorno A lunedì e venerdì. Oggi, promemoria e calendario li seguono tutti.']]},
  {v:'2026-12-zh',d:'2026-12-14',it:[
   ['💪','Esercizi più chiari','In Progressi → Per esercizio ogni esercizio è una riga compatta, con i più recenti in cima: carico attuale (in oro se è un record) e quanto è cambiato. Tocca la riga (freccia ⌄) per record, grafico (carico, forza stimata o volume) e storico in breve.']]},
