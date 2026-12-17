@@ -3903,14 +3903,33 @@ function ocrPrep(f,cb){var u=URL.createObjectURL(f),img=new Image();
  img.onerror=function(){URL.revokeObjectURL(u);impMsg('Questa foto non si riesce ad aprire: prova con una foto JPG o PNG.')};img.src=u}
 /* nome letto male (scrittura a mano): se è vicino a un esercizio della scheda o del database, si usa quello */
 function lev(a,b){if(a==b)return 0;var m=a.length,n=b.length,d=[],i,j;for(j=0;j<=n;j++)d[j]=j;for(i=1;i<=m;i++){var pr=d[0];d[0]=i;for(j=1;j<=n;j++){var t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,pr+(a.charAt(i-1)==b.charAt(j-1)?0:1));pr=t}}return d[n]}
+var OCRV=null;
+function ocrVocab(){if(OCRV)return OCRV;var v={},add=function(n){String(n).split(/[^a-zà-ù]+/i).forEach(function(w){if(w.length>=3)v[fold(w)]=w.toLowerCase()})};
+ PROGS.forEach(function(p){p.sessions.forEach(function(s){s.ex.forEach(function(e){add(e.name)})})});DBX.forEach(function(d){add(d[0])});
+ add('giorno serie recupero riposo press machine shoulder curl manubri manubrio bilanciere panca piana inclinata declinata squat stacco rematore pulley croci alzate laterali frontali tricipiti bicipiti addominali crunch plank affondi calf extension thrust pullover push down french military trazioni spinte cavi cavo multipower macchina seduto piedi');
+ return OCRV=v}
+function ocrWord(w){if(w.length<3)return w;var v=ocrVocab(),f=fold(w),r=v[f];
+ if(!r){if(w.length<4)return w;var lim=w.length>=7?2:1,bd=99,tie=false;for(var k in v){if(Math.abs(k.length-f.length)>lim)continue;var d=lev(f,k);if(d<bd){bd=d;r=v[k];tie=false}else if(d==bd&&v[k]!=r)tie=true}if(bd>lim||tie)return w}
+ return w.charAt(0)!=w.charAt(0).toLowerCase()?r.charAt(0).toUpperCase()+r.slice(1):r}
 function ocrName(n){var f=fold(n).trim();if(f.length<4)return n;var names=[];PROGS.forEach(function(p){p.sessions.forEach(function(s){s.ex.forEach(function(e){names.push(e.name)})})});DBX.forEach(function(d){names.push(d[0])});
  var best=null,bd=99;for(var i=0;i<names.length;i++){var g=fold(names[i]);if(g==f)return names[i];var dd=lev(f,g);if(dd<bd){bd=dd;best=names[i]}}
- return best&&bd<=Math.max(1,Math.floor(f.length*.18))?best:n}
+ if(best&&bd<=Math.max(1,Math.floor(f.length*.18)))return best;
+ return n.replace(/[a-zà-ùA-ZÀ-Ù]+/g,ocrWord)}
 function ocrClean(t){var out=[];String(t||'').split(/\r?\n/).forEach(function(l){
-  l=l.replace(/[|_~=«»“”"\[\]{}]+/g,' ').replace(/(\d)\s*[x×X*]\s*(\d)/g,'$1x$2').replace(/(\d)[oO]\b/g,function(a,b){return b+'0'}).replace(/\b[oO](\d)/g,function(a,b){return '0'+b}).replace(/(\d)[lI](\d)/g,function(a,b,c){return b+'1'+c}).replace(/\s+/g,' ').trim();
-  if(!l)return;
+  l=l.replace(/[|_~=«»“”"\[\]{}]+/g,' ').replace(/(\d)\s*[x×X*]\s*(\d)/g,'$1x$2').replace(/(\d)[oO]\b/g,function(a,b){return b+'0'}).replace(/(x\d*\d)[sS]\b/g,function(a,b){return b+'5'}).replace(/\b[oO](\d)/g,function(a,b){return '0'+b}).replace(/(\d)[lI](\d)/g,function(a,b,c){return b+'1'+c}).replace(/\s+/g,' ').trim();
+  if(!l)return;l=l.replace(/^[gq][il1íì][o0ó][rf][nhm][o0ó]\b\s*/i,'Giorno ').replace(/^Giorno ([a-z])$/,function(x,c){return 'Giorno '+c.toUpperCase()});
   if(!/[a-zà-ù]{2}/i.test(l)&&!/\d+x\d+/.test(l))return;var m=l.match(SETRE);if(m&&m.index>2){var nm=l.slice(0,m.index).replace(/[\s\-–—:,.]+$/,''),fx=ocrName(nm);if(fx!=nm)l=fx+' '+l.slice(m.index)}out.push(l)});
  while(out.length&&out[out.length-1]==='')out.pop();return out.join('\n')}
+/* nel browser: PaddleOCR (modelli piccoli ospitati sul sito, motore da jsDelivr), gratis e sul telefono; se non parte si usa Tesseract */
+var PADDLE=null;
+function loadPaddle(){if(!PADDLE){var b=location.origin+'/ocr/';PADDLE=import('https://cdn.jsdelivr.net/npm/@paddleocr/paddleocr-js@0.4.2/+esm').then(function(m){return m.PaddleOCR.create({textDetectionModelName:'PP-OCRv6_tiny_det',textDetectionModelAsset:{url:b+'PP-OCRv6_tiny_det.tar'},textRecognitionModelName:'PP-OCRv6_tiny_rec',textRecognitionModelAsset:{url:b+'PP-OCRv6_tiny_rec.tar'},ortOptions:{backend:'wasm'}})});PADDLE.catch(function(){PADDLE=null})}return PADDLE}
+/* righe lette (riquadri) → testo: dall'alto in basso, le parole sulla stessa riga si rimettono insieme da sinistra */
+function ocrRows(items){var a=items.map(function(it){var ys=it.poly.map(function(p){return p[1]}),xs=it.poly.map(function(p){return p[0]}),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);return{t:it.text,m:(y0+y1)/2,h:y1-y0,x:Math.min.apply(0,xs)}}).sort(function(p,q){return p.m-q.m}),rows=[];
+ a.forEach(function(it){var r=rows[rows.length-1];if(r&&Math.abs(r[0].m-it.m)<Math.max(r[0].h,it.h)*.6)r.push(it);else rows.push([it])});
+ return rows.map(function(r){return r.sort(function(p,q){return p.x-q.x}).map(function(i){return i.t}).join(' ')}).join('\n')}
+function ocrPaddle(f){impMsg('Preparo il lettore… la prima volta scarica circa 13 MB, poi resta sul telefono.');
+ loadPaddle().then(function(o){impMsg('Leggo la foto…');return o.predict(f)}).then(function(r){var it=(r&&r[0]&&r[0].items)||[],sc=0;it.forEach(function(i){sc+=i.score||0});ocrShow(ocrRows(it),!it.length||sc/it.length<.85)})
+ .catch(function(){ocrTess(f)})}
 function ocrShow(t,hard){var box=$('pasteBox'),ta=$('pasteT');t=ocrClean(t);
  if(!t){impMsg('Non sono riuscito a leggere testo in questa foto. Prova con più luce, il foglio dritto e inquadrato da vicino.');return}
  if(box&&ta){box.hidden=false;ta.value=t;ta.focus();try{ta.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
@@ -3926,7 +3945,8 @@ function ocrApp(f){var u=URL.createObjectURL(f),img=new Image();impMsg('Leggo la
 window.fitsupOcrDone=function(r){if(!r||r.id!==OCRID)return;clearTimeout(OCRT);if(!r.ok){impMsg('Non riesco ad aprire questa foto.');return}ocrShow(r.text,false)};
 function ocrFile(f){if(!f)return;if(!/^image\//.test(f.type||'image/')){impMsg('Scegli una foto.');return}
  if(window.FITSUP_OCR&&window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.fitsup)return ocrApp(f);
- impMsg('Preparo la foto…');ocrPrep(f,function(c){loadOcr(function(){impMsg('Leggo la foto… la prima volta scarico il lettore (qualche MB).');
+ if(typeof WebAssembly=='object')return ocrPaddle(f);ocrTess(f)}
+function ocrTess(f){impMsg('Preparo la foto…');ocrPrep(f,function(c){loadOcr(function(){impMsg('Leggo la foto… la prima volta scarico il lettore (qualche MB).');
   var t0=Date.now();Tesseract.recognize(c,'ita',{logger:function(m){if(m&&m.status=='recognizing text')impMsg('Leggo la foto… '+Math.round((m.progress||0)*100)+'%')}}).then(function(r){
    ocrShow(r&&r.data&&r.data.text,(r&&r.data?r.data.confidence:0)<60)
   }).catch(function(){impMsg('Lettura della foto non riuscita. Controlla la connessione e riprova.')})})})}
@@ -4028,7 +4048,7 @@ function renderSettings(){
   +'<h3>Importa una scheda</h3>'
   +'<p class="tg">Importa una scheda da un file Excel, CSV o da una nota (testo). Basta una riga per esercizio con le serie, per esempio «Panca piana 4x8», e una riga con il nome del giorno sopra ogni gruppo.</p><p class="tg"><b>Per cambiare solo uno o due giorni</b>, nel file dai al giorno lo stesso nome che ha nella Scheda (per esempio «Giorno 1») e, prima di importare, lascia attivo «Mantieni gli altri giorni attivi».</p>'
   +'<div class="ptool"><label class="btns filebtn">Scegli un file<input type="file" id="impFileIn" accept=".csv,.tsv,.txt,.md,.xlsx,.xls,.ods,text/plain,text/csv"></label><label class="btns filebtn">📷&nbsp;Leggi da foto<input type="file" id="impImgIn" accept="image/*"></label><button class="btns" type="button" data-set="paste">Incolla testo</button></div>'
-  +'<p class="tg">Con «Leggi da foto» il testo della scheda si legge sul telefono, gratis: la foto non viene inviata a nessuno. Nell&rsquo;app per iPhone si usa la stessa lettura della galleria, che regge anche la scrittura a mano. Dal browser la lettura è più debole: su iPhone puoi anche aprire la foto nella galleria, tenere premuto sul testo, copiarlo e incollarlo con «Incolla testo». Prima di importare puoi sempre correggere il testo letto.</p>'
+  +'<p class="tg">Con «Leggi da foto» il testo della scheda si legge sul telefono, gratis: la foto non viene inviata a nessuno. Nell&rsquo;app per iPhone si usa la stessa lettura della galleria, che regge anche la scrittura a mano. Dal browser si usa un altro lettore gratuito, che la prima volta scarica circa 13 MB. Su iPhone puoi anche aprire la foto nella galleria, tenere premuto sul testo, copiarlo e incollarlo con «Incolla testo». Prima di importare puoi sempre correggere il testo letto.</p>'
   +'<div id="pasteBox" hidden><textarea id="pasteT" rows="7" placeholder="Upper A&#10;Panca piana 4x8&#10;Lat machine 3x10&#10;&#10;Lower A&#10;Squat 4x6"></textarea><button class="btnp btnw" type="button" data-set="pasteok">Analizza il testo</button></div>'
   +'<p class="msg" id="impM"></p>'
   +'<h3>Backup della scheda</h3>'+bksHtml()+'<p class="msg" id="bkM2"></p>'
@@ -4345,7 +4365,7 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    La campanella in Oggi raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
  {v:'2026-12-zk',d:'2026-12-17',it:[
-  ['📷','Foto lette meglio nell\'app per iPhone','Nell\'app per iPhone «Leggi da foto» ora usa la stessa lettura del testo della galleria di Apple: molto più precisa, anche con la scrittura a mano. Resta gratis e la foto non lascia il telefono.']]},
+  ['📷','Foto lette molto meglio','«Leggi da foto» ha un lettore nuovo, più preciso anche con la scrittura a mano: nell\'app per iPhone usa la stessa lettura del testo della galleria di Apple, dal browser un altro lettore gratuito (la prima volta scarica circa 13 MB). Resta gratis e la foto non lascia il telefono.']]},
  {v:'2026-12-zj',d:'2026-12-17',it:[
   ['📷','Scheda da foto','Opzioni → Schede e backup → «Leggi da foto»: fotografa la scheda stampata e il testo si legge sul telefono, gratis, senza inviare la foto. Correggi il testo letto e importa. Con la scrittura a mano funziona solo se è ordinata.'],
   ['📅','Più giorni per lo stesso allenamento','In Scheda → Modifica puoi scegliere più giorni della settimana per ogni giorno di scheda: per esempio Giorno A lunedì e venerdì. Oggi, promemoria e calendario li seguono tutti.']]},
