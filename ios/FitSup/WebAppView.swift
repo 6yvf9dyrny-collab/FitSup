@@ -2,6 +2,7 @@ import SwiftUI
 import WebKit
 import UserNotifications
 import ActivityKit
+import Vision
 
 /// Il sito FitSup dentro una WKWebView, con i dati salvati sul telefono (localStorage persistente).
 struct WebAppView: UIViewRepresentable {
@@ -14,6 +15,8 @@ struct WebAppView: UIViewRepresentable {
         config.websiteDataStore = .default()
         config.allowsInlineMediaPlayback = true
         config.userContentController.add(context.coordinator, name: "fitsup")
+        // Il sito sa che l'app legge le foto con il riconoscimento del testo di Apple.
+        config.userContentController.addUserScript(WKUserScript(source: "window.FITSUP_OCR=1;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
 
         let web = WKWebView(frame: .zero, configuration: config)
         web.isOpaque = false
@@ -21,6 +24,7 @@ struct WebAppView: UIViewRepresentable {
         web.scrollView.contentInsetAdjustmentBehavior = .never
         web.allowsBackForwardNavigationGestures = false
         web.navigationDelegate = context.coordinator
+        context.coordinator.web = web
         web.uiDelegate = context.coordinator
         #if DEBUG
         if #available(iOS 16.4, *) { web.isInspectable = true } // ispezionabile da Safari sul Mac
@@ -39,6 +43,7 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate, WKUI
     private let center = UNUserNotificationCenter.current()
     private let prefix = "fitsup.train."
     fileprivate var lastDownload: URL?
+    weak var web: WKWebView?
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         guard let body = message.body as? [String: Any], let type = body["type"] as? String else { return }
@@ -59,6 +64,14 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate, WKUI
            let json = String(data: data, encoding: .utf8) {
             WatchLink.shared.send(stateJSON: json)
         }
+        if type == "ocr", let image = body["image"] as? String {
+            let id = body["id"] as? Int ?? 0
+            let words = body["words"] as? [String] ?? []
+            DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+                let text = Bridge.readText(dataURL: image, words: words)
+                DispatchQueue.main.async { self?.ocrDone(id: id, text: text) }
+            }
+        }
         if type == "restCancel" {
             center.removePendingNotificationRequests(withIdentifiers: [restId])
             Task { await endRestActivities() }
@@ -66,6 +79,55 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate, WKUI
     }
 
     private let restId = "fitsup.rest"
+
+    /// Testo letto da una foto (scheda stampata o scritta a mano), sul telefono, senza inviarla a nessuno.
+    /// Le parole sulla stessa riga (nome a sinistra, serie a destra) si rimettono insieme.
+    static func readText(dataURL: String, words: [String]) -> String? {
+        let b64 = dataURL.components(separatedBy: ",").last ?? dataURL
+        guard let data = Data(base64Encoded: b64, options: .ignoreUnknownCharacters),
+              let img = UIImage(data: data), let cg = img.cgImage else { return nil }
+        let req = VNRecognizeTextRequest()
+        req.recognitionLevel = .accurate
+        req.usesLanguageCorrection = true
+        req.recognitionLanguages = ["it-IT", "en-US"]
+        if !words.isEmpty { req.customWords = Array(words.prefix(500)) }
+        let handler = VNImageRequestHandler(cgImage: cg, orientation: Bridge.orientation(img.imageOrientation))
+        guard (try? handler.perform([req])) != nil, let obs = req.results, !obs.isEmpty else { return "" }
+        // Vision: origine in basso a sinistra. Si ordina dall'alto e si raggruppano le righe che si sovrappongono.
+        let items = obs.compactMap { o -> (CGRect, String)? in
+            guard let t = o.topCandidates(1).first?.string else { return nil }
+            return (o.boundingBox, t)
+        }.sorted { $0.0.midY > $1.0.midY }
+        var rows: [[(CGRect, String)]] = []
+        for it in items {
+            if let last = rows.last, let ref = last.first,
+               abs(ref.0.midY - it.0.midY) < max(ref.0.height, it.0.height) * 0.6 {
+                rows[rows.count - 1].append(it)
+            } else { rows.append([it]) }
+        }
+        return rows.map { $0.sorted { $0.0.minX < $1.0.minX }.map(\.1).joined(separator: " ") }.joined(separator: "\n")
+    }
+
+    private static func orientation(_ o: UIImage.Orientation) -> CGImagePropertyOrientation {
+        switch o {
+        case .up: return .up
+        case .down: return .down
+        case .left: return .left
+        case .right: return .right
+        case .upMirrored: return .upMirrored
+        case .downMirrored: return .downMirrored
+        case .leftMirrored: return .leftMirrored
+        case .rightMirrored: return .rightMirrored
+        @unknown default: return .up
+        }
+    }
+
+    private func ocrDone(id: Int, text: String?) {
+        let payload: [String: Any] = ["id": id, "text": text ?? "", "ok": text != nil]
+        guard let data = try? JSONSerialization.data(withJSONObject: payload),
+              let json = String(data: data, encoding: .utf8) else { return }
+        web?.evaluateJavaScript("window.fitsupOcrDone&&window.fitsupOcrDone(\(json))")
+    }
 
     /// Fine del recupero: una notifica con suono all'ora esatta, anche con l'app chiusa o lo schermo bloccato.
     private func scheduleRest(seconds: Double, title: String, body: String) async {
