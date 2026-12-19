@@ -850,7 +850,7 @@ textarea.parin{min-height:84px;resize:vertical}
 .insl b{color:var(--acc-tx)}
 
 /* Progressi · stile E: riquadri arrotondati, il calendario in evidenza */
-#pr,#pg,#ps{--esurf:color-mix(in srgb,var(--ink) 6%,var(--bg));--esurf2:color-mix(in srgb,var(--ink) 11%,var(--bg))}
+#pr,#pg,#ps,#pm,#pi,.sheet-box{--esurf:color-mix(in srgb,var(--ink) 6%,var(--bg));--esurf2:color-mix(in srgb,var(--ink) 11%,var(--bg))}
 #pr .eprd{margin:-6px 0 12px;color:var(--mute);font-size:var(--t-s)}
 #pr .ecard{background:var(--esurf);border-radius:24px;padding:16px;margin:0 0 10px}
 #pr .ehero{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),var(--esurf);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 24%,transparent)}
@@ -974,6 +974,83 @@ textarea.parin{min-height:84px;resize:vertical}
 .spk{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border-radius:18px;background:color-mix(in srgb,var(--ink) 6%,var(--bg));cursor:pointer}
 .spk:has(input:checked){box-shadow:inset 0 0 0 2px var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--bg))}
 .spk input{width:22px;height:22px;flex:none;margin:0}.spk b{display:block}.spk .tg{display:block;margin:2px 0 0}
+
+#pm .ecard{background:var(--esurf);border-radius:24px;padding:16px;margin:0 0 10px}
+#pm .ehero{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),var(--esurf);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 24%,transparent)}
+#pm .eh{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:17px!important;font-weight:650;letter-spacing:0!important;margin:0!important;line-height:1.2}
+#pm .ecardh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 10px}#pm .ecardh .tg{margin:0}
+#pm .ehero .eh{margin:0 0 10px!important}
+#pm .ehero .cal{background:none;border:0;padding:0;margin:0}
+#pm .ehero .seg{display:flex;padding:4px;gap:0;border-radius:22px;background:var(--esurf2);margin:0 0 10px}
+#pm .ehero .seg button{border:0;border-radius:18px;background:transparent;min-height:40px;color:var(--mute);font-weight:600}
+#pm .ehero .seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+#pm .ehero .calh button{border-radius:50%;background:transparent;border-color:color-mix(in srgb,var(--ink) 18%,transparent)}
+#pm .ehero .cgrid .cd{border-radius:12px}
+#pm .ehero .mm{border-radius:16px}
+#pm .emini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+#pm .emini>div{background:var(--esurf);border-radius:20px;padding:12px 14px;min-width:0}
+#pm .emini span{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pm .emini b{display:block;font-size:22px;font-weight:650;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}#pm .emini small{font-size:13px;font-weight:500;color:var(--mute)}
+#pm .emini small.eunit{display:block;font-size:12px;line-height:1.3;margin-top:1px}#pm .emini2{margin:12px 0 0}#pm .emini2>div{background:var(--esurf2)}
+#pi .ecard{background:var(--esurf);border-radius:24px;padding:16px;margin:0 0 10px}
+#pi .ehero{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),var(--esurf);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 24%,transparent)}
+#pi .eh{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:17px!important;font-weight:650;letter-spacing:0!important;margin:0!important;line-height:1.2}
+#pi .ecardh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 10px}#pi .ecardh .tg{margin:0}
+#pi .ehero .eh{margin:0 0 10px!important}
+#pi .ehero .cal{background:none;border:0;padding:0;margin:0}
+#pi .ehero .seg{display:flex;padding:4px;gap:0;border-radius:22px;background:var(--esurf2);margin:0 0 10px}
+#pi .ehero .seg button{border:0;border-radius:18px;background:transparent;min-height:40px;color:var(--mute);font-weight:600}
+#pi .ehero .seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+#pi .ehero .calh button{border-radius:50%;background:transparent;border-color:color-mix(in srgb,var(--ink) 18%,transparent)}
+#pi .ehero .cgrid .cd{border-radius:12px}
+#pi .ehero .mm{border-radius:16px}
+#pi .emini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+#pi .emini>div{background:var(--esurf);border-radius:20px;padding:12px 14px;min-width:0}
+#pi .emini span{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pi .emini b{display:block;font-size:22px;font-weight:650;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}#pi .emini small{font-size:13px;font-weight:500;color:var(--mute)}
+#pi .emini small.eunit{display:block;font-size:12px;line-height:1.3;margin-top:1px}#pi .emini2{margin:12px 0 0}#pi .emini2>div{background:var(--esurf2)}
+#pm .ekick,#pi .ekick{margin:0;color:var(--acc-tx);font-size:var(--t-s);font-weight:600}
+/* ---------- nuovo look anche in Mobilità, Opzioni, Hall of Fame e allenamento in corso ---------- */
+#pm .eh,#pi .eh{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:17px!important;font-weight:650;letter-spacing:0!important;margin:0!important;line-height:1.2;text-transform:none}
+#pm .ehero .eh{margin:0 0 10px!important}
+#pm .ecardh .tg,#pi .ecardh .tg{font-size:12px;margin:0}
+.mhero.ecard{border:0;border-radius:24px;padding:16px;margin:0 0 10px}
+.mhero .mht{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.2;margin:4px 0 2px}
+.mhero p.tg{margin:0}
+.mhero .mhb{margin-top:12px}
+#pm .ecard .mday{background:var(--esurf2);border:0;border-radius:16px;margin:6px 0 0;padding:10px 14px}
+#pm .ecardh+.mday{margin-top:0}
+#pm .ecard .mday.off{opacity:.75}
+#pm .ehero .mcal{padding:0;border:0;background:none;margin:0}
+#pm .mcal .cstat{display:none}
+#pm .ecard .mrt{padding:2px 0;margin:0}
+#pm .ecard .mrc{background:var(--esurf2);border:0;border-radius:18px}
+.mown.ecard{border:0;border-radius:24px;padding:14px 16px;margin:0 0 10px}
+.oacc .ecardh{margin:0}
+.oacc .pname{margin:6px 0 0}
+.oacc .oem{margin:0 0 10px}
+.oacc>p.tg:not(.oem){font-size:12px;margin:0 0 10px}
+.oacc .ptool{margin:0}
+.oacc .odel{margin:10px 0 0}
+.oasp .colh{font-size:13px;font-weight:600;color:var(--mute);margin:14px 0 8px}
+.oasp .ecardh+.colh{margin-top:0}
+.oasp .temaseg{display:flex;padding:4px;gap:0;border-radius:22px;background:var(--esurf2);margin:0}
+.oasp .temaseg button{flex:1;border:0;border-radius:18px;background:transparent;min-height:40px;color:var(--mute);font-weight:600}
+.oasp .temaseg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.oasp .colseg{margin:0}
+#pi .ogrp{background:var(--esurf);border:0;border-radius:24px;margin:0 0 10px}
+#pi .ogrp[open]>summary{border-bottom-color:color-mix(in srgb,var(--ink) 10%,transparent)}
+.hofn{border:0;border-radius:20px;padding:14px 16px;background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),var(--esurf2);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 24%,transparent)}
+.hofn>.tg{color:var(--acc-tx);font-weight:600}
+.hof li{background:var(--esurf2);border:0;border-radius:18px}
+.hof li.off{background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent)}
+.hoftab button:not(.on){border-color:transparent;background:var(--esurf2)}
+.runb{border:0;border-radius:24px;padding:14px 16px;background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),var(--esurf);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 24%,transparent)}
+.runb.old{box-shadow:inset 0 0 0 1px var(--warn)}
+#pg .exc{background:var(--esurf);border:0;border-radius:20px}
+#pg .exc[open]{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 35%,transparent),0 8px 24px -12px color-mix(in srgb,var(--acc) 35%,transparent)}
+#pg .exc.fin{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 22%,transparent)}
+#pg .exc.ssg{box-shadow:inset 4px 0 0 var(--acc)}
 </style>
 </head>
 <body>
@@ -1665,22 +1742,27 @@ function mobHeroHtml(){
  var pid=prog(cur.plan)?cur.plan:ACT,p=prog(pid),si=pid==cur.plan?cur.idx:0,s=p&&p.sessions[si];if(!s||!s.ex.length)return '';
  var k=pid+':'+si+':',cl=mobCool(s);
  if(MOBRUN=='post'&&cl.length){var r2=mobRunHtml(k+'post',cl,mobMinL(cl));
-  return '<div class="mhero" data-mbox="1"><span class="tg">Defaticamento di oggi · facoltativo</span><b class="mht">'+esc(s.label)+'</b><p class="tg">'+r2.cnt+'</p><p class="tg">Allungamenti lenti a fine seduta: respira con calma e resta dove senti un allungamento leggero, senza dolore.</p>'+r2.h
+  return '<div class="ecard ehero mhero" data-mbox="1"><p class="ekick">Defaticamento di oggi · facoltativo</p><b class="mht">'+esc(s.label)+'</b><p class="tg">'+r2.cnt+'</p><p class="tg">Allungamenti lenti a fine seduta: respira con calma e resta dove senti un allungamento leggero, senza dolore.</p>'+r2.h
    +'<div class="mhb"><button class="btnp" type="button" data-mback="1">Torna a Oggi</button><button class="btns" type="button" data-mrun="">Chiudi la lista</button></div></div>'}
- if(!mobOn(s))return '<div class="mhero"><span class="tg">Mobilità di oggi</span><b class="mht">'+esc(s.label)+'</b><p class="tg">Senza mobilità.</p><div class="mhb"><button class="btnp" type="button" data-mobs="'+si+'" data-mpid="'+esc(pid)+'">Attiva</button></div></div>';
+ if(!mobOn(s))return '<div class="ecard ehero mhero"><p class="ekick">Mobilità di oggi</p><b class="mht">'+esc(s.label)+'</b><p class="tg">Senza mobilità.</p><div class="mhb"><button class="btnp" type="button" data-mobs="'+si+'" data-mpid="'+esc(pid)+'">Attiva</button></div></div>';
  var d=mobDay(s),dn=mokGet(k+'pre'),n=d.filter(function(x){return dn[nk(x.n)]}).length,all=d.length&&n==d.length;
  if(MOBRUN=='pre'&&d.length){var r=mobRunHtml(k+'pre',d,mobMinL(d));
-  return '<div class="mhero" data-mbox="1"><span class="tg">Mobilità di oggi</span><b class="mht">'+esc(s.label)+'</b><p class="tg">'+r.cnt+'</p>'+r.h
+  return '<div class="ecard ehero mhero" data-mbox="1"><p class="ekick">Mobilità di oggi</p><b class="mht">'+esc(s.label)+'</b><p class="tg">'+r.cnt+'</p>'+r.h
    +'<div class="mhb"><button class="btnp" type="button" data-mback="1">Torna a Oggi</button><button class="btns" type="button" data-mrun="">Chiudi la lista</button><button class="btns" type="button" data-mobs="'+si+'" data-mpid="'+esc(pid)+'">Cambia esercizi</button>'+(cl.length?'<button class="btns" type="button" data-mrun="post">Defaticamento</button>':'')+'</div></div>'}
- return '<div class="mhero'+(all?' done':'')+'"><span class="tg">Mobilità di oggi</span><b class="mht">'+esc(s.label)+'</b>'
+ return '<div class="ecard ehero mhero'+(all?' done':'')+'"><p class="ekick">Mobilità di oggi</p><b class="mht">'+esc(s.label)+'</b>'
   +'<p class="tg">'+(d.length?(all?'✓ Fatta · ':n?n+' di '+d.length+' fatti · ':d.length+' esercizi · ')+'circa '+mobMinL(d)+' min':'Nessun esercizio scelto')+'</p>'+(d.length?mobChips(d):'')
   +'<div class="mhb">'+(d.length?'<button class="btnp" type="button" data-mrun="pre">'+(all?'Rivedi':n?'Continua':'Inizia')+'</button>':'')+'<button class="btns" type="button" data-mobs="'+si+'" data-mpid="'+esc(pid)+'">Cambia esercizi</button>'+(cl.length?'<button class="btns" type="button" data-mrun="post">Defaticamento</button>':'')+'</div></div>'}
 function mobDaysHtml(){
  var p=prog(ACT);if(!p||!p.sessions.length)return '';
- return '<h2>Giorni della scheda</h2>'+p.sessions.map(function(s,i){var on=mobOn(s),d=mobDay(s);
+ return '<section class="ecard" aria-labelledby="mDaysH"><div class="ecardh"><h2 class="eh" id="mDaysH">Giorni della scheda</h2><span class="tg">tocca per cambiare</span></div>'+p.sessions.map(function(s,i){var on=mobOn(s),d=mobDay(s);
   return '<button class="mday'+(on?'':' off')+'" type="button" data-mobs="'+i+'"><span class="mdt"><b>'+esc(s.label)+'</b><span class="tg">'+(!on?'Senza mobilità · Attiva ›':d.length?'circa '+mobMinL(d)+' min ›':'Nessun esercizio ›')+'</span></span>'
-   +(on&&d.length?mobChips(d):'')+'</button>'}).join('');
+   +(on&&d.length?mobChips(d):'')+'</button>'}).join('')+'</section>';
 }
+/* tre numeri sotto la mobilità di oggi, come in Oggi, Scheda e Progressi */
+function mobMini(){var td=today(),mm=td.slice(0,7),n=0,wk=0,run=0;Object.keys(MOBH).forEach(function(k){if(MOBH[k]&&k.slice(0,7)==mm)n++});
+ for(var j=0;j<7;j++){if(MOBH[addD(td,-j)])wk++}
+ for(var q=MOBH[td]?0:1;q<400;q++){if(MOBH[addD(td,-q)])run++;else break}
+ return '<div class="emini"><div><span>'+MESIL[+mm.slice(5)-1].replace(/^./,function(c){return c.toUpperCase()})+'</span><b>'+n+'<small class="eunit">'+(n==1?'giorno':'giorni')+'</small></b></div><div><span>Ultimi 7 giorni</span><b>'+wk+'<small class="eunit">su 7</small></b></div><div><span>Di fila</span><b>'+run+'<small class="eunit">'+(run==1?'giorno':'giorni')+'</small></b></div></div>'}
 function mobCalHtml(){
  var td=today(),now=dOf(td),d0=new Date(now.getFullYear(),now.getMonth()+MCAL.off,1),y=d0.getFullYear(),m=d0.getMonth(),
   lead=(d0.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),n=0,wk=0,h='<div class="cgrid">';
@@ -1697,12 +1779,12 @@ function mobCalHtml(){
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-mcoff]');if(!b)return;
  MCAL.off=Math.min(0,MCAL.off+ +b.getAttribute('data-mcoff'));var c=document.querySelector('#mobBody .mcal');if(c)c.outerHTML=mobCalHtml()});
 function renderMob(){
- var host=$('mobBody');if(!host)return;var a=MOBX.U,h=mobHeroHtml()+mobDaysHtml();
- h+='<h2>Calendario</h2>'+mobCalHtml();
- if(MOBR.length)h+='<h2>Quando vuoi</h2><div class="mrt">'
-  +MOBR.map(function(r,i){var l=r.esercizi.map(mobFind);return '<button class="mrc" type="button" data-mfree="'+i+'"><b><i aria-hidden="true">'+mobRtIco(r.nome)+'</i> '+esc(r.nome)+'</b><small>'+l.length+' esercizi · '+mobMinL(l)+' min</small></button>'}).join('')+'</div>';
+ var host=$('mobBody');if(!host)return;var a=MOBX.U,h=mobHeroHtml()+mobMini()+mobDaysHtml();
+ h+='<section class="ecard ehero" aria-labelledby="mCalH"><h2 class="eh" id="mCalH">Calendario</h2>'+mobCalHtml()+'</section>';
+ if(MOBR.length)h+='<section class="ecard" aria-labelledby="mRtH"><div class="ecardh"><h2 class="eh" id="mRtH">Quando vuoi</h2><span class="tg">nei giorni di riposo</span></div><div class="mrt">'
+  +MOBR.map(function(r,i){var l=r.esercizi.map(mobFind);return '<button class="mrc" type="button" data-mfree="'+i+'"><b><i aria-hidden="true">'+mobRtIco(r.nome)+'</i> '+esc(r.nome)+'</b><small>'+l.length+' esercizi · '+mobMinL(l)+' min</small></button>'}).join('')+'</div></section>';
  var msg='';if(MMSG){msg='<div class="msg" role="status">'+esc(MMSG)+'</div>';MMSG='';MOBOWN=true}
- h+='<details class="mown"'+(MOBOWN?' open':'')+'><summary><span><b>Le tue dosi e i tuoi esercizi</b><small class="tg">'+(a.length?a.length+' eserciz'+(a.length==1?'io':'i')+' · ':'')+'cambia dosi e note, o aggiungi esercizi che non ci sono</small></span></summary>'+msg
+ h+='<details class="ecard mown"'+(MOBOWN?' open':'')+'><summary><span><b>Le tue dosi e i tuoi esercizi</b><small class="tg">'+(a.length?a.length+' eserciz'+(a.length==1?'io':'i')+' · ':'')+'cambia dosi e note, o aggiungi esercizi che non ci sono</small></span></summary>'+msg
   ; if(!a.length)h+='<p class="tg">Per ora nessuno: l’app usa dosi e note del suo database.</p>';
  h+='<ol class="mlist">'+a.map(function(x,i){return '<li class="mi"><span class="mn" aria-hidden="true">'+(i+1)+'</span><div class="mt"><b>'+esc(x.n)+'</b><span class="tg">'+esc([x.d,x.a,mobTipo(x)=='dopo'?'meglio a fine seduta':''].filter(Boolean).join(' · '))+'</span>'+(x.h?'<div class="tg">'+esc(x.h)+'</div>':'')+mobHow(x)+'</div><span class="ma">'
   +'<button class="btns" type="button" data-mup="'+i+'" aria-label="Sposta su: '+esc(x.n)+'"'+(i?'':' disabled')+'>↑</button><button class="btns" type="button" data-mdn="'+i+'" aria-label="Sposta giù: '+esc(x.n)+'"'+(i<a.length-1?'':' disabled')+'>↓</button>'
@@ -3751,11 +3833,13 @@ function renderAcc(){
  if(host){
   if(!AUTH){host.innerHTML='';}
   else{var n=Object.keys(SYNC.q).length;
-   host.innerHTML='<h2>Account</h2><div class="acc"><div><b>'+esc(AUTH.name||AUTH.email)+'</b><div class="tg">'+esc(AUTH.email)+'</div></div><span class="sy '+(n?'pend':'ok')+'">'+(n?n+' da inviare':'Sincronizzato')+'</span></div>'
+   var ba=bkAge(),ns=Object.keys(SESS).length;
+   host.innerHTML='<section class="ecard ehero oacc" aria-label="Account"><div class="ecardh"><p class="ekick">Account</p><span class="sy '+(n?'pend':'ok')+'">'+(n?n+' da inviare':'Sincronizzato')+'</span></div><p class="pname">'+esc(AUTH.name||AUTH.email)+'</p><p class="tg oem">'+esc(AUTH.email)+'</p>'
     +'<p class="tg">'+(SYNC.last?'Ultimo aggiornamento '+new Date(SYNC.last).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'. ':'')+'I dati restano anche su questo dispositivo e funzionano offline.</p>'
     +(SYMSG?'<p class="warn">'+esc(SYMSG)+'</p>':'')
     +'<div class="ptool"><button class="btns" type="button" data-acc="sync">Sincronizza ora</button><button class="btns" type="button" data-acc="out">Esci</button></div>'
-    +'<p><button class="linkb" type="button" data-acc="del">Elimina l’account e i dati online</button></p>'}}
+    +'<p class="odel"><button class="linkb" type="button" data-acc="del">Elimina l’account e i dati online</button></p></section>'
+    +'<div class="emini"><div><span>Schede</span><b>'+PROGS.length+'<small class="eunit">salvat'+(PROGS.length==1?'a':'e')+'</small></b></div><div><span>Allenamenti</span><b>'+ns+'<small class="eunit">in tutto</small></b></div><div><span>Backup</span><b>'+(ba===null?'mai':ba==0?'oggi':ba+' g')+'<small class="eunit">'+(ba===null?'salvato':ba==0?'salvato':'fa')+'</small></b></div></div>'}}
  if(was&&!lock)enterApp();
 }
 /* dopo l'accesso: si entra su Oggi se c'è un programma, altrimenti sulla scelta del modello */
@@ -4042,8 +4126,8 @@ function renderSettings(){
  var host=$('setBody');if(!host)return;var p=prog(ACT)||prog(f0()),items=ntItems();
  var progOpts=PROGS.map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id==(p&&p.id)?' selected':'')+'>'+esc(x.name)+'</option>'}).join('');
  var tm=temaGet();
- host.innerHTML='<h2>Tema</h2><div class="seg temaseg" role="radiogroup" aria-label="Tema: scuro o chiaro">'+[['scuro','Scuro'],['chiaro','Chiaro'],['auto','Automatico']].map(function(o){return '<button type="button" data-tema="'+o[0]+'" role="radio" aria-checked="'+(tm==o[0])+'"'+(tm==o[0]?' class="on"':'')+'>'+o[1]+'</button>'}).join('')+'</div>'
-  +'<h3 class="colh">Colore</h3><div class="colseg" role="radiogroup" aria-label="Colore dell’app">'+COLS.map(function(o){var on=colGet()==o[0];return '<button type="button" data-colore="'+o[0]+'" role="radio" aria-checked="'+on+'" aria-label="'+o[1]+'" title="'+o[1]+'" style="--c:'+o[2]+'"><i aria-hidden="true"></i></button>'}).join('')+'</div>'
+ host.innerHTML='<section class="ecard oasp" aria-labelledby="oAspH"><div class="ecardh"><h2 class="eh" id="oAspH">Aspetto</h2></div><h3 class="colh">Tema</h3><div class="seg temaseg" role="radiogroup" aria-label="Tema: scuro o chiaro">'+[['scuro','Scuro'],['chiaro','Chiaro'],['auto','Automatico']].map(function(o){return '<button type="button" data-tema="'+o[0]+'" role="radio" aria-checked="'+(tm==o[0])+'"'+(tm==o[0]?' class="on"':'')+'>'+o[1]+'</button>'}).join('')+'</div>'
+  +'<h3 class="colh">Colore</h3><div class="colseg" role="radiogroup" aria-label="Colore dell’app">'+COLS.map(function(o){var on=colGet()==o[0];return '<button type="button" data-colore="'+o[0]+'" role="radio" aria-checked="'+on+'" aria-label="'+o[1]+'" title="'+o[1]+'" style="--c:'+o[2]+'"><i aria-hidden="true"></i></button>'}).join('')+'</div></section>'
   +'<details class="ogrp" data-og="sch"'+(OGRP.sch?' open':'')+'><summary><span><b>Schede e backup</b><br><span class="tg">importa una scheda, backup, esercizio mancante</span></span></summary>'
   +'<h3>Importa una scheda</h3>'
   +'<p class="tg">Importa una scheda da un file Excel, CSV o da una nota (testo). Basta una riga per esercizio con le serie, per esempio «Panca piana 4x8», e una riga con il nome del giorno sopra ogni gruppo.</p><p class="tg"><b>Per cambiare solo uno o due giorni</b>, nel file dai al giorno lo stesso nome che ha nella Scheda (per esempio «Giorno 1») e, prima di importare, lascia attivo «Mantieni gli altri giorni attivi».</p>'
@@ -4364,6 +4448,8 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Oggi raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
+ {v:'2026-12-zl',d:'2026-12-19',it:[
+  ['🎨','Stesso look ovunque','Mobilità, Opzioni, Hall of Fame e l’allenamento in corso hanno ora lo stesso stile di Oggi, Scheda e Progressi: riquadro in evidenza in alto e tre numeri.']]},
  {v:'2026-12-zk',d:'2026-12-17',it:[
   ['📷','Foto lette molto meglio','«Leggi da foto» ha un lettore nuovo, più preciso anche con la scrittura a mano: nell\'app per iPhone usa la stessa lettura del testo della galleria di Apple, dal browser un altro lettore gratuito (la prima volta scarica circa 13 MB). Resta gratis e la foto non lascia il telefono.']]},
  {v:'2026-12-zj',d:'2026-12-17',it:[
