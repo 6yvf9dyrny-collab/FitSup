@@ -789,7 +789,7 @@ html[data-color=grigio]:not([data-theme=light]) .tabs a[data-p=pg].on svg{backgr
 .tut-h.none{display:none}
 .tut-c{position:fixed;left:12px;right:12px;margin:0 auto;max-width:360px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;box-shadow:0 10px 32px rgba(0,0,0,.45)}
 /* novità lunghe: il tasto per chiudere resta in vista in fondo alla finestra */
-.p0 .parr{display:none}.tut.nov .tut-n{position:sticky;bottom:-1px;background:var(--card);padding-top:8px;padding-bottom:4px;margin-bottom:-4px}
+.p0 .parr{display:none}.par .btnp:disabled{opacity:.4;cursor:default}.tut.nov .tut-n{position:sticky;bottom:-1px;background:var(--card);padding-top:8px;padding-bottom:4px;margin-bottom:-4px}
 .tut-c h3{margin:0 0 6px;font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-weight:400;font-size:26px;letter-spacing:.6px;line-height:1.05;color:var(--acc-tx)}
 .tut-c p{margin:0 0 6px;font-size:15px;line-height:1.4}
 .tut-c .tut-t{color:var(--acc-tx);font-weight:700;font-size:14px}
@@ -3860,7 +3860,7 @@ function renderAcc(){
     +(SYMSG?'<p class="warn">'+esc(SYMSG)+'</p>':'')
     +'<div class="ptool"><button class="btns" type="button" data-acc="sync">Sincronizza ora</button><button class="btns" type="button" data-acc="out">Esci</button></div>'
     +'</section>'
-    +'<div class="emini otl"><button type="button" data-otile="ps"><span>Schede</span><b>'+PROGS.length+'<small class="eunit">salvat'+(PROGS.length==1?'a':'e')+'</small></b></button><button type="button" data-otile="pr"><span>Allenamenti</span><b>'+ns+'<small class="eunit">in tutto</small></b></button><button type="button" data-otile="bk"><span>Backup</span><b>'+(ba===null?'mai':ba==0?'oggi':ba+' g')+'<small class="eunit">'+(ba===null?'tocca per farlo':ba==0?'salvato':'fa')+'</small></b></button></div>'}}
+    +'<div class="emini otl"><button type="button" data-otile="ps"><span>Schede</span><b>'+PROGS.length+'<small class="eunit">salvat'+(PROGS.length==1?'a':'e')+'</small></b></button><button type="button" data-otile="pr"><span>Allenamenti</span><b>'+ns+'<small class="eunit">in tutto</small></b></button><button type="button" data-otile="bk"><span>Backup</span><b>'+(ba===null?'mai':ba==0?'oggi':ba+' g')+'<small class="eunit">'+(ba===null?'da fare':ba==0?'salvato':'fa')+'</small></b></button></div>'}}
  /* l'azione più pericolosa sta in fondo alla pagina, lontano dai tasti di tutti i giorni */
  var dl=$('accDel');if(dl)dl.innerHTML=AUTH?'<p class="odel"><button class="linkb" type="button" data-acc="del">Elimina l’account e i dati online</button></p>':'';
  if(was&&!lock)enterApp();
@@ -4628,7 +4628,7 @@ function parRender(fin){if(!proot)return;var c=proot.querySelector('.tut-c'),n=P
  if(fin){c.innerHTML='<h3>Grazie! 💪</h3><p>Il tuo parere ci aiuta a migliorare FitSup.</p><div class="tut-n"><button type="button" class="btnp" data-pc="1">Chiudi</button></div>';c.scrollTop=0;return}
  /* prima pagina: una sola domanda, un tocco, e si può già inviare; le altre pagine sono tutte facoltative */
  if(!PARP){c.innerHTML='<h3>Il tuo parere</h3><p>Una domanda sola: tocca un numero ed è già inviata. Le risposte non sono collegate al tuo account.</p><div class="p0">'+pg.q.map(parQ).join('')+'</div><p class="parmsg" id="parMsg" role="status"></p>'
-  +'<div class="tut-n"><button type="button" class="btnp" data-psend="1" disabled>Invia</button></div>';c.scrollTop=0;return}
+  +'<div class="tut-n"><button type="button" class="btnp" data-psend="1"'+(pg.q.some(function(q){return q.r&&!PARA[q.e]})?' disabled':'')+'>Invia</button></div>';c.scrollTop=0;return}
  c.innerHTML='<h3>Il tuo parere</h3>'+(PARP==1?'<p><b>Grazie!</b> Ci dici anche qualcosa in più? Tutte facoltative; se ora non hai tempo, tocca «Più tardi».</p>':'')
   +'<div class="parbar" aria-hidden="true"><i style="width:'+Math.round(PARP/(n-1)*100)+'%"></i></div><p class="parpg">Pagina '+PARP+' di '+(n-1)+' · <b>'+pEsc(pg.t)+'</b></p>'
   +pg.q.map(parQ).join('')+'<p class="parmsg" id="parMsg" role="status"></p>'
