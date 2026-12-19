@@ -4450,7 +4450,7 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    La campanella in Oggi raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
  {v:'2026-12-zm',d:'2026-12-19',it:[
-  ['💬','Il tuo parere in un tocco','Dopo aver salvato un allenamento può comparire una domanda sola: quanto ti piace FitSup, da 1 a 5. Il resto è facoltativo, con «Dimmi di più».']]},
+  ['💬','Il tuo parere in un tocco','Dopo aver salvato un allenamento compare una domanda sola: quanto ti piace FitSup, da 1 a 5. Le altre domande sono facoltative e puoi rimandarle al giorno dopo.']]},
  {v:'2026-12-zl',d:'2026-12-19',it:[
   ['🎨','Stesso look ovunque','Mobilità, Opzioni, Hall of Fame e l’allenamento in corso hanno ora lo stesso stile di Oggi, Scheda e Progressi: riquadro in evidenza in alto e tre numeri.']]},
  {v:'2026-12-zk',d:'2026-12-17',it:[
@@ -4561,8 +4561,10 @@ function insShow(){if(iroot||nroot||root)return;var k=insIOS()?'ios':'and';
 window.insShow=insShow;
 /* «Il tuo parere»: il questionario dei tester dentro l'app. Le risposte vanno nello stesso Google Modulo (e foglio)
    del link pubblico. Compare dopo il salvataggio di un allenamento (vedi parDue), al massimo una volta al giorno con «Più tardi»;
-   dopo l'invio non compare più. Prima pagina: una domanda (da 1 a 5) che si può già inviare; le altre pagine sono facoltative.
-   Nel Google Modulo obbligatorie solo «Nel complesso…» e le due che manda parAuto(), altrimenti la risposta veloce viene scartata.
+   dopo l'invio non compare più. Prima pagina: il voto da 1 a 5, obbligatorio (niente «Più tardi»), inviato subito come riga a sé.
+   Poi le altre domande, facoltative, rimandabili al giorno dopo con «Più tardi»; inviate come seconda riga, senza il voto.
+   Stato in nu_parere_v1: '' voto da dare, 'v:' voto inviato, 'v:later:AAAA-MM-GG' resto rimandato, 'ok' finito.
+   Nel Google Modulo obbligatorie solo le due che manda parAuto() (anche «Nel complesso…» facoltativa), altrimenti Google scarta le righe.
    Le prime due pagine dell'app sono la prima sezione del Modulo (pageHistory conta le sezioni del Modulo). Aprendo l'app con ?noparere nell'indirizzo il questionario si spegne per l'account
    (stato 'no', sincronizzato come 'ok'): serve a chi sviluppa FitSup, senza mettere email nel codice. Testo delle domande: tools/modulo-feedback-domande.txt
    Versione corta (dicembre 2026): 3 pagine; dispositivo e da quanto tempo si usa l'app li manda parAuto(). Le domande tolte restano nel foglio come colonne vuote. */
@@ -4579,7 +4581,8 @@ function parDone(){var v=pGet(PARK);return v=='ok'||v=='no'}
  pSet(PARK,'no');setTimeout(function(){if(window.uiSync)uiSync();alert('Questionario spento: «Il tuo parere» non comparirà più su questo account.')},1200)}catch(e){}})();
 /* si chiede dopo aver salvato un allenamento (dal secondo in poi), toccando «Fatto» nel riepilogo: è il momento in cui l'app è stata utile.
    «Più tardi» lo rimanda al giorno dopo; resta sempre in Opzioni → Aiuto e crediti → «Il tuo parere». */
-function parDue(){return !parDone()&&pGet(PARK)!='later:'+pDay()}
+function parRated(){return pGet(PARK).indexOf('v:')==0}
+function parDue(){return !parDone()&&pGet(PARK)!='v:later:'+pDay()}
 window.parDue=parDue;
 function parQ(q){var v=PARA[q.e]||'',h='<div class="parq" data-e="'+q.e+'"><b>'+pEsc(q.t)+(q.r?' <span class="parr" aria-label="obbligatoria">*</span>':'')+'</b>'+(q.h?'<p class="tg">'+pEsc(q.h)+'</p>':'');
  if(q.k=='t')h+='<input class="parin" data-pe="'+q.e+'" value="'+pEsc(v)+'" autocomplete="off" aria-label="'+pEsc(q.t)+'"'+(/email/i.test(q.t)?' type="email" inputmode="email"':'')+'>';
@@ -4593,30 +4596,31 @@ function parRender(fin){if(!proot)return;var c=proot.querySelector('.tut-c'),n=P
  if(fin){c.innerHTML='<h3>Grazie! 💪</h3><p>Il tuo parere ci aiuta a migliorare FitSup.</p><div class="tut-n"><button type="button" class="btnp" data-pc="1">Chiudi</button></div>';c.scrollTop=0;return}
  /* prima pagina: una sola domanda, un tocco, e si può già inviare; le altre pagine sono tutte facoltative */
  if(!PARP){c.innerHTML='<h3>Il tuo parere</h3><p>Una domanda sola, un tocco. Le risposte non sono collegate al tuo account.</p>'+pg.q.map(parQ).join('')+'<p class="parmsg" id="parMsg" role="status"></p>'
-  +'<div class="tut-n"><button type="button" class="btns" data-pn="1">Dimmi di più ›</button><button type="button" class="btnp" data-psend="1">Invia</button></div>'
-  +'<button type="button" class="parlater" data-pl="1">Più tardi</button>';c.scrollTop=0;return}
- c.innerHTML='<h3>Il tuo parere</h3>'+(PARP==1?'<p>Grazie! Tutte facoltative: rispondi solo a quello che vuoi, poi «Invia».</p>':'')
+  +'<div class="tut-n"><button type="button" class="btnp" data-psend="1">Invia</button></div>';c.scrollTop=0;return}
+ c.innerHTML='<h3>Il tuo parere</h3>'+(PARP==1?'<p><b>Grazie!</b> Ci dici anche qualcosa in più? Tutte facoltative; se ora non hai tempo, tocca «Più tardi».</p>':'')
   +'<div class="parbar" aria-hidden="true"><i style="width:'+Math.round(PARP/(n-1)*100)+'%"></i></div><p class="parpg">Pagina '+PARP+' di '+(n-1)+' · <b>'+pEsc(pg.t)+'</b></p>'
   +pg.q.map(parQ).join('')+'<p class="parmsg" id="parMsg" role="status"></p>'
-  +'<div class="tut-n"><button type="button" class="btns" data-pb="1">Indietro</button><button type="button" class="btnp" data-pn="1">'+(PARP==n-1?'Invia':'Avanti')+'</button></div>'
+  +'<div class="tut-n">'+(PARP>1?'<button type="button" class="btns" data-pb="1">Indietro</button>':'')+'<button type="button" class="btnp" data-pn="1">'+(PARP==n-1?'Invia':'Avanti')+'</button></div>'
   +'<button type="button" class="parlater" data-pl="1">Più tardi</button>';
  c.scrollTop=0}
 function parSave(){pSet(PARD,JSON.stringify(PARA))}
-function parClose(later){if(later&&!parDone())pSet(PARK,'later:'+pDay());if(proot){proot.remove();proot=null}document.removeEventListener('keydown',parKey)}
-function parKey(e){if(e.key=='Escape')parClose(true)}
+function parClose(later){if(later&&!parDone())pSet(PARK,'v:later:'+pDay());if(proot){proot.remove();proot=null}document.removeEventListener('keydown',parKey)}
+function parKey(e){if(e.key=='Escape'&&PARP)parClose(true)}
 function parCheck(){var miss=0;PARQ[PARP].q.forEach(function(q){var el=proot.querySelector('.parq[data-e="'+q.e+'"]'),bad=q.r&&!(PARA[q.e]||'').trim();if(el)el.classList.toggle('miss',!!bad);if(bad)miss++});
  if(miss){var m=proot.querySelector('#parMsg');if(m)m.textContent=PARP?'Rispondi alle domande con *.':'Tocca un numero da 1 a 5.';var f=proot.querySelector('.parq.miss');if(f)f.scrollIntoView({block:'center',behavior:'smooth'})}return !miss}
 /* risposte che l'app conosce già: dispositivo e da quanto tempo si usa FitSup (domande obbligatorie del Modulo, non mostrate) */
 function parAuto(){var s=pGet('nu_inizio_v1'),g=s?Math.floor((Date.now()-new Date(s+'T12:00').getTime())/864e5):0;
  return {'1329646608':pApp()?(pAndroid()?'App Android':'App iPhone'):(matchMedia('(pointer: coarse)').matches?'Sito sul telefono':'Sito sul computer'),
   '1168587903':g<7?'Meno di una settimana':g<=30?'1–4 settimane':'Più di un mese'}}
-function parSend(btn){var b=[],h=[],x=parAuto();Object.keys(x).forEach(function(k){b.push('entry.'+k+'='+encodeURIComponent(x[k]))});PARQ.forEach(function(pg,i){if(i>PARP)return;var f=Math.max(0,i-1);if(h.indexOf(f)<0)h.push(f);pg.q.forEach(function(q){var v=(PARA[q.e]||'').trim();if(!v)return;b.push('entry.'+q.e+'='+encodeURIComponent(v));
+function parSend(btn){var b=[],h=[],x=parAuto(),voto=!PARP;Object.keys(x).forEach(function(k){b.push('entry.'+k+'='+encodeURIComponent(x[k]))});
+ PARQ.forEach(function(pg,i){if(voto?i>0:i<1)return;var f=Math.max(0,i-1);if(h.indexOf(f)<0)h.push(f);pg.q.forEach(function(q){var v=(PARA[q.e]||'').trim();if(!v)return;b.push('entry.'+q.e+'='+encodeURIComponent(v));
   if(v=='__other_option__')b.push('entry.'+q.e+'.other_option_response='+encodeURIComponent((PARA[q.e+'o']||'').trim()))})});
+ if(!voto&&b.length==Object.keys(x).length){pSet(PARK,'ok');pSet(PARD,null);parRender(true);return}
  b.push('pageHistory='+h.join(','));btn.disabled=true;btn.textContent='Invio…';
  fetch(PAR_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.join('&')})
-  .then(function(){pSet(PARK,'ok');pSet(PARD,null);parRender(true)})
+  .then(function(){if(voto){pSet(PARK,'v:');PARP=1;parRender()}else{pSet(PARK,'ok');pSet(PARD,null);parRender(true)}})
   .catch(function(){btn.disabled=false;btn.textContent='Invia';var m=proot&&proot.querySelector('#parMsg');if(m)m.textContent='Invio non riuscito: controlla la connessione e riprova.'})}
-function parShow(){if(proot||parDone())return;try{PARA=JSON.parse(pGet(PARD)||'{}')||{}}catch(e){PARA={}}PARP=0;
+function parShow(){if(proot||parDone())return;try{PARA=JSON.parse(pGet(PARD)||'{}')||{}}catch(e){PARA={}}PARP=parRated()?1:0;
  proot=document.createElement('div');proot.className='tut nov par';proot.setAttribute('role','dialog');proot.setAttribute('aria-modal','true');proot.setAttribute('aria-label','Il tuo parere');
  proot.innerHTML='<div class="tut-b" style="inset:0;background:rgba(0,0,0,.84)"></div><div class="tut-c" style="top:12px"></div>';document.body.appendChild(proot);parRender();
  var c=proot.querySelector('.tut-c');
