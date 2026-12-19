@@ -2198,7 +2198,8 @@ function sumOpen(o){var c={},sets=0;o.ex.forEach(function(e){var n=e.sets.filter
   +(gs.length?'<div class="sumap">'+map3d(c,function(n){return n?.35+.65*Math.min(1,n/6):0})+'</div><p class="tg">Muscoli lavorati</p><div class="sumu">'+gs.map(function(g){return '<span>'+esc(g)+' <b>'+nS(c[g])+'</b></span>'}).join('')+'</div>':'')
   +'<div class="pqb sumb">'+(gs.length?'<button class="btns" type="button" data-sumap="'+esc(gs.join('|'))+'" data-sday="'+esc(o.label||'')+'">Vedi la mappa</button>':'')+'<button class="btnp" type="button" data-sumx="1">Fatto</button></div>',null)}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#cfmBody [data-sumap],#cfmBody [data-sumx]');if(!b)return;cfmClose();
- if(b.hasAttribute('data-sumap'))muOpen(b.getAttribute('data-sumap').split('|'),b.getAttribute('data-sday'))});
+ if(b.hasAttribute('data-sumap'))muOpen(b.getAttribute('data-sumap').split('|'),b.getAttribute('data-sday'));
+ else if(Object.keys(SESS).length>=2&&window.parDue&&window.parShow&&parDue())setTimeout(function(){if(!document.querySelector('.tut'))parShow()},450)});
 function mapHtml(p){
  var o=mapSets(p),on=MAPG.filter(function(g){return o[g]}).length,okN=MAPG.filter(function(g){return mapLevel(o[g]||0,g)==2}).length,low=MAPG.filter(function(g){return mapLevel(o[g]||0,g)==1}),zero=MAPG.length-on;
  var h='<section class="bmap" id="bmap"><div class="seg mfat" role="group" aria-label="Cosa mostra la mappa"><button type="button" data-mapf="0" aria-pressed="true" class="on">Previsto</button><button type="button" data-mapsug="1" aria-pressed="'+MAPNS+'">'+(MAPNS?'Attiva suggerimenti':'Disattiva suggerimenti')+'</button></div>'
@@ -4448,6 +4449,8 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    {v: versione crescente, d: data di pubblicazione AAAA-MM-GG, it: [[emoji, titolo, testo]]}.
    La campanella in Oggi raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
+ {v:'2026-12-zm',d:'2026-12-19',it:[
+  ['💬','Il tuo parere in un tocco','Dopo aver salvato un allenamento può comparire una domanda sola: quanto ti piace FitSup, da 1 a 5. Il resto è facoltativo, con «Dimmi di più».']]},
  {v:'2026-12-zl',d:'2026-12-19',it:[
   ['🎨','Stesso look ovunque','Mobilità, Opzioni, Hall of Fame e l’allenamento in corso hanno ora lo stesso stile di Oggi, Scheda e Progressi: riquadro in evidenza in alto e tre numeri.']]},
  {v:'2026-12-zk',d:'2026-12-17',it:[
@@ -4557,12 +4560,14 @@ function insShow(){if(iroot||nroot||root)return;var k=insIOS()?'ios':'and';
  document.addEventListener('keydown',insKey);try{c.querySelector('.btnp').focus({preventScroll:true})}catch(e){}}
 window.insShow=insShow;
 /* «Il tuo parere»: il questionario dei tester dentro l'app. Le risposte vanno nello stesso Google Modulo (e foglio)
-   del link pubblico. Compare all'apertura finché non si invia una risposta (con «Più tardi» al massimo una volta al giorno),
-   da 2 giorni dopo il primo avvio; dopo l'invio non compare più. Aprendo l'app con ?noparere nell'indirizzo il questionario si spegne per l'account
+   del link pubblico. Compare dopo il salvataggio di un allenamento (vedi parDue), al massimo una volta al giorno con «Più tardi»;
+   dopo l'invio non compare più. Prima pagina: una domanda (da 1 a 5) che si può già inviare; le altre pagine sono facoltative.
+   Nel Google Modulo obbligatorie solo «Nel complesso…» e le due che manda parAuto(), altrimenti la risposta veloce viene scartata.
+   Le prime due pagine dell'app sono la prima sezione del Modulo (pageHistory conta le sezioni del Modulo). Aprendo l'app con ?noparere nell'indirizzo il questionario si spegne per l'account
    (stato 'no', sincronizzato come 'ok'): serve a chi sviluppa FitSup, senza mettere email nel codice. Testo delle domande: tools/modulo-feedback-domande.txt
    Versione corta (dicembre 2026): 3 pagine; dispositivo e da quanto tempo si usa l'app li manda parAuto(). Le domande tolte restano nel foglio come colonne vuote. */
 var PARK='nu_parere_v1',PARD='nu_parere_bozza_v1',PAR_URL='https://docs.google.com/forms/d/e/1FAIpQLSdM5WTy4GR-TEvvNRF9d0RFHg5jGNhpZdNLG0sQM3WXcHP62g/formResponse',
- PARQ=[{"t":"Com’è FitSup","q":[{"e":844098634,"k":"s","t":"Nel complesso, quanto ti piace FitSup?","r":1,"a":1,"b":5,"l":["Per niente","Moltissimo"]},{"e":30902681,"k":"s","t":"Quanto è facile da usare?","r":1,"a":1,"b":5,"l":["Difficile","Facilissima"]},{"e":1742439624,"k":"s","t":"Quanto si legge bene sul telefono (testi, tasti, colori)?","r":1,"a":1,"b":5,"l":["Male","Benissimo"]},{"e":1982010682,"k":"s","t":"Quanto consiglieresti FitSup a un amico che si allena?","r":1,"a":0,"b":10,"l":["Per niente","Sicuramente"]}]},{"t":"Le sezioni","q":[{"e":1569837874,"k":"s","t":"In Oggi, quanto è comodo registrare le serie (chili, ripetizioni, ✓)?","a":1,"b":5,"l":["Scomodo","Comodissimo"]},{"e":1624989220,"k":"s","t":"In Scheda, quanto è facile creare e modificare la scheda?","a":1,"b":5,"l":["Difficile","Facilissimo"]},{"e":221972246,"k":"s","t":"In Progressi, calendario e grafici sono chiari?","a":1,"b":5,"l":["Per niente","Chiarissimi"]},{"e":697033235,"k":"s","t":"In Mobilità, quanto ti sono utili gli esercizi di prima e dopo l’allenamento?","a":1,"b":5,"l":["Per niente","Moltissimo"]},{"e":1303951328,"k":"p","t":"Cosa ti piace di più?"},{"e":1189437624,"k":"p","t":"Cosa manca o cosa cambieresti?"}]},{"t":"Problemi","q":[{"e":1918175099,"k":"c","t":"Hai trovato errori o qualcosa che non funziona?","r":1,"o":["Sì","No"]},{"e":1498703336,"k":"p","t":"Se sì, raccontaci cosa è successo","h":"Cosa stavi facendo, cosa è successo e cosa ti aspettavi."},{"e":1666841980,"k":"t","t":"Vuoi essere ricontattato? Lascia la tua email","h":"Facoltativo: solo se ti va di aiutarci con altre prove."}]}],proot=null,PARP=0,PARA={};
+ PARQ=[{"t":"Una domanda","q":[{"e":844098634,"k":"s","t":"Nel complesso, quanto ti piace FitSup?","r":1,"a":1,"b":5,"l":["Per niente","Moltissimo"]}]},{"t":"Com’è FitSup","q":[{"e":30902681,"k":"s","t":"Quanto è facile da usare?","r":0,"a":1,"b":5,"l":["Difficile","Facilissima"]},{"e":1742439624,"k":"s","t":"Quanto si legge bene sul telefono (testi, tasti, colori)?","r":0,"a":1,"b":5,"l":["Male","Benissimo"]},{"e":1982010682,"k":"s","t":"Quanto consiglieresti FitSup a un amico che si allena?","r":0,"a":0,"b":5,"l":["Per niente","Sicuramente"]}]},{"t":"Le sezioni","q":[{"e":1569837874,"k":"s","t":"In Oggi, quanto è comodo registrare le serie (chili, ripetizioni, ✓)?","a":1,"b":5,"l":["Scomodo","Comodissimo"],"r":0},{"e":1624989220,"k":"s","t":"In Scheda, quanto è facile creare e modificare la scheda?","a":1,"b":5,"l":["Difficile","Facilissimo"],"r":0},{"e":221972246,"k":"s","t":"In Progressi, calendario e grafici sono chiari?","a":1,"b":5,"l":["Per niente","Chiarissimi"],"r":0},{"e":697033235,"k":"s","t":"In Mobilità, quanto ti sono utili gli esercizi di prima e dopo l’allenamento?","a":1,"b":5,"l":["Per niente","Moltissimo"],"r":0},{"e":1303951328,"k":"p","t":"Cosa ti piace di più?","r":0},{"e":1189437624,"k":"p","t":"Cosa manca o cosa cambieresti?","r":0}]},{"t":"Problemi","q":[{"e":1918175099,"k":"c","t":"Hai trovato errori o qualcosa che non funziona?","r":0,"o":["Sì","No"]},{"e":1498703336,"k":"p","t":"Se sì, raccontaci cosa è successo","h":"Cosa stavi facendo, cosa è successo e cosa ti aspettavi.","r":0},{"e":1666841980,"k":"t","t":"Vuoi essere ricontattato? Lascia la tua email","h":"Facoltativo: solo se ti va di aiutarci con altre prove.","r":0}]}],proot=null,PARP=0,PARA={};
 function pEsc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 function pDay(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function pGet(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
@@ -4572,7 +4577,10 @@ function pAndroid(){return /Android/i.test(navigator.userAgent)}
 function parDone(){var v=pGet(PARK);return v=='ok'||v=='no'}
 (function(){try{var u=new URL(location.href);if(!u.searchParams.has('noparere'))return;u.searchParams.delete('noparere');history.replaceState(null,'',u.pathname+u.search+u.hash);
  pSet(PARK,'no');setTimeout(function(){if(window.uiSync)uiSync();alert('Questionario spento: «Il tuo parere» non comparirà più su questo account.')},1200)}catch(e){}})();
-function parDue(){if(parDone()||pGet(PARK)=='later:'+pDay())return false;var s=pGet('nu_inizio_v1');if(!s)return false;var t=new Date();t.setDate(t.getDate()-2);return s<=pDay(t)}
+/* si chiede dopo aver salvato un allenamento (dal secondo in poi), toccando «Fatto» nel riepilogo: è il momento in cui l'app è stata utile.
+   «Più tardi» lo rimanda al giorno dopo; resta sempre in Opzioni → Aiuto e crediti → «Il tuo parere». */
+function parDue(){return !parDone()&&pGet(PARK)!='later:'+pDay()}
+window.parDue=parDue;
 function parQ(q){var v=PARA[q.e]||'',h='<div class="parq" data-e="'+q.e+'"><b>'+pEsc(q.t)+(q.r?' <span class="parr" aria-label="obbligatoria">*</span>':'')+'</b>'+(q.h?'<p class="tg">'+pEsc(q.h)+'</p>':'');
  if(q.k=='t')h+='<input class="parin" data-pe="'+q.e+'" value="'+pEsc(v)+'" autocomplete="off" aria-label="'+pEsc(q.t)+'"'+(/email/i.test(q.t)?' type="email" inputmode="email"':'')+'>';
  else if(q.k=='p')h+='<textarea class="parin" rows="3" data-pe="'+q.e+'" aria-label="'+pEsc(q.t)+'">'+pEsc(v)+'</textarea>';
@@ -4583,22 +4591,26 @@ function parQ(q){var v=PARA[q.e]||'',h='<div class="parq" data-e="'+q.e+'"><b>'+
  return h+'</div>'}
 function parRender(fin){if(!proot)return;var c=proot.querySelector('.tut-c'),n=PARQ.length,pg=PARQ[PARP];
  if(fin){c.innerHTML='<h3>Grazie! 💪</h3><p>Il tuo parere ci aiuta a migliorare FitSup.</p><div class="tut-n"><button type="button" class="btnp" data-pc="1">Chiudi</button></div>';c.scrollTop=0;return}
- c.innerHTML='<h3>Il tuo parere</h3>'+(PARP?'':'<p>Ci aiuti a migliorare FitSup? Bastano 2 minuti. Le risposte non sono collegate al tuo account; le domande con <span class="parr">*</span> sono obbligatorie.</p>')
-  +'<div class="parbar" aria-hidden="true"><i style="width:'+Math.round((PARP+1)/n*100)+'%"></i></div><p class="parpg">Pagina '+(PARP+1)+' di '+n+' · <b>'+pEsc(pg.t)+'</b></p>'
+ /* prima pagina: una sola domanda, un tocco, e si può già inviare; le altre pagine sono tutte facoltative */
+ if(!PARP){c.innerHTML='<h3>Il tuo parere</h3><p>Una domanda sola, un tocco. Le risposte non sono collegate al tuo account.</p>'+pg.q.map(parQ).join('')+'<p class="parmsg" id="parMsg" role="status"></p>'
+  +'<div class="tut-n"><button type="button" class="btns" data-pn="1">Dimmi di più ›</button><button type="button" class="btnp" data-psend="1">Invia</button></div>'
+  +'<button type="button" class="parlater" data-pl="1">Più tardi</button>';c.scrollTop=0;return}
+ c.innerHTML='<h3>Il tuo parere</h3>'+(PARP==1?'<p>Grazie! Tutte facoltative: rispondi solo a quello che vuoi, poi «Invia».</p>':'')
+  +'<div class="parbar" aria-hidden="true"><i style="width:'+Math.round(PARP/(n-1)*100)+'%"></i></div><p class="parpg">Pagina '+PARP+' di '+(n-1)+' · <b>'+pEsc(pg.t)+'</b></p>'
   +pg.q.map(parQ).join('')+'<p class="parmsg" id="parMsg" role="status"></p>'
-  +'<div class="tut-n">'+(PARP?'<button type="button" class="btns" data-pb="1">Indietro</button>':'')+'<button type="button" class="btnp" data-pn="1">'+(PARP==n-1?'Invia':'Avanti')+'</button></div>'
+  +'<div class="tut-n"><button type="button" class="btns" data-pb="1">Indietro</button><button type="button" class="btnp" data-pn="1">'+(PARP==n-1?'Invia':'Avanti')+'</button></div>'
   +'<button type="button" class="parlater" data-pl="1">Più tardi</button>';
  c.scrollTop=0}
 function parSave(){pSet(PARD,JSON.stringify(PARA))}
 function parClose(later){if(later&&!parDone())pSet(PARK,'later:'+pDay());if(proot){proot.remove();proot=null}document.removeEventListener('keydown',parKey)}
 function parKey(e){if(e.key=='Escape')parClose(true)}
 function parCheck(){var miss=0;PARQ[PARP].q.forEach(function(q){var el=proot.querySelector('.parq[data-e="'+q.e+'"]'),bad=q.r&&!(PARA[q.e]||'').trim();if(el)el.classList.toggle('miss',!!bad);if(bad)miss++});
- if(miss){var m=proot.querySelector('#parMsg');if(m)m.textContent='Rispondi alle domande con *.';var f=proot.querySelector('.parq.miss');if(f)f.scrollIntoView({block:'center',behavior:'smooth'})}return !miss}
+ if(miss){var m=proot.querySelector('#parMsg');if(m)m.textContent=PARP?'Rispondi alle domande con *.':'Tocca un numero da 1 a 5.';var f=proot.querySelector('.parq.miss');if(f)f.scrollIntoView({block:'center',behavior:'smooth'})}return !miss}
 /* risposte che l'app conosce già: dispositivo e da quanto tempo si usa FitSup (domande obbligatorie del Modulo, non mostrate) */
 function parAuto(){var s=pGet('nu_inizio_v1'),g=s?Math.floor((Date.now()-new Date(s+'T12:00').getTime())/864e5):0;
  return {'1329646608':pApp()?(pAndroid()?'App Android':'App iPhone'):(matchMedia('(pointer: coarse)').matches?'Sito sul telefono':'Sito sul computer'),
   '1168587903':g<7?'Meno di una settimana':g<=30?'1–4 settimane':'Più di un mese'}}
-function parSend(btn){var b=[],h=[],x=parAuto();Object.keys(x).forEach(function(k){b.push('entry.'+k+'='+encodeURIComponent(x[k]))});PARQ.forEach(function(pg,i){h.push(i);pg.q.forEach(function(q){var v=(PARA[q.e]||'').trim();if(!v)return;b.push('entry.'+q.e+'='+encodeURIComponent(v));
+function parSend(btn){var b=[],h=[],x=parAuto();Object.keys(x).forEach(function(k){b.push('entry.'+k+'='+encodeURIComponent(x[k]))});PARQ.forEach(function(pg,i){if(i>PARP)return;var f=Math.max(0,i-1);if(h.indexOf(f)<0)h.push(f);pg.q.forEach(function(q){var v=(PARA[q.e]||'').trim();if(!v)return;b.push('entry.'+q.e+'='+encodeURIComponent(v));
   if(v=='__other_option__')b.push('entry.'+q.e+'.other_option_response='+encodeURIComponent((PARA[q.e+'o']||'').trim()))})});
  b.push('pageHistory='+h.join(','));btn.disabled=true;btn.textContent='Invio…';
  fetch(PAR_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.join('&')})
@@ -4614,6 +4626,7 @@ function parShow(){if(proot||parDone())return;try{PARA=JSON.parse(pGet(PARD)||'{
   if(t.closest('[data-pl]')){parClose(true);return}
   if(t.closest('[data-pc]')){parClose(false);return}
   if(t.closest('[data-pb]')){PARP=Math.max(0,PARP-1);parRender();return}
+  if(b=t.closest('[data-psend]')){if(!parCheck())return;parSend(b);return}
   if(b=t.closest('[data-pn]')){if(!parCheck())return;if(PARP<PARQ.length-1){PARP++;parRender()}else parSend(b)}});
  c.addEventListener('input',function(e){var t=e.target,k=t.getAttribute('data-pe'),o=t.getAttribute('data-po');if(k)PARA[k]=t.value;else if(o)PARA[o+'o']=t.value;else return;parSave()});
  document.addEventListener('keydown',parKey)}
@@ -4703,7 +4716,7 @@ window.tutStart=start;
 /* primo accesso: appena l'app è sbloccata (dopo il login o subito se già dentro) */
 /* una sola finestra per visita: chi ha appena chiuso il tutorial non si vede arrivare subito «Installa» o il parere */
 var ONE=false;
-function maybe(){if(ONE||document.documentElement.classList.contains('locked'))return;setTimeout(function(){if(ONE||document.documentElement.classList.contains('locked')||root||nroot||iroot)return;if(window.uiPending){setTimeout(maybe,300);return}if(!seen()){ONE=true;start()}else if(!novSeen()){ONE=true;novShow()}else if(!insSeen()&&!insNative()&&!insDone()){ONE=true;insShow()}else if(parDue()){ONE=true;parShow()}},700)}
+function maybe(){if(ONE||document.documentElement.classList.contains('locked'))return;setTimeout(function(){if(ONE||document.documentElement.classList.contains('locked')||root||nroot||iroot)return;if(window.uiPending){setTimeout(maybe,300);return}if(!seen()){ONE=true;start()}else if(!novSeen()){ONE=true;novShow()}else if(!insSeen()&&!insNative()&&!insDone()){ONE=true;insShow()}},700)}
 if(document.readyState=='complete')maybe();else addEventListener('load',maybe);
 new MutationObserver(function(){if(!root&&!nroot&&!iroot)maybe()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 })();
