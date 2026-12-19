@@ -1101,6 +1101,40 @@ textarea.parin{min-height:84px;resize:vertical}
 .awbar{background:color-mix(in srgb,var(--ink) 9%,var(--bg));color:var(--ink);border-radius:0 0 var(--r2) var(--r2);box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .awbar>span{position:relative;padding-left:16px}.awbar>span::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
 .awbar button{background:var(--acc);color:var(--acc-ink);border-radius:var(--r2)}
+
+/* Hall of Fame: vetrina, quasi fatte, righe compatte, dettaglio */
+.hofv,.hofq{background:var(--esurf);border-radius:24px;padding:14px 16px;margin:0 0 10px}
+.hofvh{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2px}.hofvh b,.hofqh{font-size:17px;font-weight:700}
+.hofvr small{display:block;font-size:12px;color:var(--mute);margin:10px 0 4px}
+.hofvg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.hofvc{border:0;background:none;padding:0;display:grid;place-items:center;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hofvc:active{transform:scale(.92)}
+.mco.vt{width:38px;height:38px;font-size:19px}.mco.vt::after{width:13px;height:13px;font-size:8px;line-height:13px;right:-2px;bottom:-2px}
+.mco.vt:not(.t0):not(.t1):not(.t2):not(.lk),.mco.big:not(.t0):not(.t1):not(.t2):not(.lk){background:var(--acc-soft)}
+.mco.lk{background:color-mix(in srgb,var(--ink) 7%,transparent);font-size:14px;filter:grayscale(1);opacity:.75}
+.hofv .hofi{margin:12px 0 0;font-size:13px}
+.hofqh{display:block;margin:0 0 4px}
+.hofqi{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:8px 0;cursor:pointer}
+.hofqi+.hofqi{border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.hofqi>span{flex:1;min-width:0;display:flex;flex-direction:column}.hofqi b{font-size:15px}.hofqi small{color:var(--mute);font-size:13px}.hofqi>i{font-style:normal;color:var(--mute);font-size:20px}
+.hofqi .mco.sm{width:34px;height:34px;font-size:17px;margin:0}
+.hofqi .hofbar,.hofx .hofbar{height:4px;margin:6px 0 3px}
+.hof li{display:block;padding:0}
+.hofr{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:12px;cursor:pointer;border-radius:16px}
+.hofx{flex:1}.hofx>b{display:flex;align-items:center;gap:8px}
+.hofd{display:inline-flex;gap:4px}.hofd i{width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.hofd i.d0.on{background:var(--brz)}.hofd i.d1.on{background:var(--slv)}.hofd i.d2.on{background:var(--gld)}
+.hof li.off .hofs{color:var(--mute)}
+.hofwb{padding:0 12px 12px 64px}.hofbwo{min-height:40px!important;font-size:14px}.hofw{margin:0}
+.hofback{margin:0 0 6px;text-decoration:none;color:var(--acc-tx);font-weight:600}
+.hofdh{display:flex;flex-direction:column;align-items:center;text-align:center;margin:6px 0 16px}
+.mco.big{width:76px;height:76px;font-size:38px}.mco.big::after{width:22px;height:22px;font-size:11px;line-height:22px}.mco.big.lk{font-size:28px}
+.hofdh b{font-size:21px;margin-top:10px}
+.hofdl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hofdl li{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;background:var(--esurf2)}
+.hofdl li .mco.sm{width:34px;height:34px;font-size:17px;margin:0}
+.hofdl li>span{flex:1;min-width:0;display:flex;flex-direction:column}.hofdl small{color:var(--mute);font-size:13px;line-height:1.35}.hofdl .hofs{color:var(--acc-tx)}
+.hofdl .hofbar{height:4px;margin:6px 0 3px}
 </style>
 </head>
 <body>
@@ -3526,28 +3560,54 @@ function medNext(M){var b=null;MEDS.forEach(function(md){if(md.bw&&!medBW())retu
 function medProg(md,j,M){var t=md.t[j],x=Math.min(M.v[md.k],t);return md.f?md.f(x)+' su '+md.f(t):eK(Math.floor(x))+' su '+eK(t)}
 /* moneta della medaglia: bronzo, argento e oro hanno colore metallico e una lettera (B, A, O) */
 function mco(md,j,c){var t=md.t.length>1&&j>=0;return '<i class="mco'+(t?' t'+j:'')+(c?' '+c:'')+'"'+(t?' data-l="'+'BAO'.charAt(j)+'"':'')+' aria-hidden="true">'+md.i+'</i>'}
-function medHof(){var M=medScan(),n=Object.keys(M.got).length,tot=MEDS.reduce(function(a,md){return a+md.t.length},0),nx=medNext(M),bw=medBW();
- var h='<p class="tg hofi">'+n+' su '+tot+' medaglie. Si sbloccano da sole con quello che salvi.</p>';
- if(nx)h+='<div class="hofn"><span class="tg">Prossima medaglia</span><b>'+mco(nx.md,nx.j,'sm nx')+esc(medName(nx.md,nx.j))+'</b><small>'+esc(nx.md.o(nx.md.t[nx.j]))+'</small><span class="hofbar" aria-hidden="true"><b style="width:'+Math.round(nx.p*100)+'%"></b></span><small class="hofs">'+medProg(nx.md,nx.j,M)+'</small></div>';
- if(HOFP<0)HOFP=nx?Math.max(0,MEDC.map(function(c){return c[0]}).indexOf(nx.md.c)):0;
+/* Hall of Fame: vetrina di tutti i trofei (lucchetto se manca), le 3 quasi fatte, poi le medaglie per categoria.
+   Ogni trofeo e ogni riga si toccano: si apre il dettaglio con i livelli e cosa serve per ognuno. */
+var HOFBWO=false;
+function hofDay(d){var x=dOf(d);return x.getDate()+' '+MESIL[x.getMonth()].slice(0,3)}
+function medHof(){var M=medScan(),n=Object.keys(M.got).length,tot=MEDS.reduce(function(a,md){return a+md.t.length},0),bw=medBW();
+ var h='<section class="hofv" aria-label="Vetrina: '+n+' trofei su '+tot+'"><div class="hofvh"><b>Vetrina</b><span class="tg">'+n+' su '+tot+'</span></div>';
+ MEDC.forEach(function(cg){h+='<div class="hofvr"><small>'+cg[1]+'</small><div class="hofvg">';
+  MEDS.filter(function(md){return md.c==cg[0]}).forEach(function(md){md.t.forEach(function(t,j){var g=M.got[md.k+':'+j];
+   h+='<button type="button" class="hofvc" data-hofd="'+md.k+'" aria-label="'+esc(medName(md,j))+(g?', sbloccata':', da sbloccare')+'">'+(g?mco(md,md.t.length>1?j:-1,'vt'):'<i class="mco vt lk" aria-hidden="true">🔒</i>')+'</button>'})});
+  h+='</div></div>'});
+ h+='<p class="tg hofi">Si sbloccano da sole con quello che salvi. Tocca un trofeo per i dettagli.</p></section>';
+ var near=[];MEDS.forEach(function(md){if(md.bw&&!bw)return;for(var j=0;j<md.t.length;j++){if(M.got[md.k+':'+j])continue;near.push({md:md,j:j,p:Math.min(1,M.v[md.k]/md.t[j])});break}});
+ near.sort(function(a,b){return b.p-a.p});near=near.slice(0,3);
+ if(near.length)h+='<section class="hofq" aria-label="Quasi fatte"><b class="hofqh">Quasi fatte</b>'+near.map(function(x){return '<button type="button" class="hofqi" data-hofd="'+x.md.k+'">'+mco(x.md,x.md.t.length>1?x.j:-1,'sm nx')+'<span><b>'+esc(medName(x.md,x.j))+'</b><span class="hofbar" aria-hidden="true"><b style="width:'+Math.round(x.p*100)+'%"></b></span><small>'+medProg(x.md,x.j,M)+'</small></span><i aria-hidden="true">›</i></button>'}).join('')+'</section>';
+ if(HOFP<0)HOFP=near.length?Math.max(0,MEDC.map(function(c){return c[0]}).indexOf(near[0].md.c)):0;
  var tb='',pg=MEDC.map(function(cg,ci){var L=MEDS.filter(function(md){return md.c==cg[0]}),gn=0,tn=0;L.forEach(function(md){md.t.forEach(function(t,j){tn++;if(M.got[md.k+':'+j])gn++})});
   tb+='<button type="button" role="tab" data-hofp="'+ci+'" aria-selected="'+(ci==HOFP)+'" class="'+(ci==HOFP?'on':'')+'">'+cg[1]+' <small>'+gn+'/'+tn+'</small></button>';
-  return '<section class="hofp" role="tabpanel" aria-label="'+cg[1]+', '+gn+' su '+tn+'"><ul class="hof">'+L.map(function(md){var gj=-1;md.t.forEach(function(t,j){if(M.got[md.k+':'+j])gj=j});var nj=gj+1<md.t.length?gj+1:-1,g=gj>=0?M.got[md.k+':'+gj]:null;
-  var st=nj>=0?(md.bw&&!bw?'Scrivi qui sotto il tuo peso per sbloccarla.':md.o(md.t[nj])):md.t.length>1?'Tutti i livelli sbloccati.':md.o(md.t[0]);
-  var isn=nx&&nx.md===md;return '<li class="'+(gj>=0?'on':'off')+(isn?' nx':'')+'">'+mco(md,gj,'hofm')+'<span class="hofx"><b>'+esc(md.n)+'</b><small>'+esc(st)+'</small>'
-   +(md.t.length>1?'<span class="hoft">'+md.t.map(function(t,j){var x=M.got[md.k+':'+j];return '<span class="hl'+j+(x?' on':'')+'" title="'+esc(medName(md,j))+(x&&x.date?', '+esc(dNice(x.date)):'')+'">'+MEDL[j]+'</span>'}).join('')+'</span>':'')
-   +'<small class="hofs">'+(isn?'<b class="hofnx">Prossima</b> · ':'')+(g?'Sbloccata'+(g.date?' '+esc(dNice(g.date)):'')+(nj>=0?' · prossimo livello: '+medProg(md,nj,M):''):(md.bw&&!bw?'':medProg(md,0,M)))+'</small>'
-   +(md.bw?'<span class="hofw"><label>Il tuo peso<input type="text" inputmode="decimal" id="hofBw" value="'+(bw?fmt(bw):'')+'" placeholder="kg" aria-label="Il tuo peso corporeo in kg"></label><button class="btns" type="button" data-hofbw="1">Salva</button></span>':'')
-   +'</span></li>'}).join('')+'</ul></section>'}).join('');
+  return '<section class="hofp" role="tabpanel" aria-label="'+cg[1]+', '+gn+' su '+tn+'"><ul class="hof">'+L.map(function(md){var gj=-1;md.t.forEach(function(t,j){if(M.got[md.k+':'+j])gj=j});
+   var nj=gj+1<md.t.length?gj+1:-1,g=gj>=0?M.got[md.k+':'+gj]:null,nob=md.bw&&!bw,multi=md.t.length>1;
+   var st=nj>=0?(nob?'Aggiungi il tuo peso per sbloccarla.':md.o(md.t[nj])):multi?'Tutti i livelli sbloccati.':md.o(md.t[0]);
+   var dots=multi?'<span class="hofd" aria-hidden="true">'+md.t.map(function(t,j){return '<i class="d'+j+(M.got[md.k+':'+j]?' on':'')+'"></i>'}).join('')+'</span>':'';
+   var bar=nj>=0&&!nob?'<span class="hofbar" aria-hidden="true"><b style="width:'+Math.round(Math.min(1,M.v[md.k]/md.t[nj])*100)+'%"></b></span>':'';
+   var sts=g?(multi?MEDL[gj]+' il ':'Sbloccata il ')+(g.date?hofDay(g.date):'')+(nj>=0?' · '+MEDL[nj]+' '+medProg(md,nj,M):''):(nob?'':medProg(md,0,M));
+   var pw='';if(md.bw){pw=HOFBWO?'<span class="hofw"><label>Il tuo peso<input type="text" inputmode="decimal" id="hofBw" value="'+(bw?fmt(bw):'')+'" placeholder="kg" aria-label="Il tuo peso corporeo in kg"></label><button class="btnp" type="button" data-hofbw="1">Salva</button></span>'
+     :'<button class="btns hofbwo" type="button" data-hofbwo="1">'+(bw?'Peso: '+fmt(bw)+' kg · Cambia':'Aggiungi il tuo peso')+'</button>';pw='<div class="hofwb">'+pw+'</div>'}
+   return '<li class="'+(gj>=0?'on':'off')+'"><button type="button" class="hofr" data-hofd="'+md.k+'">'+mco(md,gj,'hofm')+'<span class="hofx"><b>'+esc(md.n)+dots+'</b><small>'+esc(st)+'</small>'+bar+(sts?'<small class="hofs">'+sts+'</small>':'')+'</span></button>'+pw+'</li>'}).join('')+'</ul></section>'}).join('');
  h+='<div class="chips hoftab" role="tablist" aria-label="Categorie">'+tb+'</div><div class="hofpg" id="hofPg">'+pg+'</div>';
  cfmOpen('Hall of Fame',h,null);
  var P=$('hofPg');if(!P)return;var go=function(){P.scrollLeft=HOFP*P.clientWidth};go();requestAnimationFrame(go);
  P.addEventListener('scroll',function(){var i=Math.round(P.scrollLeft/(P.clientWidth||1));if(i!=HOFP)hofSel(i)},{passive:true})}
+
+/* dettaglio di una medaglia: tutti i livelli, cosa serve, quando li hai presi */
+function hofDet(k){var md=MEDS.filter(function(x){return x.k==k})[0];if(!md)return;var M=medScan(),bw=medBW(),gj=-1,multi=md.t.length>1;
+ md.t.forEach(function(t,j){if(M.got[md.k+':'+j])gj=j});
+ var cat=(MEDC.filter(function(c){return c[0]==md.c})[0]||['',''])[1];
+ var h='<button type="button" class="linkb hofback" data-hof="1">‹ Tutte le medaglie</button><div class="hofdh">'+(gj>=0?mco(md,multi?gj:-1,'big'):'<i class="mco big lk" aria-hidden="true">🔒</i>')+'<b>'+esc(md.n)+'</b><span class="tg">'+esc(cat)+(multi?' · '+(gj+1)+(gj+1==1?' livello':' livelli')+' su '+md.t.length:'')+'</span></div><ol class="hofdl">';
+ md.t.forEach(function(t,j){var g=M.got[md.k+':'+j],p=Math.min(1,M.v[md.k]/t),nob=md.bw&&!bw;
+  h+='<li class="'+(g?'on':'')+'">'+(g?mco(md,multi?j:-1,'sm'):'<i class="mco sm lk" aria-hidden="true">🔒</i>')+'<span><b>'+(multi?MEDL[j]:'Obiettivo')+'</b><small>'+esc(nob?'Aggiungi il tuo peso nella Hall of Fame per sbloccarla.':md.o(t))+'</small>'
+   +(g?'<small class="hofs">Sbloccata '+(g.date?esc(dNice(g.date)):'')+'</small>':nob?'':'<span class="hofbar" aria-hidden="true"><b style="width:'+Math.round(p*100)+'%"></b></span><small>'+medProg(md,j,M)+'</small>')+'</span></li>'});
+ cfmOpen('Hall of Fame',h+'</ol>',null)}
 var HOFP=-1;
 function hofSel(i){HOFP=i;[].forEach.call(document.querySelectorAll('[data-hofp]'),function(x,k){x.classList.toggle('on',k==i);x.setAttribute('aria-selected',k==i);if(k==i&&x.scrollIntoView)x.scrollIntoView({block:'nearest',inline:'nearest'})})}
 document.addEventListener('scroll',function(ev){var t=ev.target;if(t&&t.classList&&(t.classList.contains('hoftab')||t.classList.contains('mrt')))t.classList.toggle('end',t.scrollLeft+t.clientWidth>=t.scrollWidth-4)},true);
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-hofp]');if(!b)return;var P=$('hofPg');var i=+b.getAttribute('data-hofp');hofSel(i);if(P)P.scrollLeft=i*P.clientWidth});
-document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-hof],[data-hofbw]');if(!b)return;
+document.addEventListener('click',function(ev){var d=ev.target.closest&&ev.target.closest('[data-hofd],[data-hofbwo]');if(!d)return;
+ if(d.hasAttribute('data-hofbwo')){HOFBWO=true;medHof();setTimeout(function(){var f=$('hofBw');if(f){f.scrollIntoView({block:'center'});f.focus()}},80);return}
+ hofDet(d.getAttribute('data-hofd'))});
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-hof],[data-hofbw]');if(!b)return;HOFBWO=false;
  if(b.hasAttribute('data-hofbw')){var w=medKg(($('hofBw')||{}).value);try{if(w>=30&&w<=300)localStorage.setItem('nu_pesocorp_v1',String(w));else localStorage.removeItem('nu_pesocorp_v1')}catch(e){}renderE()}
  medHof()});
 /* durata di un allenamento: da «Avvia» a «Salva»; oltre 5 ore vuol dire che è rimasto aperto, quindi non si mostra */
@@ -4510,7 +4570,8 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    La finestra mostra tutte le voci non lette (anche dei giorni saltati), al massimo 3; il resto è nella campanella.
    La campanella in Oggi raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
- {v:'2026-12-zp',d:'2026-12-19',it:[['🎨','Aspetto più calmo','Meno verde e meno bordi: il verde ora indica solo tasti, progressi e novità.','Un solo tasto pieno per schermata, i secondari sono scuri senza bordo. Etichette e stati in grigio, bordi neutri, un solo riquadro in evidenza per pagina. I nomi degli esercizi non sono più in maiuscolo. «Allenamento in corso» nelle altre pagine è una barra scura con il punto verde. Nei pannelli il titolo è più grande e si chiude con ✕.','p']]},
+ {v:'2026-12-zq',d:'2026-12-19',it:[['🏆','Hall of Fame nuova','La vetrina mostra tutti i trofei, col lucchetto quelli da prendere: in Oggi, Hall of Fame.','Sotto la vetrina ci sono le 3 medaglie più vicine, ognuna con la sua barra. Ogni medaglia nella lista ha una barra e tre pallini per bronzo, argento e oro. Tocca un trofeo o una medaglia per vedere tutti i livelli, cosa serve e quando li hai presi. Il peso corporeo si aggiunge con un tasto.']]},
+{v:'2026-12-zp',d:'2026-12-19',it:[['🎨','Aspetto più calmo','Meno verde e meno bordi: il verde ora indica solo tasti, progressi e novità.','Un solo tasto pieno per schermata, i secondari sono scuri senza bordo. Etichette e stati in grigio, bordi neutri, un solo riquadro in evidenza per pagina. I nomi degli esercizi non sono più in maiuscolo. «Allenamento in corso» nelle altre pagine è una barra scura con il punto verde. Nei pannelli il titolo è più grande e si chiude con ✕.','p']]},
 {v:'2026-12-zo',d:'2026-12-19',it:[['🏋️','Allenamento: prima le serie','Scheda, giorno e data stanno in una riga: la prima serie si vede subito, in Oggi.','«Salva allenamento» resta fisso in basso solo dopo la prima serie segnata. «Annulla allenamento» è in fondo, accanto a «Svuota il modulo», lontano dal pollice. In ogni esercizio «Ricopia tutto» ora si chiama «Ricopia le serie».'],['🤸','Mobilità più chiara','Al posto di tre zeri un invito a fare la prima; i giorni brevi diventano «Giorno A».','Il suggerimento in alto ora dice che la mobilità del giorno si fa sia qui sia in Oggi. In «Quando vuoi» si vede che le routine continuano di lato.','p'],['⚙️','Opzioni in ordine','«Elimina l’account» è in fondo; Schede, Allenamenti e Backup ora si possono toccare.','Schede apre la Scheda, Allenamenti apre Progressi, Backup apre «Schede e backup».','p'],['🏆','Medaglie più leggibili','Le medaglie bloccate si leggono bene e la prossima è segnata in verde nella lista.','','p'],['💬','Il tuo parere in un tocco vero','Tocchi il numero ed è già inviato, senza premere «Invia».','','p']]},
 {v:'2026-12-zn',d:'2026-12-19',it:[
   ['🔔','Novità più chiare','Una riga per novità e, se salti qualche giorno, non te le perdi più.','','p']]},
