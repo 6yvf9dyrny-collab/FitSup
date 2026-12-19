@@ -1064,6 +1064,43 @@ textarea.parin{min-height:84px;resize:vertical}
 #pgBody.run:not(.hasset) .dock{position:static}
 .gfoot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #pgBody:not(.run) .gstop{display:none}.gstop{color:var(--bad)!important}
+
+/* ===== Armonia (19 dicembre): meno varianti, ognuna con un solo significato =====
+   Tasti: uno pieno per schermata (l'azione principale); il secondario è scuro senza bordo;
+   testo colorato con «›» solo per «vai a…»; sottolineato solo per azioni rare o pericolose.
+   Verde: solo azioni e progressi (tasti, barre, fatto, nuovo). Etichette e stati in grigio.
+   Riquadri: «principale» (uno per pagina, col riflesso) e «normale» (scuro, senza bordo).
+   Titoli: maiuscolo stretto solo per il titolo della pagina. Raggi: 24 riquadri, 16 interni, pillola. */
+.panel,.sheet-box,.tut-c{--r1:24px;--r2:16px;--gap:10px;--line:color-mix(in srgb,var(--ink) 16%,var(--bg))}
+/* 1. tasto secondario: scuro, senza bordo */
+.panel .btns,.sheet-box .btns,.tut-c .btns{background:var(--esurf2,color-mix(in srgb,var(--ink) 11%,var(--bg)));border:0;color:var(--ink);border-radius:var(--r2)}
+.panel .btnp,.sheet-box .btnp,.tut-c .btnp{border-radius:var(--r2)}
+/* 2. verde solo per azioni e progressi */
+.panel .ekick,#pm .ekick,#pi .ekick,#pg .ekick,#ps .ekick,#pr .ekick,.hofn>.tg{color:var(--mute)!important;font-weight:600}
+.sy.ok{background:transparent;color:var(--mute);padding:0}.sy.ok::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:1px}
+.mgo{background:var(--esurf,var(--card));border:0;border-radius:var(--r1)}.mgo b{color:var(--ink)}.mgo.done{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 40%,transparent)}
+.tut-c h3{color:var(--ink)}
+.panel .hint{border:0;background:var(--esurf,var(--card));border-radius:var(--r2);padding:12px 14px}
+.tut-c{border:0;border-radius:var(--r1);background:var(--esurf,color-mix(in srgb,var(--ink) 6%,var(--bg)))}
+/* 3. due tipi di riquadro: il principale è il primo della pagina, gli altri sono normali */
+:is(#pg,#ps,#pr,#pm,#pi) .ehero~.ehero{background:var(--esurf);box-shadow:none}
+
+#pg .exc,#pg .exc.fin{box-shadow:none;border-radius:var(--r1)}
+#pg .exc[open]{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 30%,transparent)}
+#pg .exc.ssg{box-shadow:inset 4px 0 0 var(--acc)}
+.hofn{background:var(--esurf2);box-shadow:none;border-radius:var(--r2)}
+/* 4. titoli: Bebas solo per il titolo della pagina */
+#pg .exn,.mzh b{font-family:inherit;font-weight:700;font-size:19px;letter-spacing:0;line-height:1.25}
+.sheet-h #cfmT0{font-size:22px;font-weight:700}
+#cfmX{width:40px;min-width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;font-size:18px;line-height:1}
+/* 5. raggi e spazi */
+.hof li,.wsum,#pi .emini>div,#pi .emini>button,:is(#pg,#ps,#pr,#pm) .emini>div{border-radius:var(--r2)}
+:is(#pg,#ps,#pr,#pm,#pi) .ecard,#pi .ogrp,#pg .exc{margin-bottom:var(--gap)}
+:is(#pg,#ps,#pr,#pm,#pi) .emini{gap:var(--gap);margin-bottom:var(--gap)}
+/* 6. «Allenamento in corso» nelle altre pagine: scuro, col punto verde, come in Oggi */
+.awbar{background:color-mix(in srgb,var(--ink) 9%,var(--bg));color:var(--ink);border-radius:0 0 var(--r2) var(--r2);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.awbar>span{position:relative;padding-left:16px}.awbar>span::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.awbar button{background:var(--acc);color:var(--acc-ink);border-radius:var(--r2)}
 </style>
 </head>
 <body>
@@ -1506,7 +1543,7 @@ function addEx(si,d){addExTo(ACT,si,d)}
 function cfmEnsure(){
  if($('cfm'))return;
  var d=document.createElement('div');d.className='sheet';d.id='cfm';
- d.innerHTML='<div class="sheet-bg" id="cfmBg"></div><div class="sheet-box" id="cfmBox" role="dialog" aria-modal="true" aria-label="Conferma aggiunta"><div class="sheet-h"><b id="cfmT0">Aggiungere?</b><span class="shb"><button class="btnp" type="button" id="cfmOk2">Salva</button><button class="btns" type="button" id="cfmX">Chiudi</button></span></div><div id="cfmBody"></div><div class="cfb"><button class="btnp" type="button" id="cfmOk">Conferma</button><button class="btns" type="button" id="cfmNo">Annulla</button></div></div>';
+ d.innerHTML='<div class="sheet-bg" id="cfmBg"></div><div class="sheet-box" id="cfmBox" role="dialog" aria-modal="true" aria-label="Conferma aggiunta"><div class="sheet-h"><b id="cfmT0">Aggiungere?</b><span class="shb"><button class="btnp" type="button" id="cfmOk2">Salva</button><button class="btns" type="button" id="cfmX" aria-label="Chiudi">✕</button></span></div><div id="cfmBody"></div><div class="cfb"><button class="btnp" type="button" id="cfmOk">Conferma</button><button class="btns" type="button" id="cfmNo">Annulla</button></div></div>';
  document.body.appendChild(d);
  $('cfmBg').onclick=cfmClose;$('cfmX').onclick=cfmClose;$('cfmNo').onclick=cfmClose;
  $('cfmOk').onclick=$('cfmOk2').onclick=function(){var f=CFM;cfmClose();if(f)f()};
@@ -1795,7 +1832,7 @@ document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.c
  MCAL.off=Math.min(0,MCAL.off+ +b.getAttribute('data-mcoff'));var c=document.querySelector('#mobBody .mcal');if(c)c.outerHTML=mobCalHtml()});
 function renderMob(){
  var host=$('mobBody');if(!host)return;var a=MOBX.U,h=mobHeroHtml()+mobMini()+mobDaysHtml();
- h+='<section class="ecard ehero" aria-labelledby="mCalH"><h2 class="eh" id="mCalH">Calendario</h2>'+mobCalHtml()+'</section>';
+ h+='<section class="ecard" aria-labelledby="mCalH"><h2 class="eh" id="mCalH">Calendario</h2>'+mobCalHtml()+'</section>';
  if(MOBR.length)h+='<section class="ecard" aria-labelledby="mRtH"><div class="ecardh"><h2 class="eh" id="mRtH">Quando vuoi</h2><span class="tg">nei giorni di riposo</span></div><div class="mrt">'
   +MOBR.map(function(r,i){var l=r.esercizi.map(mobFind);return '<button class="mrc" type="button" data-mfree="'+i+'"><b><i aria-hidden="true">'+mobRtIco(r.nome)+'</i> '+esc(r.nome)+'</b><small>'+l.length+' esercizi · '+mobMinL(l)+' min</small></button>'}).join('')+'</div></section>';
  var msg='';if(MMSG){msg='<div class="msg" role="status">'+esc(MMSG)+'</div>';MMSG='';MOBOWN=true}
@@ -4473,7 +4510,8 @@ if(AUTH)uiHold(syAll()).then(function(){setTimeout(qrCheck,500)});else setTimeou
    La finestra mostra tutte le voci non lette (anche dei giorni saltati), al massimo 3; il resto è nella campanella.
    La campanella in Oggi raccoglie i blocchi dell'ultimo mese: dopo NDAYS giorni spariscono da soli. */
 var NKEY='nu_novita_v1',NDAYS=30,NOV=[
- {v:'2026-12-zo',d:'2026-12-19',it:[['🏋️','Allenamento: prima le serie','Scheda, giorno e data stanno in una riga: la prima serie si vede subito, in Oggi.','«Salva allenamento» resta fisso in basso solo dopo la prima serie segnata. «Annulla allenamento» è in fondo, accanto a «Svuota il modulo», lontano dal pollice. In ogni esercizio «Ricopia tutto» ora si chiama «Ricopia le serie».'],['🤸','Mobilità più chiara','Al posto di tre zeri un invito a fare la prima; i giorni brevi diventano «Giorno A».','Il suggerimento in alto ora dice che la mobilità del giorno si fa sia qui sia in Oggi. In «Quando vuoi» si vede che le routine continuano di lato.','p'],['⚙️','Opzioni in ordine','«Elimina l’account» è in fondo; Schede, Allenamenti e Backup ora si possono toccare.','Schede apre la Scheda, Allenamenti apre Progressi, Backup apre «Schede e backup».','p'],['🏆','Medaglie più leggibili','Le medaglie bloccate si leggono bene e la prossima è segnata in verde nella lista.','','p'],['💬','Il tuo parere in un tocco vero','Tocchi il numero ed è già inviato, senza premere «Invia».','','p']]},
+ {v:'2026-12-zp',d:'2026-12-19',it:[['🎨','Aspetto più calmo','Meno verde e meno bordi: il verde ora indica solo tasti, progressi e novità.','Un solo tasto pieno per schermata, i secondari sono scuri senza bordo. Etichette e stati in grigio, bordi neutri, un solo riquadro in evidenza per pagina. I nomi degli esercizi non sono più in maiuscolo. «Allenamento in corso» nelle altre pagine è una barra scura con il punto verde. Nei pannelli il titolo è più grande e si chiude con ✕.','p']]},
+{v:'2026-12-zo',d:'2026-12-19',it:[['🏋️','Allenamento: prima le serie','Scheda, giorno e data stanno in una riga: la prima serie si vede subito, in Oggi.','«Salva allenamento» resta fisso in basso solo dopo la prima serie segnata. «Annulla allenamento» è in fondo, accanto a «Svuota il modulo», lontano dal pollice. In ogni esercizio «Ricopia tutto» ora si chiama «Ricopia le serie».'],['🤸','Mobilità più chiara','Al posto di tre zeri un invito a fare la prima; i giorni brevi diventano «Giorno A».','Il suggerimento in alto ora dice che la mobilità del giorno si fa sia qui sia in Oggi. In «Quando vuoi» si vede che le routine continuano di lato.','p'],['⚙️','Opzioni in ordine','«Elimina l’account» è in fondo; Schede, Allenamenti e Backup ora si possono toccare.','Schede apre la Scheda, Allenamenti apre Progressi, Backup apre «Schede e backup».','p'],['🏆','Medaglie più leggibili','Le medaglie bloccate si leggono bene e la prossima è segnata in verde nella lista.','','p'],['💬','Il tuo parere in un tocco vero','Tocchi il numero ed è già inviato, senza premere «Invia».','','p']]},
 {v:'2026-12-zn',d:'2026-12-19',it:[
   ['🔔','Novità più chiare','Una riga per novità e, se salti qualche giorno, non te le perdi più.','','p']]},
  {v:'2026-12-zm',d:'2026-12-19',it:[
